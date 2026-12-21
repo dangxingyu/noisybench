@@ -1,0 +1,76 @@
+body.nb-challenge{margin:0;background:#0d0e10;color:#f7f4ed;font:16px/1.5 DM,-apple-system,BlinkMacSystemFont,"PingFang SC","Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+.nb-challenge *,.gc *{box-sizing:border-box}
+.nb-challenge [hidden],.gc [hidden]{display:none!important}
+.nb-challenge button,.gc button{background:none;font:inherit;letter-spacing:inherit;cursor:pointer;border:0;margin:0;padding:0;color:inherit}
+.nb-challenge button:focus-visible,.gc a:focus-visible,.gc button:focus-visible{outline:2px solid #eec881;outline-offset:4px}
+.nb-challenge>header{margin:auto;padding:0 5vw;display:flex;align-items:center;justify-content:space-between;height:70px;max-width:1540px}
+.nb-challenge>header a,.nb-challenge>header button{font-size:15px;text-decoration:none;color:#c8c6c0;padding:.5em 0}
+.nb-challenge>header a:hover,.nb-challenge>header button:hover{color:white}
+.gc{position:relative;isolation:isolate;background:#0d0e10;color:#f6f3eb;--faint:#b6b7bd;--gold:#efca90;padding:clamp(55px,6.4vw,96px) max(24px,5.5vw);font:16px/1.5 DM,-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;text-align:left}
+.nb-challenge .gc{min-height:calc(100svh - 70px);display:flex;align-items:center;padding-block:clamp(24px,4vw,60px) clamp(46px,6vw,90px)}
+.gc .gc-layout{width:100%;max-width:1190px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.99fr);align-items:center;gap:clamp(44px,6.8vw,110px)}
+.gc .gc-film{width:100%;max-width:min(552px,74svh);justify-self:center;min-width:0}
+.gc .gc-screen{display:block;position:relative;border-radius:12px;overflow:hidden;aspect-ratio:1;background:#18191d}
+.gc .gc-screen canvas{display:block;width:100%;height:100%;aspect-ratio:1}
+.gc button.gc-start{position:absolute;inset:0;display:grid;place-items:center;cursor:pointer;width:100%;height:100%}
+.gc button.gc-start svg{width:64px;height:64px;border-radius:50%;padding:21px;background:rgba(10,12,16,.78)}
+.gc .gc-transport{display:flex;align-items:center;gap:15px;height:45px;padding:10px 1px 0}
+.gc .gc-transport output{font:500 14px/1.5 DM,system-ui,sans-serif;font-variant-numeric:tabular-nums;color:#dbdbe0;white-space:nowrap;width:auto}
+.gc .gc-playing{width:32px;height:36px;display:grid;place-items:center;flex:none}
+.gc svg{width:19px;height:19px;stroke:currentColor;fill:none}
+.gc input[type=range]{cursor:pointer;flex:1 1 0%;appearance:auto;height:20px;accent-color:var(--gold);min-width:20px;width:100%;padding:0;margin:0}
+.gc .gc-article{max-width:550px}
+.gc h2{font:400 clamp(51px,5.35vw,89px)/1.02 Instrument,Georgia,"Times New Roman",serif;letter-spacing:-.033em;margin:0 0 .33em;color:#f7f3eb;text-wrap:balance}
+.gc h2 em{color:var(--gold)}
+.gc h2:focus{outline:none}
+:lang(zh) .gc h2{font:560 clamp(28px,3.1vw,46px)/1.27 DM,"PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:-.022em;margin-bottom:.48em}
+.gc p{font:400 clamp(16px,1.21vw,19px)/1.54 DM,-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;letter-spacing:0;color:#cccdd1;margin:0;text-wrap:pretty}
+.gc p.gc-second{font-size:16px;margin-top:24px}
+.gc .gc-answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:14px}
+.gc .gc-answers button,.gc .gc-modes button{display:flex;align-items:center;gap:10px;line-height:1.34;min-height:49px;padding:10px 14px;border:1px solid #3b3d40;border-radius:9px;font-size:16px;text-align:left}
+.gc .gc-answers button small{color:#97989e;font-weight:470;font-size:14px}
+.gc .gc-answers button[data-ans=shift]{justify-content:center}
+.gc .gc-answers [aria-pressed=true],.gc .gc-modes [aria-pressed=true]{background:#352c20;color:var(--gold);border-color:#c9a269}
+.gc .gc-answers [aria-pressed=true] small,.gc p b,.gc p.gc-score{color:var(--gold)}
+.gc .gc-answers button:hover,.gc .gc-modes button:hover{border-color:var(--gold)}
+.gc .gc-actions{display:flex;align-items:center;gap:clamp(20px,2.8vw,44px);flex-wrap:wrap;margin-top:28px}
+.gc .gc-actions button{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:550;line-height:1.15;min-height:46px;font-size:16px}
+.gc .gc-actions button:first-child{background:#f7f3eb;color:#18191b;border-radius:40px;padding:0 25px}
+.gc .gc-actions button:first-child:hover{background:var(--gold)}
+.gc .gc-actions button+button:hover{color:var(--gold)}
+.gc .gc-modes{display:flex;flex-wrap:wrap;gap:7px;margin:24px 0 14px}
+.gc .gc-modes button{min-height:40px;font-size:15px;justify-content:center;padding:8px 12px}
+.gc .gc-note,.gc .gc-result{font-size:14px;color:var(--faint);line-height:1.55;overflow-wrap:anywhere}
+.gc .gc-note{margin-top:22px}
+.gc .gc-note a{color:inherit;text-underline-offset:.23em;text-decoration:underline}
+.gc .gc-note a:hover{color:white}
+.gc .gc-result:not(:empty){display:block;margin-top:12px;color:var(--gold)}
+.gc .gc-explain{min-height:4.8em;font-size:16px;color:#bbbcc2}
+.gc .gc-score{margin-bottom:10px}
+@media(max-width:1060px){
+ .gc .gc-layout{grid-template-columns:1fr 1.1fr;gap:32px}
+ .gc .gc-answers button{padding:9px 10px;font-size:15px}
+ .gc .gc-actions button{font-size:15px}
+ .gc .gc-actions button:first-child{padding-inline:19px}
+ .gc .gc-answers{gap:8px}
+ .gc .gc-modes{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+}
+@media(max-width:800px){
+ .nb-challenge>header{height:52px;padding:0 6vw}
+ .nb-challenge .gc{padding:10px 6vw 38px;min-height:0}
+ .gc{padding:44px 6vw}
+ .gc .gc-layout{grid-template-columns:1fr;max-width:506px;gap:20px}
+ .gc .gc-film{width:100%;max-width:min(480px,46svh)}
+ .gc .gc-transport{height:38px;padding:5px 0 0;gap:11px}
+ .gc .gc-transport output{font-size:13px}
+ .gc .gc-answers{margin-top:10px;gap:7px}
+ .gc .gc-answers button{gap:8px;min-height:42px}
+ .gc .gc-actions{margin-top:20px;gap:18px}
+ .gc .gc-modes{margin-top:17px}
+ .gc h2{font-size:clamp(35px,9.3vw,48px);margin-bottom:10px}
+ :lang(zh) .gc h2{font-size:clamp(24px,6.4vw,34px);margin-bottom:8px}
+ .gc p,.gc p.gc-second,.gc .gc-explain{font-size:15px;line-height:1.48}
+ .gc p.gc-second{margin-top:15px}
+ .gc .gc-explain{min-height:3em}
+}
+@media(max-width:365px){.gc .gc-actions{gap:14px}.gc .gc-actions button{font-size:14px}.gc .gc-actions button:first-child{padding-inline:15px}.gc .gc-answers button{font-size:14px}}

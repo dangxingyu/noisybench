@@ -1,0 +1,11 @@
+﻿ID,场景,Scene,入选理由,Why this scene,Novel paths,Samples per path,URL
+U02,涩谷斜交路口,Shibuya scramble,车身转弯与前轮转向,Wheel steering vs. body yaw,2,8,https://dangxingyu.github.io/noisybench/?lang=zh#rebuild-U02
+U06,船闸通行,Canal lock,闸门转动与船艏穿越,Gate rotation and bow clearance,2,8,https://dangxingyu.github.io/noisybench/?lang=zh#rebuild-U06
+R04,芯片贴装,Chip placement,贴装接触与吸嘴脱离,Chip seating and nozzle release,2,8,https://dangxingyu.github.io/noisybench/?lang=zh#rebuild-R04
+R08,水下管线巡检,Subsea inspection,水下巡检器的空间位姿,Underwater vehicle pose,2,8,https://dangxingyu.github.io/noisybench/?lang=zh#rebuild-R08
+I05,自助洗衣房,Laundromat,铰链约束与机门开合,Washer-door hinge and swing,2,8,https://dangxingyu.github.io/noisybench/?lang=zh#rebuild-I05
+N03,雪岭缆车,Alpine gondola,缆车交会与深度遮挡,Crossing cabins and depth order,2,8,https://dangxingyu.github.io/noisybench/?lang=zh#rebuild-N03
+N06,荒漠风泵,Desert windmill,叶轮与泵杆的周期联动,Wind rotor and piston coupling,2,8,https://dangxingyu.github.io/noisybench/?lang=zh#rebuild-N06
+H04,花市交接,Flower handoff,花束从一双手转到另一双手,Bouquet handoff between people,2,8,https://dangxingyu.github.io/noisybench/?lang=zh#rebuild-H04
+H07,室内攀岩,Indoor climbing,攀岩者的支撑点变化,Climbing support transitions,2,8,https://dangxingyu.github.io/noisybench/?lang=zh#rebuild-H07
+H08,划船训练,Rowing practice,滑座与握把的相位差,Rowing seat and handle phase,2,8,https://dangxingyu.github.io/noisybench/?lang=zh#rebuild-H08

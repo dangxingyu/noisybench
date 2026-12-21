@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>3D point tracking · NoisyBench</title>
+  <meta name="description" content="Follow one spot through two synchronized noise videos. Mark it in both views, triangulate your estimate and compare all seven 3D positions.">
+  <meta name="theme-color" content="#090a0d">
+  <link rel="icon" href="../feature/icon.svg">
+  <link rel="preload" href="../assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/instrument-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="paths.css?v=9f681494b9f8">
+  <script>document.documentElement.lang=new URLSearchParams(location.search).get('lang')==='zh'?'zh':'en'</script>
+  <script defer src="scenes.js?v=aabb0030a901"></script>
+  <script defer src="geometry.js?v=4c195599ada0"></script>
+  <script defer src="studio.js?v=2ae696922f13"></script>
+  <script defer src="../play/js/read-views.js?v=f03288c47444"></script><script defer src="player.js?v=11b80248fc62"></script>
+</head>
+<body>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="back" viewBox="0 0 24 24"><path d="M20 12H4l7-7m-7 7 7 7"/></symbol>
+  <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.5" ry="9.5"/><path d="M3 12h18"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+  <symbol id="right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="path" viewBox="0 0 24 24"><circle cx="4" cy="17" r="2"/><circle cx="20" cy="7" r="2"/><path d="M6 17h8a2.5 2.5 0 0 0 0-5h-4a2.5 2.5 0 0 1 0-5h8"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+  <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="reset" viewBox="0 0 24 24"><path d="M3 9V3m0 6h6M3 9a9 9 0 1 1 .8 8"/></symbol>
+  <symbol id="cross" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+  <symbol id="orbit" viewBox="0 0 24 24"><path d="M3 10c.8-7 19-7 19 2m-1 2C19 21 2 21 2 12m4-2-3 1-1-3m16 6 3-1 1 3"/><circle cx="12" cy="12" r="2"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M6 4q0-2 2-1l13 8q1.5 1 0 2L8 21q-2 1-2-1Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path d="M6 5v14m12-14v14" stroke-width="4.5"/></symbol>
+  <symbol id="step" viewBox="0 0 24 24"><path d="M18 5v14M5 5l9 7-9 7z"/></symbol>
+</svg>
+<main>
+  <div class="theatre">
+    <div class="wrap">
+      <nav>
+        <a id="backlink" href="../#tasks"><svg><use href="#back"/></svg><span data-zh="任务图">Task map</span></a>
+        <span class="crumb" data-zh="三维点跟踪">3D point tracking</span>
+        <a href="#scoring" class="method"><span data-zh="评分方法">Scoring</span><svg><use href="#down"/></svg></a>
+        <button id="language"><svg><use href="#globe"/></svg><span data-zh="English">中文</span></button>
+      </nav>
+      <header>
+        <div class="scene">
+          <div class="chooser">
+            <h1 id="title"></h1><svg><use href="#down"/></svg>
+            <select id="scene" aria-label="Choose scene" data-label="选择场景"></select>
+          </div>
+          <span id="code"></span>
+          <div class="cycle">
+            <button id="prev" aria-label="Previous scene" data-label="上一个场景"><svg class="reverse"><use href="#right"/></svg></button>
+            <button id="next" aria-label="Next scene" data-label="下一个场景"><svg><use href="#right"/></svg></button>
+          </div>
+        </div>
+        <p id="prompt"></p>
+        <button id="reveal" aria-pressed="false"><svg><use href="#path"/></svg><span></span></button>
+      </header>
+      <section class="lab" id="lab" aria-label="Point tracking player" data-label="三维点跟踪播放器">
+        <div class="inputs">
+          <figure>
+            <figcaption>
+              <strong class="a"><span data-zh="相机 A">Camera A</span></strong>
+              <span class="coords"></span>
+              <button class="open" aria-label="Expand camera A" data-label="放大相机 A"><svg><use href="#expand"/></svg></button>
+            </figcaption>
+            <div class="sensor" data-cam="0" tabindex="0" aria-label="View A. At a scored frame, click, or use Enter and the arrow keys to mark a point." data-label="视角 A。在评分帧点击或用回车和方向键标记点。">
+              <canvas class="noise" width="288" height="192"></canvas>
+              <canvas class="overlay"></canvas>
+            </div>
+          </figure>
+          <figure>
+            <figcaption>
+              <strong class="b"><span data-zh="相机 B">Camera B</span></strong>
+              <span class="coords"></span>
+              <button class="open" aria-label="Expand camera B" data-label="放大相机 B"><svg><use href="#expand"/></svg></button>
+            </figcaption>
+            <div class="sensor" data-cam="1" tabindex="0" aria-label="View B. At a scored frame, click, or use Enter and the arrow keys to mark a point." data-label="视角 B。在评分帧点击或用回车和方向键标记点。">
+              <canvas class="noise" width="288" height="192"></canvas>
+              <canvas class="overlay"></canvas>
+            </div>
+          </figure>
+          <div class="loading" id="loading" role="status"><span></span><button id="retry" hidden data-zh="重试">Retry</button></div>
+        </div>
+        <div class="studio">
+          <div class="topline">
+            <strong id="rigtime"></strong>
+            <div class="legend">
+              <span id="ref"></span>
+              <span id="prediction" hidden data-zh="你的标记">Your pick</span>
+            </div>
+          </div>
+          <canvas id="world" tabindex="0" role="img" aria-label="Two calibrated cameras and a 3D point. Drag or use the arrow keys to orbit. Plus and minus zoom. Home resets." data-label="两台标定好的相机与三维点。拖动或按方向键旋转，加减号缩放，Home 键复位。"></canvas>
+          <div class="tools">
+            <span class="hint"><svg><use href="#orbit"/></svg><span data-zh="拖动旋转">Drag to orbit</span></span>
+            <button id="focus" aria-pressed="false" hidden><svg><use href="#path"/></svg><span></span></button>
+            <span class="zoom">
+              <button id="out" aria-label="Zoom out" data-label="缩小"><svg><use href="#minus"/></svg></button>
+              <button id="in" aria-label="Zoom in" data-label="放大"><svg><use href="#plus"/></svg></button>
+              <button id="home" aria-label="Reset view" data-label="还原视角"><svg><use href="#reset"/></svg></button>
+            </span>
+          </div>
+        </div>
+        <div class="playback">
+          <div class="transport">
+            <button id="before" aria-label="Previous sample" data-label="上一个采样帧"><svg class="reverse"><use href="#step"/></svg></button>
+            <button id="power" aria-label="Play" data-label="播放"><svg><use href="#play"/></svg></button>
+            <button id="after" aria-label="Next sample" data-label="下一个采样帧"><svg><use href="#step"/></svg></button>
+          </div>
+          <div class="timeline">
+            <input type="range" id="seek" min="0" max="95" step="1" value="0" aria-label="Frame" data-label="帧">
+            <div id="ticks" role="group" aria-label="Sample frames" data-label="采样帧"></div>
+          </div>
+          <div class="speed">
+            <output for="seek" aria-live="off"><b id="number">0</b> / 95</output>
+            <label>
+              <select id="fps" aria-label="Playback speed" data-label="播放速度">
+                <option value="24">24 fps</option><option value="12">12 fps</option>
+                <option value="6">6 fps</option><option value="3">3 fps</option><option value="1">1 fps</option><option value="0" data-zh="采样帧">Samples</option>
+              </select><svg><use href="#down"/></svg>
+            </label>
+          </div>
+        </div>
+        <div class="feedback">
+          <p id="status" role="status"></p>
+          <button id="clear" hidden><svg><use href="#cross"/></svg><span data-zh="清除此帧">Clear frame</span></button>
+          <button id="advance"><span></span><svg class="reverse"><use href="#back"/></svg></button>
+        </div>
+      </section>
+    </div>
+  </div>
+  <section class="wrap reading" id="scoring">
+    <div class="intro">
+      <h2 data-zh="两条视线，一个点">Two rays, one point</h2>
+      <p data-zh="先播放，再选一个带编号的帧。在两幅画面中标出同一个点。每次点击都从相机引出一条射线，另一幅画面的虚线给出匹配范围。我们取两条射线最近处的中点作为你的三维估计。">Play the clip, then choose a numbered frame. Mark the same spot in both views. Each mark casts a ray. The dashed line in the other view shows where a match can lie. Your 3D estimate is the midpoint of the shortest segment between the rays.</p>
+      <p id="threshold"></p>
+      <details>
+        <summary data-zh="如何读图？">How do I read the diagram?</summary>
+        <p data-zh="两幅画面分别显示同一段视频的前 96 帧和后 96 帧，按时刻对齐。速度菜单中的「采样帧」只播放有标记的时刻。两台相机都在动。三维图显示最近经过的采样帧，相机前的小矩形是缩放后的成像平面。金色表示目标点，蓝色和紫色表示两台相机。只有 8 个采样帧上有实测位置，虚线仅供辨认顺序。">Each view plays one half of the same clip, synchronized over 96 frames. Choose Samples in the speed menu to step through the measured frames automatically. Both cameras move. The 3D diagram holds the most recent sample. Small rectangles show scaled image planes. Gold marks the point. Blue and violet follow the cameras. Only the eight sample times are measured. Dashed paths are visual guides.</p>
+        <p data-zh="坐标以第 0 帧的相机 A 为准，x 向右，y 向下，z 向前。评分使用给定尺度下的三维欧氏距离，不使用像素距离。">Coordinates use camera A at frame 0. Positive x points right, y down and z forward. Scoring uses Euclidean distance in these 3D units.</p>
+      </details>
+      <details>
+        <summary data-zh="精确标记和快捷键">Precise marks and shortcuts</summary>
+        <p data-zh="点相机旁的放大按钮查看大图。拖动可调整位置。聚焦画面后按回车放置，再按方向键微调，按住 Shift 每次移动 0.1 像素。时间轴上按左右键逐帧前进或后退。">Expand either camera for a closer look. Drag to place a mark or focus a view and press Enter. Arrow keys nudge it by one pixel, or a tenth with Shift. On the timeline, use left and right for single frames.</p>
+      </details>
+    </div>
+    <div class="report">
+      <div class="report-head"><h3 id="report-title"></h3><span id="result"></span></div>
+      <table>
+        <thead>
+          <tr><th data-zh="帧">Frame</th><th data-zh="参考坐标">Reference</th><th data-zh="你的估计">Your estimate</th><th data-zh="误差">Error</th></tr>
+        </thead>
+        <tbody id="samples"></tbody>
+      </table>
+      <div class="report-actions"><button id="to-player" data-zh="返回播放器">Back to player</button><button id="review"></button></div>
+    </div>
+  </section>
+</main>
+<dialog id="detail">
+  <div class="bar"><strong></strong><span></span><button id="close" aria-label="Close" data-label="关闭"><svg><use href="#cross"/></svg></button></div>
+  <div class="sensor" tabindex="0" id="large" aria-label="Expanded camera. Click to mark, arrow keys to refine." data-label="放大画面。点击标记，方向键微调。">
+    <canvas class="noise" width="288" height="192"></canvas>
+    <canvas class="overlay"></canvas>
+  </div>
+  <div class="bar"><span id="detail-hint"></span><button id="switch"></button></div>
+</dialog>
+</body>
+</html>

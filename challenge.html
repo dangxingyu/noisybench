@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0e10">
+<title>NoisyBench · Do you recognize this move?</title>
+<meta property="og:title" content="NoisyBench · Do you recognize this move?">
+<meta property="og:description" content="Two and a half seconds. What do you see in the static?">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dangxingyu.github.io/noisybench/challenge.html">
+<meta property="og:image" content="https://dangxingyu.github.io/noisybench/feature/move.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:,">
+<style>@font-face{font-family:DM;src:url(assets/dm-sans.woff2)}@font-face{font-family:Instrument;src:url(assets/instrument-regular.woff2)}@font-face{font-family:Instrument;src:url(assets/instrument-italic.woff2);font-style:italic}</style><link rel="stylesheet" href="feature/challenge.css?v=c68f6d2c0625">
+</head>
+<body class="nb-challenge">
+<header><a id="backHome" href="./">NoisyBench</a><button id="switchChallenge">中文</button></header>
+<main id="challenge" class="gc" aria-label="Motion challenge"></main>
+<script src="feature/challenge.js?v=7d3f830bca49"></script>
+<script>
+const lang=new URLSearchParams(location.search).get("lang")||navigator.language.toLowerCase().slice(0,2)
+const zh=lang==="zh"
+document.documentElement.lang=zh?"zh":"en"
+if(zh)document.title="NoisyBench · 你认得这个动作吗？"
+const home=document.getElementById("backHome")
+home.search="?lang="+(zh?"zh":"en")
+home.textContent=zh?"回到 NoisyBench":"Back to NoisyBench"
+const btn=document.getElementById("switchChallenge")
+btn.textContent=zh?"English":"中文"
+btn.onclick=()=>{const x=new URL(location.href);x.searchParams.set("lang",zh?"en":"zh");location.href=x}
+window.NBChallenge(document.getElementById("challenge"),zh,true)
+</script>
+</body></html>

@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Skeleton · NoisyBench</title><meta property="og:title" content="NoisyBench · Skeleton QA 30"><meta property="og:description" content="Try 30 motion perception questions across three visual tiers."><meta property="og:image" content="https://dangxingyu.github.io/noisybench/feature/cover.jpg"><meta property="og:url" content="https://dangxingyu.github.io/noisybench/skeleton/"><meta name="twitter:card" content="summary_large_image"><meta name="description" content="Try 30 motion perception questions from NoisyBench. Watch the original clip or step through its 64 sampled frames.">
+<link rel="icon" href="../feature/icon.svg"><style>@font-face{font-family:DM;src:url(../assets/dm-sans.woff2) format('woff2');font-display:swap}
+:root{--accent:#1959c9;--fg:#171c24;--muted:#586472;--line:#dee3e9;--wash:#f3f6fa;--shade:#edf4ff}
+*{box-sizing:border-box}
+body{margin:0;color:var(--fg);background:#fff;font:15px/1.55 DM,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}button,a,input,select{font:inherit;color:inherit}button,select{background:none;border:0;cursor:pointer;padding:0}button:disabled{opacity:.35;cursor:default}a{text-decoration:none}a:hover,button:hover:not(:disabled){color:var(--accent)}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #4e90f0;outline-offset:2px}h1,h2,p{margin:0}
+.bound{width:min(1152px,92%);margin-inline:auto}
+header{border-bottom:1px solid var(--line)}nav,#home,.filters,#title,.now,.controls,.meta,.move,#navgroup,.ahead,.frame,#sample{display:flex;align-items:center}
+nav{min-height:60px;gap:24px;font-weight:540;font-size:14px}#home{margin-right:auto;gap:8px}#lang{border-left:1px solid var(--line);padding-left:20px}
+#title{margin:28px 0 21px;justify-content:space-between;gap:20px}
+h1{font-size:clamp(32px,3vw,42px);font-weight:690;letter-spacing:-.055em;line-height:1.2}h1 span{font-size:.68em;letter-spacing:-.03em}
+#deck{color:var(--muted);margin-top:6px;font-size:15px}
+#progress{display:flex;gap:3px;max-width:38%}#progress a{border-radius:2px;width:8px;height:18px;background:var(--a);opacity:.32}#progress a:nth-child(10n){margin-right:5px}#progress a.seen{opacity:.72}#progress a.here{opacity:1;box-shadow:0 3px white,0 5px var(--a)}#progress a:hover{opacity:1}
+.filters{border-bottom:1px solid var(--line);justify-content:space-between;gap:14px;margin-bottom:19px}
+#tiers{display:flex;gap:clamp(12px,2.35vw,32px)}
+#tiers button{padding:10px 0 13px;color:var(--muted);font-weight:550;line-height:22px;position:relative;white-space:nowrap}
+#tiers button[aria-pressed=true]{color:var(--fg)}
+#tiers button[aria-pressed=true]:after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--a)}#tiers button small{font-size:13px;font-weight:550;color:var(--a);padding-left:6px}
+.sel{font-size:14px;padding:2px 0 6px}#skills{max-width:245px;width:100%;color:#3c4757;padding:4px 6px}
+.grid{display:grid;grid-template-columns:minmax(275px,31%) minmax(0,1fr);align-items:start;gap:clamp(24px,3vw,46px)}
+aside{position:sticky;top:12px}#index{max-height:calc(100dvh - 98px);overflow-y:auto;overscroll-behavior:contain;padding-right:6px;scrollbar-width:thin;scrollbar-color:#c9d0da transparent}
+.ahead{height:40px;font-size:13px;color:var(--muted);justify-content:space-between;padding-right:14px}#index a{display:flex;align-items:center;padding:11px 8px;position:relative;gap:13px;border-radius:8px;color:#212a38}
+#img,#index .pic{flex:none}#index .pic{background:var(--tint);border-radius:5px;width:72px;aspect-ratio:1.6;overflow:hidden;display:grid;place-items:center}
+.pic svg{display:block;width:100%;max-height:100%}
+#index a b{display:block;font-size:16px;font-weight:580;letter-spacing:-.02em}#index a small{display:block;font-size:12.5px;color:var(--muted);margin-top:2px;line-height:1.4}
+#index a:hover{background:var(--wash)}#index a[aria-current=true]{background:var(--pale);color:var(--tint)}#index a[aria-current=true] small{color:inherit}
+#index a[aria-current=true]:before{content:'';width:3px;border-radius:3px;position:absolute;left:-1px;top:14px;bottom:14px;background:var(--tint)}
+#listtoggle{display:none}.now{min-height:40px;font-size:14px;justify-content:space-between;margin:0 0 5px}
+#tag{display:flex;align-items:center;gap:10px;flex-wrap:wrap}#tag strong{color:var(--accent);font-weight:660}#tag span{padding-left:10px;border-left:1px solid #dce1e6}
+#navgroup{gap:8px;flex:none}#navgroup button,.ic{width:31px;height:31px;display:grid;place-items:center;border-radius:50%}#navgroup button:hover,.ic:hover{background:#eef1f5}#position{font-size:13px;color:var(--muted)}
+.watch{position:relative;overflow:hidden;border-radius:10px 10px 0 0;background:#050608;height:clamp(276px,45vh,430px);width:100%;display:grid;place-items:center}
+video,canvas{display:block;width:100%;height:100%;position:absolute;inset:0;object-fit:contain;object-position:center}
+#wait{color:#fff;position:relative;pointer-events:none;z-index:2;font-size:14px;max-width:80%}
+#toggle{position:absolute;inset:0;color:white;display:grid;place-items:center;width:100%;height:100%;outline-offset:-4px}
+#toggle svg{width:52px;height:52px;border-radius:50%;background:#0a101dc9;box-shadow:0 1px 8px #0004;border:1px solid #fff8;padding:12px;color:white}
+#split{position:absolute;top:10px;left:12px;background:#141b2acc;border-radius:4px;color:white;padding:3px 9px;font-size:13px;pointer-events:none}
+.controls{border-radius:0 0 10px 10px;border:1px solid var(--line);border-top:0;gap:12px;background:#f8fafc;padding:6px 15px 6px 10px}
+.frame{gap:0}#timer{min-width:77px;text-align:center;font-size:13px;white-space:nowrap}#seek{flex:1;min-width:42px;width:100%;height:4px;accent-color:var(--accent);cursor:pointer}#rate{font-size:14px;width:55px;padding:4px 0}
+.meta{justify-content:space-between;gap:10px;margin-top:10px;font-size:13px;color:var(--muted)}
+#sample{gap:5px;cursor:pointer}#fixed{accent-color:var(--accent);width:15px;height:15px}
+.qa{margin:21px 0 8px}h2{font-size:clamp(18px,1.7vw,22px);line-height:1.48;font-weight:590;letter-spacing:-.018em;text-wrap:pretty}
+#options{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:16px 0 8px}
+#options button{text-align:left;display:flex;align-items:center;gap:12px;padding:10px 14px;line-height:1.42;border:1px solid var(--line);border-radius:7px;min-height:46px}
+#options button b{font-weight:630;font-size:14px;color:var(--muted)}#options button:hover,#options button[aria-pressed=true]{color:var(--accent);border-color:var(--accent);background:var(--shade)}
+#options button[aria-pressed=true] b{color:inherit}#options input{padding:9px 12px;border:1px solid #b2bbcb;border-radius:6px;width:100%;letter-spacing:.07em}
+#hint{font-size:13px;color:var(--muted)}
+.move{justify-content:space-between;margin-top:13px}#source{color:var(--accent);font-size:14px}#advance{background:var(--fg);color:#fff;border-radius:7px;padding:9px 20px;font-weight:550;font-size:14px}#advance:hover{color:white;background:var(--accent)}
+.notes{border-top:1px solid var(--line);color:var(--muted);margin:30px 0 48px;padding-top:15px;font-size:14px}
+.notes p{max-width:80ch;margin-top:7px}summary{cursor:pointer;font-weight:600;color:var(--fg)}
+@media(max-width:850px){#progress{display:none}.bound{width:92%}.grid{grid-template-columns:245px 1fr;gap:20px}#index .pic{width:60px}#index a b{font-size:15px}.controls{gap:5px}.watch{height:clamp(230px,32vh,352px)}#tiers button{font-size:14px}#skills{max-width:188px}}
+@media(max-width:735px){
+ nav{min-height:50px;font-size:13px;gap:15px}#lang{padding-left:14px}main.bound{position:relative}#title{margin:18px 0 11px}#deck{font-size:13px;margin-top:5px}h1{font-size:29px}
+ .grid{display:flex;flex-direction:column;gap:0}.grid article{width:100%;order:1}
+ .filters{margin-bottom:3px;display:block;position:relative}.sel{position:absolute;top:-42px;right:0}#skills{max-width:106px;position:absolute;right:0;top:-19px;width:100px;font-size:12px;background:var(--wash);border-radius:5px}
+ #tiers{justify-content:space-between;gap:0}#tiers button{font-size:14px;padding:8px 0}#tiers button small{font-size:12px;padding-left:4px}#listtoggle{display:flex;font-size:13px;align-items:center;gap:4px;color:#204f98}
+ .grid aside{display:none;width:100%;order:0;position:static;border-bottom:1px solid var(--line);padding-bottom:4px}main.open aside{display:block}#index{max-height:42vh}
+ .now{margin:5px 0;gap:8px;font-size:13px;min-height:36px}#tag{flex:1;gap:7px}#tag span{padding:0;border:0}#tag strong{font-size:13px}
+ #navgroup{gap:1px}#position{font-size:12px}#navgroup button{width:26px}.watch{height:auto;aspect-ratio:var(--aspect,16/9);max-height:50vh;border-radius:8px 8px 0 0}
+ #timer{font-size:12px;min-width:52px}#rate{width:42px;font-size:12px}.controls{padding:5px;gap:3px}.ic{width:27px}.meta{margin-top:8px;font-size:12px}#sample{gap:2px}
+ .qa{margin-top:14px}#options{gap:7px;margin:10px 0}#options button{min-height:44px;font-size:14px;padding:9px;gap:8px}#options input{grid-column:1/-1}#hint{font-size:12px}.move{margin-top:14px}.notes{margin-top:22px}
+ html[lang=en] #deck{max-width:100%;font-size:12px}html[lang=en] #title{position:relative}.filters .sel{position:static}#skills{top:-63px;max-width:88px}
+ html[lang=en] #skills{top:-71px}html[lang=en] #tag span{display:none}
+ html[lang=en] #tiers button{font-size:12px}
+}
+@media(max-width:395px){#tag span{display:none}.meta{font-size:11.5px}.frame button{width:25px}#tiers button{font-size:13px}#tiers button small{padding-left:3px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style></head>
+<body>
+<header><nav class="bound"><a id="home"><svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M16 10H3m6-6-6 6 6 6"/></svg><span></span></a><a id="matrix"></a><button id="lang"></button></nav></header>
+<main class="bound">
+ <div id="title"><div><h1>Skeleton <span></span></h1><p id="deck"></p></div><div id="progress"></div></div>
+ <div class="filters"><div id="tiers"></div><label class="sel"><select id="skills"></select></label></div>
+ <div class="grid">
+  <aside><div class="ahead"><span id="matches"></span><span id="marked"></span></div><div id="index"></div></aside>
+  <article>
+   <div class="now"><button id="listtoggle" aria-expanded="false" aria-controls="index"></button><span id="tag"></span><span id="navgroup"><button id="prev"></button><span id="position"></span><button id="next"></button></span></div>
+   <div class="watch" id="stage">
+     <video playsinline muted preload="none" disablepictureinpicture hidden></video>
+     <canvas hidden></canvas>
+     <div id="wait" role="status"></div>
+     <button id="toggle" aria-label="Play"></button>
+     <div id="split" hidden></div>
+   </div>
+   <div class="controls">
+     <button class="ic" id="play"></button><span id="timer"></span><input type="range" id="seek" min="0" value="0" max="100">
+     <div class="frame"><button class="ic" id="back"></button><button class="ic" id="forw"></button></div>
+     <select id="rate"><option value="0.25">¼×</option><option value="0.5">½×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select>
+   </div>
+   <div class="meta"><div id="meta"></div><label id="sample"><input type="checkbox" id="fixed"><span></span></label></div>
+   <div class="qa"><h2 id="question"></h2><div id="options"></div><p id="hint"></p></div>
+   <div class="move"><a id="source"></a><button id="advance"></button></div>
+  </article>
+ </div>
+ <details class="notes"><summary id="method"></summary><p id="protocol"></p></details>
+</main>
+<script src="../feature/diagrams.js?v=49966cfc2333"></script>
+<script id="db" type="application/json">{"rows":[{"id":"B09","tier":"L","family":"D","type":"D1","title":["同向点群","Coherent dots"],"prompt":["光点越过画面边界后会从对边重新出现。一组光点始终同向移动，它们往哪边走？","Dots moving past one edge reappear at the opposite edge. One group keeps moving in the same direction. Which way does it travel?"],"opts":[["A","向左","Left"],["B","向右","Right"],["C","向上","Up"],["D","向下","Down"]],"art":"coherence","split":null,"w":640,"h":480,"fps":30,"n":120,"samples":[0,2,4,6,8,9,11,13,15,17,19,21,23,25,26,28,30,32,34,36,38,40,42,43,45,47,49,51,53,55,57,59,60,62,64,66,68,70,72,74,76,77,79,81,83,85,87,89,91,93,94,96,98,100,102,104,106,108,110,111,113,115,117,119],"file":"media/B09.mp4?v=8bd6183caf","bin":false},{"id":"B12","tier":"L","family":"A","type":"A1","title":["同步配对","Paired motion"],"prompt":["按片头位置从上到下给光点编号。哪个点的位移始终与第 1 点相同？","Number the dots from top to bottom at the start. Which dot always moves by the same amount in the same direction as dot 1?"],"opts":[["A","第 2 点","Dot 2"],["B","第 3 点","Dot 3"],["C","第 4 点","Dot 4"],["D","第 5 点","Dot 5"]],"art":"slip","split":null,"w":640,"h":480,"fps":30,"n":120,"samples":[0,2,4,6,8,9,11,13,15,17,19,21,23,25,26,28,30,32,34,36,38,40,42,43,45,47,49,51,53,55,57,59,60,62,64,66,68,70,72,74,76,77,79,81,83,85,87,89,91,93,94,96,98,100,102,104,106,108,110,111,113,115,117,119],"file":"media/B12.mp4?v=dc6eac7f9f","bin":false},{"id":"B18","tier":"L","family":"D","type":"D2","title":["平移与旋转","Rolling motion"],"prompt":["第二个出现的光点标记轮心。轮心向哪边移动？轮缘点绕轮心沿哪个方向转动？","The second dot to appear marks the wheel’s center. Which way does the center move, and which way does the rim dot turn around it?"],"opts":[["A","向左 · 顺时针","Left, clockwise"],["B","向左 · 逆时针","Left, counterclockwise"],["C","向右 · 顺时针","Right, clockwise"],["D","向右 · 逆时针","Right, counterclockwise"]],"art":"rim","split":null,"w":640,"h":480,"fps":30,"n":120,"samples":[0,2,4,6,8,9,11,13,15,17,19,21,23,25,26,28,30,32,34,36,38,40,42,43,45,47,49,51,53,55,57,59,60,62,64,66,68,70,72,74,76,77,79,81,83,85,87,89,91,93,94,96,98,100,102,104,106,108,110,111,113,115,117,119],"file":"media/B18.mp4?v=0ab5e53056","bin":false},{"id":"B22","tier":"L","family":"B","type":"B2","title":["关节点动作","Human actions"],"prompt":["这些光点组成的人在做什么动作？","What action is the person represented by these dots performing?"],"opts":[["A","开合跳","Jumping jacks"],["B","左右侧弓步","Alternating side lunges"],["C","提膝后伸腿","Raising a knee, then extending the leg"],["D","连续深蹲","Repeated squats"]],"art":"ballet","split":null,"w":640,"h":480,"fps":30,"n":120,"samples":[0,2,4,6,8,9,11,13,15,17,19,21,23,25,26,28,30,32,34,36,38,40,42,43,45,47,49,51,53,55,57,59,60,62,64,66,68,70,72,74,76,77,79,81,83,85,87,89,91,93,94,96,98,100,102,104,106,108,110,111,113,115,117,119],"file":"media/B22.mp4?v=a70a3865d7","bin":false},{"id":"B24","tier":"L","family":"C","type":"C1","title":["双人交错","Crossing walkers"],"prompt":["两人相向走过。谁把手举过头顶？发生在两人交会之前还是之后？","Two walkers cross. Which walker lifts a hand above the head, and when relative to the crossing?"],"opts":[["A","从左出发 · 交会前","Starts on the left, before"],["B","从左出发 · 交会后","Starts on the left, after"],["C","从右出发 · 交会前","Starts on the right, before"],["D","从右出发 · 交会后","Starts on the right, after"]],"art":"walkers","split":null,"w":640,"h":480,"fps":30,"n":120,"samples":[0,2,4,6,8,9,11,13,15,17,19,21,23,25,26,28,30,32,34,36,38,40,42,43,45,47,49,51,53,55,57,59,60,62,64,66,68,70,72,74,76,77,79,81,83,85,87,89,91,93,94,96,98,100,102,104,106,108,110,111,113,115,117,119],"file":"media/B24.mp4?v=581347fc83","bin":false},{"id":"B28","tier":"L","family":"B","type":"B2","title":["步态辨别","Natural gait"],"prompt":["四组光点中，哪一组保留了自然行走时的头部起伏和迈步节奏？","Which group of dots preserves the natural coordination between head bobbing and footsteps during walking?"],"opts":[["A","左上","Top left"],["B","右上","Top right"],["C","左下","Bottom left"],["D","右下","Bottom right"]],"art":"monowalk","split":null,"w":640,"h":480,"fps":30,"n":120,"samples":[0,2,4,6,8,9,11,13,15,17,19,21,23,25,26,28,30,32,34,36,38,40,42,43,45,47,49,51,53,55,57,59,60,62,64,66,68,70,72,74,76,77,79,81,83,85,87,89,91,93,94,96,98,100,102,104,106,108,110,111,113,115,117,119],"file":"media/B28.mp4?v=1981efc093","bin":false},{"id":"B45","tier":"L","family":"B","type":"B1","title":["五点多面体","Five-point solids"],"prompt":["五个光点固定在同一个透明正多面体表面。它们随哪种形体转动？","Five dots are fixed to the surface of a transparent regular polyhedron. Which solid generated these rotating tracks?"],"opts":[["A","正四面体","Regular tetrahedron"],["B","立方体","Cube"],["C","正八面体","Regular octahedron"],["D","正十二面体","Regular dodecahedron"],["E","正二十面体","Regular icosahedron"]],"art":"pyramid","split":null,"w":640,"h":480,"fps":30,"n":120,"samples":[0,2,4,6,8,9,11,13,15,17,19,21,23,25,26,28,30,32,34,36,38,40,42,43,45,47,49,51,53,55,57,59,60,62,64,66,68,70,72,74,76,77,79,81,83,85,87,89,91,93,94,96,98,100,102,104,106,108,110,111,113,115,117,119],"file":"media/B45.mp4?v=4911f329cf","bin":false},{"id":"Q003","tier":"L","family":"B","type":"B1","title":["薄板厚度","Plate thickness"],"prompt":["片头两块板的正面轮廓相同。跟着它们转动，判断哪一块更薄。按片头位置作答。","Two panels start with matching silhouettes. Which panel is thinner? Give its starting side."],"opts":[["left","片头左侧","Left at the start"],["right","片头右侧","Right at the start"]],"art":"plates","split":null,"w":576,"h":384,"fps":24,"n":96,"samples":[0,2,3,5,6,8,9,11,12,14,15,17,18,20,21,23,24,26,27,29,30,32,33,35,36,38,39,41,42,44,45,47,48,50,51,53,54,56,57,59,60,62,63,65,66,68,69,71,72,74,75,77,78,80,81,83,84,86,87,89,90,92,93,95],"file":"media/Q003.bin?v=411344f78c","bin":true},{"id":"Q037","tier":"L","family":"B","type":"B3","title":["狭窗读码","Slit reading"],"prompt":["窗口窄于整串字符。把横移中的四位代码拼回正面从左到右的原顺序，保留前导零。","A four-character code slides behind a narrow opening. Recover the original left-to-right reading order. Keep zeros."],"opts":[],"art":"slit","split":null,"w":576,"h":384,"fps":24,"n":96,"samples":[0,2,3,5,6,8,9,11,12,14,15,17,18,20,21,23,24,26,27,29,30,32,33,35,36,38,39,41,42,44,45,47,48,50,51,53,54,56,57,59,60,62,63,65,66,68,69,71,72,74,75,77,78,80,81,83,84,86,87,89,90,92,93,95],"file":"media/Q037.bin?v=8d638354e9","bin":true},{"id":"Q043","tier":"L","family":"C","type":"C1","title":["遮挡后身份","Identity after occlusion"],"prompt":["跟踪片头位于左侧的物体。两物体被挡板遮住并重新出现后，目标在末帧位于挡板哪一侧？","Track the object that starts on the left. After both objects disappear behind the screen and reappear, which side of the screen is the target on in the final frame?"],"opts":[["left","片头左侧","Left at the start"],["right","片头右侧","Right at the start"]],"art":"occlude","split":null,"w":576,"h":384,"fps":24,"n":96,"samples":[0,2,3,5,6,8,9,11,12,14,15,17,18,20,21,23,24,26,27,29,30,32,33,35,36,38,39,41,42,44,45,47,48,50,51,53,54,56,57,59,60,62,63,65,66,68,69,71,72,74,75,77,78,80,81,83,84,86,87,89,90,92,93,95],"file":"media/Q043.bin?v=a4e9d523f1","bin":true},{"id":"M04","tier":"M","family":"D","type":"D1","title":["运球落点","Bounce locations"],"prompt":["运球推进时，只看前两次触地。每次相对球刚离手的位置，落点在画面的哪一侧？","Watch the first two bounces as the player advances. For each, which side of the release position does the ball hit, in screen coordinates?"],"opts":[["A","左、左","Left, left"],["B","左、右","Left, right"],["C","右、左","Right, left"],["D","右、右","Right, right"]],"art":"bounces","split":null,"w":640,"h":360,"fps":24,"n":96,"samples":[0,2,3,5,6,8,9,11,12,14,15,17,18,20,21,23,24,26,27,29,30,32,33,35,36,38,39,41,42,44,45,47,48,50,51,53,54,56,57,59,60,62,63,65,66,68,69,71,72,74,75,77,78,80,81,83,84,86,87,89,90,92,93,95],"file":"media/M04.mp4?v=37ead2610c","bin":false},{"id":"M08","tier":"M","family":"E","type":"E4","title":["曲柄与压杆","Crank and press"],"prompt":["观察大齿轮下方的压杆。从最高点开始，压杆下压到底再回到最高点算一次，共完成了几次？","Follow the piston below the large gear. Count complete strokes from the top to the bottom and back to the top."],"opts":[["A","1 次","One"],["B","2 次","Two"],["C","3 次","Three"],["D","4 次","Four"]],"art":"gearPress","split":null,"w":640,"h":360,"fps":24,"n":120,"samples":[0,2,4,6,8,9,11,13,15,17,19,21,23,25,26,28,30,32,34,36,38,40,42,43,45,47,49,51,53,55,57,59,60,62,64,66,68,70,72,74,76,77,79,81,83,85,87,89,91,93,94,96,98,100,102,104,106,108,110,111,113,115,117,119],"file":"media/M08.mp4?v=ec41601194","bin":false},{"id":"M12","tier":"M","family":"E","type":"E3","title":["早餐的三个事件","Three breakfast events"],"prompt":["哪一个槽里的吐司先升到最高点？此时，助手手中的杯子已经离开台面了吗？","Which slice reaches its highest point first, in the front or the rear slot? Has the cup left the counter by then?"],"opts":[["A","前槽，杯子还在台面","Front, cup down"],["B","前槽，杯子已抬起","Front, cup lifted"],["C","后槽，杯子还在台面","Rear, cup down"],["D","后槽，杯子已抬起","Rear, cup lifted"]],"art":"popCup","split":null,"w":640,"h":360,"fps":24,"n":96,"samples":[0,2,3,5,6,8,9,11,12,14,15,17,18,20,21,23,24,26,27,29,30,32,33,35,36,38,39,41,42,44,45,47,48,50,51,53,54,56,57,59,60,62,63,65,66,68,69,71,72,74,75,77,78,80,81,83,84,86,87,89,90,92,93,95],"file":"media/M12.mp4?v=7d7cec2739","bin":false},{"id":"M16","tier":"M","family":"E","type":"E3","title":["鱼群的共同运动","Swimming in phase"],"prompt":["左侧领头鱼先上浮再下潜。右侧四条鱼按开场位置从上到下编号，哪条鱼到达最高点和最低点的时刻都与领头鱼最接近？","The lead fish on the left rises, then dives. Number the four followers from top to bottom at the start. Which follower most closely matches the leader in the timing of both its highest and lowest points?"],"opts":[["A","第 1 条","First"],["B","第 2 条","Second"],["C","第 3 条","Third"],["D","第 4 条","Fourth"]],"art":"school","split":null,"w":640,"h":360,"fps":24,"n":108,"samples":[0,2,3,5,7,8,10,12,14,15,17,19,20,22,24,25,27,29,31,32,34,36,37,39,41,42,44,46,48,49,51,53,54,56,58,59,61,63,65,66,68,70,71,73,75,76,78,80,82,83,85,87,88,90,92,93,95,97,99,100,102,104,105,107],"file":"media/M16.mp4?v=ff74b1fe94","bin":false},{"id":"M18","tier":"M","family":"E","type":"E3","title":["林间重现","Reappearing animals"],"prompt":["镜头依次掠过两棵近处的大树。每次遮挡后，兔子和狐狸谁的身体先从树干右边重现？","Two foreground trunks pass across the view. After each occlusion, which animal first reappears at the right edge of that trunk?"],"opts":[["A","兔子、兔子","Hare, hare"],["B","兔子、狐狸","Hare, fox"],["C","狐狸、兔子","Fox, hare"],["D","狐狸、狐狸","Fox, fox"]],"art":"chase","split":null,"w":640,"h":360,"fps":24,"n":128,"samples":[0,2,4,6,8,10,12,14,16,18,20,22,24,26,28,30,32,34,36,38,40,42,44,46,48,50,52,54,56,58,60,62,65,67,69,71,73,75,77,79,81,83,85,87,89,91,93,95,97,99,101,103,105,107,109,111,113,115,117,119,121,123,125,127],"file":"media/M18.mp4?v=c6e238b172","bin":false},{"id":"M21","tier":"M","family":"E","type":"E3","title":["分腿与收步","Split and recovery"],"prompt":["按分腿前双脚与镜头的距离区分近侧脚和远侧脚。哪只脚向前迈？随后前脚和后脚哪只先收回？","Label the feet near and far by their distance from the camera before the split. Which steps forward? Which returns first, the front or the back foot?"],"opts":[["A","近侧在前，前脚先收","Near leads, front returns first"],["B","近侧在前，后脚先收","Near leads, back returns first"],["C","远侧在前，前脚先收","Far leads, front returns first"],["D","远侧在前，后脚先收","Far leads, back returns first"]],"art":"split","split":null,"w":640,"h":360,"fps":24,"n":126,"samples":[0,2,4,6,8,10,12,14,16,18,20,22,24,26,28,30,32,34,36,38,40,42,44,46,48,50,52,54,56,58,60,62,63,65,67,69,71,73,75,77,79,81,83,85,87,89,91,93,95,97,99,101,103,105,107,109,111,113,115,117,119,121,123,125],"file":"media/M21.mp4?v=07bb85fd7f","bin":false},{"id":"M28","tier":"M","family":"D","type":"D4","title":["跟拍中的停车","Stopping in a tracking shot"],"prompt":["球车在画面中两度看似停住。对照后排座椅和地面，哪一次车相对球场真的停了？","The ball cart appears to pause twice in the frame. Relative to the seats and floor, when does it actually stop?"],"opts":[["A","两次都停","Both times"],["B","仅第一次停","Only the first"],["C","仅第二次停","Only the second"],["D","两次都没停","Neither time"]],"art":"cart","split":null,"w":640,"h":360,"fps":24,"n":120,"samples":[0,2,4,6,8,9,11,13,15,17,19,21,23,25,26,28,30,32,34,36,38,40,42,43,45,47,49,51,53,55,57,59,60,62,64,66,68,70,72,74,76,77,79,81,83,85,87,89,91,93,94,96,98,100,102,104,106,108,110,111,113,115,117,119],"file":"media/M28.mp4?v=8c6577fe07","bin":false},{"id":"M29","tier":"M","family":"E","type":"E4","title":["薄饼的两次翻转","Pancake flips"],"prompt":["薄饼先落回锅里，再飞向餐盘。只算每次离锅到落下的空中阶段，分别翻了多少圈？","The pancake returns to the pan and then lands on the plate. How far does it rotate in the air on each toss?"],"opts":[["A","半圈、半圈","Half, half"],["B","半圈、一圈","Half, full"],["C","一圈、半圈","Full, half"],["D","一圈、一圈","Full, full"]],"art":"flip","split":null,"w":640,"h":360,"fps":24,"n":132,"samples":[0,2,4,6,8,10,12,15,17,19,21,23,25,27,29,31,33,35,37,40,42,44,46,48,50,52,54,56,58,60,62,64,67,69,71,73,75,77,79,81,83,85,87,89,91,94,96,98,100,102,104,106,108,110,112,114,116,119,121,123,125,127,129,131],"file":"media/M29.mp4?v=c242e191b5","bin":false},{"id":"M35","tier":"M","family":"B","type":"B1","title":["风扇结构","Fan structure"],"prompt":["按下开关后，主风扇转起来。跟随轮毂一起转动的扇叶有几片？忽略固定的防护网。","Once the switch is pressed, how many blades turn with the main fan hub? Exclude the fixed grille."],"opts":[["A","3 片","Three"],["B","4 片","Four"],["C","5 片","Five"],["D","6 片","Six"]],"art":"fanGrid","split":null,"w":640,"h":360,"fps":24,"n":100,"samples":[0,2,3,5,6,8,9,11,13,14,16,17,19,20,22,24,25,27,28,30,31,33,35,36,38,39,41,42,44,46,47,49,50,52,53,55,57,58,60,61,63,64,66,68,69,71,72,74,75,77,79,80,82,83,85,86,88,90,91,93,94,96,97,99],"file":"media/M35.mp4?v=2f071cca59","bin":false},{"id":"M40","tier":"M","family":"B","type":"B3","title":["叉车车号","Forklift ID"],"prompt":["哪辆叉车举起了线缆盘？读取车顶框架上随车移动的两位车号。","Which forklift lifts the reels? Read the moving two-digit ID on the roof frame."],"opts":[["A","17","17"],["B","12","12"],["C","47","47"],["D","42","42"]],"art":"liftID","split":null,"w":640,"h":360,"fps":24,"n":96,"samples":[0,2,3,5,6,8,9,11,12,14,15,17,18,20,21,23,24,26,27,29,30,32,33,35,36,38,39,41,42,44,45,47,48,50,51,53,54,56,57,59,60,62,63,65,66,68,69,71,72,74,75,77,78,80,81,83,84,86,87,89,90,92,93,95],"file":"media/M40.mp4?v=a4641f173d","bin":false},{"id":"Q071","tier":"H","family":"F","type":"F3","title":["船闸通行","Canal lock"],"prompt":["当两扇闸门的开口第一次超过船宽时让它们停住。船按片尾的横向位置和朝向沿水道直行，最先会发生什么？左右按末帧画面判断。","Freeze the gates as soon as the opening exceeds the boat’s beam. Keep the final heading and lateral offset, then travel straight along the channel. Which outcome comes first? Left and right refer to screen directions in the final frame."],"opts":[["A","无接触通过，左侧更近","Clears, closer on the left"],["B","擦到画面左侧闸门","Scrapes the left gate"],["C","无接触通过，右侧更近","Clears, closer on the right"],["D","擦到画面右侧闸门","Scrapes the right gate"]],"art":"lock","split":null,"w":288,"h":192,"fps":24,"n":96,"samples":[0,2,3,5,6,8,9,11,12,14,15,17,18,20,21,23,24,26,27,29,30,32,33,35,36,38,39,41,42,44,45,47,48,50,51,53,54,56,57,59,60,62,63,65,66,68,69,71,72,74,75,77,78,80,81,83,84,86,87,89,90,92,93,95],"file":"media/Q071.bin?v=a05ca05e55","bin":true},{"id":"Q091","tier":"H","family":"D","type":"D1","title":["棋盘移子","Chess gantry"],"prompt":["要把这步棋录入棋谱，应记下哪一组起点和终点？","Which square-to-square move belongs in the game log?"],"opts":[["A","D2 → D4","D2 → D4"],["B","C4 → C2","C4 → C2"],["C","B2 → B4","B2 → B4"],["D","C2 → C4","C2 → C4"]],"art":"chess","split":null,"w":288,"h":192,"fps":24,"n":96,"samples":[0,2,3,5,6,8,9,11,12,14,15,17,18,20,21,23,24,26,27,29,30,32,33,35,36,38,39,41,42,44,45,47,48,50,51,53,54,56,57,59,60,62,63,65,66,68,69,71,72,74,75,77,78,80,81,83,84,86,87,89,90,92,93,95],"file":"media/Q091.bin?v=24a2e74fc1","bin":true},{"id":"Q111","tier":"H","family":"F","type":"F2","title":["图书馆还书车","Library book cart"],"prompt":["从还书车停稳的第一帧算起，4 帧后和 24 帧后，要归架的书分别由什么支撑？只要书还贴着车面，就算由车面承托。","Count from the first frame in which the returns trolley has stopped. What supports the book 4 and 24 frames later, respectively? While the book touches the deck, count it as supported by the deck."],"opts":[["A","车面，书架","Deck, then shelf"],["B","馆员的手，书架","Hands, then shelf"],["C","车面，馆员的手","Deck, then hands"],["D","馆员的手，馆员的手","Hands both times"]],"art":"shell","split":null,"w":288,"h":192,"fps":24,"n":96,"samples":[0,2,3,5,6,8,9,11,12,14,15,17,18,20,21,23,24,26,27,29,30,32,33,35,36,38,39,41,42,44,45,47,48,50,51,53,54,56,57,59,60,62,63,65,66,68,69,71,72,74,75,77,78,80,81,83,84,86,87,89,90,92,93,95],"file":"media/Q111.bin?v=abdc43510e","bin":true},{"id":"Q126","tier":"H","family":"F","type":"F1","title":["雪岭缆车","Alpine gondola"],"prompt":["每节舱体约长 2.53 米。第一次交会时，两侧车厢在画面里交叠。沿垂直于线路走向的水平方向，两厢外沿之间的净空约为多少？","Each cabin body is 2.53 m long. During the first apparent overlap, how much horizontal clearance separates the outer edges of the cabins, measured across the lines of travel?"],"opts":[["A","约 3.9 米","About 3.9 m"],["B","约 2.5 米","About 2.5 m"],["C","约 1.3 米","About 1.3 m"],["D","约 5.8 米","About 5.8 m"]],"art":"bridge","split":null,"w":288,"h":192,"fps":24,"n":96,"samples":[0,2,3,5,6,8,9,11,12,14,15,17,18,20,21,23,24,26,27,29,30,32,33,35,36,38,39,41,42,44,45,47,48,50,51,53,54,56,57,59,60,62,63,65,66,68,69,71,72,74,75,77,78,80,81,83,84,86,87,89,90,92,93,95],"file":"media/Q126.bin?v=843694e0c0","bin":true},{"id":"Q136","tier":"H","family":"D","type":"D2","title":["荒漠风泵","Desert windmill"],"prompt":["检修风泵时，记录泵杆先到的极限位置，以及叶轮在全片累计转过的角度。哪组记录正确？","For a wind pump inspection, log which limit the pump rod reaches first and the total rotor angle over the clip. Which entry is correct?"],"opts":[["A","先下止点，约 210°","Bottom first, ≈ 210°"],["B","先上止点，约 210°","Top first, ≈ 210°"],["C","先下止点，约 330°","Bottom first, ≈ 330°"],["D","先上止点，约 330°","Top first, ≈ 330°"]],"art":"wind","split":null,"w":288,"h":192,"fps":24,"n":96,"samples":[0,2,3,5,6,8,9,11,12,14,15,17,18,20,21,23,24,26,27,29,30,32,33,35,36,38,39,41,42,44,45,47,48,50,51,53,54,56,57,59,60,62,63,65,66,68,69,71,72,74,75,77,78,80,81,83,84,86,87,89,90,92,93,95],"file":"media/Q136.bin?v=363225809b","bin":true},{"id":"Q061","tier":"H","family":"E","type":"E2","title":["拱顶站台接车","Under the station vault"],"prompt":["以站台立柱为参照。从首节车厢停稳，到两扇车门间的缝隙首次达到片尾宽度的一半，约经过多少帧？","Use the platform columns as a fixed reference. About how many frames pass between the lead car stopping and the door gap first reaching half its final width?"],"opts":[["A","约 16 帧","About 16 frames"],["B","约 4 帧","About 4 frames"],["C","约 40 帧","About 40 frames"],["D","约 28 帧","About 28 frames"]],"art":"train","split":null,"w":288,"h":192,"fps":24,"n":96,"samples":[0,2,3,5,6,8,9,11,12,14,15,17,18,20,21,23,24,26,27,29,30,32,33,35,36,38,39,41,42,44,45,47,48,50,51,53,54,56,57,59,60,62,63,65,66,68,69,71,72,74,75,77,78,80,81,83,84,86,87,89,90,92,93,95],"file":"media/Q061.bin?v=105ce3d776","bin":true},{"id":"Q168","tier":"H","family":"E","type":"E1","title":["机械臂分拣","Robot transfer"],"prompt":["两段视频中，哪些满足下面的描述？夹爪从张开变成夹紧纸箱。","Which clip or clips match the statement? The gripper moves from open to gripping the box."],"opts":[["A","仅第二段","Second only"],["B","两段都满足","Both"],["C","都不满足","Neither"],["D","仅第一段","First only"]],"art":"grip","split":36,"w":320,"h":180,"fps":24,"n":72,"samples":[0,1,2,3,5,6,7,8,9,10,11,12,14,15,16,17,18,19,20,21,23,24,25,26,27,28,29,30,32,33,34,35,36,37,38,39,41,42,43,44,45,46,47,48,50,51,52,53,54,55,56,57,59,60,61,62,63,64,65,66,68,69,70,71],"file":"media/Q168.bin?v=fe8ee32037","bin":true},{"id":"Q176","tier":"H","family":"B","type":"B3","title":["运球跳投","Jump shot"],"prompt":["投篮前，记分牌上的左右比分是多少？","Before the shot, which two scores appear on the board, left then right?"],"opts":[["A","10 / 12","10 / 12"],["B","12 / 10","12 / 10"],["C","14 / 12","14 / 12"],["D","12 / 14","12 / 14"]],"art":"scoreboard","split":null,"w":320,"h":180,"fps":24,"n":336,"samples":[0,5,11,16,21,27,32,37,43,48,53,58,64,69,74,80,85,90,96,101,106,112,117,122,128,133,138,144,149,154,160,165,170,175,181,186,191,197,202,207,213,218,223,229,234,239,245,250,255,261,266,271,277,282,287,292,298,303,308,314,319,324,330,335],"file":"media/Q176.bin?v=c0f2c5a010","bin":true},{"id":"Q188","tier":"H","family":"E","type":"E1","title":["早餐厨房","Breakfast service"],"prompt":["两段视频中，哪些满足下面的描述？薄饼从平底锅转移到盘里。","Which clip or clips match the statement? The pancake goes from the pan to the plate."],"opts":[["A","两段都满足","Both"],["B","都不满足","Neither"],["C","仅第一段","First only"],["D","仅第二段","Second only"]],"art":"flip","split":56,"w":320,"h":180,"fps":24,"n":112,"samples":[0,2,4,5,7,9,11,12,14,16,18,19,21,23,25,26,28,30,32,33,35,37,39,41,42,44,46,48,49,51,53,55,56,58,60,62,63,65,67,69,70,72,74,76,78,79,81,83,85,86,88,90,92,93,95,97,99,100,102,104,106,107,109,111],"file":"media/Q188.bin?v=070ea69c75","bin":true},{"id":"Q193","tier":"H","family":"E","type":"E3","title":["林间追逐","Forest chase"],"prompt":["两段视频中，哪些满足下面的描述？野兔先越过倒木，狐狸随后越过。","Which clip or clips match the statement? The hare crosses the log before the fox."],"opts":[["A","仅第二段","Second only"],["B","两段都满足","Both"],["C","都不满足","Neither"],["D","仅第一段","First only"]],"art":"chase","split":55,"w":320,"h":180,"fps":24,"n":110,"samples":[0,2,3,5,7,9,10,12,14,16,17,19,21,22,24,26,28,29,31,33,35,36,38,40,42,43,45,47,48,50,52,54,55,57,59,61,62,64,66,67,69,71,73,74,76,78,80,81,83,85,87,88,90,92,93,95,97,99,100,102,104,106,107,109],"file":"media/Q193.bin?v=dbfa08bcd4","bin":true}],"types":{"A1":["共同运动与刚性关系","Common motion and rigidity"],"B1":["形状与结构","Shape and structure"],"B2":["动作与步态","Actions and gait"],"B3":["文字与符号","Letters and symbols"],"C1":["身份保持与重识别","Identity and re-identification"],"D1":["方向与位移","Direction and displacement"],"D2":["朝向与旋转","Orientation and rotation"],"D4":["区分相机和物体运动","Camera vs. object motion"],"E1":["事件或状态变化检测","State changes"],"E2":["事件定位与持续时间","Event time and duration"],"E3":["先后、同步与相位","Order, synchrony and phase"],"E4":["循环与事件计数","Cycle and event counts"],"F1":["相对位置与间距","Spatial relations and gaps"],"F2":["接触、支撑与角色","Contact, support and roles"],"F3":["改变条件后推演","Counterfactuals"]}}</script>
+<script>(()=>{
+'use strict';
+const $=s=>document.getElementById(s),{rows,types}=JSON.parse($('db').textContent);
+const url=new URL(location.href),zh=(url.searchParams.get('lang')||navigator.language).startsWith('zh');
+const lang=zh?'zh':'en',L=(a,b)=>zh?a:b,local=a=>a[+!zh],safe=a=>String(a).replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
+document.documentElement.lang=lang;
+const cc={X:['#181f29','#f0f3f9','#0f293d'],L:['#1763cf','#ebf3ff','#103f95'],M:['#098454','#e7f6ef','#005531'],H:['#7041c7','#f2edff','#412291']};
+const labels={X:L('全部','All'),L:L('基础实验','Basic'),M:L('卡通动画','Cartoons'),H:L('完整场景','Scenes')};
+const svg=d=>'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" aria-hidden="true">'+d+'</svg>';
+const tri=svg('<path fill="currentColor" d="M7 4l13 8-13 8z"/>'),pause=svg('<path stroke-width="4" d="M8 5v14M16 5v14"/>');
+function icon(k,s,what){let e=$(k);e.innerHTML=s;e.title=what;e.setAttribute('aria-label',what)}
+$('home').href='../?lang='+lang+'#inventory';
+$('home').querySelector('span').textContent=L('回到主页','Benchmark home');
+$('matrix').textContent=L('按能力浏览','All skills');$('matrix').href='../inventory/?lang='+lang+'#skills';
+$('lang').textContent=L('English','中文');$('lang').onclick=()=>{let u=new URL(location.href);u.searchParams.set('lang',L('en','zh'));location.href=u.href};
+document.querySelector('h1 span').textContent=L('小卷','QA');
+$('deck').textContent=L('从主卷选出 30 题，三档各 10 题，覆盖 15 种能力。','30 core questions across 15 skills. Ten from each tier.');
+$('skills').setAttribute('aria-label',L('按能力筛选','Filter by skill'));
+$('seek').setAttribute('aria-label',L('视频进度','Clip position'));
+$('rate').setAttribute('aria-label',L('播放速度','Playback speed'));
+$('method').textContent=L('小卷怎么选，模型看到什么？','How were these questions and frames selected?');
+$('protocol').textContent=L('每道题来自不同的题组。基础档选 7 道光点题和 3 道受控实验，卡通档从每个题组取 1 道，完整场景档从 10 个环境各取 1 道。只用主卷里的选择和读码题，不含追踪框、相机位姿或重建。原片按源帧率播放。勾选「仅看评测帧」后，用左右单帧键检查固定帧评测实际采用的 64 个位置。这里显示的是原片帧号，从 0 开始。','Each question comes from a different group. Seven point-light and three controlled trials form the basic tier. The cartoon tier samples all ten groups. Ten different environments supply the full-scene questions. Only choices and one transcription are included. Play the full source or step through the 64 selected frames from the fixed-frame run. Numbers refer to original frame indices starting at zero.');
+$('source').textContent=L('打开原题','Open original');
+$('hint').textContent=L('可以点选或输入答案。记录仅留在本页，刷新后清空。','Try an answer. Your selections stay on this page until you refresh.');
+$('sample').querySelector('span').textContent=L('仅看评测帧','Sampled frames');
+icon('prev',svg('<path d="M15 5l-7 7 7 7"/>'),L('上一题','Previous question'));
+icon('next',svg('<path d="M9 5l7 7-7 7"/>'),L('下一题','Next question'));
+icon('back',svg('<path d="M5 5v14M18 5L8 12l10 7z"/>'),L('上一帧','Previous frame'));
+icon('forw',svg('<path d="M19 5v14M6 5l10 7-10 7z"/>'),L('下一帧','Next frame'));
+const byId=Object.fromEntries(rows.map(r=>[r.id,r]));
+const video=document.querySelector('video'),c=document.querySelector('canvas'),ctx=c.getContext('2d',{alpha:false});
+let tier='X',skill='',visible=rows,item=null,bits=null,raster,ready=false,playing=false,n=0,tick=0,epoch=0,last=0,fetcher=null,sequence=0,failed=false;
+const answers=new Map(),sel=$('fixed'),rate=$('rate'),seek=$('seek');
+const frameNo=()=>sel.checked?item.samples[n]:n;
+const steps=()=>sel.checked?item.samples.length:item.n;
+function position(){
+ let at=frameNo();
+ seek.max=steps()-1;seek.value=n;
+ $('timer').textContent=String(at).padStart(3,'0')+' / '+String(item.n-1).padStart(3,'0');
+ $('timer').title=(at/item.fps).toFixed(3)+' s';
+ let k=sel.checked?(L('采样 ','Sample ')+(n+1)+'/64'):(item.n+' '+L('帧','frames')+' · '+item.fps+' fps');
+ $('meta').textContent=k+' · '+(at/item.fps).toFixed(2)+' s';
+ $('split').hidden=!item.split;
+ if(item.split)$('split').textContent=at>=item.split?L('第二段','Clip 2'):L('第一段','Clip 1');
+ $('back').disabled=!ready||n===0;$('forw').disabled=!ready||n===steps()-1;
+}
+function draw(){
+ if(!ready)return;
+ let k=frameNo();
+ if(item.bin){
+  let ptr=2+k*item.w*item.h/8,lo=bits[0],hi=bits[1],p=raster.data;
+  for(let a=0;a<p.length;){let x=bits[ptr++];for(let shift=7;shift>=0;shift--){let v=x&(1<<shift)?hi:lo;p[a++]=v;p[a++]=v;p[a++]=v;p[a++]=255}}
+  ctx.putImageData(raster,0,0)
+ }else if(!playing||sel.checked){
+   let t=(k+.12)/item.fps;if(Math.abs(video.currentTime-t)>.0001)video.currentTime=t;
+ }
+ position()
+}
+function status(){
+ const name=failed?L('重新加载','Retry'):playing?L('暂停','Pause'):L('播放','Play');
+ icon('play',playing?pause:tri,name);icon('toggle',failed?svg('<path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/>'):'',name);
+ $('toggle').disabled=$('play').disabled=!failed&&!ready;seek.disabled=!ready;
+}
+function halt(){
+ if(tick)cancelAnimationFrame(tick);tick=0;playing=false;video.pause();status();
+}
+function play(){
+ if(failed)return load();
+ if(!ready)return;
+ if(playing){halt();return}
+ if(n>=steps()-1){n=0;draw()}
+ playing=true;status();const seq=sequence;
+ if(item.bin||sel.checked){
+   epoch=performance.now();last=n;
+   function advance(t){
+    if(!playing||seq!==sequence)return;
+    const fps=sel.checked?item.fps*64/item.n:item.fps;
+    let pos=(last+Math.floor(Math.max(0,t-epoch)*Number(rate.value)*fps/1000))%steps();
+    if(pos!==n&&(!video.seeking||item.bin)){n=pos;draw()}
+    tick=requestAnimationFrame(advance)
+   }
+   tick=requestAnimationFrame(advance)
+ }else{
+   video.playbackRate=Number(rate.value);video.loop=true;
+   video.play().catch(()=>{if(seq===sequence&&playing){halt();$('wait').textContent=L('按播放键继续','Press play to continue')}});
+   function sync(){
+    if(!playing||seq!==sequence)return;
+    const k=Math.min(steps()-1,Math.floor(video.currentTime*item.fps+.001));
+    if(k!==n){n=k;position()}
+    tick=requestAnimationFrame(sync)
+   }
+   tick=requestAnimationFrame(sync)
+ }
+}
+function jump(k){if(!ready)return;halt();n=Math.max(0,Math.min(steps()-1,k));draw()}
+$('toggle').onclick=$('play').onclick=play;
+$('back').onclick=()=>jump(n-1);$('forw').onclick=()=>jump(n+1);
+seek.oninput=()=>jump(Number(seek.value));
+rate.onchange=()=>{if(playing){halt();play()}};
+sel.onchange=()=>{
+ halt();
+ if(sel.checked){let old=n;n=item.samples.reduce((best,k,j)=>Math.abs(k-old)<Math.abs(item.samples[best]-old)?j:best,0)}
+ else n=item.samples[n];
+ draw();position()
+};
+async function load(){
+ const seq=++sequence;halt();failed=ready=false;n=0;bits=raster=null;
+ if(fetcher)fetcher.abort();fetcher=new AbortController();
+ video.onloadeddata=video.onerror=null;video.removeAttribute('src');video.load();
+ c.hidden=video.hidden=true;$('stage').style.setProperty('--aspect',item.w+'/'+item.h);
+ $('wait').textContent=L('正在载入…','Loading…');position();status();
+ function loaded(){
+  if(seq!==sequence)return;
+  ready=true;failed=false;$('wait').textContent='';status();draw()
+ }
+ function fail(){
+  if(seq!==sequence)return;
+  halt();ready=false;failed=true;$('wait').textContent=L('点击重试，或从下方打开原题','Retry or open the original below');status()
+ }
+ if(item.bin){
+  try{
+    const r=await fetch(item.file,{signal:fetcher.signal});if(!r.ok)throw new Error();
+    const bytes=new Uint8Array(await r.arrayBuffer());
+    if(seq!==sequence)return;
+    if(bytes.length!==2+item.n*item.w*item.h/8||bytes[0]>=bytes[1])throw new Error();
+    bits=bytes;c.width=item.w;c.height=item.h;raster=ctx.createImageData(c.width,c.height);c.hidden=false;loaded()
+  }catch(e){if(e.name!=='AbortError')fail()}
+ }else{
+   video.muted=true;video.preload='auto';
+   video.onloadeddata=()=>{if(seq===sequence){video.hidden=false;loaded()}};
+   video.onerror=fail;video.src=item.file;video.load()
+ }
+}
+function homePath(id){return '../?lang='+lang+'#'+({B:'basic-',M:'mid-',Q:'q-'})[id[0]]+id.slice(1)}
+function menu(open){document.querySelector('main').classList.toggle('open',open);$('listtoggle').setAttribute('aria-expanded',String(open));$('listtoggle').innerHTML=svg('<path d="M4 6h16M4 12h16M4 18h16"/>')+L('题单','List')}
+$('listtoggle').onclick=()=>menu($('listtoggle').getAttribute('aria-expanded')!=='true');
+function marked(){$('marked').textContent=L('已作答 ','Answered ')+answers.size+'/30';for(const a of $('progress').children)a.classList.toggle('seen',answers.has(a.dataset.id))}
+function rebuild(){
+ const f=rows.filter(x=>tier==='X'||x.tier===tier);
+ if(skill&&!f.some(x=>x.type===skill))skill='';
+ visible=f.filter(x=>!skill||skill===x.type);
+ $('tiers').innerHTML=Object.keys(labels).map(k=>`<button type="button" data-k="${k}" style="--a:${cc[k][0]}" aria-pressed="${k===tier}">${labels[k]}<small>${k==='X'?30:10}</small></button>`).join('');
+ $('skills').innerHTML='<option value="">'+L('全部能力','All skills')+'</option>'+Object.entries(types).filter(([t])=>f.some(x=>x.type===t)).map(([t,v])=>`<option value="${t}">${safe(local(v))} (${f.filter(x=>x.type===t).length})</option>`).join('');
+ $('skills').value=skill;
+ $('matches').textContent=L('题单 · '+visible.length+' 题',visible.length+' questions');
+ $('index').innerHTML=visible.map(q=>`<a href="#${q.id}" data-id="${q.id}" style="--tint:${cc[q.tier][0]};--pale:${cc[q.tier][1]};--ink:${cc[q.tier][2]}"><span class="pic">${NBArt.fig(q.art)}</span><span><b>${safe(local(q.title))}</b><small>${q.id} · ${safe(local(types[q.type]))}</small></span></a>`).join('');
+ $('progress').innerHTML=rows.map(q=>`<a href="#${q.id}" data-id="${q.id}" style="--a:${cc[q.tier][0]}" title="${q.id} · ${safe(local(q.title))}" aria-label="${q.id} · ${safe(local(q.title))}"></a>`).join('');
+}
+function select(id){
+ const q=byId[id]||visible[0];menu(false);
+ if(!visible.includes(q)){tier='X';skill='';rebuild()}
+ item=q;let k=visible.indexOf(q);
+ $('position').textContent=(k+1)+' / '+visible.length;
+ $('prev').disabled=k===0;$('next').disabled=k===visible.length-1;
+ document.documentElement.style.setProperty('--accent',cc[q.tier][0]);document.documentElement.style.setProperty('--shade',cc[q.tier][1]);
+ for(const el of $('index').children){
+   el.setAttribute('aria-current',String(el.dataset.id===q.id));
+   if(el.dataset.id===q.id&&$('index').clientHeight){
+    const r=el.getBoundingClientRect(),p=$('index').getBoundingClientRect();if(r.top<p.top||r.bottom>p.bottom)$('index').scrollTop+=r.top-p.top-12
+   }
+ }
+ for(const a of $('progress').children)a.classList.toggle('here',a.dataset.id===q.id);
+ $('tag').innerHTML=`<strong>${q.id} · ${safe(local(q.title))}</strong><span>${safe(local(types[q.type]))}</span>`;
+ document.title=q.id+' · '+local(q.title)+' — NoisyBench';
+ $('question').textContent=local(q.prompt);
+ $('options').innerHTML=q.opts.length?q.opts.map(([v,a,b],i)=>`<button data-option="${v}" aria-pressed="${answers.get(q.id)===v}"><b>${v.length===1?v:i+1}</b>${safe(L(a,b))}</button>`).join(''):`<input id="ocr" maxlength="4" autocomplete="off" autocapitalize="characters" aria-label="${L('四位字符','Four characters')}" placeholder="${L('四位大写字母或数字','Four letters or digits')}">`;
+ if($('ocr')){$('ocr').value=answers.get(q.id)||'';$('ocr').oninput=()=>{let a=$('ocr').value.toUpperCase().replace(/[^0-9A-Z]/g,'');$('ocr').value=a;if(a.length===4)answers.set(q.id,a);else answers.delete(q.id);marked()}}
+ $('source').href=homePath(q.id);$('advance').textContent=k===visible.length-1?L('回到题单','Back to list'):L('下一题 →','Next question →');
+ marked();load()
+}
+function visit(q){if(!q)return;if(location.hash!=='#'+q.id)history.pushState(null,'','#'+q.id);select(q.id)}
+$('options').onclick=e=>{const b=e.target.closest('[data-option]');if(!b)return;const a=b.dataset.option;if(answers.get(item.id)===a)answers.delete(item.id);else answers.set(item.id,a);for(const el of $('options').children)el.setAttribute('aria-pressed',String(el.dataset.option===answers.get(item.id)));marked()};
+$('tiers').onclick=e=>{const a=e.target.closest('[data-k]');if(!a)return;tier=a.dataset.k;skill='';rebuild();visit(visible[0])};
+$('skills').onchange=()=>{skill=$('skills').value;rebuild();visit(visible[0])};
+$('index').onclick=e=>{const a=e.target.closest('a');if(a&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey){e.preventDefault();visit(byId[a.dataset.id])}};
+$('prev').onclick=()=>visit(visible[visible.indexOf(item)-1]);$('next').onclick=()=>visit(visible[visible.indexOf(item)+1]);
+$('advance').onclick=()=>{if(item===visible.at(-1)){if(matchMedia('(max-width:735px)').matches)menu(true);$('index').scrollTop=0;window.scrollTo(0,0)}else{$('next').click();if(innerWidth<735)document.querySelector('.now').scrollIntoView({block:'start'})}};
+window.addEventListener('hashchange',()=>select(location.hash.slice(1)));
+document.addEventListener('visibilitychange',()=>{if(document.hidden)halt()});
+document.addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey||e.target.closest('input,select,button,a,summary'))return;if(e.code==='Space'){e.preventDefault();play()}else if(e.key==='ArrowRight')jump(n+1);else if(e.key==='ArrowLeft')jump(n-1)});
+rebuild();select(location.hash.slice(1));
+})()
+</script>
+</body></html>

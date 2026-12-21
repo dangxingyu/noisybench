@@ -1,0 +1,51 @@
+﻿track,target_zh,target_en,formats,n_eligible,n_unit,role,metric,field,direction,unit,definition_zh,definition_en
+questions,分类、方向与计数,Classification & counts,choice|side|axis|spin|half|slip|count,168,items,primary,Exact Match,exact,higher,fraction,单题预测与参考完全一致，按输出格式取均值。,"Exact answer agreement, averaged per response format."
+questions,分类、方向与计数,Classification & counts,count,2,items,error,Count MAE,absolute_error,lower,count,仅数值计数题，取计数差的绝对值。,"Absolute difference in count, numeric items only."
+questions,文字识别,Text recognition,text3|text4|code,11,items,primary,Exact Match,exact,higher,fraction,整串严格匹配。,Exact string match.
+questions,文字识别,Text recognition,text3|text4|code,11,items,error,Character error rate,CER,lower,ratio,编辑距离除以真值串的字符数。,Levenshtein distance divided by target string length.
+questions,事件定位,Event timing,frame,13,items,primary,Accuracy @ ±3 frames,within_3_frames,higher,fraction,绝对帧差 ≤ 3。,Absolute frame difference ≤ 3.
+questions,事件定位,Event timing,frame,13,items,error,Absolute timing error,absolute_error_frames,lower,frames,绝对帧差。,Absolute frame difference.
+questions,事件定位,Event timing,frame,13,items,error,Absolute timing error,absolute_error_seconds,lower,s,绝对帧差除以原始帧率。,Absolute frame difference divided by the source frame rate.
+questions,平移与 SE(2),Translation & SE(2),translation2,2,items,primary,Translation accuracy,within_quarter_cell,higher,fraction,平移向量的欧氏距离 ≤ 0.25 格。,Translation error ≤ 0.25 cell.
+questions,平移与 SE(2),Translation & SE(2),se2,2,items,primary,SE(2) accuracy,within_quarter_cell_5deg,higher,fraction,平移误差 ≤ 0.25 格且最小角差 ≤ 5°。,Translation error ≤ 0.25 cell and wrapped angular error ≤ 5°.
+questions,平移与 SE(2),Translation & SE(2),translation2|se2,4,items,error,Translation error,translation_error_cells,lower,cells,平移向量的欧氏距离。,Euclidean translation error.
+questions,平移与 SE(2),Translation & SE(2),se2,2,items,error,Rotation error,rotation_error_deg,lower,deg,最小绝对角差。,Absolute wrapped angular difference.
+questions,物体 SE(3) 位姿,Object pose · SE(3),pose,4,items,primary,Pose accuracy,pose_5deg_0p10,higher,fraction,旋转测地角 ≤ 5° 且平移误差 ≤ 0.10。使用场景单位。,Geodesic rotation error ≤ 5° and translation error ≤ 0.10 (scene units).
+questions,物体 SE(3) 位姿,Object pose · SE(3),pose,4,items,error,Rotation error,rotation_error_deg,lower,deg,SO(3) 上的测地角。,Geodesic angle on SO(3).
+questions,物体 SE(3) 位姿,Object pose · SE(3),pose,4,items,error,Translation error,translation_error_units,lower,scene units,平移向量的欧氏距离。,Euclidean translation error.
+questions,相机相对位姿,Relative camera pose,camera,30,items,primary,Pose accuracy,pose_5deg_0p10,higher,fraction,旋转测地角 ≤ 5° 且平移误差 ≤ 0.10。基线长为 1。,Geodesic rotation error ≤ 5° and translation error ≤ 0.10 (unit baseline).
+questions,相机相对位姿,Relative camera pose,camera,30,items,error,Rotation error,rotation_error_deg,lower,deg,SO(3) 上的测地角。,Geodesic angle on SO(3).
+questions,相机相对位姿,Relative camera pose,camera,30,items,error,Translation error,translation_error_units,lower,unit baseline,平移向量的欧氏距离。,Euclidean translation error.
+questions,相机相对位姿,Relative camera pose,camera,30,items,error,Baseline direction error,baseline_error_deg,lower,deg,参考与预测基线向量的夹角。,Angle between the predicted and reference baselines.
+questions,二维点跟踪,2D point tracking,point96,2,items,primary,PCK @ 6 px,point_6px,higher,fraction,96 帧中二维点误差 ≤ 6 px 的比例，使用 288 × 192 坐标。,Fraction within 6 px over all 96 frames at 288 × 192.
+questions,二维点跟踪,2D point tracking,point96,2,items,primary,Visibility F1,visibility_F1,higher,fraction,以可见为正类，在全部 96 个时刻计算 F1。,"F1 for visible vs. occluded across all 96 instants, visible positive."
+questions,目标框跟踪,Box tracking,boxes,30,items,diagnostic,Visibility F1,visibility_F1,higher,fraction,以可见为正类，在全部 8 个时刻计算 F1。,"F1 for visible vs. occluded across all 8 instants, visible positive."
+questions,目标框跟踪,Box tracking,boxes,30,items,primary,Visibility macro F1,visibility_macro_F1,higher,fraction,等权平均可见类和遮挡类 F1。,Mean of the two class-wise F1 scores.
+questions,目标框跟踪,Box tracking,boxes,30,items,primary,Recovery @ 0.50,recovery_at_50,higher,fraction,整段隐藏计分点均报零框，且下一可见计分框 IoU ≥ 0.50 的比例。末尾未重现的遮挡不计入该分母。,Fraction of completed gaps with every hidden probe marked hidden and first-return IoU ≥ 0.50. Terminal gaps have no return.
+questions,目标框跟踪,Box tracking,boxes,30,items,diagnostic,Occlusion F1,occlusion_F1,higher,fraction,以完全遮挡为正类的 F1。,F1 with the fully hidden state as positive.
+questions,目标框跟踪,Box tracking,boxes,30,items,diagnostic,Occlusion recall,occlusion_recall,higher,fraction,完全遮挡的计分帧中，提交零框的比例。,Proportion of fully hidden probes marked hidden.
+questions,目标框跟踪,Box tracking,boxes,30,items,diagnostic,Visible recall,visible_recall,higher,fraction,可见计分帧中提交非空框的比例。,Proportion of visible probes with a nonempty prediction.
+questions,目标框跟踪,Box tracking,boxes,30,items,diagnostic,Balanced visibility accuracy,balanced_visibility_accuracy,higher,fraction,可见召回率和遮挡召回率的均值。,Average of the visible and hidden recall values.
+questions,目标框跟踪,Box tracking,boxes,30,items,diagnostic,First-return mIoU,reacquisition_mIoU,higher,fraction,连续隐藏计分点之后的第一个可见计分框的平均 IoU。,Mean IoU of the first visible probe after each sampled hidden run.
+questions,二维点跟踪,2D point tracking,point96,2,items,error,Visible ADE,visible_ADE_px,lower,px,真值可见帧上的二维点平均欧氏距离。,Mean 2D Euclidean distance on reference visible frames.
+questions,二维点跟踪,2D point tracking,point96,2,items,error,Occluded ADE,hidden_ADE_px,lower,px,真值遮挡帧上的二维点平均欧氏距离。,Mean 2D Euclidean distance on reference occluded frames.
+questions,目标框跟踪,Box tracking,boxes,30,items,primary,Mean IoU,mIoU,higher,fraction,真值可见时的平均交并比，漏检记 0。,"Average IoU on visible reference boxes, missed boxes score zero."
+questions,目标框跟踪,Box tracking,boxes,30,items,error,Box centre ADE,centre_ADE_px,lower,px,仅真值可见时统计，漏检按画面对角线长度计。,Reference visible frames only. Missed boxes incur the image diagonal.
+questions,三维点轨迹,3D point tracks,path3d,14,items,primary,3D PCK @ 2%,PCK_2pct,higher,fraction,起点后 7 个位置中误差 ≤ 初始深度 2% 的比例。,Fraction of seven positions within 2% of the seed depth.
+questions,三维点轨迹,3D point tracks,path3d,14,items,error,ADE,ADE,lower,scene units,7 个时刻的平均三维误差。,Mean 3D error over seven positions.
+questions,三维点轨迹,3D point tracks,path3d,14,items,error,ADE / z0,ADE_over_initial_depth,lower,ratio,7 个时刻的平均三维误差除以初始深度。,Mean 3D error over seven positions divided by the seed depth.
+questions,三维点轨迹,3D point tracks,path3d,14,items,error,FDE,FDE,lower,scene units,最后时刻的三维误差。,3D error at the last position.
+questions,三维点轨迹,3D point tracks,path3d,14,items,error,FDE / z0,FDE_over_initial_depth,lower,ratio,最后时刻的三维误差除以初始深度。,3D error at the last position divided by the seed depth.
+3d_mid,中阶四版全对率,All-four accuracy,choice,10,groups,grouped,All-four accuracy,all_four,higher,fraction,同一题干和选项的四段噪声视频须全部答对。每组等权。,Mean of the product of the four correctness indicators within each prompt group.
+3d_mid,外观差值,Appearance gap,choice,40,paired videos,diagnostic,Accuracy RGB − Noise,rgb_minus_noise,signed,fraction,同一动作彩色题与噪声题的正确率之差。正值表示彩色条件更高。,Difference between RGB and noise accuracy on matched motion. Positive values favour RGB.
+reconstruction,整体几何,All surfaces,animated_mesh,10,scenes,primary,Depth F1 @ 5%,depth_f05_heldout,higher,fraction,2 |H| / (|V| + |V̂|)。在同一相机射线上，预测与参考均有正深度且相对误差不超过 5%。分母包含所有预测与参考表面。,2 |H| / (|V| + |V̂|). Positive reference and predicted depths on the same ray must agree within 5% of reference depth. Both support sizes enter the denominator.
+reconstruction,运动区域几何,Moving surfaces,animated_mesh,10,scenes,primary,Moving Depth F1 @ 5%,moving_depth_f05_heldout,higher,fraction,2 |H ∩ M ∩ M̂| / (|M| + |M̂|)。分母分别计入参考与预测的运动表面。两者都判为运动且满足深度阈值时记为命中。,2 |H ∩ M ∩ M̂| / (|M| + |M̂|). Use each side’s moving surface set. A hit requires both motion masks and the depth tolerance.
+reconstruction,三维运动,3D displacement,animated_mesh,10,scenes,primary,3D Motion Recall,moving_flow_recall_heldout,higher,fraction,|H ∩ M ∩ M̂ ∩ E| / |M|。以全部真值运动射线为分母。先要求运动区域深度命中，再要求三维位移向量误差不超过绝对与相对容差之和。,"|H ∩ M ∩ M̂ ∩ E| / |M|. Among all reference movers, require a moving-depth hit and a displacement error within the combined absolute and relative tolerance."
+reconstruction,静态区域,Static surfaces,animated_mesh,10,scenes,primary,Static Recall,still_recall_heldout,higher,fraction,|H ∩ S ∩ Ŝ| / |S|。以全部真值静态射线为分母。预测的静止表面须满足深度阈值。,"|H ∩ S ∩ Ŝ| / |S|. Among all static reference rays, count predicted static surfaces within the depth tolerance."
+reconstruction,整体几何,All surfaces,animated_mesh,10,scenes,diagnostic,Depth coverage,coverage,higher,fraction,在参考正深度射线上预测也有正深度的比例。,Positive predictions as a fraction of all positive-depth reference rays.
+reconstruction,整体几何,All surfaces,animated_mesh,10,scenes,diagnostic,AbsRel,abs_rel,lower,ratio,双方深度有效的射线上，取绝对深度误差与真值深度之比的均值。,Mean absolute relative depth error on joint positive-depth support.
+reconstruction,运动区域几何,Moving surfaces,animated_mesh,10,scenes,diagnostic,Moving depth coverage,movers_coverage,higher,fraction,真值运动射线中预测有正深度的比例。,Positive predicted depth as a fraction of reference movers.
+reconstruction,运动区域几何,Moving surfaces,animated_mesh,10,scenes,diagnostic,Moving AbsRel,moving_abs_rel,lower,ratio,真值运动且预测深度有效时的平均绝对相对深度误差。,AbsRel on reference movers with positive predicted depth.
+reconstruction,三维运动,3D displacement,animated_mesh,10,scenes,diagnostic,Moving EPE3D,moving_epe3d,lower,normalized depth units,真值运动且预测有正深度时的三维位移误差，初始深度归一化。,"Mean displacement vector error on reference movers with positive predicted depth, in normalized depth units."
+reconstruction,三维运动,3D displacement,animated_mesh,10,scenes,diagnostic,Projection coverage,projection_coverage,higher,fraction,真值运动终点在前方且画内的射线中，预测有正深度且终点在前方的比例。,"For reference movers whose endpoints are in front and in frame, fraction with positive prediction depth and endpoint in front."
+reconstruction,三维运动,3D displacement,animated_mesh,10,scenes,diagnostic,Projected endpoint error,moving_endpoint_error_px,lower,px,投影有效的真值运动射线在下一采样相机下的平均终点误差。7 个正向采样步，288 × 192。,Mean projected endpoint distance on eligible movers in the next sampled camera. Seven forward intervals at 288 × 192.

@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="theme-color" content="#090a0d">
+  <title>Cable cars from noise · NoisyBench</title>
+  <meta name="description" content="Explore three mesh predictions from the same four seconds of noise. Rotate the scene, track a surface point and compare depth and motion scores on unseen camera paths.">
+  <link rel="icon" href="../feature/icon.svg">
+  <link rel="preload" href="../assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/instrument-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="lab.css?v=5fb0fca31459">
+  <script defer src="data.js?v=fd36ac40afee"></script>
+  <script defer src="render.js?v=0287019bd5d4"></script>
+  <script defer src="lab.js?v=db33b2711a56"></script>
+</head>
+<body>
+<svg aria-hidden="true" class="symbols">
+  <symbol id="back" viewBox="0 0 24 24"><path d="M20 12H4l7-7m-7 7 7 7"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="M12 4v16l7-7m-7 7-7-7"/></symbol>
+  <symbol id="save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+  <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.5" ry="9.5"/><path d="M2.5 12h19"/></symbol>
+  <symbol id="next" viewBox="0 0 24 24"><path d="M17.5 5v14M5 5l9 7-9 7z"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6.5 4a1.35 1.35 0 0 1 2.04-1.16l13 8a1.36 1.36 0 0 1 0 2.32l-13 8A1.35 1.35 0 0 1 6.5 20z"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 4q0-1 1-1h3q1 0 1 1v16q0 1-1 1H6q-1 0-1-1zM14 4q0-1 1-1h3q1 0 1 1v16q0 1-1 1h-3q-1 0-1-1z"/></symbol>
+  <symbol id="camera" viewBox="0 0 24 24"><path d="M4 7h3l2-3h6l2 3h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="4"/></symbol>
+  <symbol id="orbit" viewBox="0 0 24 24"><path d="m4.5 9-2 3.5 4.2.4M19.5 15l2-3.5-4.2-.4M2.8 12.3C4 3.6 19 1.8 21 8.1M21.2 11.7C20 20.4 5 22.2 3 15.9"/><circle cx="12" cy="12" r="2.5"/></symbol>
+  <symbol id="reset" viewBox="0 0 24 24"><path d="M3 9V3m0 6h6M3 9a9 9 0 1 1 .8 8"/></symbol>
+  <symbol id="dots" viewBox="0 0 24 24"><path d="M5 5h.1M12 5h.1M19 5h.1M5 12h.1M12 12h.1M19 12h.1M5 19h.1M12 19h.1M19 19h.1" stroke-width="3"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+  <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="trail" viewBox="0 0 24 24"><circle cx="6" cy="14" r="4.5" opacity=".5"/><circle cx="12" cy="12" r="4.5" opacity=".75"/><circle cx="18" cy="10" r="4.5"/></symbol>
+</svg>
+<main>
+  <section class="theatre" aria-labelledby="heading">
+    <div class="wrap">
+      <nav>
+        <a data-return="recon" href="../?lang=en#recon"><svg><use href="#back"/></svg><span data-zh="场景">Scenes</span></a>
+        <span class="crumb" data-zh="N03　/　动态重建">N03　/　Dynamic reconstruction</span>
+        <a href="#scores" class="jump"><span data-zh="看评分">Scores</span><svg><use href="#down"/></svg></a>
+        <a href="#task" class="jump" data-zh="任务文件">Task files</a>
+        <button id="language"><svg><use href="#globe"/></svg><span data-zh="English">中文</span></button>
+      </nav>
+      <div class="bench">
+        <div class="copy">
+          <h1 id="heading" data-zh="从噪点到缆车">Cable cars<br>from noise</h1>
+          <p data-zh="两辆缆车交会时，哪辆在前？用同一段 4 秒噪点视频和相机参数，比较三种几何重建。">Which car passes in front? Compare three geometric fits to four seconds of noise from a calibrated camera.</p>
+        </div>
+        <figure class="film">
+          <button id="signal-switch" aria-label="Pause the video and mesh" data-label="暂停视频和网格">
+            <canvas id="signal" width="288" height="192" role="img" aria-label="One-bit input from the moving camera A" data-label="移动相机 A 的二值噪点输入"></canvas>
+            <span class="sensor-pin" id="sensor-pin" hidden></span>
+            <span class="sensor-pin mint" id="sensor-far" hidden></span>
+            <span class="film-action"><svg><use href="#pause"/></svg></span>
+          </button>
+          <figcaption>
+            <span data-zh="输入 · 相机 A">Input · Camera A</span>
+            <span>288 × 192<span class="fps"> · 24 fps</span></span>
+          </figcaption>
+        </figure>
+        <div class="viewer">
+          <div class="tools">
+            <div class="switch" role="group" aria-label="Reconstruction" data-label="重建方法">
+              <button data-model="0" aria-pressed="false" data-zh="静态">Static</button>
+              <button data-model="1" aria-pressed="false" data-zh="单层平移">One patch</button>
+              <button data-model="2" aria-pressed="true" data-zh="双车对开">Two cars</button>
+            </div>
+            <button class="camera" id="sensor" aria-pressed="false"><svg><use href="#camera"/></svg><span data-zh="相机 A">Camera A</span></button>
+          </div>
+          <div id="layers" role="group" aria-label="Visible layers and predicted depths at camera A" data-label="显示图层和相机 A 下的预测深度">
+            <span id="depth-caption" data-zh="A 机位深度">Depth in A</span>
+            <button data-part="1" aria-pressed="true"><i></i><span>Near</span><b id="near-z"></b></button>
+            <button data-part="2" aria-pressed="true"><i></i><span data-zh="远车">Far</span><b id="far-z"></b></button>
+            <button data-part="0" aria-pressed="false"><i></i><span data-zh="背景">Background</span></button>
+          </div>
+          <div class="viewport">
+            <canvas id="mesh" width="800" height="450" tabindex="0" role="img"
+              aria-label="Predicted 3D mesh. Drag or use the arrow keys to orbit. Plus and minus zoom. Home resets. Enter cycles through vertices on visible parts."
+              data-label="预测的三维网格。拖动或按方向键旋转，加减号缩放，Home 键复位，回车键依次查看各可见部件的顶点。"></canvas>
+            <canvas id="path" width="800" height="450" aria-hidden="true"></canvas>
+            <p id="loading" role="status" data-zh="正在载入网格…">Loading the meshes…</p>
+            <div class="zoom">
+              <button id="closer" aria-label="Zoom in" data-label="放大"><svg><use href="#plus"/></svg></button>
+              <button id="farther" aria-label="Zoom out" data-label="缩小"><svg><use href="#minus"/></svg></button>
+              <button id="restore" aria-label="Reset view" data-label="还原视角"><svg><use href="#reset"/></svg></button>
+            </div>
+          </div>
+          <div class="tools lower">
+            <button id="overhead" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 2v12m-5-5 5 5 5-5M3 16l9 5 9-5"/></svg><span data-zh="俯视">Top view</span></button>
+            <div class="hint"><svg><use href="#orbit"/></svg><span data-zh="拖动旋转">Drag to orbit</span></div>
+            <button id="points" aria-pressed="false"><svg><use href="#dots"/></svg><span data-zh="顶点">Vertices</span></button>
+            <button id="trail-toggle" aria-pressed="true"><svg><use href="#trail"/></svg><span data-zh="轨迹">Trails</span></button>
+          </div>
+        </div>
+        <div class="transport">
+          <div class="controls">
+            <button id="previous" aria-label="Previous scored pose" data-label="上一个评分时刻"><svg><use href="#next"/></svg></button>
+            <button id="power" aria-label="Pause" data-label="暂停"><svg><use href="#pause"/></svg></button>
+            <button id="forward" aria-label="Next scored pose" data-label="下一个评分时刻"><svg><use href="#next"/></svg></button>
+          </div>
+          <div class="track">
+            <div class="rule"><span></span></div>
+            <input type="range" id="seek" min="0" max="95" step="1" value="39" aria-label="Frame number" data-label="帧编号">
+            <div id="markers" role="group" aria-label="Eight scored frames" data-label="八个评分帧"></div>
+          </div>
+          <div class="readout">
+            <output id="frame" for="seek" aria-live="off">39<span> / 95</span></output>
+            <button id="rate" aria-label="Playback speed" data-label="播放速度">1×</button>
+          </div>
+        </div>
+        <div class="guide" id="legend">
+          <div id="instructions">
+            <span id="explain"></span>
+            <button id="crossing" data-zh="查看交会">See the crossing</button>
+          </div>
+          <div id="inspection" hidden>
+            <strong id="vertex"></strong>
+            <span id="point-z"></span>
+            <span id="interval"></span>
+            <span id="components"></span>
+            <span id="distance"></span>
+            <button id="clear" aria-label="Clear picked vertex" data-label="取消顶点选择"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="reading wrap" id="scores" aria-labelledby="scoring">
+    <div class="context">
+      <h2 id="scoring" data-zh="换个视角，还能跟上吗？">Does it hold up from another angle?</h2>
+      <p data-zh="评测器沿两条未公开的相机轨迹，在八个时刻检查深度和三维位移。这里展示 N03 在两条轨迹上的平均分。">The evaluator checks depth and 3D motion at eight instants along two unseen camera paths. Each score here averages those two paths for N03.</p>
+      <figure class="photo">
+        <img src="cable.jpg" loading="lazy" width="1920" height="1080" alt="Two red cable cars crossing in front of snowy peaks" data-alt="两辆红色缆车在雪山前交会">
+        <figcaption data-zh="同一场景的彩色示意图。求解程序只接收二值视频、题面和相机参数。">Colour illustration. The solvers received only the binary video, task description and camera calibration.</figcaption>
+      </figure>
+    </div>
+    <div class="report">
+      <h3 data-zh="N03 的新视角得分">N03 scores on unseen views</h3>
+      <div class="key"><span data-zh="静态">Static</span><span data-zh="单层平移">One patch</span><span data-zh="双车对开">Two cars</span></div>
+      <div id="plot"></div>
+      <p class="finding" data-zh="静态网格的运动召回率为 0%。早期方法拟合一个平移的表面，召回率为 38.83%。双车方法假设两辆车速度大小相同、方向相反，召回率达到 73.79%，但只找回了 19.47% 的静止点。">Motion recall rises from 0% for a fixed mesh to 38.83% for the early single-patch fit. Assuming two cars travel at equal speeds in opposite directions brings it to 73.79%. The fit recovers only 19.47% of still points.</p>
+      <details id="numbers">
+        <summary data-zh="查看完整精度和指标名">Full precision and metric names</summary>
+        <div id="precise"></div>
+      </details>
+    </div>
+    <p class="limit" data-zh="三种方法都在 N03 上开发。开发者看过彩色视频，也用评分反馈调整过参数。双车方法漏掉了后来驶入的第三辆车。这次实验没有使用学习模型，无法据此推断其他场景的表现。">All three methods were developed on N03. The developers saw the colour video and used score feedback to tune settings. The two-car fit misses a third car that enters later. This experiment used no learned model and gives no estimate of performance on other scenes.</p>
+  </section>
+  <section class="wrap task" id="task" aria-labelledby="download">
+    <div class="intro">
+      <h2 id="download" data-zh="用同一段视频试试">Try the same input</h2>
+      <p data-zh="从视频和相机参数恢复一个三角网格。八个时刻共用顶点和三角面，每个部件都有自己的位姿。">Recover one triangle mesh from the video and camera calibration. Keep the same vertices and faces across all eight instants and give each part a pose at every instant.</p>
+      <a class="download" download="N03-request.zip" href="N03-request.zip"><svg><use href="#save"/></svg><span data-zh="下载 N03 任务包">Download N03 task</span><small>4.6 MiB</small></a>
+      <p class="included">input.mp4 · calibration.npz · question.json</p>
+    </div>
+    <div class="notes">
+      <details>
+        <summary data-zh="如何读这段演示？">What am I seeing?</summary>
+        <p data-zh="三个网格用同样的 96 帧二值视频和相机参数估计。蓝色表示静止部分。双车预测里，橙色是近车，薄荷绿是远车。双车视图初始隐藏背景。点击图层名可隐藏或显示该部分，评分始终针对完整提交。">All three meshes use the same 96 binary frames and camera calibration. Blue marks fixed surfaces. In the two-car fit, orange marks the near car and mint marks the far car. The two-car view starts with the background hidden. Select a layer name to hide or reveal it. Scores always refer to the complete submission.</p>
+        <p data-zh="静态方法用视差估计深度。早期的单层平移方法跟踪一起移动的噪点。双车方法另外假设主车朝正 x 方向运行，两车平移量大小相等、方向相反。它在两个随车移动的坐标系中分别搜索深度，再与静态网格合并。这份提交有 69,581 个顶点和 130,900 个三角面。车厢背面没有补全。">The static fit estimates depth from parallax. The early prototype tracks specks that move together and fits one translating patch. The two-car fit assumes the main car moves towards positive x and the other has the opposite displacement. It searches for depth separately in each moving coordinate frame, then combines both surfaces with a fixed mesh. This submission has 69,581 vertices and 130,900 triangles. The backs of the cars remain incomplete.</p>
+        <p data-zh="时间轴上的八个编号对应提交的位姿。回放在它们之间做线性插值。每条轨迹跟踪一个预测顶点。深度是该顶点在当前相机 A 坐标系中的 z 值。噪点视频中的圆环标出这个点的投影，即使它被遮挡也会显示。">The eight numbered frames are the submitted poses. Playback interpolates linearly between them. Each trail tracks a predicted vertex. Depth is its z coordinate in the current camera A frame. Rings on the input mark the projected vertices even when another surface occludes them.</p>
+        <p data-zh="点选网格上的一个顶点，查看当前采样区间的三维位移。Δ 表示后一位姿的坐标减去前一位姿的坐标，长度按首帧正深度中位数计。最后一帧的位移向前回看。">Select a vertex to see its 3D displacement over the current sample interval. The components of Δ are coordinate differences in units of the first frame’s median positive depth. At frame 95 the vector points back to frame 80.</p>
+        <p data-zh="选第 39 帧，切换到「相机 A」，再隐藏近车，看看被遮住的远车。即使整个网格静止，移动的相机也能让投影发生变化。">At frame 39, switch to Camera A and hide the near car to reveal the car behind it. Even a static mesh moves on screen when the camera moves.</p>
+      </details>
+      <details>
+        <summary data-zh="如何提交网格？">What goes in the answer?</summary>
+        <p data-zh="N03 以第 0 帧的相机 A 为坐标系。x 向右、y 向下、z 向前。第 0 帧正深度的中位数为 1。相机矩阵将世界坐标列向量变换到相机坐标。">N03 uses camera A at frame 0 as its coordinate frame. The axes point right, down and forward. One unit is the median positive depth in frame 0. Camera matrices map world column vectors to camera coordinates.</p>
+        <p data-zh="提交 answer.npz，只包含四个数值数组。">Submit answer.npz with exactly four numeric arrays.</p>
+        <dl>
+          <dt>vertices [V,3]</dt><dd data-zh="各部件局部坐标系中的顶点，浮点数。">Floating-point vertices in local part coordinates.</dd>
+          <dt>faces [F,3]</dt><dd data-zh="从 0 开始的整数顶点索引。同一三角面的顶点须属于同一部件。">Zero-based integer vertex indices. Each face stays within one part.</dd>
+          <dt>part [V]</dt><dd data-zh="每个顶点对应一个整数部件编号。">One integer part index per vertex.</dd>
+          <dt>poses [8,P,3,4]</dt><dd data-zh="从部件坐标到世界坐标的仿射变换。部件 0 保持恒等变换。">Affine part-to-world transforms. Part 0 stays at identity.</dd>
+        </dl>
+        <p data-zh="文件和解压后的内容都不得超过 224 MiB。最多 4,096 个部件、400 万个顶点和 700 万个三角面。">The file and expanded data must each fit in 224 MiB. Limits are 4,096 parts, four million vertices and seven million faces.</p>
+      </details>
+      <details>
+        <summary data-zh="怎样判定深度和运动？">How are depth and motion judged?</summary>
+        <p data-zh="沿同一条视线，预测与参考深度都为正，且相差不超过参考深度的 5%，算一次深度命中。位移跟踪表面上同一点到下一个采样时刻的位置，即使它被遮挡。最后一个时刻回看前一个。">A depth hit requires two positive depths along the same ray and at most 5% error relative to the reference. Displacement follows the same surface point to the next sample, even through occlusion. The final sample looks back one step.</p>
+        <p data-zh="三维位移长度至少为 0.003 时算运动。要命中运动向量，误差长度必须不超过 0.001 加上参考位移长度的 15%。">A point moves if its 3D displacement is at least 0.003 units. Vector error must be at most 0.001 units plus 15% of the reference displacement length for a motion hit.</p>
+        <p data-zh="先在每条轨迹内汇总八个时刻，再对每个场景的有效新视角轨迹取平均，最后让每个有效场景权重相等。分母为零时，该指标没有得分。">Counts pool across the eight instants of a path. Valid novel paths are averaged per scene, then eligible scenes receive equal weight. A zero denominator leaves the metric unscored.</p>
+      </details>
+      <details>
+        <summary data-zh="10 项动态重建如何计分？">How are the ten reconstructions scored?</summary>
+        <p data-zh="30 个场景各有 5 道题。另选 10 个场景，每个提交一份动态网格，在两个未见机位各取 8 个时刻评测。">Each of 30 scenes has five questions. For the ten selected scenes, submit one animated mesh each. Score each mesh on two unseen camera paths at eight times.</p>
+        <p data-zh="20 条保留相机轨迹的评测网格均为 288 × 192。以该场景输入首帧正深度的中位数作为尺度单位。">The 20 held-out paths use a 288 × 192 grid. One unit equals the median positive depth in the first input frame of the scene.</p>
+      </details>
+    </div>
+  </section>
+</main>
+<footer class="wrap">
+  <a data-return="recon" href="../?lang=en#recon"><svg><use href="#back"/></svg><span data-zh="返回入选的 10 个场景">Ten selected scenes</span></a>
+  <a data-return="evaluation" href="../?lang=en#evaluation"><span data-zh="评测方法">How evaluation works</span><svg><use href="#back"/></svg></a>
+</footer>
+</body>
+</html>
