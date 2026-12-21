@@ -74,6 +74,7 @@ uniform vec2 anchorScale;
 uniform int shift;
 out vec4 posA,posB;
 flat out int id;
+flat out vec4 phase;
 vec4 world(vec4 a,int k){
   return vec4(dot(a,texelFetch(poses,ivec2(k,bone),0)),
               dot(a,texelFetch(poses,ivec2(k+1,bone),0)),
@@ -93,6 +94,7 @@ void main(){
   posA=shift==0?x:p;
   posB=y;
   id=bone;
+  phase=texelFetch(poses,ivec2(9,bone),0);
 }`
 // Every target pixel must round-trip to the same pixel through its anchor. This makes
 // the transport a partial injection, including at expansion and occlusion boundaries.
@@ -106,9 +108,12 @@ uniform highp sampler2D aback,bback;
 uniform highp sampler2D recent;
 uniform bool recover;
 uniform uvec3 seeds;
+uniform uint stationarySeed;
+uniform bool locked;
 uniform vec2 mixAB;
 in vec4 posA,posB;
 flat in int id;
+flat in vec4 phase;
 out vec4 pix;
 ${rng}
 ivec2 screen(vec4 p){
@@ -134,17 +139,32 @@ void main(){
    return;
  }
  ivec2 p=ivec2(gl_FragCoord.xy);
+ // With a locked camera, each visible point of bone zero has exactly
+ // the same image coordinate in every pose. Assign its independent
+ // noise once, using a disjoint seed. No per-frame resampling or blending.
+ if(locked && id==0){
+   pix=vec4(vec3(.5+.142*normalAt(p,stationarySeed)),1.);
+   return;
+ }
  // A surface seen by just one anchor can still carry its full sample.
  // Each surviving anchor is injective; their random fields are independent.
  // Faces turning through a full flip may face away at BOTH distant anchors.
  // Recover from the nearby pair at the exact same pixel, never a previous frame.
- vec2 a=carry(aback,posA,p,seeds.x);
- vec2 b=carry(bback,posB,p,seeds.y);
+ uvec2 pair=locked?uvec2(phase.xy):seeds.xy;
+ vec2 weights=locked?phase.zw:mixAB;
+ // A repeated pose at a locked viewpoint has a single independent
+ // sample in its own stream. The overscan shift matches carry().
+ if(locked && pair.x==pair.y){
+   pix=vec4(vec3(.5+.142*normalAt(p+pad,pair.x)),1.);
+   return;
+ }
+ vec2 a=carry(aback,posA,p,pair.x);
+ vec2 b=carry(bback,posB,p,pair.y);
  float n;
  if(a.y+b.y==0.){
    if(recover){pix=texelFetch(recent,p,0);return;}
    n=normalAt(p,seeds.z);
- }else n=a.y*b.y>0.?dot(mixAB,vec2(a.x,b.x)):a.x+b.x;
+ }else n=a.y*b.y>0.?dot(weights,vec2(a.x,b.x)):a.x+b.x;
  pix=vec4(vec3(.5+.142*n),1.);
 }`
 const quadVS=`#version 300 es
@@ -165,6 +185,7 @@ in vec2 uv;
 out vec4 color;
 uniform uint fresh;
 uniform float fine;
+uniform float ss;
 ${rng}
 float filled(ivec2 q){
  // Missing geometry must enter the same bilinear and Gaussian resolve, not a
@@ -206,10 +227,20 @@ void main(){
   color=vec4(vec3(.5+1.23*t),1.);
   return;
  }
+ // Spatial reconstruction at a single instant. Resolve the native
+ // multisample footprint with a compact separable, nonnegative kernel.
+ vec2 dxy=vec2(ss>3.?1.80:1.27)/grid;
+ float center=ss>3.?.415:.676;
+ float side=(1.-center)*.5;
+ rgb=rgb*(center*center)
+   +center*side*(texture(tex,uv+vec2(dxy.x,0)).rgb+texture(tex,uv-vec2(dxy.x,0)).rgb+
+                 texture(tex,uv+vec2(0,dxy.y)).rgb+texture(tex,uv-vec2(0,dxy.y)).rgb)
+   +side*side*(texture(tex,uv+dxy).rgb+texture(tex,uv-dxy).rgb+
+               texture(tex,uv+vec2(dxy.x,-dxy.y)).rgb+texture(tex,uv+vec2(-dxy.x,dxy.y)).rgb);
  float occ=0.;
  vec2 v=vec2(0.,1.);
  for(int k=0;k<4;k++){
-   vec2 start=uv+(vec2(float(k%2),float(k/2))-.5)/grid;
+   vec2 start=uv+(vec2(float(k%2),float(k/2))-.5)*(.5*ss)/grid;
    float d=z(start);
    if(d>140.)continue;
    for(int i=0;i<5;i++){
@@ -332,6 +363,39 @@ function anchorWindow(j,n,period){
 }
 
 
+// Group identical poses into a single anchor. Pauses delimit motion
+// intervals so planted shoes, waiting props and a stopped vehicle
+// never cross-fade between different anchor seeds while stationary.
+function poseTimeline(d,k){
+ const timeline=[],starts=[],stops=[],n=d.n,pos=d.pos
+ for(let i=0;i<n;i++){
+   let same=i>0
+   for(let r=0;same&&r<12;r++){
+     const j=(k*n+i)*12+r
+     if(pos[j]!==pos[j-12])same=false
+   }
+   if(!same)starts.push(i)
+   timeline.push(starts.length-1)
+ }
+ for(let i=0;i<starts.length;i++){
+   if(i===0||i===starts.length-1||starts[i]+1<starts[i+1])stops.push(i)
+ }
+ return {timeline,starts,stops}
+}
+function posePair(clock,j,period){
+ const {timeline,starts,stops}=clock
+ const base=Math.floor(j),fraction=j-base
+ let t=timeline[base]
+ if(fraction)t+=(timeline[base+1]-timeline[base])*fraction
+ let k=0
+ while(k+1<stops.length && stops[k+1]<=t)k++
+ const s=stops[k]
+ if(s===t)return [starts[s],starts[s],0]
+ const [a,b]=anchorWindow(t-s,stops[k+1]-s+1,period)
+ // Use one sample exactly at a knot, even behind an earlier occluder.
+ if(s+a===t)return [starts[s+a],starts[s+a],0]
+ return [starts[s+a],starts[s+b],(t-s-a)/(b-a)*Math.PI*.5]
+}
 function init(canvas){
  const gl=canvas.getContext('webgl2',{antialias:false,alpha:false,preserveDrawingBuffer:true,powerPreference:'high-performance'})
  if(!gl)throw new Error('WebGL 2 unavailable')
@@ -365,10 +429,11 @@ function init(canvas){
  gl.disable(G.DITHER)
  const fb=gl.createFramebuffer()
  let w=0,h=0,mx=0,my=0,aw=0,ah=0
- function resize(){
+ function resize(colorOnly){
   // Render at half-pixel spacing. Never enable multisampling on the
   // categorical correspondence buffers: interpolating point IDs is invalid.
-  const rw=2*canvas.width,rh=2*canvas.height
+  const scale=colorOnly&&canvas.width<=1024?4:2
+  const rw=scale*canvas.width,rh=scale*canvas.height
   if(rw<2||rh<2||rw>4096||rh>4096)throw new RangeError('Canvas exceeds correspondence packing')
   if(w===rw&&h===rh)return
   w=rw;h=rh
@@ -407,19 +472,21 @@ function init(canvas){
  for(let i=0;i<3;i++)gl.enableVertexAttribArray(i)
  gl.bindBuffer(G.ELEMENT_ARRAY_BUFFER,ibuf)
  gl.bindVertexArray(null)
- let data,frame,water=false
+ let data,frame,water=false,locked=false,clocks=[]
  const poseCache=new Map()
  function bind(d,sea=false){
   if(!d||d.S>255||d.S<1||d.S>gl.getParameter(G.MAX_TEXTURE_SIZE))throw new Error('Unsupported pose count')
   // Eight-bit attachment reserves zero for an empty sample.
   data=d;water=sea;poseCache.clear()
+  locked=d.cam.every((x,i)=>x===d.cam[i%16])
+  clocks=locked?Array.from({length:d.N},(_,i)=>poseTimeline(d,i)):[]
   gl.bindVertexArray(VAO)
   gl.bindBuffer(G.ARRAY_BUFFER,vbuf)
   gl.bufferData(G.ARRAY_BUFFER,d.vertices,G.STATIC_DRAW)
   gl.bufferData(G.ELEMENT_ARRAY_BUFFER,d.triangles,G.STATIC_DRAW)
   gl.activeTexture(G.TEXTURE2)
-  gl.texImage2D(G.TEXTURE_2D,0,G.RGBA32F,9,d.S,0,G.RGBA,G.FLOAT,null)
-  frame=new Float32Array(d.S*36)
+  gl.texImage2D(G.TEXTURE_2D,0,G.RGBA32F,10,d.S,0,G.RGBA,G.FLOAT,null)
+  frame=new Float32Array(d.S*40)
   gl.bindVertexArray(null)
  }
  const matrices=Array.from({length:3},()=>new Float32Array(16)),eye=new Float32Array(3)
@@ -428,7 +495,7 @@ function init(canvas){
   draw(v,j,style,seed,false)
  }
  function draw(v,j,style,seed,local){
-  resize();gl.viewport(0,0,w,h)
+  resize(style==='color');gl.viewport(0,0,w,h)
   const {S,n,F,pos,index,cam}=data
   if(!Number.isFinite(j)||!Number.isInteger(v)||v<0||v>3||!['color','noise','fine'].includes(style))throw Error('Invalid frame, version or mode')
   j=Math.max(0,Math.min(n-1,j))
@@ -436,21 +503,37 @@ function init(canvas){
   if(grain)allocateAnchors()
   const [left,right]=anchorWindow(j,n,local?7:31)
   const times=[j,left,right]
-  for(let l=0;l<(grain?3:1);l++){
-   const base=Math.floor(times[l]),u=times[l]-base
-   for(let k=0;k<S;++k){
-    const src=(index[v*S+k]*n+base)*12
-    betweenPoses(frame,36*k+12*l,pos,src,u,poseCache)
+  for(let k=0;k<S;++k){
+   const track=index[v*S+k],offset=k*40
+   if(locked&&grain){
+     const [a,b,f]=posePair(clocks[track],j,local?7:31)
+     times[1]=a;times[2]=b
+     // Distinct anchor namespaces for asynchronously moving objects.
+     const stream=seed+512*k
+     frame[offset+36]=stream+a
+     frame[offset+37]=stream+b
+     frame[offset+38]=Math.cos(f)
+     frame[offset+39]=Math.sin(f)
    }
-   cameraAt(matrices[l],cam,(v*n+base)*16,u)
+   for(let l=0;l<(grain?3:1);l++){
+    const base=Math.floor(times[l]),src=(track*n+base)*12
+    const u=locked&&clocks[track].timeline[base]===clocks[track].timeline[base+1]?0:times[l]-base
+    betweenPoses(frame,offset+12*l,pos,src,u,poseCache)
+   }
   }
-  gl.activeTexture(G.TEXTURE2);gl.texSubImage2D(G.TEXTURE_2D,0,0,0,9,S,G.RGBA,G.FLOAT,frame)
+  for(let l=0;l<(grain?3:1);l++){
+   const t=locked?0:times[l],base=Math.floor(t)
+   cameraAt(matrices[l],cam,(v*n+base)*16,t-base)
+  }
+  gl.activeTexture(G.TEXTURE2);gl.texSubImage2D(G.TEXTURE_2D,0,0,0,10,S,G.RGBA,G.FLOAT,frame)
   gl.bindVertexArray(VAO);gl.enable(G.DEPTH_TEST)
   if(grain){
    const u=flow.u
    gl.useProgram(flow.p)
    gl.uniform1i(u.recent,local?0:5)
    gl.uniform1i(u.recover,!local)
+   gl.uniform1i(u.locked,locked)
+   gl.uniform1ui(u.stationarySeed,seed+470000)
    gl.uniform1i(u.poses,2)
    gl.uniform2i(u.grid,w,h);gl.uniform2i(u.pad,mx,my)
    gl.uniform2f(u.anchorScale,w/(w+2*mx),h/(h+2*my))
@@ -493,6 +576,7 @@ function init(canvas){
   gl.viewport(0,0,canvas.width,canvas.height)
   gl.useProgram(post.p)
   gl.uniform1ui(post.u.fresh,seed+840000)
+  gl.uniform1f(post.u.ss,w/canvas.width)
   gl.uniform1f(post.u.fine,style==='fine'?1:0)
   gl.uniform1i(post.u.tex,0);gl.uniform1i(post.u.depth,1)
   gl.uniform2f(post.u.grid,w,h);gl.uniform1i(post.u.grain,grain)
