@@ -13,11 +13,11 @@ const motion=matchMedia('(prefers-reduced-motion: reduce)')
 const posters=window.NB3DPosters||[]
 const still=k=>posters[k]||'feature/mid/'+groups[k].poster
 const modes=L(['彩色对照','噪声','细噪声'],['RGB','Noise','Fine noise'])
-const home=window.NB3DOffline?'https://dangxingyu.github.io/noisybench/metrics/?lang='+L('zh','en')+'&build=39c43860a72a':''
+const home=window.NB3DOffline?'https://dangxingyu.github.io/noisybench/metrics/?lang='+L('zh','en')+'&build=df4a83539360':''
 root.innerHTML=`<div class="mv-head">
   <div><h2 id="mv-title">${L('中阶 · 3D 卡通场景','Intermediate 3D scenes')}</h2>
   <p>${L('7 个场景，10 组题。每组用同一道问题测试四段动画，四个选项各有一次是正确答案。','Seven scenes, ten question groups. Each group uses one prompt and four animations, one for each answer.')}</p></div>
-  <a href="${home||'metrics/?lang='+L('zh','en')+'&build=39c43860a72a'}#groups">${L('出题与评分','Design and scoring')}</a>
+  <a href="${home||'metrics/?lang='+L('zh','en')+'&build=df4a83539360'}#groups">${L('出题与评分','Design and scoring')}</a>
  </div>
  <div class="mv-feature">
   <div class="mv-player">

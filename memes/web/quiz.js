@@ -256,7 +256,7 @@ function updateText(){
   {
     const u=new URL(location.href);
     u.searchParams.delete('set');u.searchParams.delete('scene');
-    u.searchParams.set('build','39c43860a72a');u.searchParams.set('lang',t('zh','en'));u.searchParams.set('clip',card().ref);
+    u.searchParams.set('build','df4a83539360');u.searchParams.set('lang',t('zh','en'));u.searchParams.set('clip',card().ref);
     history.replaceState(history.state,'',u);
   }
   document.title='NoisyBench · '+$('#title').textContent;
@@ -301,7 +301,7 @@ function updateText(){
   const done=el('button','',t('查看成绩','See results'));done.insertAdjacentHTML('beforeend',icon('next'));done.onclick=results;
   if(archive){
     done.textContent=t('返回当前题库','Back to current set');
-    done.onclick=()=>location.assign('./?lang='+t('zh','en')+'&build=39c43860a72a');
+    done.onclick=()=>location.assign('./?lang='+t('zh','en')+'&build=df4a83539360');
   }
   legend.append(info,done);
 }
@@ -373,7 +373,7 @@ function submit(skip=false){
       let i=(d+index)%DECK.length;
       if(!answers[i].done){navigate(i);return}
     }
-    if(archive)location.assign('./?lang='+t('zh','en')+'&build=39c43860a72a');else results();
+    if(archive)location.assign('./?lang='+t('zh','en')+'&build=df4a83539360');else results();
     return
   }
   if(!skip&&$('#commit').disabled)return;
@@ -485,4 +485,4 @@ if(DECK.length){
   narrow.addEventListener('change',columns);columns();
   go(Math.max(0,DECK.findIndex(c=>c.ref===NBClipSet.ref)));
   requestAnimationFrame(tick);
-}else location.replace('../inventory/?lang='+t('zh','en')+'&build=39c43860a72a'+'#main');
+}else location.replace('../inventory/?lang='+t('zh','en')+'&build=df4a83539360'+'#main');

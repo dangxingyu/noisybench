@@ -31,7 +31,27 @@ function make(w,h){
    }
  }
 }
-function attach(source,{mini=false,after,zh=/^zh/i.test(document.documentElement.lang)}={}){
+// nb-spatial-AA
+function makeSmooth(w,h){
+ // Separable [1,3,1]/5, replicated edges. Reconstruct on the source grid
+ // so changing device scale cannot change the phase of the smoothing pass.
+ const tone=new Uint32Array(25*255+1)
+ for(let i=0;i<tone.length;i++){
+   const x=i/(25*255)
+   tone[i]=0xff000000|Math.round(255*x*x*(3-2*x))*65793
+ }
+ return (p,out)=>{
+   for(let y=0;y<h;y++){
+     const up=y?-w*4:0,down=y+1<h?w*4:0
+     for(let x=0,k=y*w;x<w;x++,k++){
+       const a=k*4,b=x?a-4:a,c=x+1<w?a+4:a
+       out[k]=tone[9*p[a]+3*(p[b]+p[c]+p[a+up]+p[a+down])+
+         p[b+up]+p[c+up]+p[b+down]+p[c+down]]
+     }
+   }
+ }
+}
+function attach(source,{mini=false,scene=false,after,zh=/^zh/i.test(document.documentElement.lang)}={}){
  if(!source?.parentNode)return null
  const w=source.width,h=source.height
  const anchor=after||(mini?document.getElementById('meta')?.parentElement:document.getElementById('media-note'))
@@ -39,12 +59,12 @@ function attach(source,{mini=false,after,zh=/^zh/i.test(document.documentElement
  const line=document.createElement('label'),button=document.createElement('input')
  line.className='nb-soft-choice'
  line.style.cssText='display:flex;gap:7px;align-items:center;flex-wrap:wrap;cursor:pointer;font-size:13px;line-height:1.4;margin:7px 0'
- button.type='checkbox';button.autocomplete='off';button.checked=false
+ button.type='checkbox';button.autocomplete='off';button.checked=scene
  button.style.cssText='margin:0;width:16px;height:16px;flex:0 0 auto;cursor:pointer;appearance:auto'
  const note=document.createElement('small')
- note.textContent=zh?'仅平滑当前帧，评测输入不变。':'Smooths this frame only. Scoring input stays unchanged.'
+ note.textContent=scene?(zh?'仅处理当前帧，取消可看原始噪点。':'Display only. Uncheck for the original noise.'):zh?'仅平滑当前帧，评测输入不变。':'Smooths this frame only. Scoring input stays unchanged.'
  note.style.cssText='opacity:.85;font-size:12px'
- line.append(button,document.createTextNode(zh?'柔和显示':'Soft display'),note)
+ line.append(button,document.createTextNode(scene?(zh?'抗锯齿':'Anti-aliasing'):zh?'柔和显示':'Soft display'),note)
  anchor.after(line)
  let dead=false,raw=null,top=null,ctx,frame,words,draw
  function hide(){if(top)top.style.display='none'}
@@ -55,13 +75,14 @@ function attach(source,{mini=false,after,zh=/^zh/i.test(document.documentElement
    try{
      if(!top){
        top=document.createElement('canvas')
-       top.width=w*2;top.height=h*2
+       const scale=scene?1:2
+       top.width=w*scale;top.height=h*scale
        top.className='nb-soft-plane';top.setAttribute('aria-hidden','true')
        top.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none;image-rendering:auto;display:none;object-fit:'+(mini?'contain':'fill')
        ctx=top.getContext('2d',{alpha:false})
-       frame=ctx.createImageData(w*2,h*2)
+       frame=ctx.createImageData(top.width,top.height)
        words=new Uint32Array(frame.data.buffer)
-       draw=make(w,h)
+       draw=scene?makeSmooth(w,h):make(w,h)
        source.after(top)
      }
      draw(raw.data,words)
@@ -80,6 +101,6 @@ function attach(source,{mini=false,after,zh=/^zh/i.test(document.documentElement
    stop(){dead=true;observer.disconnect();button.onchange=null;line.remove();top?.remove();raw=frame=words=ctx=draw=top=null}
  }
 }
-if(typeof window==='undefined')module.exports={make}
-else window.NBSoft=Object.freeze({attach})
+if(typeof window==='undefined')module.exports={make,makeSmooth}
+else window.NBSoft=Object.freeze({attach,makeSmooth})
 })()

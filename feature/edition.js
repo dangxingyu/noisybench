@@ -26,23 +26,23 @@ const togglePlay=(el,playing,on,off,full=false)=>{
   setLabel(el,title)
 }
 const menu=$('#nav'),burger=$('#hamburger'),sceneBox=$('#nbScene'),task=$('#nbTask')
-const urlFor=h=>location.origin+location.pathname+'?lang='+lang+'&build=39c43860a72a'+h
+const urlFor=h=>location.origin+location.pathname+'?lang='+lang+'&build=df4a83539360'+h
 function localize(){
  if(cn){
   $$('[data-zh]').forEach(el=>el.textContent=el.dataset.zh)
   $$('[data-label]').forEach(el=>el.setAttribute('aria-label',el.dataset.label))
   $('#lang span').textContent='English'
  }
- $$('[data-two-views]').forEach(el=>el.href='paths/index.html?lang='+lang+'&build=39c43860a72a'+'&scene='+el.dataset.twoViews)
- $$('[data-protocol]').forEach(a=>a.href='metrics/?lang='+lang+'&build=39c43860a72a'+'#'+a.dataset.protocol)
- $$('[data-reconstruction]').forEach(el=>el.href='reconstruct/index.html?lang='+lang+'&build=39c43860a72a')
+ $$('[data-two-views]').forEach(el=>el.href='paths/index.html?lang='+lang+'&build=df4a83539360'+'&scene='+el.dataset.twoViews)
+ $$('[data-protocol]').forEach(a=>a.href='metrics/?lang='+lang+'&build=df4a83539360'+'#'+a.dataset.protocol)
+ $$('[data-reconstruction]').forEach(el=>el.href='reconstruct/index.html?lang='+lang+'&build=df4a83539360')
  $$('[data-review]').forEach(a=>a.href='metrics/NoisyBench-Review-'+lang+'.pdf?v='+{"zh":"a6d273c492ad","en":"f0e934b0dcf5"}[lang])
- $$('[data-score-methods]').forEach(el=>el.href='metrics/index.html?lang='+lang+'&build=39c43860a72a')
+ $$('[data-score-methods]').forEach(el=>el.href='metrics/index.html?lang='+lang+'&build=df4a83539360')
 
- $('#challengeLink').href='challenge.html?lang='+lang+'&build=39c43860a72a'
- $$('[data-meme]').forEach(a=>a.href='memes/index.html?lang='+lang+'&build=39c43860a72a'+(a.dataset.meme==='pair'?'&duel=1':''))
- $$('[data-story-link]').forEach(a=>a.href='?lang='+lang+'&build=39c43860a72a'+'&demo=1')
- $('#lang').onclick=()=>{const u=new URL(location.href);u.searchParams.set('build','39c43860a72a');u.searchParams.set('lang',L('zh','en'));location.href=u}
+ $('#challengeLink').href='challenge.html?lang='+lang+'&build=df4a83539360'
+ $$('[data-meme]').forEach(a=>a.href='memes/index.html?lang='+lang+'&build=df4a83539360'+(a.dataset.meme==='pair'?'&duel=1':''))
+ $$('[data-story-link]').forEach(a=>a.href='?lang='+lang+'&build=df4a83539360'+'&demo=1')
+ $('#lang').onclick=()=>{const u=new URL(location.href);u.searchParams.set('build','df4a83539360');u.searchParams.set('lang',L('zh','en'));location.href=u}
 }
 function expand(on){menu.classList.toggle('open',on);burger.setAttribute('aria-expanded',String(on))}
 burger.onclick=()=>expand(!menu.classList.contains('open'))
@@ -88,13 +88,18 @@ const tiles=$$('canvas',wall).map((el,i)=>({el,ctx:el.getContext('2d',{alpha:fal
 const wallSheet=document.createElement('canvas')
 const wallSource=wallSheet.getContext('2d',{alpha:false})
 // nb-retained-film. Slice each visible tile from the same decoded frame.
-function wallPaint(stamp){
- const shot=window.NBFrames?.at(film,stamp)
- if(!shot&&(film.readyState<2||film.seeking))return
+// nb-preview-handoff-48. Filter changes reuse the retained exposure.
+let wallFrame=-1
+const wallPreview=NBMotion.previewClock(film,()=>wallFrame,(frame,picture)=>{
  if(wallSheet.width!==film.videoWidth||wallSheet.height!==film.videoHeight){
    wallSheet.width=film.videoWidth;wallSheet.height=film.videoHeight
  }
- wallSource.drawImage(shot?.snap||film,0,0)
+ wallSource.drawImage(picture,0,0)
+ wallFrame=frame
+ wallPaint()
+})
+function wallPaint(){
+ if(wallFrame<0)return
  for(const {el,ctx,i}of activeTiles){
     ctx.drawImage(wallSheet,(i%5)*288,Math.floor(i/5)*162,288,162,0,0,288,162)
     el.classList.add('painted')
@@ -119,22 +124,25 @@ function wallUpdate(){
  togglePlay(wallButton,motion,L('Pause films','暂停场景'),L('Play films','播放场景'),true)
  wallProgress(lastPercent)
  if(wallActive){
-  if(film.paused)NBClip(film,'feature/worlds.mp4?v=ac9b62703113').then(ok=>{if(ok&&wallActive&&film.paused)return film.play()}).catch(e=>{
+  const failed=e=>{
     if(e.name==='AbortError'||!wallActive)return
     motion=false;wallUpdate()
-  })
- }else film.pause()
+  }
+  if(film.paused)NBClip(film,'feature/worlds.mp4?v=ac9b62703113').then(ok=>{
+    if(ok&&wallActive)wallPreview.play(failed)
+  }).catch(failed)
+ }else wallPreview.stop()
 }
 function tick(stamp){
  wallTimer=0
  if(!wallActive||film.paused)return
- wallPaint(stamp)
+ wallPreview.paint(stamp)
  wallTimer=requestAnimationFrame(tick)
 }
 film.onplaying=()=>{
  if(window.NBFrames?.wrapping(film)&&wallTimer)return
  cancelAnimationFrame(wallTimer)
- tick()
+ wallTimer=requestAnimationFrame(tick)
 }
 function select(k){
  filterKey=k
@@ -249,8 +257,8 @@ function screenWorld(r,motion=null,start=motion){
    <p class="nb-source-note">${L('Scene preview. A question can use another camera or excerpt. Open it to see its exact input.','这里展示场景全貌。各题可能更换机位或截取片段，打开题目可查看实际评测输入。')}</p>
    <h3>${L(itemsFor(r.id).length+(itemsFor(r.id).length===1?' question':' questions'),itemsFor(r.id).length+' 题')}</h3>
    ${itemsFor(r.id).map(q=>`<button class="nb-prompt" data-open="${q.no}"><b style="color:${NBMap.colors[q.group][1]}">${num(q.no)}　${esc(skill(q))}</b><span>${esc(T(q.questions))}</span></button>`).join('')}
-   ${itemsFor(r.id).some(q=>q.skill==='surface_path')?`<a class="nb-text nb-point" href="paths/index.html?scene=${r.id}&amp;lang=${lang}&amp;build=39c43860a72a">${L('Triangulate a point in two views','在两个机位中标出同一个点')} →</a>`:''}
-   ${r.id==='N03'?`<a class="nb-text nb-point" href="reconstruct/index.html?lang=${lang}&amp;build=39c43860a72a">${L('Compare three reconstructions','对比三种重建结果')} →</a>`:''}
+   ${itemsFor(r.id).some(q=>q.skill==='surface_path')?`<a class="nb-text nb-point" href="paths/index.html?scene=${r.id}&amp;lang=${lang}&amp;build=df4a83539360">${L('Triangulate a point in two views','在两个机位中标出同一个点')} →</a>`:''}
+   ${r.id==='N03'?`<a class="nb-text nb-point" href="reconstruct/index.html?lang=${lang}&amp;build=df4a83539360">${L('Compare three reconstructions','对比三种重建结果')} →</a>`:''}
    <details class="nb-rec">
      <summary>${L('3D reconstruction','独立三维重建')}</summary>
      <p class="mv-why">${esc(NBStudies.selection[r.id]?.[cn?0:1]||'')}</p>
@@ -269,7 +277,9 @@ function screenWorld(r,motion=null,start=motion){
     rec.open=true
     $s('.nb-worldAside').prepend(rec)
  }
- const progress=$s('input'),output=$s('output'),problem=$s('.nb-fail')
+ const progress=$s('input[type=range]'),output=$s('output'),problem=$s('.nb-fail')
+ // nb-spatial-AA
+ const noiseView=window.NBSoft?.attach(cv,{scene:true,after:$s('.nb-after'),zh:cn})
  const ctrl=new AbortController()
  let want=start?start.running:!reduce.matches
  const filmReady=NBClip(video,'play/atlas/reference/'+r.id+'.mp4')
@@ -287,7 +297,7 @@ function screenWorld(r,motion=null,start=motion){
    idx=i
    if(view&&blob){
      for(let j=0,k=idx*w*h;j<w*h;j++,k++)bytes[j]=(blob[k>>3]>>(7-(k&7)))&1?0xffffffff:0xff000000
-     ctx.putImageData(img,0,0)
+     ctx.putImageData(img,0,0);noiseView?.render(img)
    }
    writeClock48(output,num(idx)+' / '+num(n-1));progress.value=idx
    cv.dataset.frame=idx
@@ -343,8 +353,7 @@ function writeClock48(out,text){
  function hold(){
    flush()
    lens.setAttribute('aria-busy','true')
-   ctx.fillStyle='#0e0f12';ctx.fillRect(0,0,w,h)
-   cv.hidden=false
+   // nb-retain-layer. The old layer is paused until the new one can paint.
    waitTimer=setTimeout(()=>{
      if(ended||!lens.hasAttribute('aria-busy'))return
      note.hidden=false
@@ -517,7 +526,7 @@ function writeClock48(out,text){
  }
  let releaseDisplay=null
  disposeScene=()=>{
-   releaseDisplay?.()
+   noiseView?.stop();releaseDisplay?.()
    ended=true;cancel();flush();delete sceneBox.nbStop;ctrl.abort();video.releaseClip?.();disposeScene=null;sceneState=''
  }
  if(!eligibleForReconstruction(r))$s('.nb-rec').remove()
@@ -539,12 +548,12 @@ function routeTask(n,scope){
  if(!embedded){
    embedded=document.createElement('iframe')
    embedded.title=L('NoisyBench question','NoisyBench 试题')
-   embedded.src='play/?lang='+lang+'&build=39c43860a72a'+'&n='+n+(scope?'&box='+scope:'')
+   embedded.src='play/?lang='+lang+'&build=df4a83539360'+'&n='+n+(scope?'&box='+scope:'')
    embedded.allow='clipboard-write;fullscreen'
    task.appendChild(embedded)
  }else if(connected)embedded.contentWindow.postMessage(details,location.origin)
  else{
-   embedded.src='play/?lang='+lang+'&build=39c43860a72a'+'&n='+n+(scope?'&box='+scope:'')
+   embedded.src='play/?lang='+lang+'&build=df4a83539360'+'&n='+n+(scope?'&box='+scope:'')
  }
  qActive=n
  if(sceneBox.open)sceneBox.nbStop?.()
@@ -658,7 +667,7 @@ function route(){
  const h=NBActive.home(location.hash,activeScenes)
  if(h!==location.hash)history.replaceState(history.state,'',h)
  if(['#catalog','#coverage','#phase-1','#phase-2'].includes(h)){
-   location.replace('inventory/?lang='+lang+'&build=39c43860a72a'+'#'+({'#phase-1':'L','#phase-2':'H','#coverage':'skills'}[h]||'main'));return
+   location.replace('inventory/?lang='+lang+'&build=df4a83539360'+'#'+({'#phase-1':'L','#phase-2':'H','#coverage':'skills'}[h]||'main'));return
  }
  const q=/^#q-(\d{1,3})$/.exec(h)
  const e=/^#(?:scene|rebuild)-([A-Z]{1,2}\d{2})$/.exec(h)
@@ -697,5 +706,5 @@ else route()
 })();
 /* N03 measured fits */
 ;document.querySelectorAll('[data-mesh-example]').forEach(a=>{
-    const u=new URL(a.href);u.searchParams.set('build','39c43860a72a');u.searchParams.set('lang',document.documentElement.lang==='zh'?'zh':'en');a.href=u.href
+    const u=new URL(a.href);u.searchParams.set('build','df4a83539360');u.searchParams.set('lang',document.documentElement.lang==='zh'?'zh':'en');a.href=u.href
   })

@@ -743,7 +743,7 @@ for (const g of studies3d)for(const v of g.versions)shorts[v.id]=g.title.slice()
 const nbClips={"MX01B":["The camera follows the person and the bear. Which way do they face as they run, screen left or screen right?","镜头跟着人和熊移动。他们奔跑时面朝画面的哪一边？"],"MX02A":["What are the two digits, from left to right?","画面中从左到右依次是哪两个数字？"],"MX04A":["When the digits overlap, which digit passes in front of the other?","两个数字交叉重叠时，哪个数字挡住了另一个？"],"MX06A":["When the digits overlap, which digit passes in front of the other?","两个数字交叉重叠时，哪个数字挡住了另一个？"],"MX08A":["What are the two digits, from left to right?","画面中从左到右依次是哪两个数字？"],"MX09B":["In the last second, after the digits switch sides, do they rise and fall together or does one rise as the other falls?","换边后的最后一秒，两个数字是一起升降，还是一个上升、另一个下降？"],"MX10B":["The camera follows the person and the bear. Which way do they face as they run, screen left or screen right?","镜头跟着人和熊移动。他们奔跑时面朝画面的哪一边？"],"MX11B":["In the last second, after the digits switch sides, do they rise and fall together or does one rise as the other falls?","换边后的最后一秒，两个数字是一起升降，还是一个上升、另一个下降？"]}
 const lowShorts=new Set(["MX02A","MX04A","MX06A","MX08A","MX09B","MX11B"])
 function destinations(k){
- if(nbClips[k])return ['memes/?lang='+(cn?'zh':'en')+'&build=39c43860a72a'+'&clip='+k.slice(0,4),nbClips[k][slot],'']
+ if(nbClips[k])return ['memes/?lang='+(cn?'zh':'en')+'&build=df4a83539360'+'&clip='+k.slice(0,4),nbClips[k][slot],'']
  if(k[0]==='M')return ['#mid-'+k.slice(1),forM(k).q[1-slot],'']
  if(all[k])return [href(k),all[k].prompt,'']
  if(/^Q\d{3}$/.test(k)){
@@ -986,7 +986,7 @@ function html(m){
    <button class="nf-label" type="button" aria-controls="ns-${m.id}" data-show-cue="${m.id}" data-hint="${esc(m.why)}" aria-label="${esc(desc(m))}"><span>${esc(m.name)}</span><b>${m.n}</b></button>
    ${body}</div>`
 }
-const linkRoot='https://dangxingyu.github.io/noisybench/?lang='+lang+'&build=39c43860a72a'
+const linkRoot='https://dangxingyu.github.io/noisybench/?lang='+lang+'&build=df4a83539360'
 const title=L('NoisyBench · Motion perception','NoisyBench · 运动感知任务图')
 const blurb=L('255 questions across 10 skills. Four takes on each of 10 questions give 285 trials. The 9 reconstructions are scored separately.','10 项运动感知能力，255 道题。其中 10 道场景题各有四段，共 285 次作答。另有 9 项动态重建。')
 function exportGraphic(){
@@ -1195,7 +1195,7 @@ function mountPair(index){
    <input type="range" aria-label="${L('Frame in the first clip','第一段的帧号')}" min="0" max="${n-1}" step="1">
    <button type="button" data-align aria-pressed="false"></button>
   </div>
-  <div class="no-result"><div><p>${subtitle}</p><span class="no-note"></span> <a class="ns-sampling" href="metrics/index.html?lang=${lang}&amp;build=39c43860a72a#order">${L('What if we sample fewer frames?','只抽几帧会怎样？')}</a></div>
+  <div class="no-result"><div><p>${subtitle}</p><span class="no-note"></span> <a class="ns-sampling" href="metrics/index.html?lang=${lang}&amp;build=df4a83539360#order">${L('What if we sample fewer frames?','只抽几帧会怎样？')}</a></div>
    <button type="button" data-show-pair>${L('Show both answers','查看两个答案')}</button></div>
   <div class="no-answers" hidden></div>`
  const find=s=>$(s,view),many=s=>$$(s,view)
@@ -1553,7 +1553,7 @@ function samePage(index){
  const labels=L(['Points','Side view','3D scene'],['光点','侧视示意','三维场景'])
  const anchor=(key,i)=>{
     const [url,title,attr]=key==='Q136'||key==='Q161'
-        ? ['skeleton/?lang='+lang+'&build=39c43860a72a'+'#'+key,event.name[i],''] : destinations(key)
+        ? ['skeleton/?lang='+lang+'&build=df4a83539360'+'#'+key,event.name[i],''] : destinations(key)
     return `<a href="${url}" ${attr} title="${esc(title)}"><small>${key}</small>${event.name[i]}</a>`
  }
  host.innerHTML=`<div class="no-head">
@@ -1603,11 +1603,7 @@ function samePage(index){
  function publish(i,source){
     if(ended)return
     if(inNoise){
-       const {buf,im,w,h,data,pen}=buffer.z
-       for(let a=0,b=w*h*i;a<w*h;++a,++b)buf[a]=((data[b>>3]>>(7-(b&7)))&1)?0xffffffff:0xff000000
-       pen.putImageData(im,0,0)
-       screen.imageSmoothingEnabled=false
-       screen.drawImage(pen.canvas,0,0,960,640)
+       buffer.z.paint(screen,i)
     }else{
        screen.imageSmoothingEnabled=true
        screen.drawImage(source,0,0,960,640)
@@ -1815,7 +1811,7 @@ function band(row,i){
  </section>`
 }
 root.innerHTML=`<div class="nm-lead">
- <div><div class="ns-title-pair"><h2 id="nm-title">${L('Motion perception','运动感知')}</h2><a href="metrics/index.html?lang=${lang}&amp;build=39c43860a72a">${L('Scoring','评分方法')}</a></div>
+ <div><div class="ns-title-pair"><h2 id="nm-title">${L('Motion perception','运动感知')}</h2><a href="metrics/index.html?lang=${lang}&amp;build=df4a83539360">${L('Scoring','评分方法')}</a></div>
  <p id="nm-question">${L('Hold a frame. What changes when you press play?','随时停一帧。有哪些信息，只有动起来才看得见？')}</p></div>
  <div class="nm-mode">${pathMenu}<div id="nm-live" class="nm-controls">
   <button type="button" id="nm-pause"></button>
@@ -1827,9 +1823,9 @@ root.innerHTML=`<div class="nm-lead">
 <div id="nm-order" hidden></div>
 <div id="nm-levels">${sample.map(band).join('')}</div>
 <div class="nm-end">
- <a href="?lang=${lang}&amp;build=39c43860a72a&amp;demo=1" class="nm-gesture">${L('Eight-dot demo','八点演示')}</a>
+ <a href="?lang=${lang}&amp;build=df4a83539360&amp;demo=1" class="nm-gesture">${L('Eight-dot demo','八点演示')}</a>
  <div><span>${L('Try the original questions on letters, motion and camera pose.','继续挑战噪声里的文字、轨迹和相机位姿。')}</span>
- <a href="inventory/?lang=${lang}&amp;build=39c43860a72a#main">${L('All 68 groups','查看全部 68 组')} ${icon('arr')}</a></div>
+ <a href="inventory/?lang=${lang}&amp;build=df4a83539360#main">${L('All 68 groups','查看全部 68 组')} ${icon('arr')}</a></div>
 </div>`
 
 mountMap()
@@ -1914,18 +1910,7 @@ function upper(){
    const t=clips[j],{ctx,el,k}=t,i=vids[j]
    const sourceFrame=filmFrame%NBWorlds[k].question.input.frames
    if(showNoise&&t.z){
-      const {buf,im,w,h,data,pen,top}=t.z
-      let b=(w*h*sourceFrame+w*top)/8
-      for(let a=0;a<buf.length;){
-        const x=data[b++]
-        for(let bit=7;bit>=0;--bit)buf[a++]=0xff000000|(-((x>>bit)&1))
-      }
-      if(!pen)ctx.putImageData(im,0,0)
-      else{
-        pen.putImageData(im,0,0)
-        const crop=w*9/16
-        ctx.drawImage(pen.canvas,0,(h-crop)/2,w,crop,0,0,288,162)
-      }
+      t.z.paint(ctx,sourceFrame)
    }else if(hasSheet){
      ctx.drawImage(grid,(i%5)*288,Math.floor(i/5)*162,288,162,0,0,288,162)
    }else continue
@@ -1947,6 +1932,85 @@ const grid=document.createElement('canvas')
 const source=grid.getContext('2d',{alpha:false})
 let hasSheet=false,presented=0,remainder=0
 let queued=0,stepFrame=0,stepTimer=0
+// nb-preview-handoff-48. The 29-scene wall and eight task tiles share
+// the same 900-frame film, but each element has its own decoder and clock.
+function previewClock(el,current,commit){
+ let warm=0
+ function play(failed){
+   if(warm||!el.paused)return
+   const frames=window.NBFrames
+   const begin=()=>el.play().catch(failed)
+   if(!frames)return begin()
+   // Warm the next picture. Bound startup even if the native
+   // stream has not loaded yet or the decoder is far from a keyframe.
+   const first=(current()+1)%900,start=performance.now()
+   let ready
+   function prepare(t){
+     if(ready===undefined&&el.readyState>=2&&!el.seeking)ready=t
+     const snap=frames.sample(el,first,t)
+     if(snap===undefined&&t-start<330&&(ready===undefined||t-ready<165)){
+       warm=requestAnimationFrame(prepare)
+       return
+     }
+     warm=0
+     frames.endSample(el,snap?first:undefined)
+     begin()
+   }
+   prepare(start)
+ }
+ function stop(){
+   if(warm){
+     cancelAnimationFrame(warm)
+     warm=0
+     window.NBFrames.endSample(el)
+   }
+   el.pause()
+ }
+ function present(frame,picture){
+   const last=current()
+   // A native texture may still predate the retained picture on resume.
+   // Only reject short reversals. Frame 899 to 0 advances by one.
+   const delta=(frame-last+900)%900
+   if(last>=0&&(delta===0||delta>=900-12))return
+   commit(frame,picture)
+   return true
+ }
+ function paint(t){
+   // A native loop can park at duration while the independent decoder
+   // has already crossed zero. Keep the last displayed frame as the
+   // anchor so the decoder does not seek back to the last frame.
+   const previous=current()
+   if(previous>=0&&previous<4&&window.NBFrames?.wrapping(el)){
+     const native=Math.min(899,Math.floor(el.currentTime*60+.0001))
+     // NBFrames.at resynchronizes beyond three frames of drift.
+     if(native>=896&&previous+900-native>=3){
+       window.NBFrames.shown(el,t,previous*1e6/60)
+       return
+     }
+   }
+   const shot=window.NBFrames?.at(el,t)
+   if(shot){present(Math.round(shot.time*60),shot.snap);return}
+   if(el.readyState<2||el.seeking)return
+   let snap
+   if(typeof VideoFrame==='function'){
+     try{snap=new VideoFrame(el)}catch{}
+   }
+   try{
+     if(Number.isFinite(snap?.timestamp)){
+       // Draw one immutable exposure and anchor the handoff to its
+       // timestamp. currentTime can already name another frame.
+       const frame=Math.round(snap.timestamp*60e-6)%900
+       // During a native loop seek, a valid VideoFrame can still
+       // contain an old texture. Match the decoder clock's tolerance.
+       const distance=Math.abs(frame-el.currentTime*60)
+       if(Math.min(distance,900-distance)>4)return
+       if(present(frame,snap))window.NBFrames?.shown(el,t,snap.timestamp)
+     }else present(Math.min(899,Math.floor(el.currentTime*60+.0001)),el)
+   }finally{snap?.close()}
+ }
+ return {play,stop,paint}
+}
+const preview=previewClock(sheet,()=>hasSheet?filmFrame:-1,(frame,picture)=>retainSheet(frame,0,picture))
 function retainSheet(frame,stepCount=queued,sourceFrame=sheet){
  if(sourceFrame===sheet&&(sheet.readyState<2||sheet.seeking))return
  if(grid.width!==sheet.videoWidth||grid.height!==sheet.videoHeight){
@@ -1983,11 +2047,7 @@ function advance(now){
  remainder=ticks
  if(steps&&!queued){pt+=steps;low()}
  if(!queued&&(!sheet.requestVideoFrameCallback||window.NBDisplay?.canSample)&&!sheet.paused){
-    const shot=window.NBFrames?.at(sheet,now)
-    if(shot||sheet.readyState>1&&!sheet.seeking){
-      const frame=shot?Math.round(shot.time*60):readSheet()
-      if(frame!==filmFrame)retainSheet(frame,0,shot?.snap||sheet)
-    }
+    preview.paint(now)
  }
  raf=requestAnimationFrame(advance)
 }
@@ -1996,7 +2056,10 @@ function seek(){
 }
 sheet.onloadedmetadata=()=>{arm=true;seek()}
 function atSeek(){
- if(sheet.seeking||sheet.readyState<2||(!queued&&hasSheet&&window.NBFrames?.wrapping(sheet)))return
+ if(sheet.seeking||sheet.readyState<2)return
+ // Native loop seeks are not manual steps. Let the regular clock decide
+ // when to present frame zero, including when play resumes during a seek.
+ if(!queued&&hasSheet){startVideo();return}
  const frame=Math.min(899,Math.floor(sheet.currentTime*60+.0001))
  if((queued||!hasSheet)&&frame!==(filmFrame+queued)%900){seek();return}
  retainSheet(frame)
@@ -2005,10 +2068,10 @@ function atSeek(){
 sheet.onseeked=atSeek
 sheet.onloadeddata=()=>{if(!hasSheet)atSeek()}
 function startVideo(){
- if(running&&!queued&&active()&&arm&&!sheet.seeking&&sheet.paused)sheet.play().catch(()=>{})
+ if(running&&!queued&&active()&&arm&&!sheet.seeking&&sheet.paused)preview.play(()=>{})
 }
 function stopVideo(){
- sheet.pause()
+ preview.stop()
  if(presented){sheet.cancelVideoFrameCallback(presented);presented=0}
 }
 function set(){
@@ -2076,15 +2139,29 @@ async function loadNoise(t){
  let data=new Uint8Array(await r.arrayBuffer())
  if(data[0]===31&&data[1]===139)data=new Uint8Array(await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer())
  if(data.length*8!==w*h*n)throw Error('Shape')
- const direct=w===288&&h>=162&&(h-162)%2===0
- const top=direct?(h-162)/2:0
- let pen=null
+ // nb-scene-examples-aa. Filter the full source plane before the thumbnail
+ // crop. The three-view demos have no tile context and use the complete frame.
+ const tile=!!t.ctx,crop=tile?w*9/16:h,top=(h-crop)/2
+ const direct=tile&&w===288&&Number.isInteger(top)&&top>=0
+ let pen=t.ctx
  if(!direct){
    const layer=document.createElement('canvas');layer.width=w;layer.height=h
    pen=layer.getContext('2d',{alpha:false})
  }
- const im=(pen||t.ctx).createImageData(w,direct?162:h)
- t.z={pen,im,w,h,top,buf:new Uint32Array(im.data.buffer),data}
+ const raw=new Uint32Array(w*h),rgba=new Uint8ClampedArray(raw.buffer)
+ const out=pen.createImageData(w,h),words=new Uint32Array(out.data.buffer)
+ const smooth=NBSoft.makeSmooth(w,h)
+ t.z={paint(ctx,frame){
+    for(let a=0,b=frame*w*h/8;a<raw.length;){
+       const x=data[b++]
+       for(let bit=7;bit>=0;--bit)raw[a++]=0xff000000|(-((x>>bit)&1))
+    }
+    smooth(rgba,words)
+    if(direct){ctx.putImageData(out,0,-top);return}
+    pen.putImageData(out,0,0)
+    ctx.imageSmoothingEnabled=true
+    ctx.drawImage(pen.canvas,0,top,w,crop,0,0,ctx.canvas.width,ctx.canvas.height)
+ }}
 }
 noiseKey.onclick=async()=>{
  try{
@@ -2302,5 +2379,5 @@ function route(hash){
 
  return false
 }
-globalThis.NBMotion={route,returnTo,show:openTrial,get frame(){return filmFrame},get running(){return running},get noise(){return showNoise}}
+globalThis.NBMotion={route,returnTo,previewClock,show:openTrial,get frame(){return filmFrame},get running(){return running},get noise(){return showNoise}}
 })();

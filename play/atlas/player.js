@@ -95,7 +95,7 @@ function posePanel(a){
 // uses absolute film frames. The point and calibration tables use time within a view.
 function pathURL(){
  const remote=window.NB_PUBLIC ?? /\/play\/(?:index\.html)?$/.test(location.pathname);
- const params=new URLSearchParams({lang:L('en','zh'),scene:q.scene});params.set('build','39c43860a72a');
+ const params=new URLSearchParams({lang:L('en','zh'),scene:q.scene});params.set('build','df4a83539360');
  if(opened)params.set('review','1');
  return (remote?'../':'')+'paths/index.html?'+params;
 }
@@ -302,7 +302,7 @@ function showPanel(){
    </div>
  </div>
  <div class="review-grid"><div class="left-film">
-   ${q.quartet?`<div class="nb-four"><span>${L('Take 1 of 4','当前为片段 1 / 4')}</span><a target="_top" href="../skeleton/?lang=${L('en','zh')}&amp;build=39c43860a72a#Q${num(q.no)}">${L('Compare all four takes','对比同题的四段视频')}</a></div>`:''}
+   ${q.quartet?`<div class="nb-four"><span>${L('Take 1 of 4','当前为片段 1 / 4')}</span><a target="_top" href="../skeleton/?lang=${L('en','zh')}&amp;build=df4a83539360#Q${num(q.no)}">${L('Compare all four takes','对比同题的四段视频')}</a></div>`:''}
    <div class="player" id="stage">
     <div id="screen" style="aspect-ratio:${q.w}/${q.h};--ar:${q.w/q.h}">
       <video id="input-video" playsinline muted preload="auto" disablepictureinpicture></video>
@@ -362,7 +362,7 @@ function modeNote(){
    L('Gold marks the same surface point at each measured time. Each column pairs two synchronized frames.','金色标记表示各采样时刻的同一个表面点。上下两行同列的画面对应同一时刻。'):
    L('Gold marks the starting point in both views. Each column pairs two synchronized frames.','金色标记表示两个视角下的起点。上下两行同列的画面对应同一时刻。');
  if(!opened)return L('Press Space to play. Use ← and → to step one frame.','空格播放或暂停，左右方向键逐帧查看。');
- if(mode===0)return L('Original input. Reference overlays are for review only.','原始输入。复核时的叠加标注不提供给模型。');
+ if(mode===0)return L('Input view. Reference overlays are for review only.','输入画面。复核时的叠加标注不提供给模型。');
  if(mode===1&&q.referenceFps===60)return L('Colour and input share the same 60 fps timeline.','彩色对照与噪声输入共用 60 fps 时间轴。');
  if(q.noLegacy&&q.skill==='paired_motion')return L('Synchronized reference clip for this view. The model sees only the input.','当前视角的同步参考画面。模型只接收输入视频。');
  if(q.skill==='paired_motion'){
@@ -509,7 +509,7 @@ function switchToRaster(){
  vid=NBPixels(q);vid.id='input-video';vid.hidden=!showing;
  old.replaceWith(vid);observe(vid);
  if(q.no>=1&&q.no<=46&&(q.recipe||q.exactGray||q.cells))vid.nbBasic47=window.NBBasic?.attach(vid);
- else if(q.no>50&&q.texture!=='pointlight')vid.nbBasic47=window.NBSoft?.attach(vid,{zh:L('en','zh')==='zh',after:document.getElementById('media-note')});
+ else if(q.no>50&&q.texture!=='pointlight')vid.nbBasic47=window.NBSoft?.attach(vid,{/* nb-spatial-AA */scene:q.phase===2&&q.texture==='binary',zh:L('en','zh')==='zh',after:document.getElementById('media-note')});
  if(showing){currentMedia=vid;showMode(0,resume,displayed)}
  vid.begin();return true
 }
