@@ -174,7 +174,7 @@ function init(){
  put('meaning',L('在新机位跟踪首次采样时可见的表面点。如果 8 次采样中至少一次距起点达到 '+limit+unit+'，这个点就算动过。网格可以追踪后来被挡住的点。正式的位移召回另计，它比较相邻采样时刻的位移向量。','Start with surfaces visible at the first sample in a held-out view. Count a point if it ever moves at least '+limit+unit+' from its start across the eight samples. The reference mesh follows it through occlusion. Official motion recall compares vectors between successive samples.'))
  put('scope',L('v48 · '+scene+' · 60 Hz，共 '+data[scene].n+' 帧。沿用参考网格在 8 个采样点的诊断，帧号对应新版输入。','v48 · '+scene+' · '+data[scene].n+' frames at 60 Hz. Reference-mesh diagnostics at eight retained instants use the new source indices.'))
  put('open',L('查看这个场景的重建任务','Open this reconstruction task'))
- by('open').href=(location.protocol==='file:'?'https://dangxingyu.github.io/noisybench/':'../')+'?lang='+L('zh','en')+'&build=c94b716a6b78'+'#rebuild-'+scene
+ by('open').href=(location.protocol==='file:'?'https://dangxingyu.github.io/noisybench/':'../')+'?lang='+L('zh','en')+'&build=73de2fb07a1b'+'#rebuild-'+scene
  render()
 }
 function render(){

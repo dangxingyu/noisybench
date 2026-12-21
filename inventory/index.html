@@ -214,14 +214,14 @@ const lowClips=clipCount('L'),highClips=clipCount('H');
 const dots=Object.keys(I).filter(i=>i.startsWith('B')).length,controls=B.L.count-dots-lowClips;
 const site=location.protocol==='file:'?'https://dangxingyu.github.io/noisybench/':'../';
 const safe=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const go=where=>site+'?lang='+language+'&build=c94b716a6b78'+scope.suffix+'#'+where;
+const go=where=>site+'?lang='+language+'&build=73de2fb07a1b'+scope.suffix+'#'+where;
 const arr=k=>B[k].rows.map(id=>G[id]);
 const label={L:L('基础实验','Basic stimuli'),M:L('卡通动画','3D cartoons'),H:L('完整场景','Full scenes'),R:L('动态重建','3D reconstruction')};
 const tabs=[['main',L('主卷','Core')],['skills',L('能力','Skills')],['scenes',L('场景表','By scene')],['R',L('动态重建','Reconstruction')]];
 const show=(x,n,e)=>zh?x+' '+n:x+' '+e;
 const count=(n,r=false)=>r?show(n,'项',n===1?'task':'tasks'):show(n,'题',n===1?'question':'questions');
 const which=path=>/^(skills|skill-)/.test(path)?"skills":path.startsWith('env-')||path==='scenes'?'scenes':path==='R'?'R':'main';
-const play=uid=>!scope.archive&&["Q061","Q071","Q111","Q126","Q136","Q161","Q168","Q176","Q188","Q193"].includes(uid)?site+'skeleton/?lang='+language+'&build=c94b716a6b78'+'#'+uid:isClip(uid)?site+'memes/?lang='+language+'&build=c94b716a6b78'+scope.suffix+'&clip='+uid.slice(0,4):go(uid.startsWith('3D-')?'rebuild-'+uid.slice(3):({B:'basic-',M:'mid-',Q:'q-'})[uid[0]]+uid.slice(1));
+const play=uid=>!scope.archive&&["Q061","Q071","Q111","Q126","Q136","Q161","Q168","Q176","Q188","Q193"].includes(uid)?site+'skeleton/?lang='+language+'&build=73de2fb07a1b'+'#'+uid:isClip(uid)?site+'memes/?lang='+language+'&build=73de2fb07a1b'+scope.suffix+'&clip='+uid.slice(0,4):go(uid.startsWith('3D-')?'rebuild-'+uid.slice(3):({B:'basic-',M:'mid-',Q:'q-'})[uid[0]]+uid.slice(1));
 const chev='<svg viewBox="0 0 18 18" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m6 3 6 6-6 6"/></svg>';
 const badge=(id)=>'<span class="ref">'+safe(id)+'</span>';
 const preview=g=>DB.pics[g.src]?'<img class="thumb" '+(g.src.startsWith("B")?'style="object-fit:contain;background:#0a0a0a" ':'')+'loading="lazy" src="'+DB.pics[g.src]+'" width="89" height="50" alt="">':'';
@@ -243,7 +243,7 @@ function core(){
  list.innerHTML=banners(L('主卷','Core questions'))+`<p class="sub">${L('主卷 255 个题号，10 道场景题各配 4 段视频，共 285 次独立作答。','The core has 255 questions and 285 trials. Ten scene questions each have four takes.')}</p>`+
  table([L('画面复杂度','Tier'),L('组成','Composition'),L('题组数','Groups'),L('题数','Questions'),''],['L','M','H'].map(row).join('')+
  `<tr class="sum"><th scope="row">${L('合计','Total')}</th><td class="wide"></td><td>${groupsN}</td><td>${coreN}</td><td></td></tr>`,'core')+
- `<div class="under"><p>${L('点击任一档，查看每组的题号和原题。','Open a tier to see its groups and questions.')}</p><a href="${'#skills'}">${L('按能力看任务图','Task map by skill')}</a><a href="${site}skeleton/?lang=${language}&amp;build=c94b716a6b78${scope.suffix}">${L('查看 Skeleton 小卷','View Skeleton')+' · '+count(scope.skeleton)}</a></div>`;
+ `<div class="under"><p>${L('点击任一档，查看每组的题号和原题。','Open a tier to see its groups and questions.')}</p><a href="${'#skills'}">${L('按能力看任务图','Task map by skill')}</a><a href="${site}skeleton/?lang=${language}&amp;build=73de2fb07a1b${scope.suffix}">${L('查看 Skeleton 小卷','View Skeleton')+' · '+count(scope.skeleton)}</a></div>`;
 }
 function qrow(i){
  const o=I[i],info=loc(T[o.t]);
@@ -383,7 +383,7 @@ function route(){
 el('home').href=go('inventory');
 el('home').textContent=L('回到主页','Benchmark home');
 el('language').textContent=L('English','中文');
-el('language').onclick=()=>{const u=new URL(location.href);u.searchParams.set('build','c94b716a6b78');u.searchParams.set('lang',L('en','zh'));location.href=u.href};
+el('language').onclick=()=>{const u=new URL(location.href);u.searchParams.set('build','73de2fb07a1b');u.searchParams.set('lang',L('en','zh'));location.href=u.href};
 el('top').textContent=L('题库总览','Question index');
 list.onclick=e=>{
  const row=e.target.closest('tr[data-link]');

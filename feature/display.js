@@ -229,6 +229,17 @@ function at(el,t){
    const real=Math.min(n-1,Math.max(0,Math.floor(el.currentTime*60+.0001)))
    const rate=el.playbackRate
    let desired=real
+   // nb-clockguard-49. A stalled native stream can lag the picture
+   // already decoded for display. If the extrapolation budget expires
+   // or speed changes, hold the preceding target at that boundary.
+   // Do not reset and decode from a keyframe behind the playhead.
+   if(s.start&&rate>0){
+     const ahead=(s.target-real+n)%n
+     if(ahead>0&&ahead<=4){
+       desired=s.target
+       if(s.start.wait)return s.frames.has(desired)?{snap:s.frames.get(desired),time:(desired%n)/60}:undefined
+     }else if(s.start.wait)s.start=null
+   }
    if(s.start&&s.start.rate!==rate)s.start=null
    if(s.start&&s.start.rate===rate){
      if(s.start.time===null)s.start.time=t
@@ -249,7 +260,7 @@ function at(el,t){
    // The .012-frame bias above resolves half-frame ties consistently
    // when browser timestamps have 0.1 ms precision.
    const snap=picture(s,desired)
-   if(!s.start)s.start={time:t,frame:desired,rate}
+   if(!s.start)s.start={time:t,frame:desired,rate,wait:desired%n!==real}
    if(snap)return {snap,time:(desired%n)/60}
  }catch{s.disabled=true;release(s)}
 }
@@ -345,6 +356,7 @@ function reduceColour(host,video,cover,d,mini,aspect) {
      Math.abs(video.videoWidth*h-video.videoHeight*w)<=Math.max(video.videoWidth,video.videoHeight)+1
  function hide(event){
    if(event?.type==='seeking'&&(atLoop()||visible()&&video.paused))return
+   lastTime=null
    if(top)top.style.display='none'
    if(id!==null)cancelAnimationFrame(id)
    id=null
@@ -352,14 +364,28 @@ function reduceColour(host,video,cover,d,mini,aspect) {
  function atLoop(){
    return visible()&&!!window.NBFrames?.wrapping(video)&&top?.style.display==='block'
  }
- let retry=0
+ let retry=0,lastTime=null
+ // A VideoFrame pulled from the HTML element can predate the last
+ // WebCodecs picture. Guard the actual draw and return that same time
+ // to the playback control. Include the transition through frame zero.
+ function earlier(time){
+   const n=video.duration
+   if(lastTime===null||!Number.isFinite(n)||n<=0||video.paused||video.playbackRate<=0)return false
+   const back=(lastTime-time+n)%n
+   return back>.0001&&back<=Math.min(.201,n/4)
+ }
  // A nearly exact pause may report the requested time with a stale native
  // texture. Do not replace a retained frame with an unrelated decoder image.
- function paint(source,explicit=false){
+ function paint(source,explicit=false,time){
    if(holding.has(video)&&explicit!==true)return
    const locked=canSample&&source instanceof VideoFrame
    if(!visible()||!supported()){hide();return}
-   if(!locked&&atLoop())return
+   if(!locked&&atLoop())return lastTime
+   // Playing/seeked events are asynchronous. Once a picture is in
+   // place, the next refresh owns both the image and the label.
+   if(!locked&&source&&!video.paused&&lastTime!==null)return lastTime
+   const stamp=locked?(time??source.timestamp/1e6):null
+   if(locked&&Number.isFinite(stamp)&&earlier(stamp))return lastTime
    // nb-pause-48. Native pause and seeked can arrive before the new
    // picture. Keep the last exposure until the requested one is available.
    if(!locked&&video.paused&&video.seeking)return
@@ -388,8 +414,8 @@ function reduceColour(host,video,cover,d,mini,aspect) {
      try{
        frame=new VideoFrame(video)
        if(Number.isFinite(frame.timestamp)){
-         paint(frame,true)
-         video.nbStampPlaying(frame.timestamp/1000000)
+         const held=paint(frame,true)
+         video.nbStampPlaying(held??frame.timestamp/1000000)
          return
        }
      }catch{}finally{frame?.close()}
@@ -430,6 +456,7 @@ function reduceColour(host,video,cover,d,mini,aspect) {
        pen.drawImage(small&&filter?half:picture,0,0,2*w,2*h)
        ctx.drawImage(twice,0,0,w,h)
      }
+     lastTime=Number.isFinite(stamp)?stamp:null
      top.style.display='block'
      if(!canSample && !video.paused && id===null)id=requestAnimationFrame(next)
    }catch{dead=true;hide()}
@@ -441,6 +468,7 @@ function reduceColour(host,video,cover,d,mini,aspect) {
  for(const e of events)video.addEventListener(e,paint)
  const hiding=['seeking','emptied','error']
  for(const e of hiding)video.addEventListener(e,hide)
+ paint.lastTime=()=>lastTime
  paint.accepts=()=>!dead&&supported()&&visible()
  renderers.set(video,paint)
  paint()
@@ -461,14 +489,16 @@ function timeOf(video,stamp) {
  const renderer=renderers.get(video)
  if(renderer?.accepts()&&window.NBFrames){
    const shot=NBFrames.at(video,stamp)
-   if(shot){renderer(shot.snap);return shot.time}
+   if(shot)return renderer(shot.snap,false,shot.time)??shot.time
+   if((video.seeking||video.readyState<2)&&renderer.lastTime()!==null)return renderer.lastTime()
  }
  let snap
  if(canSample&&video.readyState>=2&&!video.seeking){
    try{
      snap=new VideoFrame(video)
      const render=renderers.get(video)
-     if(render)render(snap)
+     const held=render?.(snap)
+     if(held!=null)return held
      if(Number.isFinite(snap.timestamp)){
        if(render?.accepts())window.NBFrames?.shown(video,stamp,snap.timestamp)
        return snap.timestamp/1000000
