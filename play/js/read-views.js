@@ -1,8 +1,8 @@
 /* IDs describe the concatenated A, B stream. Payloads are packed MSB first. */
 (()=>{
  'use strict'
- const pairMap={"603f94465f5ef7d2628c":["eac0fe94d4744294f8c3.bin?v=81c2f05c75e3","423ee1e0516ae518fbe8.bin?v=fcf7c29e810a"],"f08b0c07bf9295d25636":["1a0f3ed2a4586e3375b4.bin?v=00731c2de04b","c14c521b24ae582e4ed7.bin?v=8ae8dfb1e27f"],"b045cce2fb086ab222f7":["6495f185c748fe05b053.bin?v=2a4f68a83728","710f374085d7ee1f0aa4.bin?v=f21e4a4fe1ba"],"fecd83d893c1605306bf":["9866d594c5ae26510d23.bin?v=3a5854322324","0ab9eead7897eae4eb2b.bin?v=2dfe5cbfa340"],"9cac27daa99274d0fae3":["8e9934f5efc6a97c8a4d.bin?v=2b197757cfc4","f05e7d963a38b6c5e991.bin?v=f666cf34b936"],"378322ab5855b435588d":["77ca0b23239bcd650371.bin?v=110e2f11d179","29822a07ed1ef5c9082d.bin?v=ac573dbc8518"]}
- const lengths={"603f94465f5ef7d2628c":720,"f08b0c07bf9295d25636":366,"b045cce2fb086ab222f7":396,"fecd83d893c1605306bf":312,"9cac27daa99274d0fae3":360,"378322ab5855b435588d":312}
+ const pairMap={"18f240e3af507128f646":["cb8f7a6ed7aee8056bd9.bin?v=b55e4ed66e56","8b826f9a65932f291588.bin?v=46277673e356"],"7d4a4421e916dc224322":["bd015e3758376c1f797f.bin?v=db71545fc0d2","f2b32006ca446b93dd0f.bin?v=727147bb6490"],"3a0c70ca9a4be3457530":["b40b60743b7388de7925.bin?v=8a5373b150ed","dc8db67b5964d92b0f2f.bin?v=6fef3b978f10"],"4579a005bfa550d3eebf":["0bd3a6631f1e40f481d8.bin?v=ced063e6fc61","18f7fe85b577fb715ec7.bin?v=3fe0c2dfd9b7"],"cb98d8589ba4e81e5c8e":["22fb5ae429720f0ed16c.bin?v=3ef4562757b7","dfadaf4aad704f79e851.bin?v=301cf994f49b"],"6ff8923036e7135db5c5":["a60fdca66e5293bcb345.bin?v=e7d732e985cc","085d404a549e48e41358.bin?v=3f41860e0723"]}
+ const lengths={"18f240e3af507128f646":720,"7d4a4421e916dc224322":366,"3a0c70ca9a4be3457530":396,"4579a005bfa550d3eebf":312,"cb98d8589ba4e81e5c8e":360,"6ff8923036e7135db5c5":312}
  const root=new URL('../atlas/bits/',document.currentScript.src)
  const contains=k=>Object.hasOwn(pairMap,k)
  async function one(name,signal,size){

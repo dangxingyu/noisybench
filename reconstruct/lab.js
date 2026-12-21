@@ -68,7 +68,7 @@
       else node.setAttribute('aria-label', msg);
     }
     $('.photo img').alt = t(alt, $('.photo img').dataset.alt);
-    for (const node of $$('[data-return]')) node.href = '../?lang=' + lang+'&build=58256fb17823' + '#' + node.dataset.return;
+    for (const node of $$('[data-return]')) node.href = '../?lang=' + lang+'&build=c94b716a6b78' + '#' + node.dataset.return;
     for (const button of markerGroup.children) setHint(button, t('Scored frame ', '评分帧 ') + button.dataset.frame);
     const open = $$('#plot details').map(node => node.open);
     $('#plot').replaceChildren();
@@ -438,7 +438,7 @@
   $('#language').addEventListener('click', () => {
     zh = !zh;
     const url = new URL(location.href);
-    url.searchParams.set('build','58256fb17823');url.searchParams.set('lang', t('en','zh'));
+    url.searchParams.set('build','c94b716a6b78');url.searchParams.set('lang', t('en','zh'));
     history.replaceState({},'',url);
     setCopy(); frameUI(); redraw();
   });
@@ -532,7 +532,7 @@
     return result.arrayBuffer();
   }
   setCopy(); frameUI();
-  Promise.all([binary('scene.bin'),binary('signal.bin?v=8c7c37ffb4f0')]).then(([data, bits]) => {
+  Promise.all([binary('scene.bin'),binary('signal.bin?v=8b6f8eee52d8')]).then(([data, bits]) => {
     if (bits.byteLength !== signal.width*signal.height*count/8) throw Error('Unexpected signal size');
     frames = new Uint8Array(bits);
     mesh = Lab3D.create(surface, data);

@@ -26,23 +26,23 @@ const togglePlay=(el,playing,on,off,full=false)=>{
   setLabel(el,title)
 }
 const menu=$('#nav'),burger=$('#hamburger'),sceneBox=$('#nbScene'),task=$('#nbTask')
-const urlFor=h=>location.origin+location.pathname+'?lang='+lang+'&build=58256fb17823'+h
+const urlFor=h=>location.origin+location.pathname+'?lang='+lang+'&build=c94b716a6b78'+h
 function localize(){
  if(cn){
   $$('[data-zh]').forEach(el=>el.textContent=el.dataset.zh)
   $$('[data-label]').forEach(el=>el.setAttribute('aria-label',el.dataset.label))
   $('#lang span').textContent='English'
  }
- $$('[data-two-views]').forEach(el=>el.href='paths/index.html?lang='+lang+'&build=58256fb17823'+'&scene='+el.dataset.twoViews)
- $$('[data-protocol]').forEach(a=>a.href='metrics/?lang='+lang+'&build=58256fb17823'+'#'+a.dataset.protocol)
- $$('[data-reconstruction]').forEach(el=>el.href='reconstruct/index.html?lang='+lang+'&build=58256fb17823')
+ $$('[data-two-views]').forEach(el=>el.href='paths/index.html?lang='+lang+'&build=c94b716a6b78'+'&scene='+el.dataset.twoViews)
+ $$('[data-protocol]').forEach(a=>a.href='metrics/?lang='+lang+'&build=c94b716a6b78'+'#'+a.dataset.protocol)
+ $$('[data-reconstruction]').forEach(el=>el.href='reconstruct/index.html?lang='+lang+'&build=c94b716a6b78')
  $$('[data-review]').forEach(a=>a.href='metrics/NoisyBench-Review-'+lang+'.pdf?v='+{"zh":"a6d273c492ad","en":"f0e934b0dcf5"}[lang])
- $$('[data-score-methods]').forEach(el=>el.href='metrics/index.html?lang='+lang+'&build=58256fb17823')
+ $$('[data-score-methods]').forEach(el=>el.href='metrics/index.html?lang='+lang+'&build=c94b716a6b78')
 
- $('#challengeLink').href='challenge.html?lang='+lang+'&build=58256fb17823'
- $$('[data-meme]').forEach(a=>a.href='memes/index.html?lang='+lang+'&build=58256fb17823'+(a.dataset.meme==='pair'?'&duel=1':''))
- $$('[data-story-link]').forEach(a=>a.href='?lang='+lang+'&build=58256fb17823'+'&demo=1')
- $('#lang').onclick=()=>{const u=new URL(location.href);u.searchParams.set('build','58256fb17823');u.searchParams.set('lang',L('zh','en'));location.href=u}
+ $('#challengeLink').href='challenge.html?lang='+lang+'&build=c94b716a6b78'
+ $$('[data-meme]').forEach(a=>a.href='memes/index.html?lang='+lang+'&build=c94b716a6b78'+(a.dataset.meme==='pair'?'&duel=1':''))
+ $$('[data-story-link]').forEach(a=>a.href='?lang='+lang+'&build=c94b716a6b78'+'&demo=1')
+ $('#lang').onclick=()=>{const u=new URL(location.href);u.searchParams.set('build','c94b716a6b78');u.searchParams.set('lang',L('zh','en'));location.href=u}
 }
 function expand(on){menu.classList.toggle('open',on);burger.setAttribute('aria-expanded',String(on))}
 burger.onclick=()=>expand(!menu.classList.contains('open'))
@@ -81,7 +81,7 @@ const domains=$('#domains')
 const pickList=(id,n)=>`<button type="button" data-domain="${id}" aria-pressed="${id==='all'}">${domainNames[id]} <span>${n}</span></button>`
 domains.innerHTML=Object.keys(domainNames).map(k=>pickList(k,D.scenes.filter(s=>k==='selected'?eligibleForReconstruction(s):k==='all'||k===s.domain).length)).join('')
 wall.innerHTML=D.scenes.map((r,i)=>`<button type="button" data-show="${r.id}" data-domain-type="${r.domain}">
-  <span class="nb-still"><img width="288" height="162" src="feature/worlds/${r.id}.webp?v=1a334fb71319" loading="lazy" alt=""><canvas width="288" height="162" aria-hidden="true"></canvas></span>
+  <span class="nb-still"><img width="288" height="162" src="feature/worlds/${r.id}.webp?v=482113186d58" loading="lazy" alt=""><canvas width="288" height="162" aria-hidden="true"></canvas></span>
   <span class="nb-label">${esc(name(r))}</span></button>`).join('')
 const tiles=$$('canvas',wall).map((el,i)=>({el,ctx:el.getContext('2d',{alpha:false}),i,button:el.closest('button')}))
 /* nb-wall-stage-48 */
@@ -128,7 +128,7 @@ function wallUpdate(){
     if(e.name==='AbortError'||!wallActive)return
     motion=false;wallUpdate()
   }
-  if(film.paused)NBClip(film,'feature/worlds.mp4?v=1a334fb71319').then(ok=>{
+  if(film.paused)NBClip(film,'feature/worlds.mp4?v=482113186d58').then(ok=>{
     if(ok&&wallActive)wallPreview.play(failed)
   }).catch(failed)
  }else wallPreview.stop()
@@ -240,7 +240,7 @@ function screenWorld(r,motion=null,start=motion){
  </div>
  <div class="nb-world">
   <div class="nb-left">
-   <div class="nb-lens" style="aspect-ratio:${w}/${h}"><video muted playsinline preload="auto" loop poster="feature/worlds/${r.id}.webp?v=1a334fb71319" aria-label="${esc(name(r))}"></video><canvas width="${w}" height="${h}" hidden></canvas><span class="nb-fail" hidden role="alert"></span></div>
+   <div class="nb-lens" style="aspect-ratio:${w}/${h}"><video muted playsinline preload="auto" loop poster="feature/worlds/${r.id}.webp?v=482113186d58" aria-label="${esc(name(r))}"></video><canvas width="${w}" height="${h}" hidden></canvas><span class="nb-fail" hidden role="alert"></span></div>
    <div class="nb-timeline">
     <button type="button" data-step="-1" aria-label="${L('Previous frame','上一帧')}" title="${L('Previous frame','上一帧')}"><svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor" style="transform:scaleX(-1)"><path d="M4 4v12l9-6zM14 4h2v12h-2z"/></svg></button>
     <button type="button" data-sc="play" aria-label="${L('Play','播放')}">${svg('play')}</button>
@@ -257,8 +257,8 @@ function screenWorld(r,motion=null,start=motion){
    <p class="nb-source-note">${L('Scene preview. A question can use another camera or excerpt. Open it to see its exact input.','这里展示场景全貌。各题可能更换机位或截取片段，打开题目可查看实际评测输入。')}</p>
    <h3>${L(itemsFor(r.id).length+(itemsFor(r.id).length===1?' question':' questions'),itemsFor(r.id).length+' 题')}</h3>
    ${itemsFor(r.id).map(q=>`<button class="nb-prompt" data-open="${q.no}"><b style="color:${NBMap.colors[q.group][1]}">${num(q.no)}　${esc(skill(q))}</b><span>${esc(T(q.questions))}</span></button>`).join('')}
-   ${itemsFor(r.id).some(q=>q.skill==='surface_path')?`<a class="nb-text nb-point" href="paths/index.html?scene=${r.id}&amp;lang=${lang}&amp;build=58256fb17823">${L('Triangulate a point in two views','在两个机位中标出同一个点')} →</a>`:''}
-   ${r.id==='N03'?`<a class="nb-text nb-point" href="reconstruct/index.html?lang=${lang}&amp;build=58256fb17823">${L('Compare three reconstructions','对比三种重建结果')} →</a>`:''}
+   ${itemsFor(r.id).some(q=>q.skill==='surface_path')?`<a class="nb-text nb-point" href="paths/index.html?scene=${r.id}&amp;lang=${lang}&amp;build=c94b716a6b78">${L('Triangulate a point in two views','在两个机位中标出同一个点')} →</a>`:''}
+   ${r.id==='N03'?`<a class="nb-text nb-point" href="reconstruct/index.html?lang=${lang}&amp;build=c94b716a6b78">${L('Compare three reconstructions','对比三种重建结果')} →</a>`:''}
    <details class="nb-rec">
      <summary>${L('3D reconstruction','独立三维重建')}</summary>
      <p class="mv-why">${esc(NBStudies.selection[r.id]?.[cn?0:1]||'')}</p>
@@ -549,12 +549,12 @@ function routeTask(n,scope){
  if(!embedded){
    embedded=document.createElement('iframe')
    embedded.title=L('NoisyBench question','NoisyBench 试题')
-   embedded.src='play/?lang='+lang+'&build=58256fb17823'+'&n='+n+(scope?'&box='+scope:'')
+   embedded.src='play/?lang='+lang+'&build=c94b716a6b78'+'&n='+n+(scope?'&box='+scope:'')
    embedded.allow='clipboard-write;fullscreen'
    task.appendChild(embedded)
  }else if(connected)embedded.contentWindow.postMessage(details,location.origin)
  else{
-   embedded.src='play/?lang='+lang+'&build=58256fb17823'+'&n='+n+(scope?'&box='+scope:'')
+   embedded.src='play/?lang='+lang+'&build=c94b716a6b78'+'&n='+n+(scope?'&box='+scope:'')
  }
  qActive=n
  if(sceneBox.open)sceneBox.nbStop?.()
@@ -668,7 +668,7 @@ function route(){
  const h=NBActive.home(location.hash,activeScenes)
  if(h!==location.hash)history.replaceState(history.state,'',h)
  if(['#catalog','#coverage','#phase-1','#phase-2'].includes(h)){
-   location.replace('inventory/?lang='+lang+'&build=58256fb17823'+'#'+({'#phase-1':'L','#phase-2':'H','#coverage':'skills'}[h]||'main'));return
+   location.replace('inventory/?lang='+lang+'&build=c94b716a6b78'+'#'+({'#phase-1':'L','#phase-2':'H','#coverage':'skills'}[h]||'main'));return
  }
  const q=/^#q-(\d{1,3})$/.exec(h)
  const e=/^#(?:scene|rebuild)-([A-Z]{1,2}\d{2})$/.exec(h)
@@ -707,5 +707,5 @@ else route()
 })();
 /* N03 measured fits */
 ;document.querySelectorAll('[data-mesh-example]').forEach(a=>{
-    const u=new URL(a.href);u.searchParams.set('build','58256fb17823');u.searchParams.set('lang',document.documentElement.lang==='zh'?'zh':'en');a.href=u.href
+    const u=new URL(a.href);u.searchParams.set('build','c94b716a6b78');u.searchParams.set('lang',document.documentElement.lang==='zh'?'zh':'en');a.href=u.href
   })

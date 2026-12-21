@@ -12,7 +12,9 @@ Explore motion perception in point-light displays, 3D cartoons and full scenes. 
 - [中文](https://dangxingyu.github.io/noisybench/?lang=zh) · [中文小卷](https://dangxingyu.github.io/noisybench/skeleton/?lang=zh)
 - [Credits](CREDITS.md)
 
-## Revision 48
+## Revision 49
+
+This edition updates the noise motion on 151 core trials and the nine reconstruction inputs, across 29 detailed environments. The 40 scene videos in Skeleton use the updated pixels. Camera times, questions, answers, sample positions and scoring rules stay the same. Keep earlier scores with their original clips. The linked version 48 documents describe the scoring protocol.
 
 The core contains 255 questions across 92 basic trials, 40 cartoons and 123 full-scene questions. Ten scene questions each have four takes, giving 285 trials in total. The [Skeleton viewer](https://dangxingyu.github.io/noisybench/skeleton/?lang=en#Q061) covers 30 questions across 60 trials. Score each take separately and average within each question. The nine dynamic reconstruction tasks are scored separately.
 
