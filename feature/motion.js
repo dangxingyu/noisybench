@@ -2007,7 +2007,7 @@ function set(){
  pairVisible()
  if(raf)cancelAnimationFrame(raf)
  raf=prevTick=0
- if(active()&&!started){started=true;NBClip(sheet,'feature/worlds.mp4?v=c361424692dc').catch(()=>{})}
+ if(active()&&!started){started=true;NBClip(sheet,'feature/worlds.mp4?v=f53e6e9431a8').catch(()=>{})}
  if(active()&&running){startVideo();raf=requestAnimationFrame(advance)}else sheet.pause()
  refresh()
 }

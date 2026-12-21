@@ -92,7 +92,7 @@ function wallUpdate(){
  wallActive=motion&&wallSeen&&!document.hidden&&!$('dialog[open]')
  togglePlay(wallButton,motion,L('Pause films','暂停场景'),L('Play films','播放场景'),true)
  if(wallActive){
-  if(film.paused)NBClip(film,'feature/worlds.mp4?v=c361424692dc').then(ok=>{if(ok&&wallActive&&film.paused)return film.play()}).catch(e=>{
+  if(film.paused)NBClip(film,'feature/worlds.mp4?v=f53e6e9431a8').then(ok=>{if(ok&&wallActive&&film.paused)return film.play()}).catch(e=>{
     if(e.name==='AbortError'||!wallActive)return
     motion=false;wallUpdate()
   })
