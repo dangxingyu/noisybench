@@ -1,8 +1,260 @@
+// nb-framebank-48. Optional, bounded read-ahead for the site's own single-track
+// 60 Hz AVC films. No frame synthesis, sample blending or additional requests.
+// The HTML media element remains the reference clock and the fallback player.
+;(()=>{
+'use strict'
+if(typeof VideoDecoder!=='function'||typeof VideoFrame!=='function'||typeof EncodedVideoChunk!=='function')return
+const states=new WeakMap(),tracks=new WeakMap()
+const check=v=>{if(!v)throw Error('Use native playback')}
+function index(buffer){
+ const bytes=new Uint8Array(buffer),view=new DataView(buffer)
+ const u=i=>view.getUint32(i)
+ function box(lo,hi,type,optional=false){
+   for(let i=lo;i+8<=hi;){
+     const n=u(i)
+     check(n>=8&&i+n<=hi)
+     if(String.fromCharCode(...bytes.subarray(i+4,i+8))===type)return [i+8,i+n]
+     i+=n
+   }
+   if(!optional)throw Error('Missing film table')
+ }
+ const moov=box(0,bytes.length,'moov'),body=box(0,bytes.length,'mdat')
+ const track=box(...moov,'trak'),media=box(...track,'mdia'),mh=box(...media,'mdhd')[0]
+ const table=box(...box(...media,'minf'),'stbl')
+ const timing=box(...table,'stts')[0],sizes=box(...table,'stsz')[0],keys=box(...table,'stss',true)?.[0]
+ const offsets=box(...table,'stco')[0],cts=box(...table,'ctts',true)
+ const stsd=box(...table,'stsd'),avc=box(stsd[0]+8,stsd[1],'avc1')
+ const cfg=box(avc[0]+78,avc[1],'avcC')
+ check(!box(track[1],moov[1],'trak',true)&&u(stsd[0]+4)===1&&bytes[mh]===0)
+ const n=u(sizes+8),period=u(timing+12)
+ check(n>=30&&n<=1600&&u(sizes+4)===0&&u(timing+4)===1&&u(timing+8)===n)
+ check(u(mh+12)===60*period&&period>0&&u(offsets+8)===body[0])
+ const display=[]
+ if(cts){
+   const c=cts[0]
+   check(bytes[c]===0&&u(c+4)<=n)
+   for(let j=0;j<u(c+4);j++){
+     const count=u(c+8+j*8),time=u(c+12+j*8)/period
+     check(Number.isInteger(time)&&count>0&&time<=n&&display.length+count<=n)
+     for(let k=0;k<count;k++)display.push(display.length+time)
+   }
+   check(display.length===n&&new Set(display).size===n)
+   const base=Math.min(...display)
+   for(let i=0;i<n;i++){
+     display[i]-=base
+     check(display[i]<n&&Math.abs(display[i]-i)<16)
+   }
+ }else for(let i=0;i<n;i++)display.push(i)
+ const idr=new Set()
+ if(keys===undefined){
+   // All-intra exports omit the sync sample table.
+   for(let i=0;i<n;i++)idr.add(i)
+ }else{
+   check(u(keys+4)<=n)
+   for(let i=0;i<u(keys+4);i++)idr.add(u(keys+8+4*i)-1)
+ }
+ check(idr.has(0))
+ let begin=body[0]
+ const samples=display.map((pts,i)=>{
+   const end=begin+u(sizes+12+4*i)
+   check(end<=body[1]&&end>begin)
+   const data=bytes.subarray(begin,end)
+   begin=end
+   return {pts,type:idr.has(i)?'key':'delta',data}
+ })
+ check(begin===body[1])
+ const description=bytes.subarray(...cfg)
+ const codec='avc1.'+[...description.slice(1,4)].map(v=>v.toString(16).padStart(2,'0')).join('')
+ return {n,samples,config:{codec,description,optimizeForLatency:true}}
+}
+function close(s){
+ const d=s.decoder
+ s.decoder=null;s.start=null
+ if(d&&d.state!=='closed')d.close()
+ for(const frame of s.frames.values())frame.close()
+ s.frames.clear()
+}
+// Gallery and task samples can display the same file. Share the compressed
+// data while active, but keep separate decoder queues and playheads.
+function retain(s){
+ let entry=tracks.get(s.blob)
+ if(!entry){
+   entry={users:0,plan:s.blob.arrayBuffer().then(index)}
+   tracks.set(s.blob,entry)
+ }
+ entry.users++
+ s.load=entry
+ entry.plan.then(track=>{if(s.load===entry)s.track=track},()=>{
+   if(s.load===entry){s.disabled=true;release(s)}
+ })
+}
+function release(s){
+ close(s)
+ if(s.load&&!--s.load.users)tracks.delete(s.blob)
+ s.load=s.track=null
+}
+function forget(el){
+ const s=states.get(el)
+ if(!s)return
+ states.delete(el)
+ clearTimeout(s.expire)
+ el.removeEventListener('pause',s.pause)
+ release(s)
+}
+function stage(el,bytes){
+ forget(el)
+ if(!bytes||bytes.size>48*1024*1024)return
+ const s={blob:bytes,frames:new Map(),start:null}
+ s.pause=()=>{
+   s.start=null
+   clearTimeout(s.expire)
+   s.expire=setTimeout(()=>{if(el.paused)release(s)},850)
+ }
+ states.set(el,s)
+ el.addEventListener('pause',s.pause)
+}
+function feed(s){
+ const {decoder,track}=s
+ if(!decoder||decoder.state!=='configured')return
+ while(s.order<s.target+14&&decoder.decodeQueueSize<9){
+   const j=s.order++%track.n
+   const rec=track.samples[j]
+   const timestamp=Math.round((s.order-1-j+rec.pts)*1e6/60)
+   decoder.decode(new EncodedVideoChunk({timestamp,type:rec.type,data:rec.data}))
+ }
+}
+function start(s,target){
+ close(s)
+ const {n,samples,config}=s.track
+ s.target=target;s.order=target
+ while(s.order>0&&samples[s.order%n].type!=='key')s.order--
+ const fail=()=>{if(s.decoder===d){s.disabled=true;release(s)}}
+ const d=new VideoDecoder({
+   output(frame){
+     const j=Math.round(frame.timestamp*60/1e6)
+     if(d!==s.decoder||j<s.target-1){frame.close();return}
+     s.frames.get(j)?.close()
+     s.frames.set(j,frame)
+     if(s.frames.size>36)fail()
+   },
+   error:fail
+ })
+ s.decoder=d
+ d.configure(config)
+ d.ondequeue=()=>{if(d===s.decoder)try{feed(s)}catch{fail()}}
+}
+
+// desired is in display order and spans loops. order is in decode order.
+function picture(s,desired){
+ if(!s.decoder||desired<s.target-1||desired>s.target+20)start(s,desired)
+ s.target=desired
+ for(const [i,frame]of s.frames)if(i<desired-1){frame.close();s.frames.delete(i)}
+ feed(s)
+ return s.frames.get(desired)
+}
+// A 64-image review can be much faster than 64 independent random seeks.
+// Stream to the selected sample. Leave the last painted image in place while
+// decoding and never advance its label early. Null asks for native playback.
+// A movie/edit timescale may round a fractional 60Hz duration by a
+// fraction of a millisecond. Check whole frames here. index() already
+// requires exactly n AVC samples with a 1/60 s period and a bijective PTS order.
+function sameLength(el,n){return Math.round(el.duration*60)===n}
+function sample(el,j,t){
+ const s=states.get(el)
+ if(!s||s.disabled||!el.paused||!Number.isFinite(t))return null
+ if(!s.manual){
+   if(el.seeking||el.readyState<2)return
+   clearTimeout(s.expire)
+   s.start=null
+   s.manual={began:t,last:null}
+ }
+ try{
+   check(t-s.manual.began<1800)
+   if(!s.track){
+     if(!s.load)retain(s)
+     return
+   }
+   const n=s.track.n
+   check(sameLength(el,n)&&Number.isInteger(j)&&j<n&&j>=0)
+   const last=s.manual.last
+   const wanted=last===null?j:last+(j-last%n+n)%n
+   const snap=picture(s,wanted)
+   if(snap){
+     s.manual.last=wanted
+     s.manual.began=t
+   }
+   return snap
+ }catch{s.disabled=true;release(s);return null}
+}
+function endSample(el,first){
+ const s=states.get(el)
+ if(s?.manual){
+   s.manual=null
+   // nb-prime-48. Hand a paused picture to normal-speed playback.
+   if(Number.isInteger(first)&&s.track&&s.frames.has(first)){
+     s.start={time:null,frame:first,rate:el.playbackRate}
+   }else if(el.paused)s.pause()
+ }
+}
+function wrapping(el){
+ const s=states.get(el)
+ if(!s?.start||!s.track||!el.loop||el.paused||!s.decoder)return false
+ const i=s.target%s.track.n
+ return (i<4||i>=s.track.n-4)&&(el.currentTime<.12||el.duration-el.currentTime<.12)
+}
+function at(el,t){
+ const s=states.get(el)
+ if(!s||s.disabled||el.paused||((el.readyState<2||el.seeking)&&!wrapping(el))||!Number.isFinite(t))return
+ if(!s.track){
+   if(!s.load)retain(s)
+   return
+ }
+ try{
+   const {n}=s.track
+   check(sameLength(el,n))
+   const real=Math.min(n-1,Math.max(0,Math.floor(el.currentTime*60+.0001)))
+   const rate=el.playbackRate
+   let desired=real
+   if(s.start&&s.start.rate===rate){
+     if(s.start.time===null)s.start.time=t
+     const estimate=s.start.frame+Math.round((t-s.start.time)*.06*rate)
+     const err=(estimate-real+n*3)%n
+     if(Math.min(err,n-err)<=3)desired=estimate
+     else s.start=null
+   }
+   // Native looping can cancel one refresh during the seek. Preserve the
+   // last and first exposures as a pair, shifting the phase by one tick.
+   // Keep using elapsed time elsewhere, including 2x or a throttled tab.
+   if(s.start&&rate<=1&&s.target%n>=n-2&&desired===s.target+2&&
+      (real-(s.target%n)+n)%n<=3){
+     s.start.frame--
+     desired--
+   }
+   const snap=picture(s,desired)
+   if(!s.start)s.start={time:t,frame:desired,rate}
+   if(snap)return {snap,time:(desired%n)/60}
+ }catch{s.disabled=true;release(s)}
+}
+// nb-handoff-48. While the bounded decoder primes, currentTime may
+// already describe the following picture. Anchor the first predecoded
+// exposure to the native presentation timestamp, not that future time.
+function shown(el,t,pts){
+ const s=states.get(el)
+ if(!s?.track||!s.start||el.paused||!Number.isFinite(t)||!Number.isFinite(pts))return
+ const rate=el.playbackRate,n=s.track.n
+ const index=Math.round(pts*60e-6)
+ const j=index+Math.round((s.target-index)/n)*n
+ if(j>=0&&Math.abs(j-s.target)<=3)s.start={time:t,frame:j,rate}
+}
+window.NBFrames=Object.freeze({stage,forget,wrapping,at,sample,endSample,shown})
+})()
+
+
 /* Display geometry only. The source canvas, its pixels, its clock and all
    input coordinates stay on the benchmark grid. */
 ;(()=>{
 'use strict'
-function attach({host, width, height, reference=null, cover=null, mini=false}) {
+function attach({host, width, height, reference=null, cover=null, alternate=null, mini=false}) {
  if(!host || !width || !height || !window.ResizeObserver)return ()=>{}
  const outer=host.parentElement
  const saved=[host.style.maxWidth,host.style.height,host.style.marginInline]
@@ -38,7 +290,9 @@ function attach({host, width, height, reference=null, cover=null, mini=false}) {
    }
    if(reference){
      stopColour?.()
-     stopColour=reduceColour(host,reference,cover,d)
+     const main=reduceColour(host,reference,cover,d,mini,width/height)
+     const other=alternate&&reduceColour(host,alternate,null,d,mini,width/height)
+     stopColour=()=>{main?.();other?.()}
    }
  }
  function update(){if(!resize&&live)resize=requestAnimationFrame(layout)}
@@ -58,31 +312,68 @@ function attach({host, width, height, reference=null, cover=null, mini=false}) {
 // A downscaled RGB reference uses four spatial samples per output pixel.
 // The four samples all come from the same decoded video frame. Leave
 // playback to the media element and expose it directly while seeking.
-function reduceColour(host,video,cover,d) {
+function reduceColour(host,video,cover,d,mini,aspect) {
  const rect=host.getBoundingClientRect()
- const w=Math.round(rect.width*d),h=Math.round(rect.height*d)
- if(!video.requestVideoFrameCallback||!video.cancelVideoFrameCallback||!(w&&h))return
+ // A practice view is letterboxed. Filter the actual image, never the bars.
+ const w=Math.round(d*(mini?Math.min(rect.width,rect.height*aspect):rect.width))
+ const h=Math.round(d*(mini?Math.min(rect.height,rect.width/aspect):rect.height))
+ if(!(w&&h))return
  // nb-reduce-half-48. Prefilter only small RGB views. Intermediates hold the same exposure.
  let half=null,filter=null
  let top=null,twice=null,ctx=null,pen=null,id=null,dead=false
  const visible=()=>!dead && !video.hidden && (!cover || cover.hidden)
- const supported=()=>video.videoWidth>w && video.videoHeight>h &&
-     Math.abs(video.videoWidth*h-video.videoHeight*w)<Math.max(video.videoWidth,video.videoHeight)
- function hide(){
+ const supported=()=>video.videoWidth>0&&video.videoHeight>0&&
+     ((video.videoWidth>w&&video.videoHeight>h)||mini||!!window.NBFrames)&&
+     Math.abs(video.videoWidth*h-video.videoHeight*w)<=Math.max(video.videoWidth,video.videoHeight)+1
+ function hide(event){
+   if(event?.type==='seeking'&&(atLoop()||visible()&&video.paused))return
    if(top)top.style.display='none'
-   if(id!==null)video.cancelVideoFrameCallback(id)
+   if(id!==null)cancelAnimationFrame(id)
    id=null
  }
- function paint(){
-   if(!visible() || !supported() || video.seeking || video.readyState<2){hide();return}
+ function atLoop(){
+   return visible()&&!!window.NBFrames?.wrapping(video)&&top?.style.display==='block'
+ }
+ let retry=0
+ // A nearly exact pause may report the requested time with a stale native
+ // texture. Do not replace a retained frame with an unrelated decoder image.
+ function paint(source,explicit=false){
+   if(holding.has(video)&&explicit!==true)return
+   const locked=canSample&&source instanceof VideoFrame
+   if(!visible()||!supported()){hide();return}
+   if(!locked&&atLoop())return
+   // nb-pause-48. Native pause and seeked can arrive before the new
+   // picture. Keep the last exposure until the requested one is available.
+   if(!locked&&video.paused&&video.seeking)return
+   if(!locked&&canSample&&video.paused&&video.readyState>=2&&!video.seeking){
+     const last=Math.round(video.duration*60)-1
+     const seek=Math.min(last,Math.floor(video.currentTime*60+.001))
+     let native
+     try{
+       native=new VideoFrame(video)
+       if(Number.isFinite(native.timestamp)&&Math.round(native.timestamp*60e-6)!==seek&&retry<6){
+         if(id===null){
+           retry++
+           if(retry===2)video.currentTime=(seek+.45)/60
+           id=requestAnimationFrame(next)
+         }
+         return
+       }
+       retry=0
+       return paint(native,true)
+     }catch{}finally{native?.close()}
+   }
+   if(!locked&&(video.seeking||video.readyState<2)){hide();return}
    try{
      if(!top){
        top=document.createElement('canvas')
        twice=document.createElement('canvas')
-       top.width=w;top.height=h;twice.width=2*w;twice.height=2*h
+       top.width=Math.min(w,video.videoWidth);top.height=Math.min(h,video.videoHeight)
+       if(w<video.videoWidth){twice.width=2*w;twice.height=2*h}
        top.setAttribute('aria-hidden','true')
        top.className='nb-colour-fit'
        top.style.cssText='position:absolute;inset:0;width:100%;height:100%;display:none;pointer-events:none;object-fit:fill'
+       if(mini)top.style.objectFit='contain'
        ctx=top.getContext('2d',{alpha:false})
        pen=twice.getContext('2d',{alpha:false})
        if(!pen||!ctx){dead=true;return}
@@ -101,11 +392,16 @@ function reduceColour(host,video,cover,d) {
        filter=half.getContext('2d',{alpha:false})
        if(filter){filter.imageSmoothingEnabled=true;filter.imageSmoothingQuality='low'}
      }
-     if(small&&filter)filter.drawImage(video,0,0,half.width,half.height)
-     pen.drawImage(small&&filter?half:video,0,0,2*w,2*h)
-     ctx.drawImage(twice,0,0,w,h)
+     const picture=locked?source:video
+     if(top.width===video.videoWidth){
+       ctx.drawImage(picture,0,0)
+     }else{
+       if(small&&filter)filter.drawImage(picture,0,0,half.width,half.height)
+       pen.drawImage(small&&filter?half:picture,0,0,2*w,2*h)
+       ctx.drawImage(twice,0,0,w,h)
+     }
      top.style.display='block'
-     if(!video.paused && id===null)id=video.requestVideoFrameCallback(next)
+     if(!canSample && !video.paused && id===null)id=requestAnimationFrame(next)
    }catch{dead=true;hide()}
  }
  function next(){id=null;paint()}
@@ -115,13 +411,98 @@ function reduceColour(host,video,cover,d) {
  for(const e of events)video.addEventListener(e,paint)
  const hiding=['seeking','emptied','error']
  for(const e of hiding)video.addEventListener(e,hide)
+ paint.accepts=()=>!dead&&supported()&&visible()
+ renderers.set(video,paint)
  paint()
  return ()=>{
+   if(renderers.get(video)===paint)renderers.delete(video)
    dead=true;hide();changes.disconnect()
    for(const e of events)video.removeEventListener(e,paint)
    for(const e of hiding)video.removeEventListener(e,hide)
    top?.remove()
  }
 }
-window.NBDisplay=Object.freeze({attach})
+// nb-matchclock-48. Draw on refresh. A compositor callback can arrive late
+// even when all 60 input pictures have decoded. Query the same current
+// picture used by drawImage for the counter and for switching to noise.
+const renderers=new WeakMap(),holding=new WeakSet()
+const canSample=typeof VideoFrame==='function'
+function timeOf(video,stamp) {
+ const renderer=renderers.get(video)
+ if(renderer?.accepts()&&window.NBFrames){
+   const shot=NBFrames.at(video,stamp)
+   if(shot){renderer(shot.snap);return shot.time}
+ }
+ let snap
+ if(canSample&&video.readyState>=2&&!video.seeking){
+   try{
+     snap=new VideoFrame(video)
+     const render=renderers.get(video)
+     if(render)render(snap)
+     if(Number.isFinite(snap.timestamp)){
+       if(render?.accepts())window.NBFrames?.shown(video,stamp,snap.timestamp)
+       return snap.timestamp/1000000
+     }
+   }catch{}finally{snap?.close()}
+ }
+ renderers.get(video)?.()
+ return video.currentTime
+}
+function presentSample(el,frame,stamp){
+ const renderer=renderers.get(el)
+ if(!window.NBFrames||!renderer?.accepts())return null
+ const snap=NBFrames.sample(el,frame,stamp)
+ if(snap==null)return snap
+ renderer(snap)
+ return renderer.accepts()?true:null
+}
+function hold(el){holding.add(el)}
+function release(el){holding.delete(el)}
+function confirm(el,frame,strict){
+ const renderer=renderers.get(el)
+ if(!renderer?.accepts()){release(el);return true}
+ if(canSample&&strict){
+   let snap
+   try{
+     snap=new VideoFrame(el)
+     if(Number.isFinite(snap.timestamp)&&Math.round(snap.timestamp*60e-6)!==frame)return false
+     renderer(snap,true)
+     release(el)
+     return true
+   }catch{}finally{snap?.close()}
+ }
+ renderer(null,true)
+ release(el)
+ return true
+}
+// nb-atlas-start-48. Bound startup work. If the optional decoder
+// cannot provide an image, continue with the native clock.
+function prime(el,index,current,begin){
+ if(!window.NBFrames||!canSample||!el.paused||!renderers.get(el)?.accepts()){
+   begin()
+   return
+ }
+ const token=el.nbCue={},start=performance.now()
+ function warm(t){
+   if(el.nbCue!==token)return
+   if(!current()){
+     NBFrames.endSample(el)
+     el.nbCue=null
+     return
+   }
+   const ready=presentSample(el,index,t)
+   if(ready===undefined&&t-start<165){
+     requestAnimationFrame(warm)
+     return
+   }
+   el.nbCue=null
+   NBFrames.endSample(el,ready?index:undefined)
+   begin()
+ }
+ warm(start)
+}
+function unprime(el){
+ if(el?.nbCue){el.nbCue=null;window.NBFrames?.endSample(el)}
+}
+window.NBDisplay=Object.freeze({prime,unprime,attach,canSample,timeOf,presentSample,hold,release,confirm})
 })()

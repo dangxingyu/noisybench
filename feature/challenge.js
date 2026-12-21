@@ -236,7 +236,7 @@ window.NBChallenge=(root,cn,standalone=false)=>{
    switchMode(0);frameInView();$('.gc-answers button').focus({preventScroll:true})
  }
  all('.gc-send').forEach(b=>b.onclick=async()=>{
-   const url='https://dangxingyu.github.io/noisybench/challenge.html?lang='+L('en','zh')+'&build=8502b12073fe'
+   const url='https://dangxingyu.github.io/noisybench/challenge.html?lang='+L('en','zh')+'&build=17d6d81fd1b0'
    const text=L('Just 2.5 seconds of static. Recognize this move?','只给你 2.5 秒。你认得这个动作吗？')
    try{
      if(navigator.share&&matchMedia('(pointer:coarse)').matches)await navigator.share({url,title:'NoisyBench',text})

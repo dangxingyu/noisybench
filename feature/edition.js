@@ -26,23 +26,23 @@ const togglePlay=(el,playing,on,off,full=false)=>{
   setLabel(el,title)
 }
 const menu=$('#nav'),burger=$('#hamburger'),sceneBox=$('#nbScene'),task=$('#nbTask')
-const urlFor=h=>location.origin+location.pathname+'?lang='+lang+'&build=8502b12073fe'+h
+const urlFor=h=>location.origin+location.pathname+'?lang='+lang+'&build=17d6d81fd1b0'+h
 function localize(){
  if(cn){
   $$('[data-zh]').forEach(el=>el.textContent=el.dataset.zh)
   $$('[data-label]').forEach(el=>el.setAttribute('aria-label',el.dataset.label))
   $('#lang span').textContent='English'
  }
- $$('[data-two-views]').forEach(el=>el.href='paths/index.html?lang='+lang+'&build=8502b12073fe'+'&scene='+el.dataset.twoViews)
- $$('[data-protocol]').forEach(a=>a.href='metrics/?lang='+lang+'&build=8502b12073fe'+'#'+a.dataset.protocol)
- $$('[data-reconstruction]').forEach(el=>el.href='reconstruct/index.html?lang='+lang+'&build=8502b12073fe')
+ $$('[data-two-views]').forEach(el=>el.href='paths/index.html?lang='+lang+'&build=17d6d81fd1b0'+'&scene='+el.dataset.twoViews)
+ $$('[data-protocol]').forEach(a=>a.href='metrics/?lang='+lang+'&build=17d6d81fd1b0'+'#'+a.dataset.protocol)
+ $$('[data-reconstruction]').forEach(el=>el.href='reconstruct/index.html?lang='+lang+'&build=17d6d81fd1b0')
  $$('[data-review]').forEach(a=>a.href='metrics/NoisyBench-Review-'+lang+'.pdf?v='+{"zh":"a6d273c492ad","en":"f0e934b0dcf5"}[lang])
- $$('[data-score-methods]').forEach(el=>el.href='metrics/index.html?lang='+lang+'&build=8502b12073fe')
+ $$('[data-score-methods]').forEach(el=>el.href='metrics/index.html?lang='+lang+'&build=17d6d81fd1b0')
 
- $('#challengeLink').href='challenge.html?lang='+lang+'&build=8502b12073fe'
- $$('[data-meme]').forEach(a=>a.href='memes/index.html?lang='+lang+'&build=8502b12073fe'+(a.dataset.meme==='pair'?'&duel=1':''))
- $$('[data-story-link]').forEach(a=>a.href='?lang='+lang+'&build=8502b12073fe'+'&demo=1')
- $('#lang').onclick=()=>{const u=new URL(location.href);u.searchParams.set('build','8502b12073fe');u.searchParams.set('lang',L('zh','en'));location.href=u}
+ $('#challengeLink').href='challenge.html?lang='+lang+'&build=17d6d81fd1b0'
+ $$('[data-meme]').forEach(a=>a.href='memes/index.html?lang='+lang+'&build=17d6d81fd1b0'+(a.dataset.meme==='pair'?'&duel=1':''))
+ $$('[data-story-link]').forEach(a=>a.href='?lang='+lang+'&build=17d6d81fd1b0'+'&demo=1')
+ $('#lang').onclick=()=>{const u=new URL(location.href);u.searchParams.set('build','17d6d81fd1b0');u.searchParams.set('lang',L('zh','en'));location.href=u}
 }
 function expand(on){menu.classList.toggle('open',on);burger.setAttribute('aria-expanded',String(on))}
 burger.onclick=()=>expand(!menu.classList.contains('open'))
@@ -81,42 +81,59 @@ const domains=$('#domains')
 const pickList=(id,n)=>`<button type="button" data-domain="${id}" aria-pressed="${id==='all'}">${domainNames[id]} <span>${n}</span></button>`
 domains.innerHTML=Object.keys(domainNames).map(k=>pickList(k,D.scenes.filter(s=>k==='selected'?eligibleForReconstruction(s):k==='all'||k===s.domain).length)).join('')
 wall.innerHTML=D.scenes.map((r,i)=>`<button type="button" data-show="${r.id}" data-domain-type="${r.domain}">
-  <span class="nb-still"><img width="288" height="162" src="feature/worlds/${r.id}.webp?v=59696469a75b" loading="lazy" alt=""><canvas width="288" height="162" aria-hidden="true"></canvas></span>
+  <span class="nb-still"><img width="288" height="162" src="feature/worlds/${r.id}.webp?v=ac9b62703113" loading="lazy" alt=""><canvas width="288" height="162" aria-hidden="true"></canvas></span>
   <span class="nb-label">${esc(name(r))}</span></button>`).join('')
 const tiles=$$('canvas',wall).map((el,i)=>({el,ctx:el.getContext('2d',{alpha:false}),i,button:el.closest('button')}))
 /* nb-wall-stage-48 */
 const wallSheet=document.createElement('canvas')
 const wallSource=wallSheet.getContext('2d',{alpha:false})
-function wallPaint(){
- if(film.readyState<2)return
+// nb-retained-film. Slice each visible tile from the same decoded frame.
+function wallPaint(stamp){
+ const shot=window.NBFrames?.at(film,stamp)
+ if(!shot&&(film.readyState<2||film.seeking))return
  if(wallSheet.width!==film.videoWidth||wallSheet.height!==film.videoHeight){
    wallSheet.width=film.videoWidth;wallSheet.height=film.videoHeight
  }
- wallSource.drawImage(film,0,0)
+ wallSource.drawImage(shot?.snap||film,0,0)
  for(const {el,ctx,i}of activeTiles){
     ctx.drawImage(wallSheet,(i%5)*288,Math.floor(i/5)*162,288,162,0,0,288,162)
     el.classList.add('painted')
  }
 }
+let lastPercent=100
+function wallProgress(n){
+ lastPercent=n
+ const waiting=wallActive&&n<100
+ const label=wallButton.querySelector('span')
+ if(waiting){
+  film.setAttribute('aria-busy','true')
+  if(label)label.textContent=n<0?L('Loading…','加载中…'):L('Loading ','加载 ')+n+'%'
+ }else{
+  film.removeAttribute('aria-busy')
+  if(motion&&label)label.textContent=L('Pause films','暂停场景')
+ }
+}
+film.addEventListener('nbprogress',event=>wallProgress(event.detail))
 function wallUpdate(){
  wallActive=motion&&wallSeen&&!document.hidden&&!$('dialog[open]')
  togglePlay(wallButton,motion,L('Pause films','暂停场景'),L('Play films','播放场景'),true)
+ wallProgress(lastPercent)
  if(wallActive){
-  if(film.paused)NBClip(film,'feature/worlds.mp4?v=59696469a75b').then(ok=>{if(ok&&wallActive&&film.paused)return film.play()}).catch(e=>{
+  if(film.paused)NBClip(film,'feature/worlds.mp4?v=ac9b62703113').then(ok=>{if(ok&&wallActive&&film.paused)return film.play()}).catch(e=>{
     if(e.name==='AbortError'||!wallActive)return
     motion=false;wallUpdate()
   })
  }else film.pause()
 }
-function tick(){
+function tick(stamp){
+ wallTimer=0
  if(!wallActive||film.paused)return
- wallPaint()
- if(film.requestVideoFrameCallback)wallTimer=film.requestVideoFrameCallback(tick)
- else wallTimer=requestAnimationFrame(tick)
+ wallPaint(stamp)
+ wallTimer=requestAnimationFrame(tick)
 }
 film.onplaying=()=>{
- if(film.cancelVideoFrameCallback)film.cancelVideoFrameCallback(wallTimer)
- else cancelAnimationFrame(wallTimer)
+ if(window.NBFrames?.wrapping(film)&&wallTimer)return
+ cancelAnimationFrame(wallTimer)
  tick()
 }
 function select(k){
@@ -215,7 +232,7 @@ function screenWorld(r,motion=null,start=motion){
  </div>
  <div class="nb-world">
   <div class="nb-left">
-   <div class="nb-lens" style="aspect-ratio:${w}/${h}"><video muted playsinline preload="auto" loop poster="feature/worlds/${r.id}.webp?v=59696469a75b" aria-label="${esc(name(r))}"></video><canvas width="${w}" height="${h}" hidden></canvas><span class="nb-fail" hidden role="alert"></span></div>
+   <div class="nb-lens" style="aspect-ratio:${w}/${h}"><video muted playsinline preload="auto" loop poster="feature/worlds/${r.id}.webp?v=ac9b62703113" aria-label="${esc(name(r))}"></video><canvas width="${w}" height="${h}" hidden></canvas><span class="nb-fail" hidden role="alert"></span></div>
    <div class="nb-timeline">
     <button type="button" data-step="-1" aria-label="${L('Previous frame','上一帧')}" title="${L('Previous frame','上一帧')}"><svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor" style="transform:scaleX(-1)"><path d="M4 4v12l9-6zM14 4h2v12h-2z"/></svg></button>
     <button type="button" data-sc="play" aria-label="${L('Play','播放')}">${svg('play')}</button>
@@ -232,8 +249,8 @@ function screenWorld(r,motion=null,start=motion){
    <p class="nb-source-note">${L('Scene preview. A question can use another camera or excerpt. Open it to see its exact input.','这里展示场景全貌。各题可能更换机位或截取片段，打开题目可查看实际评测输入。')}</p>
    <h3>${L(itemsFor(r.id).length+(itemsFor(r.id).length===1?' question':' questions'),itemsFor(r.id).length+' 题')}</h3>
    ${itemsFor(r.id).map(q=>`<button class="nb-prompt" data-open="${q.no}"><b style="color:${NBMap.colors[q.group][1]}">${num(q.no)}　${esc(skill(q))}</b><span>${esc(T(q.questions))}</span></button>`).join('')}
-   ${itemsFor(r.id).some(q=>q.skill==='surface_path')?`<a class="nb-text nb-point" href="paths/index.html?scene=${r.id}&amp;lang=${lang}&amp;build=8502b12073fe">${L('Triangulate a point in two views','在两个机位中标出同一个点')} →</a>`:''}
-   ${r.id==='N03'?`<a class="nb-text nb-point" href="reconstruct/index.html?lang=${lang}&amp;build=8502b12073fe">${L('Compare three reconstructions','对比三种重建结果')} →</a>`:''}
+   ${itemsFor(r.id).some(q=>q.skill==='surface_path')?`<a class="nb-text nb-point" href="paths/index.html?scene=${r.id}&amp;lang=${lang}&amp;build=17d6d81fd1b0">${L('Triangulate a point in two views','在两个机位中标出同一个点')} →</a>`:''}
+   ${r.id==='N03'?`<a class="nb-text nb-point" href="reconstruct/index.html?lang=${lang}&amp;build=17d6d81fd1b0">${L('Compare three reconstructions','对比三种重建结果')} →</a>`:''}
    <details class="nb-rec">
      <summary>${L('3D reconstruction','独立三维重建')}</summary>
      <p class="mv-why">${esc(NBStudies.selection[r.id]?.[cn?0:1]||'')}</p>
@@ -305,6 +322,7 @@ function writeClock48(out,text){
  // same index is used for swaps. currentTime may already be a frame ahead.
  let runId=0,raf=0,picture=null,broken=false
  function cancel(){
+   window.NBDisplay?.unprime(video)
    ++runId
    cancelAnimationFrame(raf);raf=0
    if(picture!==null)video.cancelVideoFrameCallback(picture)
@@ -341,20 +359,24 @@ function writeClock48(out,text){
      L('Noise could not load. Select Noise to retry.','噪点暂时无法加载，请再点一次「噪点输入」。'):
      L('Colour video unavailable. Try Noise or reopen this scene.','彩色原片无法加载。可以切换到噪点输入，或重新打开场景。')
  }
- function pin(){
+ function pin(hold=false){
    if(!broken&&video.readyState>=1&&idx>=0){
-     const t=(idx+.1)/fps
-     if(Math.abs(video.currentTime-t)>.00005)video.currentTime=t
+     // nb-pause-48. currentTime can already name the target frame
+     // before the decoder has delivered its final picture after a pause.
+     const t=(idx+.25)/fps
+     if((hold&&!video.seeking)||Math.abs(video.currentTime-t)>.00005)video.currentTime=t
    }
  }
  function stopOnFrame(){
-   cancel();want=false;video.pause();pin();status()
+   cancel();want=false;video.pause();pin(true);status()
  }
  sceneBox.nbStop=stopOnFrame
  function playable(id){
    return !ended&&id===runId&&want&&!task.open&&!document.hidden
  }
- const hasPictures=video.requestVideoFrameCallback&&video.cancelVideoFrameCallback
+ // nb-matchclock-48
+ const exact=window.NBDisplay?.canSample
+ const hasPictures=!exact&&video.requestVideoFrameCallback&&video.cancelVideoFrameCallback
  function followColour(id){
     if(!playable(id)||view||video.paused)return
     if(hasPictures){
@@ -365,9 +387,9 @@ function writeClock48(out,text){
         followColour(id)
       })
     }else{
-      raf=requestAnimationFrame(()=>{
+      raf=requestAnimationFrame(stamp=>{
         if(!playable(id)||view)return
-        if(!video.seeking)paint(toFrame(video.currentTime))
+        if((!video.seeking&&video.readyState>=2)||window.NBFrames?.wrapping(video))paint(toFrame(exact?NBDisplay.timeOf(video,stamp):video.currentTime))
         followColour(id)
       })
     }
@@ -400,13 +422,21 @@ function writeClock48(out,text){
    }
    filmReady.then(ok=>{
       if(!ok||!playable(id)||view)return
-      video.play().then(()=>{
-        if(playable(id)&&!view)followColour(id)
-      }).catch(e=>{
-        if(!playable(id)||view)return
-        want=false;status()
-        if(e.name!=='AbortError'&&e.name!=='NotAllowedError')problemFor(0)
-      })
+      // nb-atlas-start-48. The next displayed exposure is indexed
+      // from the selected frame, even on a slow first video texture.
+      const valid=()=>playable(id)&&!view
+      function start(){
+        if(!valid())return
+        video.play().then(()=>{
+          if(valid())followColour(id)
+        }).catch(e=>{
+          if(!valid())return
+          want=false;status()
+          if(e.name!=='AbortError'&&e.name!=='NotAllowedError')problemFor(0)
+        })
+      }
+      if(window.NBDisplay)NBDisplay.prime(video,idx,valid,start)
+      else start()
    })
  }
  video.onloadedmetadata=()=>{if(!ended&&(!view||!want))pin()}
@@ -509,12 +539,12 @@ function routeTask(n,scope){
  if(!embedded){
    embedded=document.createElement('iframe')
    embedded.title=L('NoisyBench question','NoisyBench 试题')
-   embedded.src='play/?lang='+lang+'&build=8502b12073fe'+'&n='+n+(scope?'&box='+scope:'')
+   embedded.src='play/?lang='+lang+'&build=17d6d81fd1b0'+'&n='+n+(scope?'&box='+scope:'')
    embedded.allow='clipboard-write;fullscreen'
    task.appendChild(embedded)
  }else if(connected)embedded.contentWindow.postMessage(details,location.origin)
  else{
-   embedded.src='play/?lang='+lang+'&build=8502b12073fe'+'&n='+n+(scope?'&box='+scope:'')
+   embedded.src='play/?lang='+lang+'&build=17d6d81fd1b0'+'&n='+n+(scope?'&box='+scope:'')
  }
  qActive=n
  if(sceneBox.open)sceneBox.nbStop?.()
@@ -628,7 +658,7 @@ function route(){
  const h=NBActive.home(location.hash,activeScenes)
  if(h!==location.hash)history.replaceState(history.state,'',h)
  if(['#catalog','#coverage','#phase-1','#phase-2'].includes(h)){
-   location.replace('inventory/?lang='+lang+'&build=8502b12073fe'+'#'+({'#phase-1':'L','#phase-2':'H','#coverage':'skills'}[h]||'main'));return
+   location.replace('inventory/?lang='+lang+'&build=17d6d81fd1b0'+'#'+({'#phase-1':'L','#phase-2':'H','#coverage':'skills'}[h]||'main'));return
  }
  const q=/^#q-(\d{1,3})$/.exec(h)
  const e=/^#(?:scene|rebuild)-([A-Z]{1,2}\d{2})$/.exec(h)
@@ -667,5 +697,5 @@ else route()
 })();
 /* N03 measured fits */
 ;document.querySelectorAll('[data-mesh-example]').forEach(a=>{
-    const u=new URL(a.href);u.searchParams.set('build','8502b12073fe');u.searchParams.set('lang',document.documentElement.lang==='zh'?'zh':'en');a.href=u.href
+    const u=new URL(a.href);u.searchParams.set('build','17d6d81fd1b0');u.searchParams.set('lang',document.documentElement.lang==='zh'?'zh':'en');a.href=u.href
   })

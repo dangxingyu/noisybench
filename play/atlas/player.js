@@ -95,7 +95,7 @@ function posePanel(a){
 // uses absolute film frames. The point and calibration tables use time within a view.
 function pathURL(){
  const remote=window.NB_PUBLIC ?? /\/play\/(?:index\.html)?$/.test(location.pathname);
- const params=new URLSearchParams({lang:L('en','zh'),scene:q.scene});params.set('build','8502b12073fe');
+ const params=new URLSearchParams({lang:L('en','zh'),scene:q.scene});params.set('build','17d6d81fd1b0');
  if(opened)params.set('review','1');
  return (remote?'../':'')+'paths/index.html?'+params;
 }
@@ -302,7 +302,7 @@ function showPanel(){
    </div>
  </div>
  <div class="review-grid"><div class="left-film">
-   ${q.quartet?`<div class="nb-four"><span>${L('Take 1 of 4','当前为片段 1 / 4')}</span><a target="_top" href="../skeleton/?lang=${L('en','zh')}&amp;build=8502b12073fe#Q${num(q.no)}">${L('Compare all four takes','对比同题的四段视频')}</a></div>`:''}
+   ${q.quartet?`<div class="nb-four"><span>${L('Take 1 of 4','当前为片段 1 / 4')}</span><a target="_top" href="../skeleton/?lang=${L('en','zh')}&amp;build=17d6d81fd1b0#Q${num(q.no)}">${L('Compare all four takes','对比同题的四段视频')}</a></div>`:''}
    <div class="player" id="stage">
     <div id="screen" style="aspect-ratio:${q.w}/${q.h};--ar:${q.w/q.h}">
       <video id="input-video" playsinline muted preload="auto" disablepictureinpicture></video>
@@ -378,7 +378,7 @@ function modeNote(){
 let run=0,currentMedia=null;
 function playerState(){
  const btn=$('[data-do="play"]');if(!btn)return;
- const playing=!currentMedia.paused&&!currentMedia.ended;
+ const playing=!!currentMedia.nbCue||!currentMedia.paused&&!currentMedia.ended;
  btn.innerHTML=icon(playing?'pause':'play');
  $('.play-icon').hidden=playing||drawing||entry?.editing()||!$('#media-error').hidden
 }
@@ -403,7 +403,7 @@ function present(media){
 }
 function seek(f,stop=true,automatic=false,resume=false){
  if(!automatic){run++;playWhenReady=false}
- if(stop)currentMedia.pause();
+ if(stop){window.NBDisplay?.unprime(currentMedia);currentMedia.pause()}
  const i=clamp(Math.round(f),0,q.n-1);
  const media=currentMedia, requested=timeAt(i),ticket=run;
  if(media.tagName==='CANVAS'){
@@ -431,25 +431,39 @@ function seek(f,stop=true,automatic=false,resume=false){
 document.addEventListener('visibilitychange',()=>{
  if(!document.hidden||!dialog.open||!currentMedia)return;
  playWhenReady=false;
- if(!currentMedia.paused)seek(displayed);
+ if(currentMedia.nbCue||!currentMedia.paused)seek(displayed);
 });
 function play(v=currentMedia){
  if(!v||v!==currentMedia||!dialog.open||document.hidden)return;
  if(v.ended)seek(0);
  v.playbackRate=speed;
  v.muted=true;
- let promise=v.play();if(promise)promise.catch(()=>{if(v===currentMedia&&dialog.open)playerState()})
+ // nb-atlas-start-48
+ const ticket=run
+ const active=()=>ticket===run&&v===currentMedia&&dialog.open&&!document.hidden
+ function begin(){
+   if(!active())return
+   const promise=v.play()
+   if(promise)promise.catch(()=>{if(active())playerState()})
+ }
+ if(v.tagName==='VIDEO'&&window.NBDisplay&&q.fps===60){
+   NBDisplay.prime(v,displayed,active,begin)
+   if(v.nbCue)playerState()
+ }else begin()
 }
 function toggle(){
  entry?.stop();
  if(drawing)endDraw();
- const resume=currentMedia.paused||currentMedia.ended;
+ const resume=!currentMedia.nbCue&&(currentMedia.paused||currentMedia.ended);
  if(currentMedia.readyState<1){showMode(mode,!playWhenReady,displayed);return}
  run++;playWhenReady=resume;
- if(resume)play();else currentMedia.pause()
+ if(resume)play()
+ else if(currentMedia.tagName==='VIDEO'){seek(displayed);playerState()}
+ else currentMedia.pause()
 }
-function showMode(next,continuePlay=!currentMedia.paused||!!(playWhenReady&&(currentMedia.readyState<2||currentMedia.seekRequest)),f=displayed){
+function showMode(next,continuePlay=!!currentMedia.nbCue||!currentMedia.paused||!!(playWhenReady&&(currentMedia.readyState<2||currentMedia.seekRequest)),f=displayed){
  const serial=++run;mode=next;playWhenReady=continuePlay;
+ window.NBDisplay?.unprime(vid);window.NBDisplay?.unprime(ref)
  vid.pause();ref.pause();geometry?.pause();
  currentMedia=mode===2?geometry:mode===1?ref:vid;
  // Leave the previous frame visible until the replacement arrives at the requested time.
@@ -474,10 +488,16 @@ function showMode(next,continuePlay=!currentMedia.paused||!!(playWhenReady&&(cur
  }
 }
 /* nb-cadence48 */
+// nb-matchclock-48
+const samplePicture=el=>el.tagName==='VIDEO'&&window.NBDisplay?.canSample;
 function motion(stamp){
  const media=currentMedia;
  if(!dialog.open)return;
- if(!media.seekRequest&&!media.paused&&!media.seeking&&!dragging&&!media.requestVideoFrameCallback)update(frameAt(media.paintAt&&stamp!==undefined?media.paintAt(stamp):media.currentTime));
+ if(!media.seekRequest&&!media.paused&&(!media.seeking||window.NBFrames?.wrapping(media))&&!dragging){
+   if(samplePicture(media)){
+     if(media.readyState>=2||window.NBFrames?.wrapping(media))update(frameAt(NBDisplay.timeOf(media,stamp)))
+   }else if(!media.requestVideoFrameCallback)update(frameAt(media.paintAt&&stamp!==undefined?media.paintAt(stamp):media.currentTime))
+ }
  clock=requestAnimationFrame(motion)
 }
 function switchToRaster(){
@@ -517,7 +537,7 @@ function observe(media){
    if(media===vid&&dialog.open&&switchToRaster())return;
    if(current()&&(media.getAttribute('src')||media.dataset.unavailable)){$('#build').hidden=true;$('#media-error').hidden=false;playerState()}
  };
- if(media.requestVideoFrameCallback){
+ if(media.requestVideoFrameCallback&&!samplePicture(media)){
    function frame(_,info){
     if(!dialog.open||!media.isConnected||media.nbVideoFrame===null)return;
     if(current()&&!media.hidden&&!media.seekRequest&&!media.paused&&!dragging&&!media.seeking)update(frameAt(info.mediaTime));
@@ -685,7 +705,7 @@ function quit(){
  nbPointVideo?.destroy();nbPointVideo=null;
  marks=measurements=frameReadout=null;
  run++;cancelAnimationFrame(clock);
- for(let v of [vid,ref,geometry])if(v){stopWatching(v);cancelAnimationFrame(v.seekRequest);v.pause();v.onerror=v.onseeked=v.onplay=v.onpause=v.onplaying=null;v.releaseClip?.();v.removeAttribute('src');v.load()}
+ for(let v of [vid,ref,geometry])if(v){window.NBDisplay?.unprime(v);stopWatching(v);cancelAnimationFrame(v.seekRequest);v.pause();v.onerror=v.onseeked=v.onplay=v.onpause=v.onplaying=null;v.releaseClip?.();v.removeAttribute('src');v.load()}
  if(dialog.classList.contains('wide-player'))dialog.classList.remove('wide-player')
 }
 function act(key){
@@ -769,6 +789,9 @@ function open(item,group,bookmark){
  if(q.texture==='pointlight')nbPointVideo=window.NBPointPlayback?.video(vid,q.id,$('#media-note'),null,ref);
  currentMedia=vid;markStrip();
  /* nb-basic-47 */
+ if(q.texture==='pointlight'){
+   releaseDisplay=window.NBDisplay?.attach({host:$('#screen'),width:q.w,height:q.h,reference:ref,alternate:vid});
+ }
  if(q.no>=1&&q.no<=46&&q.texture!=='pointlight'){
    releaseDisplay=window.NBDisplay?.attach({host:$('#screen'),width:2*q.w,height:2*q.h,reference:ref});
  }
@@ -785,7 +808,7 @@ function open(item,group,bookmark){
   $('#screen').addEventListener('pointerup',()=>{if(drawing)lastDraw=performance.now()},true)
  }
  timeline.oninput=()=>seek(+timeline.value);
- timeline.onpointerdown=()=>{dragging=true;run++;playWhenReady=false;currentMedia.pause()};
+ timeline.onpointerdown=()=>{dragging=true;run++;playWhenReady=false;window.NBDisplay?.unprime(currentMedia);currentMedia.pause()};
  timeline.onchange=timeline.onpointercancel=timeline.onlostpointercapture=timeline.onpointerup=()=>dragging=false;
  observe(vid);observe(ref);if(geometry)observe(geometry);
  const seed=q.context.seed_frame??0;
