@@ -154,7 +154,7 @@ void main(){
  vec2 weights=locked?phase.zw:mixAB;
  // A repeated pose at a locked viewpoint has a single independent
  // sample in its own stream. The overscan shift matches carry().
- if(locked && pair.x==pair.y){
+ if(pair.x==pair.y){
    pix=vec4(vec3(.5+.142*normalAt(p+pad,pair.x)),1.);
    return;
  }
@@ -211,6 +211,32 @@ void main(){
  const mat2 R=mat2(-.73737,.67549,-.67549,-.73737);
  vec3 rgb=texture(tex,uv).rgb;
  if(grain){
+  // Twenty subpixels per axis at quarter-pixel raster spacing.
+  // Each adjacent pair is resolved by a single bilinear lookup.
+  if(ss>3.){
+   // Symmetric stencil fitted to the half-pixel filter's exact
+   // covariance at all output lags from zero to four.
+   float span4[5],wt4[5];
+   span4[0]=mix(0.984460230,0.971930373,fine);
+   wt4[0]=mix(0.707453386,0.812254888,fine);
+   span4[1]=mix(2.956388598,2.916379065,fine);
+   wt4[1]=mix(0.566217120,0.524596421,fine);
+   span4[2]=mix(4.933211057,4.862515992,fine);
+   wt4[2]=mix(0.363359654,0.218255299,fine);
+   span4[3]=mix(6.905826410,6.814442747,fine);
+   wt4[3]=mix(0.184540891,0.058473630,fine);
+   span4[4]=mix(8.867977123,8.753872455,fine);
+   wt4[4]=mix(0.076960435,0.010497948,fine);
+   float sum=0.;
+   for(int k=0;k<5;k++){
+    for(int j=0;j<5;j++){
+     vec2 d=vec2(span4[k],span4[j])/grid;
+     sum+=wt4[k]*wt4[j]*(point(uv+d)+point(uv-d)+point(uv+vec2(d.x,-d.y))+point(uv+vec2(-d.x,d.y)));
+    }
+   }
+   color=vec4(vec3(.5+1.23*sum),1.);
+   return;
+  }
   // Ten samples per axis packed in five bilinear taps. The center tap
   // covers both subpixels. Normalize variance across the entire image.
   vec2 span=mix(vec2(1.88852543,3.78760808),vec2(1.78887373,3.64164174),fine);
@@ -428,17 +454,20 @@ function init(canvas){
  const ab=anchors.map(()=>gl.createFramebuffer()),adz=gl.createRenderbuffer()
  gl.disable(G.DITHER)
  const fb=gl.createFramebuffer()
- let w=0,h=0,mx=0,my=0,aw=0,ah=0
+ let cachedColor=null,w=0,h=0,mx=0,my=0,aw=0,ah=0
  function resize(colorOnly){
-  // Render at half-pixel spacing. Never enable multisampling on the
+  // Resolve spatial samples inside one pose. Do not multisample the
   // categorical correspondence buffers: interpolating point IDs is invalid.
-  const scale=colorOnly&&canvas.width<=1024?4:2
+  const scale=canvas.width<=1024&&(colorOnly||!locked)?4:2
   const rw=scale*canvas.width,rh=scale*canvas.height
   if(rw<2||rh<2||rw>4096||rh>4096)throw new RangeError('Canvas exceeds correspondence packing')
-  if(w===rw&&h===rh)return
+  if(w===rw&&h===rh&&cachedColor===colorOnly)return
+  cachedColor=colorOnly
   w=rw;h=rh
-  // Color presentations can be larger. Only the grain pass needs overscan.
-  mx=w>1600?0:Math.min(352,(4096-w)>>1);my=w>1600?0:Math.min(188,(4096-h)>>1)
+  // Only the grain pass needs overscan. Parallel tracking has
+  // strictly horizontal background motion. The vertical guard band
+  // only covers animated actors that leave the frame.
+  mx=colorOnly?0:Math.min(176*scale,(4096-w)>>1);my=colorOnly?0:Math.min((locked?94:24)*scale,(4096-h)>>1)
   gl.bindFramebuffer(G.FRAMEBUFFER,fb)
   gl.activeTexture(G.TEXTURE0);gl.bindTexture(G.TEXTURE_2D,color)
   gl.texImage2D(G.TEXTURE_2D,0,G.RGBA8,w,h,0,G.RGBA,G.UNSIGNED_BYTE,null)
@@ -472,14 +501,42 @@ function init(canvas){
  for(let i=0;i<3;i++)gl.enableVertexAttribArray(i)
  gl.bindBuffer(G.ELEMENT_ARRAY_BUFFER,ibuf)
  gl.bindVertexArray(null)
- let data,frame,water=false,locked=false,clocks=[]
+ let data,frame,water=false,locked=false,clocks=[],shared=[],period=31
  const poseCache=new Map()
  function bind(d,sea=false){
   if(!d||d.S>255||d.S<1||d.S>gl.getParameter(G.MAX_TEXTURE_SIZE))throw new Error('Unsupported pose count')
   // Eight-bit attachment reserves zero for an empty sample.
   data=d;water=sea;poseCache.clear()
   locked=d.cam.every((x,i)=>x===d.cam[i%16])
-  clocks=locked?Array.from({length:d.N},(_,i)=>poseTimeline(d,i)):[]
+  clocks=Array.from({length:d.N},(_,i)=>poseTimeline(d,i))
+  // Compress exact world-and-camera holds in the moving-shot clock.
+  // Every frame is still evaluated from its own pose and projection.
+  shared=Array.from({length:4},(_,v)=>{
+    const timeline=[],starts=[],stops=[]
+    for(let j=0;j<d.n;j++){
+      let held=j>0
+      const src=(v*d.n+j)*16
+      for(let i=0;held&&i<16;i++)held=d.cam[src+i]===d.cam[src+i-16]
+      for(let k=0;held&&k<d.S;k++){
+        const t=clocks[d.index[v*d.S+k]].timeline
+        held=t[j]===t[j-1]
+      }
+      if(!held)starts.push(j)
+      timeline.push(starts.length-1)
+    }
+    for(let j=0;j<starts.length;j++){
+      if(j===0||j===starts.length-1||starts[j]+1<starts[j+1])stops.push(j)
+    }
+    return {timeline,starts,stops}
+  })
+  // Fast parallel tracking benefits from shorter spans to keep visible
+  // correspondences inside the guard band. All takes use the same rate.
+  let fastest=0
+  for(let v=0;v<4;v++)for(let j=1;j<d.n;j++){
+    const p=(v*d.n+j)*16
+    fastest=Math.max(fastest,Math.abs(d.cam[p+3]-d.cam[p-13]))
+  }
+  period=fastest>.135?13:31
   gl.bindVertexArray(VAO)
   gl.bindBuffer(G.ARRAY_BUFFER,vbuf)
   gl.bufferData(G.ARRAY_BUFFER,d.vertices,G.STATIC_DRAW)
@@ -501,7 +558,8 @@ function init(canvas){
   j=Math.max(0,Math.min(n-1,j))
   const grain=style!=='color'
   if(grain)allocateAnchors()
-  const [left,right]=anchorWindow(j,n,local?7:31)
+  const [left,right,angle]=posePair(shared[v],j,local?(period<20?5:7):period)
+  if(!locked&&left===right)j=left
   const times=[j,left,right]
   for(let k=0;k<S;++k){
    const track=index[v*S+k],offset=k*40
@@ -540,7 +598,7 @@ function init(canvas){
    gl.viewport(0,0,w+2*mx,h+2*my)
    for(let k=0;k<3;k++)gl.uniformMatrix4fv(u['view'+k],false,matrices[k])
    gl.uniform3ui(u.seeds,seed+left,seed+right,seed+100000+Math.round(5*j))
-   const f=(j-left)/Math.max(right-left,1)*Math.PI*.5
+   const f=angle
    gl.uniform2f(u.mixAB,Math.cos(f),Math.sin(f))
    gl.clearColor(0,0,0,0)
    gl.uniform1i(u.aback,0);gl.uniform1i(u.bback,0)

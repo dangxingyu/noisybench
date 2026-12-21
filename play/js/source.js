@@ -55,7 +55,7 @@ window.NBPixels=function(question){
   }else{
    for(let i=0;i<frameSize;i++)rgba[i]=0xff000000|pixels[i+offset]*65793
   }
-  ctx.putImageData(frame,0,0);last=j
+  ctx.putImageData(frame,0,0);el.nbBasic47?.render(frame);last=j
  }
  Object.defineProperties(el,{
   paused:{get:()=>start<0},readyState:{get:()=>ok},ended:{value:false},seeking:{value:false},

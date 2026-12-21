@@ -1704,7 +1704,7 @@ function samePage(index){
       const {buf,im,w,h,data,pen}=buffer.z
       for(let a=0,b=w*h*i;a<w*h;++a,++b)buf[a]=((data[b>>3]>>(7-(b&7)))&1)?0xffffffff:0xff000000
       pen.putImageData(im,0,0)
-      screen.imageSmoothingEnabled=false
+      screen.imageSmoothingEnabled=true
       screen.drawImage(pen.canvas,0,0,960,640)
    }else if(ready&&!m.seeking&&m.readyState>=2&&!fallback){
       screen.imageSmoothingEnabled=true
@@ -1951,6 +1951,10 @@ function paint(ctx,q,f,flat,preview=false){
 function low(force=false){
  for(const tile of originals){
    const f=Math.floor(tile.i<8?pt:ct)
+   /* nb-points-47 */
+   if(running&&tile.q.label[0]==='B'&&window.NBPointPlayback?.preview(tile.ctx,tile.q.label,pt)){
+     tile.last=f;tile.el.dataset.frame=f;continue
+   }
    if(!force&&tile.last===f)continue
    paint(tile.ctx,tile.q,f,false,true)
    tile.last=f
@@ -2093,7 +2097,7 @@ function trial(q){
     <input type="range" aria-label="${L('Frame','帧')}" min="0" max="${q.n-1}" value="0">
     <output></output>
    </div>
-   <div class="nm-extra"><div>${[.25,1,1.5].map(r=>`<button type="button" data-rate="${r}">${r}×</button>`).join('')}</div>
+   <div class="nm-extra"><div>${(b?[.25,.5,1,1.5]:[.25,1,1.5]).map(r=>`<button type="button" data-rate="${r}">${r}×</button>`).join('')}</div>
     ${b?`<span>${q.fps} fps · ${L('4 seconds','4 秒')}</span>`:`<button type="button" data-points aria-pressed="false">${L('Show points','只看光点')}</button>`}
    </div>
   </div>
@@ -2123,6 +2127,7 @@ root.addEventListener('click',e=>{
  if(!running&&all[id])pick={label:id,frame:+a.querySelector('canvas').dataset.frame}
 })
 function controls(q){
+ let pointLayer=null
  const canvas=d('canvas'),ctx=canvas.getContext('2d',{alpha:false}),slider=d('input'),read=d('output')
  const button=d('[data-ctl="play"]'),rate=$$('[data-rate]',dialog),pointer=d('[data-points]')
  const start=pick?.label===q.label?pick.frame:null
@@ -2130,6 +2135,7 @@ function controls(q){
  let playing=start===null&&!reduce.matches,stamp=0,last=-1,t=start??0,h=0,flat=false,speed=1
  const render=()=>{
    const f=Math.floor(t)
+   pointLayer?.show(playing&&!document.hidden?t:null)
    if(f===last)return
    paint(ctx,q,f,flat)
    last=f;slider.value=f;read.value=num(f+1)+' / '+num(q.n)
@@ -2175,11 +2181,12 @@ function controls(q){
  const onKey=e=>{
    if(e.target.closest('input,select')||e.altKey||e.ctrlKey||e.metaKey)return
    if(e.key==='ArrowLeft'||e.key==='ArrowRight'){step(e.key==='ArrowLeft'?-1:1);e.preventDefault()}
-   if(!e.repeat&&e.key===' '&&!e.target.closest('button,a')){e.preventDefault();playing=!playing;update()}
+   if(!e.repeat&&e.key===' '&&!e.target.closest('button,a,.nb-point-mode')){e.preventDefault();playing=!playing;update()}
  }
  dialog.addEventListener('keydown',onKey)
  document.addEventListener('visibilitychange',update)
- cancelTrial=()=>{cancelAnimationFrame(h);document.removeEventListener('visibilitychange',update);dialog.removeEventListener('keydown',onKey)}
+ if(q.label[0]==='B')pointLayer=window.NBPointPlayback?.main(canvas,q.label,d('.nm-extra'),render)
+ cancelTrial=()=>{pointLayer?.destroy();cancelAnimationFrame(h);document.removeEventListener('visibilitychange',update);dialog.removeEventListener('keydown',onKey)}
  update()
 }
 function shut(fromUser=true){

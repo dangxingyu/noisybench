@@ -12,6 +12,8 @@ const wordOptions={
 let q,pool,idx,reading,vid,ref,geometry,timeline,svg,out,mode,opened,playWhenReady,pauseSync,clock,cleanup=null,chosen,marks;
 let boxes=[],drawing=false,startXY=null,temp=null,tick=0,activeTime=0,displayed=0,speed=1,dragging=false;
 let previousFocus=null,measurements=null,frameReadout=null;
+/* nb-points-47 */
+let nbPointVideo=null;
 const book=NBResponseBook(api);
 let entry=null;
 const clamp=(i,l,h)=>Math.max(l,Math.min(i,h));
@@ -408,7 +410,7 @@ function showMode(next,continuePlay=!currentMedia.paused,f=displayed){
  if(media.readyState>=1)ready();else{
    media.addEventListener('loadedmetadata',ready,{once:true});
    if(mode&&!media.getAttribute('src')){
-     NBClip(media,mode===2?'atlas/geometry/'+q.scene+'.mp4':'atlas/reference/'+q.ref)
+     NBClip(media,mode===2?'atlas/geometry/'+q.scene+'.mp4':'atlas/reference/'+q.ref+(q.basicRev47?'?v='+q.basicRev47:''))
    }
  }
 }
@@ -426,6 +428,7 @@ function switchToRaster(){
  old.pause();old.removeAttribute('src');old.load();
  vid=NBPixels(q);vid.id='input-video';vid.hidden=!showing;
  old.replaceWith(vid);observe(vid);
+ if(q.no>=1&&q.no<=46&&q.recipe)vid.nbBasic47=window.NBBasic?.attach(vid);
  if(showing){currentMedia=vid;showMode(0,resume,displayed)}
  vid.begin();return true
 }
@@ -604,7 +607,11 @@ function swap(step){
  if(idx+step<0||idx+step>=pool.length)return;
  open(pool[idx+step],pool)
 }
+let releaseDisplay=null;
 function quit(){
+ vid?.nbBasic47?.stop();
+ releaseDisplay?.();releaseDisplay=null;
+ nbPointVideo?.destroy();nbPointVideo=null;
  marks=measurements=frameReadout=null;
  run++;cancelAnimationFrame(clock);
  for(let v of [vid,ref,geometry])if(v){cancelAnimationFrame(v.seekRequest);v.pause();v.onerror=v.onseeked=v.onplay=v.onpause=v.onplaying=null;v.releaseClip?.();v.removeAttribute('src');v.load()}
@@ -688,7 +695,15 @@ function open(item,group,bookmark){
  dialog.innerHTML=showPanel();
  if(!dialog.open)dialog.showModal();
  vid=$('#input-video');ref=$('#ref-video');geometry=$('#part-video');timeline=$('#scrub');svg=$('#overlay');
+ if(q.texture==='pointlight')nbPointVideo=window.NBPointPlayback?.video(vid,q.id,$('#media-note'),null,ref);
  currentMedia=vid;markStrip();
+ /* nb-basic-47 */
+ if(q.no>=1&&q.no<=46&&q.texture!=='pointlight'){
+   releaseDisplay=window.NBDisplay?.attach({host:$('#screen'),width:2*q.w,height:2*q.h,reference:ref});
+ }
+ if(q.texture==='binary'&&q.no>=51&&q.no<=200){
+   releaseDisplay=window.NBDisplay?.attach({host:$('#screen'),width:q.w,height:q.h,reference:ref});
+ }
  $('#rate').onchange=e=>{speed=+e.target.value;currentMedia.playbackRate=speed};
  let lastDraw=0;
  $('#screen').onclick=e=>{if(!drawing&&!entry?.editing()&&performance.now()-lastDraw>260)toggle()};

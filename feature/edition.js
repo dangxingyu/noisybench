@@ -335,11 +335,14 @@ function screenWorld(r,motion=null){
     catch(e){warning.hidden=false;warning.textContent=L('Download failed. Please retry.','下载失败，请重试。')}
     finally{b.disabled=false}
  }
+ let releaseDisplay=null
  disposeScene=()=>{
+   releaseDisplay?.()
    ended=true;cancel();ctrl.abort();video.releaseClip?.();disposeScene=null;sceneState=''
  }
  if(!eligibleForReconstruction(r))$s('.nb-rec').remove()
  sceneBox.scrollTop=0;present(sceneBox);update();wallUpdate()
+ releaseDisplay=window.NBDisplay?.attach({host:$s('.nb-lens'),width:w,height:h,reference:video,cover:cv})
  if(motion){
    filmReady.then(async ok=>{
       if(!ok||ended||stepToken)return
