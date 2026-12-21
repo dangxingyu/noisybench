@@ -309,7 +309,7 @@ async function load(url){
  if(cache.size>3)cache.delete(cache.keys().next().value)
  try{return await job}catch(e){cache.delete(url);throw e}
 }
-// The study indexes the original 24 Hz poses. For live playback, evaluate
+// The geometry stores its own key count. At each display sample, evaluate
 // continuous rigid motion between them. Interpolate symmetric stretch separately
 // so a spinning part cannot shrink. Reflected but consistent rigs are valid.
 function transpose(A){return [A[0],A[3],A[6],A[1],A[4],A[7],A[2],A[5],A[8]]}

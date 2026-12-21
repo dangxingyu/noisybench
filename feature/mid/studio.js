@@ -11,7 +11,7 @@ const icon=n=>`<svg aria-hidden="true"><use href="#${n}"/></svg>`
 const link=i=>'#mid-'+num(i+1)
 const motion=matchMedia('(prefers-reduced-motion: reduce)')
 const posters=window.NB3DPosters||[]
-const still=k=>posters[k]||'feature/mid/g'+num(k+1)+'.webp?v=a6af96765a86'
+const still=k=>posters[k]||'feature/mid/'+groups[k].poster
 const modes=L(['彩色对照','噪声','细噪声'],['RGB','Noise','Fine noise'])
 const home=window.NB3DOffline?'https://dangxingyu.github.io/noisybench/metrics/?lang='+L('zh','en'):''
 root.innerHTML=`<div class="mv-head">
@@ -104,7 +104,7 @@ poster.addEventListener('load',syncPoster)
 function updateText(){
  const k=which>>2
  syncPoster()
- $('.mv-kicker span').textContent=g.series+' · '+cue[k]
+ $('.mv-kicker span').textContent=g.series+' · '+cue[k]+' · '+(g.n/g.fps)+' s · '+g.fps+' fps'
  $('.mv-takes').innerHTML=g.versions.map((x,i)=>`<a data-v="${i}" href="${link(k*4+i)}" ${x.id===selected.id?'aria-current="true"':''}>${x.id}</a>`).join('')
  $('.mv-test h3').textContent=at(g.title)
  $('.mv-text').textContent=at(g.q)
@@ -120,9 +120,9 @@ function progress(){
  rail.value=current;out.textContent=String(current).padStart(3,'0')+' / '+(g.n-1)
 }
 function render(force=false){
- // Keyed poses and the evaluation clock are 24 Hz. Only the live preview
- // interpolates. Seek, pause and frame-step always display a source pose.
- const j=Math.min(g.n-1,played?t:Math.floor(t))
+ // Use the same continuous rig pose at each display sample as in the authored sequence.
+ const k=Math.max(0,Math.min(g.n-1,Math.floor(t)))
+ const j=k*(g.keys-1)/(g.n-1)
  if(shown===j&&!force)return
  progress()
  if(lost||!player||current!==g){syncPoster();return}
@@ -140,7 +140,7 @@ function render(force=false){
 }
 function tick(now){
  if(!active)return
- if(tt)t=(t+Math.min(180,now-tt)*.024*rate)%g.n
+ if(tt)t=(t+Math.max(0,Math.min(180,now-tt))*.001*g.fps*rate)%g.n
  tt=now;render()
  raf=requestAnimationFrame(tick)
 }
@@ -152,6 +152,7 @@ async function ensure(){
   if(!player)player=NBMotion3D.init(canvas)
   const geom=await NBMotion3D.load('feature/mid/'+toLoad.file)
   if(lost||epoch!==generation||g!==toLoad)return
+  if(geom.n!==toLoad.keys)throw new Error('Invalid animation key count')
   player.bind(geom,toLoad.series==='G04')
   current=toLoad
   render(true)
