@@ -382,6 +382,18 @@ function reduceColour(host,video,cover,d,mini,aspect) {
      }catch{}finally{native?.close()}
    }
    if(!locked&&(video.seeking||video.readyState<2)){hide();return}
+   // Native media events can deliver the first exposure before the next RAF.
+   if(!locked&&canSample&&!video.paused&&video.nbStampPlaying){
+     let frame
+     try{
+       frame=new VideoFrame(video)
+       if(Number.isFinite(frame.timestamp)){
+         paint(frame,true)
+         video.nbStampPlaying(frame.timestamp/1000000)
+         return
+       }
+     }catch{}finally{frame?.close()}
+   }
    try{
      if(!top){
        top=document.createElement('canvas')
