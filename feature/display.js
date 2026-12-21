@@ -196,6 +196,20 @@ function endSample(el,first){
    }else if(el.paused)s.pause()
  }
 }
+// nb-paint-gap-48. At normal speed, preserve up to three pictures
+// after an isolated 33, 50 or 67 ms refresh. Never slow a steady 24/30 Hz
+// display to half speed, or build up clock debt on a suspended tab.
+function refreshCost48(state,stamp,jump,eligible){
+ const dt=stamp-state.refreshTime
+ state.refreshTime=stamp
+ // A single observed short interval also covers a dropped refresh
+ // between the second and third frames. A steady 30 Hz clock has none.
+ const prior=state.normalPaints||0,paid=state.delayed||0
+ state.normalPaints=(dt>0&&dt<22)?Math.min(prior+1,3):0
+ if(!eligible||prior<1||!(dt>=24&&dt<=70)||jump<2||jump>4||paid+jump-1>3)return 0
+ state.delayed=paid+jump-1
+ return jump-1
+}
 function wrapping(el){
  const s=states.get(el)
  if(!s?.start||!s.track||!el.loop||el.paused||!s.decoder)return false
@@ -215,21 +229,25 @@ function at(el,t){
    const real=Math.min(n-1,Math.max(0,Math.floor(el.currentTime*60+.0001)))
    const rate=el.playbackRate
    let desired=real
+   if(s.start&&s.start.rate!==rate)s.start=null
    if(s.start&&s.start.rate===rate){
      if(s.start.time===null)s.start.time=t
-     const estimate=s.start.frame+Math.round((t-s.start.time)*.06*rate)
+     const estimate=s.start.frame+Math.round((t-s.start.time)*.06*rate+.012)
      const err=(estimate-real+n*3)%n
-     if(Math.min(err,n-err)<=3)desired=estimate
+     if(Math.min(err,n-err)<=(s.start.delayed===3?4:3))desired=estimate
      else s.start=null
    }
-   // Native looping can cancel one refresh during the seek. Preserve the
-   // last and first exposures as a pair, shifting the phase by one tick.
-   // Keep using elapsed time elsewhere, including 2x or a throttled tab.
-   if(s.start&&rate<=1&&s.target%n>=n-2&&desired===s.target+2&&
-      (real-(s.target%n)+n)%n<=3){
-     s.start.frame--
-     desired--
+   if(s.start){
+     const jump=desired-s.target
+     const lag=(real-(s.target+1)%n+n)%n
+     const defer=refreshCost48(s.start,t,jump,rate===1&&Math.min(lag,n-lag)<=4)
+     s.start.frame-=defer
+     desired-=defer
    }
+   // Native looping can cancel one refresh during a seek. Include
+   // that transition in the same three-frame budget as normal play.
+   // The .012-frame bias above resolves half-frame ties consistently
+   // when browser timestamps have 0.1 ms precision.
    const snap=picture(s,desired)
    if(!s.start)s.start={time:t,frame:desired,rate}
    if(snap)return {snap,time:(desired%n)/60}

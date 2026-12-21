@@ -46,6 +46,20 @@ async function fetchPixels(q,signal){
 /* nb-cadence48 */
 // 12,000 units per millisecond. Both 60 Hz frames and 1/64 of
 // their full clip duration have integral boundaries in this timebase.
+// nb-paint-gap-48. At normal speed, preserve up to three pictures
+// after an isolated 33, 50 or 67 ms refresh. Never slow a steady 24/30 Hz
+// display to half speed, or build up clock debt on a suspended tab.
+function refreshCost48(state,stamp,jump,eligible){
+ const dt=stamp-state.refreshTime
+ state.refreshTime=stamp
+ // A single observed short interval also covers a dropped refresh
+ // between the second and third frames. A steady 30 Hz clock has none.
+ const prior=state.normalPaints||0,paid=state.delayed||0
+ state.normalPaints=(dt>0&&dt<22)?Math.min(prior+1,3):0
+ if(!eligible||prior<1||!(dt>=24&&dt<=70)||jump<2||jump>4||paid+jump-1>3)return 0
+ state.delayed=paid+jump-1
+ return jump-1
+}
 const clockHz=12000000;
 function frameElapsed(start){
  // Use the first refresh as origin, independent of when Play was clicked.
@@ -71,13 +85,16 @@ window.NBPixels=function(question){
  const rgba=new Uint32Array(frame.data.buffer);
  const length=n/fps, frameSize=w*h;
  let start=-1,pos=0,last=-1,rate=1,ok=0,disposed=false,payload;
- let elapsed,shown=0;
- const anchor=()=>{start=performance.now();elapsed=frameElapsed(start)};
+ let elapsed,shown=0,guard;
+ const anchor=()=>{start=performance.now();elapsed=frameElapsed(start);guard={}};
  const time=()=>start<0?pos:(pos+Math.max(0,performance.now()-start)*.001*rate)%length;
  // Wrap the rounded frame, including the last fraction of the last frame.
  el.paintAt=stamp=>{
    const units=Math.round(pos*clockHz)+elapsed(stamp)*rate;
-   const shownAt=(Math.floor(units*fps/clockHz)%n)/fps;
+   const due=Math.floor(units*fps/clockHz)-(guard.delayed||0);
+   const idx=due-refreshCost48(guard,stamp,due-guard.index,rate===1&&fps===60);
+   guard.index=idx;
+   const shownAt=(idx%n)/fps;
    render(shownAt);return shownAt
  };
  function render(seconds){
@@ -101,7 +118,7 @@ window.NBPixels=function(question){
  Object.defineProperties(el,{
   paused:{get:()=>start<0},readyState:{get:()=>ok},ended:{value:false},seeking:{value:false},
   duration:{value:length},videoWidth:{value:w},videoHeight:{value:h},
-  playbackRate:{get:()=>rate,set:v=>{if(!(v>0)||rate===v)return;pos=time();rate=v;if(start>=0)anchor()}},
+  playbackRate:{get:()=>rate,set:v=>{if(!(v>0)||rate===v)return;pos=guard?.delayed?shown:time();rate=v;if(start>=0)anchor()}},
   currentTime:{get:()=>time(),
    set:v=>{pos=Math.max(0,Math.min(length,v));if(start>=0)anchor();render(pos)}}
  });
