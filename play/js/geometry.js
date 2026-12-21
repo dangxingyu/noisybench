@@ -658,7 +658,7 @@ const workshop=(()=>{
     for(let j=-6;j<=6;j++)
      grid.push(solid('grid',j?3:0,[dx,dy+j*u,-13],[322,j?2:4,6]))
     const x=dx+u*(start[0]*(1-t)+target[0]*t),y=dy+u*(start[1]*(1-t)+target[1]*t)
-    return [solid('grid',6,[dx+26*sin(t*TAU),dy+19*cos(t*TAU),-30],[380,280,6]),...grid,
+    return [solid('grid',6,[0,0,-30],[380,280,6]),...grid,
      solid('angle',2,[x,y,0],40,[0,0,t*r*PI/180]),solid('wheel',3,[x,y,6],7)]
    }}
   }
@@ -934,6 +934,10 @@ const workshop=(()=>{
   const storage=new Uint8Array(N*96),labels=[],poses=[]
   let a=target(1,false),b=target(1,false)
   const map=conveyor(syncGrid)
+  // P13 has nine post components. Keep their visible noise identities through
+  // temporary occlusion only while the viewing transform is exactly fixed.
+  const postId=code==='P13'?new Uint8Array(N):null
+  const postSite=postId?new Uint32Array(N):null
   let tick=performance.now(),shade
   for(let j=0;j<96;j++){
    if(signal?.aborted)throw new DOMException('Closed','AbortError')
@@ -941,6 +945,43 @@ const workshop=(()=>{
    poses.push(now)
    drawFrame(tri,b,now)
    const sites=map(j,a,b,poses[j-1],now)
+   if(postId){
+    const old=j&&poses[j-1][0],cur=now[0]
+    const moved=!old||old.x!==cur.x||old.y!==cur.y||old.z!==cur.z||cur.r.some((v,k)=>v!==old.r[k])
+    if(moved)postId.fill(0)
+    for(let p=0;p<N;p++){
+     const part=b.id[p]
+     if(!part||part>9)continue
+     if(postId[p]===part)sites[p]=postSite[p]
+     else {postId[p]=part;postSite[p]=sites[p]}
+    }
+   }
+   // P07 and P08 have a stationary back plane and a single translating ruler.
+   // Use their own disjoint object coordinates, including after occlusions.
+   // Mesh samples use the conveyor's original ID range, below 97*N.
+   if(code==='P07'||code==='P08'){
+    const sx=Math.round(now[1].x+144),sy=Math.round(-now[1].y)
+    const cx=now[33].x,cy=now[33].y
+    const sine=now[33].r[3],k=sine/(1+now[33].r[0])
+    for(let i=0;i<N;i++){
+     const id=b.id[i]
+     if(id===1)sites[i]=104*N+i
+     else if(id>=2&&id<=33)sites[i]=110*N+((i/W|0)-sy+32)*(W+64)+i%W-sx+32
+     else if(id===34||id===35){
+      // The plate is rigid. Three integer shears define an invertible
+      // rotation of its texture lattice, including through occlusion.
+      let u=i%W-144, v=95-(i/W|0)
+      if(id===34){
+       u+=Math.round(k*(v+.5-cy)-cx)
+       v+=Math.round(-sine*(u+.5)-cy)
+       u+=Math.round(k*(v+.5))
+      }else{
+       u-=Math.round(cx);v-=Math.round(cy)
+      }
+      sites[i]=(id===34?125:140)*N+(v+256)*512+u+256
+     }
+    }
+   }
    for(let i=0,p=j*N;i<N;i++)storage[p++]=hash(sites[i]+tone)&1
    labels.push(IGBPattern.fromSites(sites,random))
    observe?.(j,b,sites,now)

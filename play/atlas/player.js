@@ -429,7 +429,8 @@ function switchToRaster(){
  old.pause();old.removeAttribute('src');old.load();
  vid=NBPixels(q);vid.id='input-video';vid.hidden=!showing;
  old.replaceWith(vid);observe(vid);
- if(q.no>=1&&q.no<=46&&q.recipe)vid.nbBasic47=window.NBBasic?.attach(vid);
+ if(q.no>=1&&q.no<=46&&(q.recipe||q.exactGray))vid.nbBasic47=window.NBBasic?.attach(vid);
+ else if(q.no>50&&q.texture!=='pointlight')vid.nbBasic47=window.NBSoft?.attach(vid,{zh:L('en','zh')==='zh',after:document.getElementById('media-note')});
  if(showing){currentMedia=vid;showMode(0,resume,displayed)}
  vid.begin();return true
 }

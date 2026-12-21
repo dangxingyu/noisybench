@@ -6,7 +6,7 @@ function renderTexture(q,signal){
    function abort(){worker?.terminate();reject(new DOMException('Selection changed','AbortError'))}
    if(signal.aborted)return abort()
    signal.addEventListener('abort',abort,{once:true})
-   worker=new Worker(q.recipe.transport==='disc47'?'js/disc47.js?v=4169e4b94c59':'js/geometry.js?v=4a16668f069e')
+   worker=new Worker(q.recipe.transport==='disc47'?'js/disc47.js?v=45b8d11fb85e':'js/geometry.js?v=17a901fcf678')
    worker.onmessage=e=>{
     worker.terminate();signal.removeEventListener('abort',abort)
     if(e.data.failed)return reject(Error(e.data.failed))
@@ -20,6 +20,17 @@ async function fetchPixels(q,signal){
  if(q.recipe)return renderTexture(q,signal)
  const base=q.clip.slice(0,-4)
  if(!/^[a-f0-9]{20}$/.test(base))throw Error('Unknown clip')
+ if(q.exactGray){
+  const response=await fetch('atlas/bits/'+base+'.bin',{signal})
+  if(!response.ok)throw Error('Missing grayscale raster')
+  const data=new Uint8Array(await response.arrayBuffer())
+  const size=q.w*q.h,length=size*q.n
+  const pixels=data.length===length?data:NBRig.gunzip(data)
+  if(pixels.length!==length)throw Error('Invalid grayscale raster size')
+  // Reverse a bytewise XOR delta code. No averaging or temporal filtering.
+  for(let i=size;i<length;i++)pixels[i]^=pixels[i-size]
+  return {pixels,palette:[0,0]}
+ }
  if(NBViews.contains(base))return {pixels:await NBViews.read(base,signal),palette:[0,255]}
  const addr='atlas/bits/'+base+'.bin?v=bb13e0b9843b'
  const r=await fetch(addr,{signal})

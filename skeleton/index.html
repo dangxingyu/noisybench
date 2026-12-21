@@ -120,6 +120,7 @@ h2{font-size:clamp(18px,1.6vw,21px);line-height:1.45;font-weight:590;letter-spac
  <details class="notes"><summary id="method"></summary><p id="protocol"></p></details>
 </main>
 <script src="../feature/display.js?v=2c4e72fd5549"></script>
+<script src="../feature/soft-display.js?v=5e8cf6a87b15"></script>
 <script src="../feature/basic-display.js?v=d6d16668ff03"></script>
 <script src="../feature/point-playback.js?v=ff3dd351f399"></script>
 <script src="../feature/diagrams.js?v=4187811f97ae"></script>
@@ -291,6 +292,8 @@ async function load(at=0,resume=false,retain=false){
     if(['Q003','Q037','Q043'].includes(item.id)){
       releaseDisplay=window.NBDisplay?.attach({host:$('stage'),width:item.w,height:item.h,mini:true});
       basicPlane47=window.NBBasic?.attach(c,true);
+    } else if(item.tier==='H'){
+      basicPlane47=window.NBSoft?.attach(c,{mini:true,zh});
     }
     loaded()
   }catch(e){if(e.name!=='AbortError')fail()}
@@ -318,11 +321,14 @@ function menu(open){document.querySelector('main').classList.toggle('open',open)
 function showActiveRow(){
   const box=$('index'),row=box.querySelector('[aria-current="true"]');
   if(!row||!box.clientHeight)return;
-  const area=box.getBoundingClientRect(),r=row.getBoundingClientRect();
+  const area=box.getBoundingClientRect();
+  box.style.maxHeight=innerWidth>735?Math.max(140,innerHeight-Math.max(0,area.top)-12)+'px':'';
+  const r=row.getBoundingClientRect();
   const available=Math.max(r.height,Math.min(area.height,innerHeight-Math.max(0,area.top)-12));
   if(r.top<area.top||r.bottom>area.top+available)
     box.scrollTop+=r.top-area.top-Math.max(0,(available-r.height)*.5);
  }
+ window.addEventListener('resize',()=>requestAnimationFrame(showActiveRow));
  $('listtoggle').onclick=()=>{
   const open=$('listtoggle').getAttribute('aria-expanded')!=='true';
   menu(open);

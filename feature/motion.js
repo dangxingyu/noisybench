@@ -834,7 +834,7 @@ const shorts={
  B19:['Joint lights','关节点'],B27:['Natural gait','识别步态'],Q156:['Climbing','攀岩换手'],
  B15:['Wheel hub','轮心与轮缘'],C06:['Paper boats','纸船间距'],Q029:['Moving camera','相机与物体'],
  C08:['Windmill','风车转向'],Q019:['Rigid pose','刚体姿态'],Q138:['Wind pump','风泵转角'],
- B31:['Three dots on edges','三点沿棱运动'],Q003:['Panel depth','板材厚度'],Q126:['Cabin clearance','车厢净空'],
+ B31:['Three dots on edges','三点沿棱运动'],Q003:['Panel depth','板材厚度'],Q126:['Passing gondolas','缆车交会'],
  Q033:['Flat letters','平面字形'],Q035:['Rotating type','旋转单词'],Q037:['Narrow slit','狭缝读字'],
  N03:['Cable cars','缆车'],I05:['Laundromat','洗衣房'],HF03:['Jump shot','跳投']
 }
@@ -929,7 +929,7 @@ function paths(){
     <div id="ns-${id}" class="ns-items" hidden>${set}</div>
    </div>`
  })
- return `<div class="ns-table">${rows.join('')}</div><p class="ns-foot">${L('Each question is listed once under its main motion cue. A dash means the cell has no dedicated question.','每题按主要运动线索计一次。横线表示这一格没有单独设题。')} <a href="${L('metrics/NoisyBench-Review-en.pdf?v=e6e7fe5be726','metrics/NoisyBench-Review-zh.pdf?v=5b4e4d839bec')}" download>${L('Download the research brief','下载评测简报')} ↓</a></p>`
+ return `<div class="ns-table">${rows.join('')}</div><p class="ns-foot">${L('Each question is listed once under its main motion cue. A dash means the cell has no dedicated question.','每题按主要运动线索计一次。横线表示这一格没有单独设题。')} <a href="${L('metrics/NoisyBench-Review-en.pdf?v=6841f1a72cf4','metrics/NoisyBench-Review-zh.pdf?v=8bac5a5f89ae')}" download>${L('Download the research brief','下载评测简报')} ↓</a></p>`
 }
 /* Each mini illustration links to one prompt. The surrounding area shows all tasks in the cue. */
 const motionMosaic=(()=>{
@@ -1630,7 +1630,7 @@ const events=[
  {id:'H08',hash:'#same-row',tab:L('Rowing','划船'),short:L('Timing','先后'),
   title:L('On the first pull, what stops first?','第一次后拉，谁先停下？'),
   q:L(['Which dot reaches the right end of its stroke first?','Which stops first, the seat or the handle?','Does the moving camera change the apparent order?'],['哪个点先到自己行程的最右端？','滑座和握把哪个先到最后方？','镜头在移动，画面中谁先到最右边？']),
-  a:L('In the side view, the lower dot (seat) reaches its limit at frame 22. The upper dot (handle) gets there at 32. In the moving view their rightmost projections peak in reverse order, at 35 for the handle and 38 for the seat. Compare positions against the rail. Q161 and Q162 use the fixed side view.','以导轨为参照，下方的滑座先到最后方，帧号 22。上方的握把随后到达，帧号 32。镜头在动，两个标记在画面上到达最右侧的顺序恰好相反，握把是 35，滑座是 38。Q161、Q162 均采用固定侧视机位。'),
+  a:L('In the side view, the lower dot (seat) reaches its limit at frame 22. The upper dot (handle) gets there at 32. In the moving view their rightmost projections peak in reverse order, at 35 for the handle and 38 for the seat. Compare positions against the rail. The four takes of Q161 have their own timings.','以导轨为参照，下方的滑座先到最后方，帧号 22。上方的握把随后到达，帧号 32。镜头在动，两个标记在画面上到达最右侧的顺序恰好相反，握把是 35，滑座是 38。Q161 的四个片段各自计时。'),
   seek:L([[22,'Seat'],[32,'Handle'],[35,'Handle on screen'],[38,'Seat on screen']],[[22,'滑座'],[32,'握把'],[35,'画面中的握把'],[38,'画面中的滑座']]),
   related:['B05','C04','Q161'],name:L(['Synchrony','First slice','First stroke'],['判断同步','吐司先后','划船动作'])}
 ]

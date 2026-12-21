@@ -33,7 +33,7 @@ function localize(){
  $$('[data-two-views]').forEach(el=>el.href='paths/index.html?lang='+lang+'&scene='+el.dataset.twoViews)
  $$('[data-protocol]').forEach(a=>a.href='metrics/?lang='+lang+'#'+a.dataset.protocol)
  $$('[data-reconstruction]').forEach(el=>el.href='reconstruct/index.html?lang='+lang)
- $$('[data-review]').forEach(a=>a.href='metrics/NoisyBench-Review-'+lang+'.pdf?v='+{"zh":"5b4e4d839bec","en":"e6e7fe5be726"}[lang])
+ $$('[data-review]').forEach(a=>a.href='metrics/NoisyBench-Review-'+lang+'.pdf?v='+{"zh":"8bac5a5f89ae","en":"6841f1a72cf4"}[lang])
  $$('[data-score-methods]').forEach(el=>el.href='metrics/index.html?lang='+lang)
 
  $('#challengeLink').href='challenge.html?lang='+lang
