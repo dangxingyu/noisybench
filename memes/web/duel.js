@@ -2,7 +2,6 @@
 (()=>{
   const d=$('#modal'),data=window.NB_TWINS;
   if(!data){$('#duel').hidden=true;return}
-  const anchor=data.at;
   let game=null,launch=0;
   const scenes=[
     ['哪一段是人背着熊？','Which clip shows the person carrying the bear?', 1,
@@ -11,25 +10,21 @@
     ['哪一段里，7 从 6 前面穿过？','In which clip does 7 pass in front of 6?',1,
       ['6 在前','6 in front'],['7 在前','7 in front']]
   ];
-  function unpack(str){
-    const raw=atob(str),a=new Uint8Array(N*stride);
-    let i=0,j=0;
-    while(i<raw.length){
-      const code=raw.charCodeAt(i++),n=(code&127)+1;
-      if(code&128)j+=n;
-      else for(let k=0;k<n;k++)a[j++]=raw.charCodeAt(i++);
-    }
-    if(i!==raw.length||j!==a.length)throw Error('Invalid motion data');
-    for(let k=stride;k<a.length;k++)a[k]^=a[k-stride];
-    return a
+  function route(which){
+    const u=new URL(location.href);
+    if(which===null)u.searchParams.delete('duel');
+    else u.searchParams.set('duel',String(which+1));
+    history.replaceState(history.state,'',u);
   }
   function open(which){
-    const epoch=++launch;
+    route(which);
+    const epoch=++launch,anchor=data.at[which],N=data.frames[which],rate=data.fps;
+    const hasColor=data.groups[which].every(id=>DECK.some(c=>c.id===id&&c.hasColor));
     const body=dialog(t('同帧挑战','Same frame'));
     d.classList.add('paired');
     const meta=scenes[which],order=(Math.random()<.5?[1,0]:[0,1]);
     const intro=el('div','pairintro');
-    const txt=el('span','',t('第 49 帧的 62,208 个像素完全相同。','At frame 49, all 62,208 pixels match.'));
+    const txt=el('span','',t('第 '+(anchor+1)+' 帧的 62,208 个像素完全相同。','At frame '+(anchor+1)+', all 62,208 pixels match.'));
     const tabs=el('div','duetabs');
     for(let i=0;i<3;i++){
       const b=el('button','',String(i+1));
@@ -55,9 +50,10 @@
     footer.append(status,next);
     controls.append(start,back,track,counter,view);
     body.append(intro,task,panels,controls,footer);
-    let at=anchor,on=false,played=false,chosen=-1,rgb=false,shown=-1,last=performance.now();
+    let at=anchor,on=false,played=false,chosen=-1,rgb=false,shown=-1;
+    const pairTime=mxClock();
     const panes=order.map((n,p)=>{
-      const id=data.groups[which][n],a=unpack(data.fields[id]);
+      const id=data.groups[which][n],a=unpackMX(data.fields[id],N);
       const panel=el('div','twin'),can=el('canvas'),ctx=can.getContext('2d',{alpha:false});
       can.width=W*3;can.height=H*3;
       const buf=el('canvas');buf.width=W;buf.height=H;
@@ -72,7 +68,9 @@
     function picture(p,k){
       if(!p.frames)return null;
       if(!p.cache.has(k)){
-        const im=new Image();im.decoding='async';im.src='data:image/webp;base64,'+p.frames[k];
+        const im=new Image();im.decoding='async';
+        im.onload=()=>{if(launch===epoch&&p.cache.get(k)===im&&Math.floor(at)===k&&rgb)draw()};
+        im.src='data:image/webp;base64,'+p.frames[k];
         p.cache.set(k,im)
       }
       return p.cache.get(k);
@@ -83,7 +81,10 @@
       const color=rgb&&panes.every(p=>!!p.frames);
       if(color){
         const items=panes.map(p=>picture(p,k));
-        if(on)for(const p of panes)picture(p,(k+1)%N);
+        for(const p of panes){
+          if(on)for(let j=1;j<=6;j++)picture(p,(k+j)%N);
+          for(const id of p.cache.keys())if((id-k+N)%N>8&&(id-k+N)%N<N-2)p.cache.delete(id);
+        }
         if(items.some(im=>!im.complete||!im.naturalWidth))return;
       }
       panes.forEach(p=>{
@@ -98,7 +99,7 @@
           p.ctx.imageSmoothingEnabled=false;p.ctx.drawImage(p.buf,0,0,W*3,H*3)
         }
       });
-      shown=k;track.value=k;counter.textContent=code(k+1)+' / 96';
+      shown=k;track.value=k;counter.textContent=code(k+1)+' / '+N;
     }
     function update(){
       start.innerHTML=icon(on?'pause':'play')+ (on?t('暂停','Pause'):t('播放','Play'));
@@ -107,14 +108,14 @@
       shown=-1;draw()
     }
     function play(value){
-      on=value;last=performance.now();
+      on=value;pairTime.reset();
       if(on)played=true;
       update()
     }
     function loop(now){
       if(launch!==epoch||!d.open)return;
-      if(on&&!document.hidden)at=(at+Math.max(0,Math.min(100,now-last))*rate/1000)%N;
-      last=now;draw();requestAnimationFrame(loop)
+      if(on&&!document.hidden)at=(at+pairTime.step(now,rate,100))%N;
+      draw();requestAnimationFrame(loop)
     }
     async function vote(i){
       if(!played||chosen!==-1)return;
@@ -127,10 +128,12 @@
         p.button.classList.toggle('correct',j===answer);
         p.button.classList.toggle('wrong',j!==answer&&j===i);
       });
+      if(!hasColor){update();return}
       rgb=true;update();
       try{
         const pictures=await Promise.all(panes.map(p=>media(p.id+'.rgb')));
         if(launch!==epoch)return;
+        if(pictures.some(p=>p.fps!==rate||p.n!==N||p.frames.length!==N))throw Error('Stale colour clip');
         panes.forEach((p,j)=>p.frames=pictures[j].frames);
         view.hidden=false;update()
       }catch{
@@ -141,12 +144,18 @@
     back.onclick=()=>{at=anchor;rgb=false;play(false)};
     view.onclick=()=>{rgb=!rgb;update()};
     track.oninput=()=>{played=true;at=Number(track.value);play(false)};
-    game={start,seek(delta){played=true;at=clampFrame(Math.floor(at)+delta);play(false)}};
+    game={start,resetTime:pairTime.reset,seek(delta){played=true;at=clampFrame(Math.floor(at)+delta);play(false)}};
     function clampFrame(k){return Math.min(N-1,Math.max(k,0))}
     update();requestAnimationFrame(loop);
     d.scrollTop=0;start.focus({preventScroll:true})
   }
-  d.addEventListener('close',()=>{launch++;game=null;d.classList.remove('paired')});
+  document.addEventListener('visibilitychange',()=>game?.resetTime());
+  d.addEventListener('close',()=>{
+    // An earlier close event can arrive after a new pair is already open.
+    if(d.open&&game?.start.isConnected)return;
+    if(game)route(null);
+    launch++;game=null;d.classList.remove('paired')
+  });
   d.addEventListener('keydown',e=>{
     if(!game||e.ctrlKey||e.metaKey||e.altKey)return;
     if(e.code==='Space'&&e.target.tagName!=='BUTTON'){e.preventDefault();game.start.click()}

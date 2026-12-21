@@ -12,23 +12,23 @@
 <meta property="og:image" content="https://dangxingyu.github.io/noisybench/feature/move.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:,">
-<style>@font-face{font-family:DM;src:url(assets/dm-sans.woff2)}@font-face{font-family:Instrument;src:url(assets/instrument-regular.woff2)}@font-face{font-family:Instrument;src:url(assets/instrument-italic.woff2);font-style:italic}</style><link rel="stylesheet" href="feature/challenge.css?v=c68f6d2c0625">
+<style>@font-face{font-family:DM;src:url(assets/dm-sans.woff2)}@font-face{font-family:Instrument;src:url(assets/instrument-regular.woff2)}@font-face{font-family:Instrument;src:url(assets/instrument-italic.woff2);font-style:italic}</style><link rel="stylesheet" href="feature/challenge.css?v=d3152fc74553">
 </head>
 <body class="nb-challenge">
-<header><a id="backHome" href="./">NoisyBench</a><button id="switchChallenge">中文</button></header>
+<header><a id="backHome" href="./?build=8502b12073fe">NoisyBench</a><button id="switchChallenge">中文</button></header>
 <main id="challenge" class="gc" aria-label="Motion challenge"></main>
-<script src="feature/challenge.js?v=7d3f830bca49"></script>
+<script src="feature/challenge.js?v=373b01450192"></script>
 <script>
 const lang=new URLSearchParams(location.search).get("lang")||navigator.language.toLowerCase().slice(0,2)
 const zh=lang==="zh"
 document.documentElement.lang=zh?"zh":"en"
 if(zh)document.title="NoisyBench · 你认得这个动作吗？"
 const home=document.getElementById("backHome")
-home.search="?lang="+(zh?"zh":"en")
+home.search="?lang="+(zh?"zh":"en")+'&build=8502b12073fe'
 home.textContent=zh?"回到 NoisyBench":"Back to NoisyBench"
 const btn=document.getElementById("switchChallenge")
 btn.textContent=zh?"English":"中文"
-btn.onclick=()=>{const x=new URL(location.href);x.searchParams.set("lang",zh?"en":"zh");location.href=x}
+btn.onclick=()=>{const x=new URL(location.href);x.searchParams.set('build','8502b12073fe');x.searchParams.set("lang",zh?"en":"zh");location.href=x}
 window.NBChallenge(document.getElementById("challenge"),zh,true)
 </script>
 </body></html>

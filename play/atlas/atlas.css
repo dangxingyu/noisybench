@@ -812,3 +812,11 @@ pre+.muted{margin-top:14px}
  .map-note .hint{min-width:0;flex:1}
  .map-note .guide-row{gap:12px;flex-wrap:wrap;max-width:57%;justify-content:end}
 }
+/* nb-viewport-layout-48 */
+#viewer .play-tools .clock{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-variant-numeric:tabular-nums;white-space:nowrap}
+/* nb-viewport-center-48 */
+#viewer.wide-player[open]{display:flex;flex-direction:column;background:#080a10}
+#viewer.wide-player .review-grid{flex:none;width:100%;margin-block:auto}
+#viewer.wide-player .nb-four{display:none}
+#viewer.wide-player .nb-soft-choice{color:#edf1fa;justify-content:center;padding-inline:14px}
+#viewer.wide-player:has(.nb-soft-choice):has(#input-video:not([hidden])) #screen{width:min(100%,calc((100dvh - 140px)*var(--ar)))}

@@ -74,3 +74,5 @@ body.nb-challenge{margin:0;background:#0d0e10;color:#f7f4ed;font:16px/1.5 DM,-ap
  .gc .gc-explain{min-height:3em}
 }
 @media(max-width:365px){.gc .gc-actions{gap:14px}.gc .gc-actions button{font-size:14px}.gc .gc-actions button:first-child{padding-inline:15px}.gc .gc-answers button{font-size:14px}}
+/* nb-viewport-layout-48 */
+.gc .gc-transport output{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-variant-numeric:tabular-nums;white-space:nowrap;flex:none}

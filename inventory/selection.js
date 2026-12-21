@@ -1,99 +1,73 @@
-/* The public selection is an allowlist. Missing IDs never enter the screened set. */
-window.NBSelection = (L, directID) => {
-  const selected = window.NBSelected;
-  const tiers = ['L', 'M', 'H', 'X', 'R'];
-  const ready = tiers.every(k => Array.isArray(selected?.[k]));
-  const ids = new Set(ready ? tiers.flatMap(k => selected[k].flat()) : []);
-  const kept = id => ids.has(id);
-  const clips = tier => (tier ? [tier] : ['L','H']).flatMap(k=>ready ? selected[k].flat().filter(id=>id.startsWith('MX')) : []);
-  const editionURL = (original, hash = location.hash) => {
-    const u = new URL(location.href);
-    if (original) u.searchParams.set('set', 'original');
-    else u.searchParams.delete('set');
-    u.hash = hash;
-    return u.href;
-  };
-  const original = new URLSearchParams(location.search).get('set') === 'original';
-  const archive = original || (!!directID && !kept(directID));
-  if (archive && !original) history.replaceState(history.state, '', editionURL(true));
-  const suffix = archive ? '&set=original' : '';
-  const included = id => archive || kept(id);
-  const state = (id, long = false) => !ready ? L('状态未知','Status unavailable') :
-    kept(id) ? L('保留','Included') : long ? L('已退出当前版本','Removed from current set') : L('已退出','Removed');
-  const badge = (id, full = false) => {
-    const tag = document.createElement('em');
-    tag.className = 'nb-status' + (kept(id) ? '' : ' nb-withheld');
-    if(full)tag.style.whiteSpace='normal';
-    tag.textContent = (full && kept(id) ? L('历史题号 · ','Historical ID · ') : '') + state(id, full);
-    return tag;
-  };
-  const mount = (node, currentHash = location.hash) => {
-    node.classList.add('nb-switch');
-    const label = document.createElement('span');
-    label.style.cssText = 'padding:3px 7px;color:#495b75';
-    label.textContent = archive ? L('历史题号 · 含已退出','History · includes removed IDs') : L('当前题库','Current set');
-    node.replaceChildren(label);
-    if (archive) {
-      node.style.flexWrap = 'wrap';
-      node.style.maxWidth = '100%';
-      const link = document.createElement('a');
-      link.textContent = L('返回当前题库','Back to current set');
-      link.href = editionURL(false, currentHash);
-      label.title = L('部分素材和题面已更新，不能用于复现旧版评测。','Some clips and prompts have changed. This view cannot reproduce previous evaluations.');
-      node.append(link);
+/* The public routes and counts all use the selected question IDs. */
+(() => {
+  'use strict';
+  const address=new URL(location.href);
+  if(address.searchParams.has('set')){
+    address.searchParams.delete('set');
+    history.replaceState(history.state,'',address.href);
+  }
+  const table=window.NBSelected;
+  const tiers=['L','M','H','R'];
+  const ready=tiers.every(t=>Array.isArray(table?.[t]));
+  const all=t=>ready?(table[t]||[]).flat():[];
+  const selected=new Set(tiers.flatMap(all));
+  const kept=id=>selected.has(id);
+  const canonical=id=>Object.hasOwn(table?.aliases||{},id)?table.aliases[id]:id;
+  const qid=no=>'Q'+String(+no).padStart(3,'0');
+  const question=no=>kept(canonical(qid(no)));
+  const clips=t=>(t?[t]:['L','H']).flatMap(k=>all(k).filter(id=>id.startsWith('MX')));
+  const count=t=>all(t).length;
+  const groups=t=>ready?(table[t]||[]).length:0;
+  const sceneIDs=rows=>new Set([...rows.filter(q=>q.phase===2&&kept(qid(q.no))).map(q=>q.scene),...all('R').map(id=>id.slice(3))]);
+  const home=(hash,sceneIDs)=>{
+    const q=/^#q-(\d{1,3})$/i.exec(hash);
+    if(q){
+      const id=canonical(qid(q[1]));
+      return !kept(id)?'#inventory':id[0]==='B'?'#basic-'+id.slice(1):'#q-'+id.slice(1);
     }
-    if (!ready) {
-      const warning = document.createElement('small');
-      warning.textContent = L('筛选清单未载入','Selection unavailable');
-      node.append(warning);
+    const clip=/^#(basic|mid)-(\d+)$/i.exec(hash);
+    if(clip){
+      const k=clip[1].toLowerCase(),id=(k==='basic'?'B':'M')+String(+clip[2]).padStart(2,'0');
+      return kept(id)?'#'+k+'-'+id.slice(1):k==='basic'?'#basic':'#animated';
     }
+    const scene=/^#(scene|rebuild)-(.+)$/i.exec(hash);
+    if(scene){
+      const id=scene[2].toUpperCase(),rebuild=scene[1].toLowerCase()==='rebuild';
+      if(rebuild)return kept('3D-'+id)?'#rebuild-'+id:'#recon';
+      return sceneIDs.has(id)?'#scene-'+id:'#scenes';
+    }
+    if(['#same','#same-row','#same-wind'].includes(hash))return hash;
+    if(/^#(?:same|order|cartoon)(?:-|$)/.test(hash))return kept('B28')?'#basic-28':'#basic';
+    return hash;
   };
-  // Both the standalone and embedded players use the existing visit protocol.
-  const viewer = (doc,box,visit) => {
-    const $ = selector => doc.querySelector(selector);
-    const qID = n => 'Q'+String(n).padStart(3,'0');
-    const key=$('#dialog-title .v-count');
-    if(!key || key.dataset.selection)return;
-    const no=Number(key.textContent);
-    const q=NoisyData.items[no-1];
-    if(!q)return;
-    key.dataset.selection='1';
-    const id=window.NBSelected?.aliases?.[qID(no)] || qID(no);
-    {
-      const note=badge(id,archive||!kept(id));
-      note.style.cssText='font-style:normal;font-weight:600;color:'+(kept(id)?'#26604f':'#975006');
-      $('.view-head .subtitle').prepend(note,' · ');
-    }
-    if(archive)return;
-    const panel=$('#viewer');
-    // Shift + Left/Right is the native player's other question navigation.
-    if(!panel.dataset.navigation){
-      panel.dataset.navigation='screened';
-      panel.addEventListener('keydown',e=>{
-        if(!e.shiftKey||e.altKey||e.ctrlKey||e.metaKey||e.target.matches('select,textarea,input:not([type=range])'))return;
-        if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
-        e.preventDefault();e.stopPropagation();
-        const dir=e.key==='ArrowLeft'?'prev':'next';
-        $('[data-do="'+dir+'"]')?.click();
-      },true);
-    }
-    const matches=other=>box==='all'?true:box==='scene'?other.scene===q.scene:
-      box==='p1'||box==='p2'?other.phase===Number(box[1]):other.group===q.group;
-    const pool=NoisyData.items.filter(other=>kept(qID(other.no))&&matches(other));
-    for(const direction of ['next','prev']){
-      const b=$('[data-do="'+direction+'"]');
-      if(!b)continue;
-      const target=direction==='next'?pool.find(it=>it.no>no):pool.findLast(it=>it.no<no);
-      b.disabled=!target;
-      if(target)b.addEventListener('click',e=>{
-        e.preventDefault();e.stopPropagation();
-        visit(target.no);
-      });
-    }
+  window.NBActive=Object.freeze({ready,kept,canonical,qid,question,sceneIDs,home,count,groups,clips});
+  window.NBSelection=L=>{
+    const state=id=>kept(id)?L('保留','Included'):L('未收录','Unavailable');
+    const badge=id=>{
+      const node=document.createElement('em');
+      node.className='nb-status';node.textContent=state(id);
+      return node;
+    };
+    const mount=node=>{
+      node.classList.add('nb-switch');
+      const label=document.createElement('span');
+      label.style.cssText='padding:3px 7px;color:#495b75';
+      label.textContent=ready?L('当前题库','Current set'):L('筛选清单未载入','Selection unavailable');
+      node.replaceChildren(label);
+    };
+    const viewer=doc=>{
+      const count=doc.querySelector('#dialog-title .v-count');
+      const subtitle=doc.querySelector('.view-head .subtitle');
+      if(!count||!subtitle||count.dataset.selection)return;
+      count.dataset.selection='1';
+      const id=canonical(qid(count.textContent));
+      if(id.startsWith('B'))subtitle.prepend(id+' · ');
+    };
+    // Callers that still pass an edition flag always receive the current address.
+    const editionURL=(_,hash=location.hash)=>{
+      const u=new URL(location.href);u.searchParams.delete('set');u.hash=hash;return u.href;
+    };
+    return {archive:false,included:kept,kept,clips,state,badge,mount,viewer,editionURL,
+            suffix:'',ready,count,groups,skeleton:ready?table.S:0};
   };
-  return {archive, included, kept, clips, state, badge, mount, viewer, editionURL, suffix, ready,
-    groups: k => ready ? selected[k].length : 0,
-    count: k => ready ? selected[k].flat().length : 0,
-    skeleton: archive ? 30 : ready ? selected.S : 0
-  };
-};
+})();

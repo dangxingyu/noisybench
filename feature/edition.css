@@ -440,3 +440,5 @@ section.nb-resources{padding-top:0;border-top:0!important}
 }
 
 .nb-worldAside .nb-source-note{font-size:13px;line-height:1.55;color:#566272;margin:0 0 14px;max-width:60ch}
+/* nb-viewport-layout-48 */
+.nb-timeline output{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-variant-numeric:tabular-nums;white-space:nowrap;flex:none}

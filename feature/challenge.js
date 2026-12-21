@@ -3,6 +3,40 @@
 'use strict'
 const data={"moves":[["Skipping rope","Serving a tennis ball","A sideways shoulder bump","Taking a jump shot"],["原地跳绳","网球发球","侧身顶肩","跳起投篮"]],"correct":{"action":"C","shift":"right"},"id":"fbecc36b78c75a311428","x":[154.292,154.292,153.974,154.139,154.213,156.986,157.021,159.986,163.634,168.835,173.865,177.42,182.533,187.673,187.673,190.605,192.683,191.998,192.334,192.351,192.827,191.032,189.1,191.044,192.553,192.613,197.561,204.444,204.415,204.405,204.668,204.019,202.968,198.501,195.311,195.311,193.629,191.266,191.34,194.818,194.818,195.158,195.528,197.838,201.588,206.309,208.062,206.298,206.406,206.406,206.051,203.889,201.977,202.536,203.594,203.594,203.338,204.232,205.341,206.08,205.71,205.71,207.214,207.142,206.977,207.729,205.558,203.381,201.599,199.953,198.524,198.524,199.244,199.4,199.254],"early":154.99,"late":199.5,"distance":44.5,"order":[16,4,37,15,38,71,63,7,32,33,3,31,44,50,60,74,68,46,30,47,35,17,26,43,2,24,9,69,72,29,70,73,49,57,67,64,22,25,48,0,6,10,28,39,13,55,52,65,59,21,61,62,20,1,45,5,12,56,66,42,51,34,23,53,11,40,41,8,19,18,54,27,14,58,36],"tiles":[17,9,11,28,25,29,13,26,0,21,14,16,12,22,15,18,4,19,35,33,31,3,1,24,2,23,20,32,30,8,5,27,34,6,7,10],"sha256":"e46ec854bed142399a9831eb1f352bad6e333c94e98928521dd19be3903da05e","mp4":"35e3c4b8d2712dc7f2c6adc33416fc50fbdec558601f7582cda285fdf51a7857"}
 const W=384,P=W*W,N=75,FPS=30
+// gesture-raf-origin-48. Use the first visible RAF as the epoch. On displays
+// close to 60/120 Hz, retain the actual difference from the nearest refresh
+// slots and settle up to half a frame at a time. Quantized timestamps then
+// cannot toggle back and forth across a cut. Other rates use elapsed time.
+function mxClock(){
+  let last=null,carry=0,drift=0;
+  function reset(){last=null;carry=drift=0}
+  function step(now,fps,limit){
+    if(last===null){last=now;return 0}
+    const dt=Math.max(0,Math.min(limit,now-last));
+    last=Math.max(last,now);
+    const raw=dt*fps/1000, slots=Math.round(dt*.12);
+    if(slots&&Math.abs(dt-slots/.12)<=1.05){
+      const advance=slots*fps/120;
+      carry+=advance;
+      drift+=raw-advance;
+      if(Math.abs(drift)>=.5){
+        // At e.g. 90 fps on a 120 Hz screen, settle at most 0.25 so
+        // one refresh never advances two frames just to repay the debt.
+        const payment=Math.sign(drift)*Math.min(.5,advance,Math.ceil(advance)-advance||.5);
+        carry+=payment;
+        drift-=payment
+      }
+    }else{
+      carry+=raw+drift;
+      drift=0
+    }
+    const n=Math.max(0,Math.floor(carry+1e-8));
+    carry-=n;
+    return n
+  }
+  return {reset,step}
+}
+
 const marks={
  play:'<path fill="currentColor" stroke="none" d="M5 3q0-1.4 1.6-.6l14 8.8q1.2.8 0 1.6l-14 8.8Q5 22.4 5 21Z"/>',
  pause:'<path stroke-width="4" d="M7.5 4v16m9-16v16"/>',
@@ -68,7 +102,7 @@ window.NBChallenge=(root,cn,standalone=false)=>{
        <button type="button" class="gc-send">${svg('share')}${shareTitle}</button>
        <button class="gc-reset">${svg('again')}${L('Try again','再猜一次')}</button>
      </div>
-     <div class="gc-note">${L('Bonus challenge · scored separately','加试题，单独计分。')} <a class="gc-save" download="NoisyBench-201.jsonl" hidden>${L('Save my response','下载作答')}</a>${standalone?'':` <a href="#trailer">${L('Watch the trailer','看预告片')}</a>`}</div>
+     <div class="gc-note">${L('Interactive demo · unscored','互动演示 · 不计分')} <a class="gc-save" download="NoisyBench-Gesture.jsonl" hidden>${L('Save my response','下载作答')}</a>${standalone?'':` <a href="#trailer">${L('Watch the trailer','看预告片')}</a>`}</div>
     </div>
     <output class="gc-result" role="status"></output>
    </div>
@@ -78,7 +112,7 @@ window.NBChallenge=(root,cn,standalone=false)=>{
  const raw=image.data
  const slider=$('.gc-transport input'),bt=$('.gc-playing'),screen=$('.gc-screen'),start=$('.gc-start')
  const lbl=$('.gc-clock')
- let tape,mask,tick=0,mode=0,guess={},frame=0,ts=0,pending=false,observing=false
+ let tape,mask,tick=0,mode=0,guess={},frame=0,pending=false,observing=false
  let auto=!matchMedia('(prefers-reduced-motion:reduce)').matches
  let objects=[],running=false,ready=false,nextPlay=false
  const pixels=new Uint32Array(raw.buffer)
@@ -130,9 +164,10 @@ window.NBChallenge=(root,cn,standalone=false)=>{
    slider.value=n;lbl.value=String(n+1).padStart(2,'0')+' / 75'
    canvas.dataset.frame=n
  }
+ const gestureTime=mxClock()
  function step(t){
    if(!running)return
-   const n=Math.floor(Math.max(0,t-ts)*.03)%75
+   const n=(frame+gestureTime.step(t,FPS,Infinity))%N
    if(frame!==n)draw(n)
    tick=requestAnimationFrame(step)
  }
@@ -149,7 +184,7 @@ window.NBChallenge=(root,cn,standalone=false)=>{
     if(!running&&(frame===0&&+slider.value===0))start.innerHTML=svg('play')
    }
    if(running){
-     ts=performance.now()-frame*1000/FPS
+     gestureTime.reset()
      tick=requestAnimationFrame(step)
    }
  }
@@ -201,7 +236,7 @@ window.NBChallenge=(root,cn,standalone=false)=>{
    switchMode(0);frameInView();$('.gc-answers button').focus({preventScroll:true})
  }
  all('.gc-send').forEach(b=>b.onclick=async()=>{
-   const url='https://dangxingyu.github.io/noisybench/challenge.html?lang='+L('en','zh')
+   const url='https://dangxingyu.github.io/noisybench/challenge.html?lang='+L('en','zh')+'&build=8502b12073fe'
    const text=L('Just 2.5 seconds of static. Recognize this move?','只给你 2.5 秒。你认得这个动作吗？')
    try{
      if(navigator.share&&matchMedia('(pointer:coarse)').matches)await navigator.share({url,title:'NoisyBench',text})

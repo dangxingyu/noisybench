@@ -32,14 +32,14 @@ function bind(q,host){
   const literal=()=>M.literal(kind,state.literal,kind==='code'?{digitsOnly}:q.context)
   const spatial=['camera','pose'].includes(kind)
   const flat=['translation2','se2'].includes(kind)
-  const numeric=flat||spatial,disc=kind==='point96'
+  const numeric=flat||spatial,disc=kind==='point96'||kind==='point_track'
   let active=false,viewing=false,track=null,drag=null,plotUnit=15
   const current=()=>host.frame()
   function inspect(){
     if(surface)return surfaceValues()
     if(spatial)return M.pose(kind,state.translation,state[state.style],state.style)
     if(flat)return M.plane(kind,state.plane)
-    if(disc)return track=M.path(state.marks,state.from,state.until)
+    if(disc)return track=M.path(state.marks,state.from,state.until,q.n)
     if(kind==='boxes'){
       const complete=state.boxes.filter(Boolean).length===8
       return {answer:complete?state.boxes:null,issue:complete?'':'incomplete'}
@@ -58,8 +58,8 @@ function bind(q,host){
         if(digitsOnly)return L('Enter 1–32 digits (0–9) without spaces or units.','请输入 1 至 32 位数字（0–9），不加空格或单位。')
         return kind==='frame'?L('Choose a frame between ','帧号范围为 ')+q.context.window[0]+'–'+(q.context.window[1]-1)+'.':L('Check the answer format.','请按题面规定的格式填写。')
       case 'surface-range':return L('Use finite coordinates with absolute value below 100,000,000.','每个坐标都应为绝对值小于一亿的有限数。')
-      case 'interval':return L('Use two frame numbers in order, from 0 to 95, or leave both blank.','填写第 0 至 95 帧内按顺序排列的两个帧号，或同时留空。')
-      case 'endpoints':return L('Mark frame 0 and frame 95 to complete the path.','在第 0 帧和第 95 帧都标记圆心即可补全轨迹。')
+      case 'interval':return L('Use two frame numbers in order, from 0 to '+(q.n-1)+', or leave both blank.','填写第 0 至 '+(q.n-1)+' 帧内按顺序排列的两个帧号，或同时留空。')
+      case 'endpoints':return L('Mark frame 0 and frame '+(q.n-1)+' to complete the path.','在第 0 帧和第 '+(q.n-1)+' 帧都标记圆心即可补全轨迹。')
       case 'incomplete':return kind==='boxes'?L('Draw a box or mark hidden for each of the eight frames.','八帧都需要画框或标记为完全不可见。'):L('Complete the fields to include this answer.','填完数值后才会导出本题。')
       default:return ''
     }
@@ -140,7 +140,7 @@ function bind(q,host){
     const rows=reference.map((p,i)=>{
       const t=q.context.times[i+1]
       const pos=p.map(x=>`<span title="${x}">${x.toFixed(6)}</span>`).join('')
-      const error=errors?`<div class="surface-error"><span>${L('3D error','三维误差')} ${errors[i].toFixed(6)}</span><b class="${errors[i]<=limit?'hit':'miss'}">${errors[i]<=limit?L('Hit','命中'):L('Miss','未命中')}</b></div>`:''
+      const error=errors?`<div class="surface-error"><span>${L('3D error','三维误差')} ${errors[i].toFixed(6)}</span><b class="${M.inclusive(errors[i],limit)?'hit':'miss'}">${M.inclusive(errors[i],limit)?L('Hit','命中'):L('Miss','未命中')}</b></div>`:''
       return `<div class="surface-row" data-t="${t}">
         <div class="surface-line"><button type="button" class="at-frame" data-at="${t}" aria-label="A · t = ${t}">${t}</button>${pos}</div>${error}
       </div>`
@@ -151,14 +151,14 @@ function bind(q,host){
   }
   function pointEntry(){
     const slot=(k,text)=>`<label><button type="button" class="rsp-link" data-edit="${k}" title="${L('Use current frame','填入当前帧')}">${text}</button>
-      <input type="number" inputmode="numeric" step="1" min="0" max="95" aria-label="${text}" value="${state[k]}" data-time="${k}"></label>`
+      <input type="number" inputmode="numeric" step="1" min="0" max="${q.n-1}" aria-label="${text}" value="${state[k]}" data-time="${k}"></label>`
     return `<div id="estimator" class="rsp-track">
        <div class="rsp-tools">
          <button type="button" class="btn sm" data-edit="point" aria-pressed="false"></button>
          <button type="button" class="rsp-link" data-edit="gap"></button>
          <button type="button" class="rsp-link" data-edit="undo">${L('Undo','撤销')}</button>
        </div>
-       <p class="rsp-help">${L('Click the centre at frames 0 and 95. Add more points to refine the path. Positions are interpolated linearly.','在第 0、95 帧点出圆心。再补几个中间点，点与点之间按直线插值。')}</p>
+       <p class="rsp-help">${L('Click the centre at frames 0 and '+(q.n-1)+'. Add more points to refine the path. Positions are interpolated linearly.','在第 0、'+(q.n-1)+' 帧点出圆心。再补几个中间点，点与点之间按直线插值。')}</p>
        <div class="rsp-ticks" id="point-slots"></div>
        <div class="point-interval">
           ${slot('from',L('First hidden','遮挡首帧'))}
@@ -306,7 +306,7 @@ function bind(q,host){
     trackControls()
     const chip=i=>`<button type="button" class="at-frame" data-at="${i}" title="${L('Edit frame ','编辑第 ')+i+L('',' 帧')}">${num(i)}</button>`
     const occupied=track.slots.length>0
-    $('#point-slots').innerHTML=(occupied?track.slots:[0,95]).map(chip).join('')
+    $('#point-slots').innerHTML=(occupied?track.slots:[0,q.n-1]).map(chip).join('')
     $('#point-slots').classList.toggle('has-marks',occupied)
     for(const button of $('#point-slots').querySelectorAll('button'))button.classList.toggle('current',Number(button.dataset.at)===current())
   }
@@ -397,8 +397,8 @@ function bind(q,host){
     const E=b.map(([x,y,visible],j)=>visible?Math.sqrt(((x-a[j][0])*288)**2+((y-a[j][1])*192)**2):null)
     frameStats=E
     const hi=Math.ceil(Math.max(8,...E)*1.06)
-    const X=i=>i*4+2,Y=v=>76-70*v/hi
-    const shade=(v,h,c)=>v.map((r,i)=>r[2]?'':`<rect x="${4*i}" y="${h}" width="4" height="8" fill="${c}"/>`).join('')
+    const dx=384/E.length,X=i=>(i+.5)*dx,Y=v=>76-70*v/hi
+    const shade=(v,h,c)=>v.map((r,i)=>r[2]?'':`<rect x="${dx*i}" y="${h}" width="${dx}" height="8" fill="${c}"/>`).join('')
     const d=E.map((v,i)=>v===null?'':(E[i-1]==null?'M':'L')+X(i)+','+Y(v)).join('')
     const y=Y(6),f=E.indexOf(Math.max(...E.filter(Number.isFinite)))
     return `<div class="track-breakdown">
@@ -413,7 +413,7 @@ function bind(q,host){
         ${shade(a,83,'#2159cc')}${shade(b,95,'#b45814')}
        </svg>
        <span class="err-peak">${hi}</span><i class="err-position"></i>
-       <input aria-label="${L('Inspect trajectory frame','逐帧查看轨迹')}" type="range" min="0" max="95" step="1" id="score-frame" value="${current()}">
+       <input aria-label="${L('Inspect trajectory frame','逐帧查看轨迹')}" type="range" min="0" max="${q.n-1}" step="1" id="score-frame" value="${current()}">
       </div>
       <div class="rsp-legend"><span class="as-user">${L('Hidden · yours','估计遮挡')}</span><span class="as-truth">${L('Hidden · reference','实际遮挡')}</span><span class="as-line">6 px</span></div>
       <span class="error-now"></span></div>`
@@ -460,7 +460,8 @@ function bind(q,host){
        mIoU:[L('Your mean IoU','你的平均交并比'),'%'],centre_ADE_px:[L('Centre error','中心点误差'),' px'],
        absolute_error:[L('Count error','计数误差'),''],CER:[L('Character error rate','字符错误率'),'%'],
        absolute_error_frames:[L('Frame error','帧号误差'),L(' frames',' 帧')],absolute_error_seconds:[L('Time error','时间误差'),' s'],
-       within_3_frames:[L('Within 3 frames','3 帧以内'),'binary'],
+       within_125ms:[L('Within 125 ms','125 毫秒以内'),'binary'],
+       within_3_frames:[L('Within 3 frames (diagnostic)','3 帧以内（辅助）'),'binary'],
        within_quarter_cell_5deg:[L('Within ¼ cell and 5°','¼ 格且 5° 以内'),'binary'],
        within_quarter_cell:[L('Within ¼ cell','¼ 格以内'),'binary'],
        pose_5deg_0p10:[L('Within 0.1 units and 5°','0.1 单位且 5° 以内'),'binary'],
@@ -481,7 +482,7 @@ function bind(q,host){
         if(!units[key]||val==null)return ''
         const [label,unit]=units[key]
         const value=unit==='binary'?(val?L('Yes','是'):L('No','否')):fmt(unit==='%'?100*val:val)+unit
-        return `<div${key==='mIoU'?' class="score"':''}><span>${label}</span><b data-score="${key}" data-value="${val}">${value}</b></div>`
+        return `<div${(key==='mIoU'||key==='within_125ms')?' class="score"':''}><span>${label}</span><b data-score="${key}" data-value="${val}">${value}</b></div>`
       }).join('')
       if(rows)html='<div class="rsp-scores">'+rows+'</div>'
       if('exact' in values)html+='<span data-score="exact" data-value="'+values.exact+'" hidden></span>'

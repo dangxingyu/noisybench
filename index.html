@@ -24,10 +24,10 @@
     <link rel="icon" href="feature/icon.svg" />
     <link rel="stylesheet" href="feature/base.css?v=7a09d3022eab" />
     <link rel="stylesheet" href="intro.css?v=6578cbd45981" />
-    <link rel="stylesheet" href="feature/challenge.css?v=c68f6d2c0625" />
-    <link rel="stylesheet" href="feature/edition.css?v=7dd8f6b395dc" />
-    <link rel="stylesheet" href="feature/motion.css?v=dd4db88d26d5" />
-    <link rel="stylesheet" href="feature/mid/studio.css?v=55874115722a">
+    <link rel="stylesheet" href="feature/challenge.css?v=d3152fc74553" />
+    <link rel="stylesheet" href="feature/edition.css?v=7a6035f13193" />
+    <link rel="stylesheet" href="feature/motion.css?v=a0371e02c9ad" />
+    <link rel="stylesheet" href="feature/mid/studio.css?v=2bb8f6e4a757">
     <script>
      document.documentElement.lang=(new URLSearchParams(location.search).get('lang')||navigator.language).toLowerCase().startsWith('zh')?'zh':'en'
     </script>
@@ -46,9 +46,9 @@
 @media(max-width:370px),(max-height:545px)and (orientation:landscape){#trailer .ft-top [data-sound] span{display:none}#trailer .ft-top{gap:4px}}
 </style><link rel="stylesheet" href="feature/bands.css?v=da8c63a65c0c" />
 <link rel="stylesheet" href="inventory/selection.css?v=5faf146bb96d">
-<script defer src="inventory/selected.js?v=f6104da7fc26"></script>
-<script defer src="inventory/selection.js?v=c7ee0202422d"></script>
-<script defer src="inventory/home-selection.js?v=db6f73ca7221"></script>
+<script src="inventory/selected.js?v=f28359761c79"></script>
+<script src="inventory/selection.js?v=a24607e53f96"></script>
+<script defer src="inventory/home-selection.js?v=da5391e0baa7"></script>
 </head>
   <body>
     <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="symbols">
@@ -131,7 +131,7 @@
               <h1>NoisyBench</h1>
               <p class="np-title">Inverse Graphics from <em>Noise</em></p>
               <p class="np-question" data-zh="在可控噪声下评估运动感知、目标跟踪与动态三维重建。">Motion perception, tracking and dynamic 3D reconstruction in noise.</p>
-            <a href="skeleton/" data-subset id="try-skeleton"><span data-zh="查看 Skeleton 小卷">View Skeleton</span><span data-zh="30 题 · 60 段 · 含答案">30 questions · 60 clips · Answers</span></a>
+            <a href="skeleton/?build=8502b12073fe" data-subset id="try-skeleton"><span data-zh="查看 Skeleton 小卷">View Skeleton</span><span data-zh="30 题 · 60 段 · 含答案">30 questions · 60 clips · Answers</span></a>
             </div>
             <a class="np-film" href="#trailer" aria-label="Watch the trailer, 1 minute 6 seconds" data-label="播放预告片，1 分 6 秒">
               <span class="np-still" aria-hidden="true"></span>
@@ -161,8 +161,8 @@
                 <figcaption>
                   <span class="se-id">P03</span><span class="se-label"></span>
                   <button type="button" class="se-clock" hidden></button>
-                  <input class="se-seek" type="range" min="0" max="95" value="0" step="1" aria-label="Frame" data-label="帧">
-                  <output class="se-read">01 / 96</output>
+                  <input class="se-seek" type="range" min="0" max="239" value="0" step="1" aria-label="Frame" data-label="帧">
+                  <output class="se-read">001 / 240</output>
                 </figcaption>
               </figure>
               <div class="se-copy">
@@ -184,7 +184,7 @@
                 <div class="se-panel" hidden>
                   <div class="se-eyebrow" data-zh="读单词　/　时序">Reading　/　Time</div>
                   <h2 data-zh="一起动的点，勾出了什么？">What moves together?</h2>
-                  <p class="se-summary" data-zh="单词旋转时，字母表面的噪点会跟着走。把这 96 帧打乱，再按顺序播放，看看能读出什么。">As the letters turn, the dots move with them. Shuffle the 96 frames, then play them in order.</p>
+                  <p class="se-summary" data-zh="单词旋转时，字母表面的噪点会跟着走。把这 240 帧打乱，再按顺序播放，看看能读出什么。">As the letters turn, the dots move with them. Shuffle the 240 frames, then play them in order.</p>
                   <div class="se-choice" role="group" aria-label="Frame order" data-label="帧顺序">
                     <button type="button" data-order="ordered" aria-pressed="true" data-zh="按顺序">In order</button><button type="button" data-order="shuffled" aria-pressed="false" data-zh="打乱">Shuffled</button>
                   </div>
@@ -248,7 +248,7 @@
 
  <div id="studio">
   <section id="inventory" class="nb-page nb-bands" aria-labelledby="inv-label"><div class="nb-line"><h2 id="inv-label"><span data-zh="主卷">Core questions</span><small data-zh="按画面复杂度分三档">Three visual tiers</small></h2>
- <div class="nb-links2"><a href="skeleton/" data-subset data-zh="Skeleton 小卷" class="nb-sk-link">Skeleton</a><a href="inventory/#main" data-iv="main" data-zh="全部题组">All groups</a><a data-iv="scenes" href="inventory/#scenes" data-zh="场景表">Scenes</a><a data-iv="R" href="inventory/#R" data-zh="动态重建">Reconstruction</a></div></div><div class="nb-triplet"><a class="nb-track" data-iv="L" href="inventory/#L"><svg class="nb-mini" aria-hidden="true" viewBox="0 0 94 62"><rect width="94" height="62" fill="#1763d7"/><g fill="#fff"><circle r="2.5" opacity="0.15" cx="37" cy="14"/><circle r="2.5" opacity="0.15" cx="37" cy="22"/><circle r="2.5" opacity="0.15" cx="30" cy="24"/><circle r="2.5" opacity="0.15" cx="43" cy="22"/><circle r="2.5" opacity="0.15" cx="25" cy="31"/><circle r="2.5" opacity="0.15" cx="48" cy="28"/><circle r="2.5" opacity="0.15" cx="30" cy="35"/><circle r="2.5" opacity="0.15" cx="53" cy="20"/><circle r="2.5" opacity="0.15" cx="35" cy="35"/><circle r="2.5" opacity="0.15" cx="30" cy="42"/><circle r="2.5" opacity="0.15" cx="44" cy="40"/><circle r="2.5" opacity="0.15" cx="38" cy="47"/><circle r="2.5" opacity="0.15" cx="23" cy="53"/><circle r="2.5" opacity="0.15" cx="50" cy="51"/><circle r="2.5" opacity="0.15" cx="52" cy="53"/><circle r="2.1" opacity="0.57" cx="45" cy="12"/><circle r="2.1" opacity="0.57" cx="45" cy="20"/><circle r="2.1" opacity="0.57" cx="38" cy="22"/><circle r="2.1" opacity="0.57" cx="51" cy="20"/><circle r="2.1" opacity="0.57" cx="33" cy="29"/><circle r="2.1" opacity="0.57" cx="56" cy="26"/><circle r="2.1" opacity="0.57" cx="38" cy="33"/><circle r="2.1" opacity="0.57" cx="61" cy="18"/><circle r="2.1" opacity="0.57" cx="43" cy="33"/><circle r="2.1" opacity="0.57" cx="38" cy="40"/><circle r="2.1" opacity="0.57" cx="52" cy="38"/><circle r="2.1" opacity="0.57" cx="46" cy="45"/><circle r="2.1" opacity="0.57" cx="31" cy="51"/><circle r="2.1" opacity="0.57" cx="58" cy="49"/><circle r="2.1" opacity="0.57" cx="60" cy="51"/><circle r="2.1" opacity="0.99" cx="53" cy="11"/><circle r="2.1" opacity="0.99" cx="53" cy="19"/><circle r="2.1" opacity="0.99" cx="46" cy="21"/><circle r="2.1" opacity="0.99" cx="59" cy="19"/><circle r="2.1" opacity="0.99" cx="41" cy="28"/><circle r="2.1" opacity="0.99" cx="64" cy="25"/><circle r="2.1" opacity="0.99" cx="46" cy="32"/><circle r="2.1" opacity="0.99" cx="69" cy="17"/><circle r="2.1" opacity="0.99" cx="51" cy="32"/><circle r="2.1" opacity="0.99" cx="46" cy="39"/><circle r="2.1" opacity="0.99" cx="60" cy="37"/><circle r="2.1" opacity="0.99" cx="54" cy="44"/><circle r="2.1" opacity="0.99" cx="39" cy="50"/><circle r="2.1" opacity="0.99" cx="66" cy="48"/><circle r="2.1" opacity="0.99" cx="68" cy="50"/></g></svg><div><strong data-zh="基础实验">Basic stimuli</strong><span data-zh="光点和受控噪声">Point lights and noise</span></div><svg class="nb-more" aria-hidden="true" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="1.6" d="m7 4 6 6-6 6"/></svg></a><a class="nb-track" data-iv="M" href="inventory/#M"><svg class="nb-mini" aria-hidden="true" viewBox="0 0 94 62"><rect width="94" height="62" fill="#0b8057"/><g fill="none" stroke="#c4f6db" stroke-width="1.8"><path opacity=".58" d="M0 51H94M2 25Q11 30 22 50Q41 5 53 13Q70 13 81 50L94 25" stroke-dasharray="3 4"/><circle cx="22" cy="42" r="6" fill="#70d7aa" stroke="none"/><circle cx="36" cy="25" r="8" fill="#89e0bc" stroke="none"/><g fill="#ffe099" stroke="#155e44" stroke-width="1.5"><circle cx="57" cy="20" r="13" stroke="#ffedbb"/><path d="M48 11Q58 16 66 29M47 28Q61 24 66 11M45 16Q57 23 53 32M58 7Q56 17 70 19" fill="none"/></g></g></svg><div><strong data-zh="卡通动画">3D cartoons</strong><span data-zh="同一题干，不同动作">One prompt, different motions</span></div><svg class="nb-more" aria-hidden="true" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="1.6" d="m7 4 6 6-6 6"/></svg></a><a class="nb-track" data-iv="H" href="inventory/#H"><svg class="nb-mini" aria-hidden="true" viewBox="0 0 94 62"><rect width="94" height="62" fill="#663fbb"/><path fill="#8e73d0" d="M0 39L13 25L25 38L41 22L79 62H0Z"/><path fill="#b8a8eb" d="M16 62L48 39L58 45L76 26L94 43V62Z"/><path d="M-2 24L96 3M-2 30L96 9" stroke="#e2dcff" stroke-width="1.6"/><g stroke="#fff" stroke-width="2.2" fill="none"><path d="M53 13V20L45 27M53 20L63 27M46 15L61 12"/><path d="M39 31L44 26H63L69 32V44L64 49H44L39 45Z" fill="#6543b5"/><path d="M40 41H68M51 27V41M60 27V41"/><path d="M46 46H61" stroke-width="1"/></g></svg><div><strong data-zh="完整场景">Full scenes</strong><span data-zh="按场景分组">Grouped by scene</span></div><svg class="nb-more" aria-hidden="true" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="1.6" d="m7 4 6 6-6 6"/></svg></a></div></section>
+ <div class="nb-links2"><a href="skeleton/?build=8502b12073fe" data-subset data-zh="Skeleton 小卷" class="nb-sk-link">Skeleton</a><a href="inventory/?build=8502b12073fe#main" data-iv="main" data-zh="全部题组">All groups</a><a data-iv="scenes" href="inventory/?build=8502b12073fe#scenes" data-zh="场景表">Scenes</a><a data-iv="R" href="inventory/?build=8502b12073fe#R" data-zh="动态重建">Reconstruction</a></div></div><div class="nb-triplet"><a class="nb-track" data-iv="L" href="inventory/?build=8502b12073fe#L"><svg class="nb-mini" aria-hidden="true" viewBox="0 0 94 62"><rect width="94" height="62" fill="#1763d7"/><g fill="#fff"><circle r="2.5" opacity="0.15" cx="37" cy="14"/><circle r="2.5" opacity="0.15" cx="37" cy="22"/><circle r="2.5" opacity="0.15" cx="30" cy="24"/><circle r="2.5" opacity="0.15" cx="43" cy="22"/><circle r="2.5" opacity="0.15" cx="25" cy="31"/><circle r="2.5" opacity="0.15" cx="48" cy="28"/><circle r="2.5" opacity="0.15" cx="30" cy="35"/><circle r="2.5" opacity="0.15" cx="53" cy="20"/><circle r="2.5" opacity="0.15" cx="35" cy="35"/><circle r="2.5" opacity="0.15" cx="30" cy="42"/><circle r="2.5" opacity="0.15" cx="44" cy="40"/><circle r="2.5" opacity="0.15" cx="38" cy="47"/><circle r="2.5" opacity="0.15" cx="23" cy="53"/><circle r="2.5" opacity="0.15" cx="50" cy="51"/><circle r="2.5" opacity="0.15" cx="52" cy="53"/><circle r="2.1" opacity="0.57" cx="45" cy="12"/><circle r="2.1" opacity="0.57" cx="45" cy="20"/><circle r="2.1" opacity="0.57" cx="38" cy="22"/><circle r="2.1" opacity="0.57" cx="51" cy="20"/><circle r="2.1" opacity="0.57" cx="33" cy="29"/><circle r="2.1" opacity="0.57" cx="56" cy="26"/><circle r="2.1" opacity="0.57" cx="38" cy="33"/><circle r="2.1" opacity="0.57" cx="61" cy="18"/><circle r="2.1" opacity="0.57" cx="43" cy="33"/><circle r="2.1" opacity="0.57" cx="38" cy="40"/><circle r="2.1" opacity="0.57" cx="52" cy="38"/><circle r="2.1" opacity="0.57" cx="46" cy="45"/><circle r="2.1" opacity="0.57" cx="31" cy="51"/><circle r="2.1" opacity="0.57" cx="58" cy="49"/><circle r="2.1" opacity="0.57" cx="60" cy="51"/><circle r="2.1" opacity="0.99" cx="53" cy="11"/><circle r="2.1" opacity="0.99" cx="53" cy="19"/><circle r="2.1" opacity="0.99" cx="46" cy="21"/><circle r="2.1" opacity="0.99" cx="59" cy="19"/><circle r="2.1" opacity="0.99" cx="41" cy="28"/><circle r="2.1" opacity="0.99" cx="64" cy="25"/><circle r="2.1" opacity="0.99" cx="46" cy="32"/><circle r="2.1" opacity="0.99" cx="69" cy="17"/><circle r="2.1" opacity="0.99" cx="51" cy="32"/><circle r="2.1" opacity="0.99" cx="46" cy="39"/><circle r="2.1" opacity="0.99" cx="60" cy="37"/><circle r="2.1" opacity="0.99" cx="54" cy="44"/><circle r="2.1" opacity="0.99" cx="39" cy="50"/><circle r="2.1" opacity="0.99" cx="66" cy="48"/><circle r="2.1" opacity="0.99" cx="68" cy="50"/></g></svg><div><strong data-zh="基础实验">Basic stimuli</strong><span data-zh="光点和受控噪声">Point lights and noise</span></div><svg class="nb-more" aria-hidden="true" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="1.6" d="m7 4 6 6-6 6"/></svg></a><a class="nb-track" data-iv="M" href="inventory/?build=8502b12073fe#M"><svg class="nb-mini" aria-hidden="true" viewBox="0 0 94 62"><rect width="94" height="62" fill="#0b8057"/><g fill="none" stroke="#c4f6db" stroke-width="1.8"><path opacity=".58" d="M0 51H94M2 25Q11 30 22 50Q41 5 53 13Q70 13 81 50L94 25" stroke-dasharray="3 4"/><circle cx="22" cy="42" r="6" fill="#70d7aa" stroke="none"/><circle cx="36" cy="25" r="8" fill="#89e0bc" stroke="none"/><g fill="#ffe099" stroke="#155e44" stroke-width="1.5"><circle cx="57" cy="20" r="13" stroke="#ffedbb"/><path d="M48 11Q58 16 66 29M47 28Q61 24 66 11M45 16Q57 23 53 32M58 7Q56 17 70 19" fill="none"/></g></g></svg><div><strong data-zh="卡通动画">3D cartoons</strong><span data-zh="同一题干，不同动作">One prompt, different motions</span></div><svg class="nb-more" aria-hidden="true" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="1.6" d="m7 4 6 6-6 6"/></svg></a><a class="nb-track" data-iv="H" href="inventory/?build=8502b12073fe#H"><svg class="nb-mini" aria-hidden="true" viewBox="0 0 94 62"><rect width="94" height="62" fill="#663fbb"/><path fill="#8e73d0" d="M0 39L13 25L25 38L41 22L79 62H0Z"/><path fill="#b8a8eb" d="M16 62L48 39L58 45L76 26L94 43V62Z"/><path d="M-2 24L96 3M-2 30L96 9" stroke="#e2dcff" stroke-width="1.6"/><g stroke="#fff" stroke-width="2.2" fill="none"><path d="M53 13V20L45 27M53 20L63 27M46 15L61 12"/><path d="M39 31L44 26H63L69 32V44L64 49H44L39 45Z" fill="#6543b5"/><path d="M40 41H68M51 27V41M60 27V41"/><path d="M46 46H61" stroke-width="1"/></g></svg><div><strong data-zh="完整场景">Full scenes</strong><span data-zh="按场景分组">Grouped by scene</span></div><svg class="nb-more" aria-hidden="true" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="1.6" d="m7 4 6 6-6 6"/></svg></a></div></section>
   <section id="taxonomy" class="nb-page" aria-labelledby="nf-title">
     <div class="nf-head">
       <div><h2 id="nf-title" data-zh="任务图">Task map</h2>
@@ -256,20 +256,20 @@
       <p data-zh="点插图试做，点分类查看题目。">Try an illustration or select a category for all its tasks.</p>
     </div>
     <div id="ns-paths"></div>
-    <noscript><p><a data-iv="skills" href="inventory/#skills"><span data-zh="按能力浏览题目">Browse by motion skill</span><small data-zh="查看">Open</small></a>
-       <a href="skeleton/" data-subset><span data-zh="Skeleton 小卷">Skeleton</span><small data-zh="30 题 · 60 段 · 含答案">30 questions · 60 clips · Answers</small></a>
-       <a href="feature/NoisyBench-Motion.csv?v=22160de1b9a2" download>Task map · 任务图 (CSV)</a></p></noscript>
+    <noscript><p><a data-iv="skills" href="inventory/?build=8502b12073fe#skills"><span data-zh="按能力浏览题目">Browse by motion skill</span><small data-zh="查看">Open</small></a>
+       <a href="skeleton/?build=8502b12073fe" data-subset><span data-zh="Skeleton 小卷">Skeleton</span><small data-zh="30 题 · 60 段 · 含答案">30 questions · 60 clips · Answers</small></a>
+       <a href="feature/NoisyBench-Motion.csv?v=400fc2903918" download>Task map · 任务图 (CSV)</a></p></noscript>
   </section>
   <section id="animated" class="nb-page" aria-labelledby="mv-title"></section>
   <section id="evaluation" class="nb-page" aria-labelledby="eval-title">
     <div class="xr-title">
       <h2 id="eval-title" data-zh="评测指标">Evaluation metrics</h2>
-      <div><a data-score-methods href="metrics/index.html" data-zh="指标定义与对照实验">Definitions and controls</a><a data-review href="metrics/NoisyBench-Review-en.pdf?v=6841f1a72cf4" data-zh="简报 PDF">Review PDF</a></div>
+      <div><a data-score-methods href="metrics/index.html?build=8502b12073fe" data-zh="指标定义与对照实验">Definitions and controls</a><a data-review href="metrics/NoisyBench-Review-en.pdf?v=f0e934b0dcf5" data-zh="简报 PDF">Review PDF</a></div>
     </div>
-    <p class="xr-sub" data-zh="主卷 255 题，其中 10 题各配四段视频，共 285 次作答。按输出类型分别计分。动态重建单独评测，覆盖 9 个场景的 18 条未见相机轨迹。">The core has 255 questions. Four takes on 10 questions yield 285 trials, scored by output type. Dynamic reconstruction is scored separately on 18 held-out camera paths across 9 scenes.</p>
-    <table class="xr-table"><thead><tr><th scope="col"><span data-zh="输出类型">Output</span></th><th scope="col"><span data-zh="数量">N</span></th><th scope="col"><span data-zh="主指标 ↑">Primary metrics ↑</span></th><th scope="col"><span data-zh="误差与诊断 ↓">Errors &amp; diagnostics ↓</span></th></tr></thead><tbody><tr><th scope="row"><span data-zh="分类、方向、数字与计数">Classification, digits &amp; counts</span></th><td>161</td><td>Exact Match</td><td><span data-zh="计数另报 MAE（次）">Count MAE (events)</span></td></tr><tr><th scope="row"><span data-zh="文字识别">Text recognition</span></th><td>11</td><td>Exact Match</td><td><span data-zh="字符错误率 CER，按目标串长度归一">Character error rate (CER), normalized by target length</span></td></tr><tr><th scope="row"><span data-zh="事件定位">Event timing</span></th><td>13</td><td>Accuracy @ ±3 frames</td><td><span data-zh="绝对时间误差（帧、秒）">Absolute timing error (frames, s)</span></td></tr><tr><th scope="row"><span data-zh="平移与 SE(2)">Translation &amp; SE(2)</span></th><td>4</td><td><span data-zh="Acc. @ 0.25 格，SE(2) 另需角差 ≤ 5°">Acc. @ 0.25 cell, also ≤ 5° for SE(2)</span></td><td><span data-zh="平移误差（格），SE(2) 另计旋转误差（°）">Translation (cells), rotation (°) for SE(2) only</span></td></tr><tr><th scope="row"><span data-zh="物体 SE(3) 位姿">Object pose · SE(3)</span></th><td>4</td><td>Pose Acc. @ 5° ∧ 0.10</td><td><span data-zh="旋转误差（°）、平移误差（场景单位）">Rotation (°), translation (scene units)</span></td></tr><tr><th scope="row"><span data-zh="相机相对位姿">Relative camera pose</span></th><td>26</td><td>Pose Acc. @ 5° ∧ 0.10</td><td><span data-zh="单位基线下的平移误差、旋转与基线方向误差（°）">Unit-baseline translation, rotation and baseline direction (°)</span></td></tr><tr><th scope="row"><span data-zh="二维点跟踪">2D point tracking</span></th><td>2</td><td><span data-zh="可见帧 PCK @ 6 px · 全部 96 帧可见性 F1">PCK @ 6 px on visible frames · Visibility F1 on all 96 frames</span></td><td><span data-zh="ADE 仅计圆心可见帧（px），误报遮挡仍计位置误差">ADE (px) where the centre is visible, even if predicted hidden</span></td></tr><tr><th scope="row"><span data-zh="目标框跟踪">Box tracking</span></th><td>28</td><td>mIoU · Macro F1 · Recovery @ 0.50</td><td><span data-zh="遮挡召回率、重现首框 IoU 和框中心 ADE（px）">Hidden recall, first-return IoU and centre ADE (px)</span></td></tr><tr><th scope="row"><span data-zh="三维点轨迹">3D point tracks</span></th><td>6</td><td><span data-zh="起点后 7 个时刻的 PCK，阈值为初始深度的 2%">PCK at 2% of initial depth over 7 positions after the start</span></td><td><span data-zh="ADE、FDE（场景单位及初始深度归一值）">ADE, FDE in scene units and relative to initial depth</span></td></tr></tbody><tbody class="xr-mesh"><tr><th scope="row"><span data-zh="动态三维重建">Dynamic 3D reconstruction</span><small><span data-zh="独立计分">Separate track</span></small></th><td>9</td><td>Depth F1 @ 5% · Moving Depth F1 @ 5%<br>3D Motion Recall · Static Recall</td><td><span data-zh="AbsRel、运动区 EPE3D、投影终点误差（px）">AbsRel, moving EPE3D and projected endpoint error (px)</span></td></tr></tbody></table>
-    <p class="xr-foot"><span data-zh="卡通动画的 40 道选择题另报四版全对率，彩色对照不增加题量。">The 40 animated items also use all-four accuracy. Matched colour controls do not add to the question count.</span> <a style="color:#154eac" data-protocol="groups" href="metrics/?lang=en#groups" data-zh="查看 10 组题的设计 →">See the ten groups →</a></p>
-    <p class="xr-foot" data-zh="↑ 越高越好，↓ 越低越好。核心卷的命中率以全部分配题目为分母。连续误差只统计有效输出，并列报告有效率。场景题在同一输出格式内做场景宏平均。">↑ Higher is better. ↓ Lower is better. Bounded credit uses all assigned core items. Continuous errors use valid outputs with coverage reported alongside. Scene macro averages are computed within output format.</p>
+    <p class="xr-sub" data-zh="v48 主卷 255 题，10 道场景题各有四段，共 285 次作答。输入均为 60 Hz，每段时长按动作确定。另有 9 项动态重建，在 18 条未见相机轨迹上独立计分。">The v48 core has 255 questions. Four takes on each of ten scene questions yield 285 trials. All inputs run at 60 Hz with durations set by the action. Nine reconstruction tasks are scored separately on 18 held-out camera paths.</p>
+    <table class="xr-table"><thead><tr><th scope="col"><span data-zh="输出类型">Output</span></th><th scope="col"><span data-zh="数量">N</span></th><th scope="col"><span data-zh="主指标 ↑">Primary metrics ↑</span></th><th scope="col"><span data-zh="误差与诊断 ↓">Errors &amp; diagnostics ↓</span></th></tr></thead><tbody><tr><th scope="row"><span data-zh="分类、方向、数字与计数">Classification, digits &amp; counts</span></th><td>161</td><td>Exact Match</td><td><span data-zh="计数另报 MAE（次）">Count MAE (events)</span></td></tr><tr><th scope="row"><span data-zh="文字识别">Text recognition</span></th><td>11</td><td>Exact Match</td><td><span data-zh="字符错误率 CER，按目标串长度归一">Character error rate (CER), normalized by target length</span></td></tr><tr><th scope="row"><span data-zh="事件定位">Event timing</span></th><td>13</td><td><span data-zh="±125 毫秒命中率">Accuracy within ±125 ms</span></td><td><span data-zh="绝对帧差、秒差及 ±3 帧命中率">Absolute error (frames, s) and accuracy within ±3 frames</span></td></tr><tr><th scope="row"><span data-zh="平移与 SE(2)">Translation &amp; SE(2)</span></th><td>4</td><td><span data-zh="Acc. @ 0.25 格，SE(2) 另需角差 ≤ 5°">Acc. @ 0.25 cell, also ≤ 5° for SE(2)</span></td><td><span data-zh="平移误差（格），SE(2) 另计旋转误差（°）">Translation (cells), rotation (°) for SE(2) only</span></td></tr><tr><th scope="row"><span data-zh="物体 SE(3) 位姿">Object pose · SE(3)</span></th><td>4</td><td>Pose Acc. @ 5° ∧ 0.10</td><td><span data-zh="旋转误差（°）、平移误差（场景单位）">Rotation (°), translation (scene units)</span></td></tr><tr><th scope="row"><span data-zh="相机相对位姿">Relative camera pose</span></th><td>26</td><td>Pose Acc. @ 5° ∧ 0.10</td><td><span data-zh="单位基线下的平移误差、旋转与基线方向误差（°）">Unit-baseline translation, rotation and baseline direction (°)</span></td></tr><tr><th scope="row"><span data-zh="二维点跟踪">2D point tracking</span></th><td>2</td><td><span data-zh="可见帧 PCK @ 6 px · 全帧可见性 F1">Visible PCK @ 6 px · Visibility F1 over all frames</span></td><td><span data-zh="真值圆心可见帧的 ADE（px），误报遮挡仍计位置误差">ADE (px) on reference-visible centres, including false occlusions</span></td></tr><tr><th scope="row"><span data-zh="目标框跟踪">Box tracking</span></th><td>28</td><td>mIoU · Macro F1 · Recovery @ 0.50</td><td><span data-zh="遮挡召回率、重现首框 IoU 和框中心 ADE（px）">Hidden recall, first-return IoU and centre ADE (px)</span></td></tr><tr><th scope="row"><span data-zh="三维点轨迹">3D point tracks</span></th><td>6</td><td><span data-zh="起点后 7 个时刻的 PCK，阈值为初始深度的 2%">PCK at 2% of initial depth over 7 positions after the start</span></td><td><span data-zh="ADE、FDE（场景单位及初始深度归一值）">ADE, FDE in scene units and relative to initial depth</span></td></tr></tbody><tbody class="xr-mesh"><tr><th scope="row"><span data-zh="动态三维重建">Dynamic 3D reconstruction</span><small><span data-zh="独立计分">Separate track</span></small></th><td>9</td><td>Depth F1 @ 5% · Moving Depth F1 @ 5%<br>3D Motion Recall · Static Recall</td><td><span data-zh="已提交场景数、各项有效场景数">Submitted scenes and valid scenes per metric</span></td></tr></tbody></table>
+    <p class="xr-foot"><span data-zh="场景四段题先对四次得分取平均。40 道卡通题逐题计分，另报 10 组四版全对率。彩色对照不增加题量。">Average the four takes within each multi-take scene question. Score the 40 cartoon items individually and report all-four accuracy over ten groups. Colour controls add no questions.</span> <a style="color:#154eac" data-protocol="groups" href="metrics/?lang=en&amp;build=8502b12073fe#groups" data-zh="查看 10 组题的设计 →">See the ten groups →</a></p>
+    <p class="xr-foot" data-zh="↑ 越高越好，↓ 越低越好。命中率以全部分配题目为分母。连续误差只计有效输出，另报有效率。60 Hz 下，±125 毫秒最多允许相差 7 帧，±3 帧仅供补充比较。">↑ Higher is better. ↓ Lower is better. Credit uses all assigned questions. Report continuous error on valid answers alongside coverage. At 60 Hz, ±125 ms allows up to seven frames of error. Accuracy within three frames is supplementary.</p>
   </section>
   <section id="tasks" class="nb-page" aria-label="Motion perception" data-label="运动感知">
    <div id="motion-path" aria-labelledby="nm-title"></div>
@@ -278,13 +278,13 @@
     <div class="nb-intro">
       <div>
        <h2 id="world-title" data-zh="完整场景">Full scenes</h2>
-       <p data-zh="选择场景查看相关题目。场景表还列出对应的卡通动画和重建任务。">Open a scene to see its questions. The scene index also lists related cartoons and reconstructions.</p><a data-iv="scenes" href="inventory/#scenes" class="nb-text" data-zh="查看场景表">Browse by scene</a>
+       <p data-zh="选择场景查看相关题目。场景表还列出对应的卡通动画和重建任务。">Open a scene to see its questions. The scene index also lists related cartoons and reconstructions.</p><a data-iv="scenes" href="inventory/?build=8502b12073fe#scenes" class="nb-text" data-zh="查看场景表">Browse by scene</a>
       </div>
       <button class="nb-pale" id="motionWall"><svg><use href="#pause"/></svg><span data-zh="暂停场景">Pause films</span></button>
     </div>
-    <div class="nb-rec-action"><a class="nb-text" href="#recon" data-zh="查看重建场景 →">View reconstruction scenes →</a> <a class="nb-text" data-protocol="selection" href="metrics/?lang=en#selection" data-zh="入选理由 →">Selection criteria →</a>
-      <a class="nb-text" data-reconstruction href="reconstruct/index.html" data-zh="试试三维重建 · 从噪声中找回缆车 →">Try 3D reconstruction · Recover the cable car →</a>
-      <a class="nb-text" data-two-views="H03" href="paths/index.html?scene=H03" data-zh="双机位三维轨迹 →">Two-view tracking →</a></div>
+    <div class="nb-rec-action"><a class="nb-text" href="#recon" data-zh="查看重建场景 →">View reconstruction scenes →</a> <a class="nb-text" data-protocol="selection" href="metrics/?lang=en&amp;build=8502b12073fe#selection" data-zh="入选理由 →">Selection criteria →</a>
+      <a class="nb-text" data-reconstruction href="reconstruct/index.html?build=8502b12073fe" data-zh="试试三维重建 · 从噪声中找回缆车 →">Try 3D reconstruction · Recover the cable car →</a>
+      <a class="nb-text" data-two-views="N03" href="paths/index.html?scene=N03&amp;build=8502b12073fe" data-zh="双机位三维轨迹 →">Two-view tracking →</a></div>
     <div id="domains" role="group" aria-label="Filter scenes" data-label="筛选场景"></div>
     <div id="worlds"></div>
     <video id="contact-sheet" width="1440" height="972" playsinline muted loop preload="none" aria-hidden="true"></video>
@@ -295,7 +295,7 @@
      <div>
       <h2 id="protocol-title" data-zh="实验设计与基线">Experimental design and baselines</h2>
       <p data-zh="固定或改变时间顺序、外观与相机轨迹，检验运动线索对不同输出的贡献。">Controlled changes to temporal order, appearance and camera motion test how each prediction depends on motion cues.</p>
-      <a data-score-methods class="nb-text" href="metrics/index.html" data-zh="指标定义与对照实验">Metric definitions and controls</a>
+      <a data-score-methods class="nb-text" href="metrics/index.html?build=8502b12073fe" data-zh="指标定义与对照实验">Metric definitions and controls</a>
      </div>
     </div>
     <div class="nb-columns">
@@ -308,59 +308,59 @@
       </div>
       <div>
         <a href="#mid-25" class="nb-sample">
-         <img alt="" loading="lazy" src="feature/mid/g07.webp?v=e85115f5adb2"><span data-zh="对照球车和相机的运动">Compare cart and camera motion</span>
+         <img alt="" loading="lazy" src="feature/mid/g07.webp?v=e011c61192ed"><span data-zh="对照球车和相机的运动">Compare cart and camera motion</span>
         </a>
         <h3 data-zh="02　卡通动画">02　Animated 3D</h3>
         <p data-zh="画面中的球车两次看似停住。相机也可能恰好追上了它。四版动画保留相近的投影轨迹，改变球车相对球场的真实位移。">The cart appears to stop twice. It can also look still when the camera catches up. The four takes keep nearly identical projected tracks while changing motion relative to the court.</p>
       </div>
       <div>
-        <a class="nb-sample" data-reconstruction href="reconstruct/index.html">
+        <a class="nb-sample" data-reconstruction href="reconstruct/index.html?build=8502b12073fe">
          <img alt="" loading="lazy" src="reconstruct/cable.jpg?v=f6095738a4c0"><span data-zh="旋转重建网格">Explore the recovered mesh</span>
         </a>
         <h3 data-zh="独立评测　动态重建">Separate track · Reconstruction</h3>
-        <p data-zh="每个入选场景提交一份动态三角网格。在两个未见机位各取 8 个时刻，对照深度、运动表面和三维位移。每个场景权重相同。">Submit one animated triangle mesh per selected scene. Evaluate depth and 3D displacement at eight times on each of two unseen camera paths. Weight each scene equally.</p>
+       <p data-zh="Real 收录 29 个场景，其中 9 个计分。每个入选场景提供一段噪声视频和输入相机标定。提交动态三角网格，在两条未见相机轨迹各取 8 个时刻检验深度与三维位移。">Real includes 29 scenes, nine of them scored. Each selected scene supplies a noise video and the input camera calibration. Submit one animated mesh for depth and displacement checks at eight instants on each of two held-out paths.</p>
       </div>
     </div>
     <div class="nb-mesh-example" id="example-scores">
       <div>
        <span class="mc-eyebrow" data-zh="N03　/　几何基线">N03　/　Geometry baselines</span>
        <h3 id="mc-title" data-zh="两辆缆车交会时">When two cable cars cross</h3>
-       <p data-zh="同一段 4 秒噪声，三种重建。双车方法找回了 73.79% 的运动点，却漏掉了大部分静止背景。">Three reconstructions use the same four seconds of noise. The two-car fit recovers 73.79% of moving points but misses most of the stationary background.</p>
-       <a class="nb-text" data-mesh-example href="reconstruct/index.html?frame=39&amp;mesh=dual" data-zh="查看交会时刻的网格 →">Inspect the crossing →</a>
+       <p data-zh="N03 提供 360 帧、6 秒的噪声输入。把三份已有网格放到本版评分器复评，双车拟合的三维位移召回为 73.79%，静态召回为 19.47%。">N03 provides 360 frames over six seconds. Re-evaluating three existing meshes with the current scorer gives the two-car fit 73.79% motion recall and 19.47% static recall.</p>
+       <a class="nb-text" data-mesh-example href="reconstruct/index.html?frame=147&amp;mesh=dual&amp;build=8502b12073fe" data-zh="查看交会时刻的网格 →">Inspect the crossing →</a>
       </div>
       <div>
-       <table aria-labelledby="mc-title" aria-describedby="mc-scope"><thead><tr><th scope="col"><span data-zh="网格">Mesh</span></th><th scope="col"><span data-zh="深度 F1">Depth F1</span></th><th scope="col"><span data-zh="运动召回率">Motion recall</span></th><th scope="col"><span data-zh="静止召回率">Still recall</span></th></tr></thead><tbody><tr><th scope="row"><a data-mesh-example href="reconstruct/index.html?frame=39&amp;mesh=static"><span data-zh="静态网格">Static mesh</span></a></th><td>20.36%<span aria-hidden="true" class="mc-line mc-0"><i style="width:20.36%"></i></span></td><td>0%<span aria-hidden="true" class="mc-line mc-1"><i style="width:0%"></i></span></td><td>19.86%<span aria-hidden="true" class="mc-line mc-2"><i style="width:19.86%"></i></span></td></tr><tr><th scope="row"><a data-mesh-example href="reconstruct/index.html?frame=39&amp;mesh=early"><span data-zh="单层平移">One moving patch</span></a></th><td>24.40%<span aria-hidden="true" class="mc-line mc-0"><i style="width:24.40%"></i></span></td><td>38.83%<span aria-hidden="true" class="mc-line mc-1"><i style="width:38.83%"></i></span></td><td>13.65%<span aria-hidden="true" class="mc-line mc-2"><i style="width:13.65%"></i></span></td></tr><tr><th scope="row"><a data-mesh-example href="reconstruct/index.html?frame=39&amp;mesh=dual"><span data-zh="双车对开">Two cable cars</span></a></th><td>35.38%<span aria-hidden="true" class="mc-line mc-0"><i style="width:35.38%"></i></span></td><td>73.79%<span aria-hidden="true" class="mc-line mc-1"><i style="width:73.79%"></i></span></td><td>19.47%<span aria-hidden="true" class="mc-line mc-2"><i style="width:19.47%"></i></span></td></tr></tbody></table>
+       <table aria-labelledby="mc-title" aria-describedby="mc-scope"><thead><tr><th scope="col"><span data-zh="网格">Mesh</span></th><th scope="col"><span data-zh="深度 F1">Depth F1</span></th><th scope="col"><span data-zh="运动召回率">Motion recall</span></th><th scope="col"><span data-zh="静止召回率">Still recall</span></th></tr></thead><tbody><tr><th scope="row"><a data-mesh-example href="reconstruct/index.html?frame=147&amp;mesh=static&amp;build=8502b12073fe"><span data-zh="静态网格">Static mesh</span></a></th><td>20.36%<span aria-hidden="true" class="mc-line mc-0"><i style="width:20.36%"></i></span></td><td>0%<span aria-hidden="true" class="mc-line mc-1"><i style="width:0%"></i></span></td><td>19.86%<span aria-hidden="true" class="mc-line mc-2"><i style="width:19.86%"></i></span></td></tr><tr><th scope="row"><a data-mesh-example href="reconstruct/index.html?frame=147&amp;mesh=early&amp;build=8502b12073fe"><span data-zh="单层平移">One moving patch</span></a></th><td>24.40%<span aria-hidden="true" class="mc-line mc-0"><i style="width:24.40%"></i></span></td><td>38.83%<span aria-hidden="true" class="mc-line mc-1"><i style="width:38.83%"></i></span></td><td>13.65%<span aria-hidden="true" class="mc-line mc-2"><i style="width:13.65%"></i></span></td></tr><tr><th scope="row"><a data-mesh-example href="reconstruct/index.html?frame=147&amp;mesh=dual&amp;build=8502b12073fe"><span data-zh="双车对开">Two cable cars</span></a></th><td>35.38%<span aria-hidden="true" class="mc-line mc-0"><i style="width:35.38%"></i></span></td><td>73.79%<span aria-hidden="true" class="mc-line mc-1"><i style="width:73.79%"></i></span></td><td>19.47%<span aria-hidden="true" class="mc-line mc-2"><i style="width:19.47%"></i></span></td></tr></tbody></table>
        <p id="mc-scope" data-zh="三种方法都在这个场景上开发。分数取两个新视角的平均值，仅展示本例。">All three fits were developed on this scene. Scores average two unseen views of this example.</p>
       </div>
     </div>
     <div class="nb-details">
       <details><summary data-zh="题库构成与去重">Task composition and deduplication</summary>
-        <p data-zh="主卷按画面复杂度分为基础实验、卡通动画和完整场景三档。同一题只计一次。">Each core question belongs to one visual tier, covering basic stimuli, cartoons or full scenes.</p>
+       <p data-zh="主卷按题号计数，基础实验 92 题、卡通动画 40 题、完整场景 123 题。10 道完整场景题各有四段，题内四次作答等权。按输出格式分别报告。">The core counts 92 basic, 40 cartoon and 123 detailed-scene questions. Ten detailed questions have four takes, weighted equally within each question. Report scores separately by output format.</p>
         <p data-zh="8 道短片题已计入主卷，基础实验 6 题，完整场景 2 题。动态重建单独计分。八点动作演示仅供体验。">The core includes eight short-clip questions, six in basic stimuli and two in full scenes. Reconstruction is scored separately. The eight-dot example is a demo.</p>
-        <a class="nb-text" data-iv="main" href="inventory/#main" data-zh="浏览主卷">Explore the core</a>
+        <a class="nb-text" data-iv="main" href="inventory/?build=8502b12073fe#main" data-zh="浏览主卷">Explore the core</a>
       </details>
-      <details><summary data-zh="帧多重集匹配与时序对照">Matched frame multisets and temporal controls</summary>
-        <p data-zh="归档的帧序诊断包含单点、缆车、吐司、纸船和风车五对题。逐帧解码后，同一对里的画面和重复次数完全相同，顺序不同，答案相反。吐司改变了两个事件的顺序，其余四对逐帧倒放。">Five archived diagnostic pairs use exactly the same decoded images, including repetitions, in different orders. All five give opposite answers. The toaster exchanges two events. The dot, cable car, boats and windmill reverse the sequence.</p>
-        <p data-zh="指定某个时间点，物体的位置仍可能透露答案。其他题还可能有对齐、高度或姿势线索。判断模型是否真的用到运动时，应分别比较连续播放、随机抽取一帧和打乱帧序的结果。">A known timestamp can still reveal the answer through position. Alignment, height or posture can help on other trials. Compare ordered clips with a random frame and a shuffled sequence to check whether a model used motion.</p>
-        <a class="nb-text" href="#order" data-zh="试试同帧换序">Try the same images in a different order</a>
+       <details><summary data-zh="抽帧和时间顺序">Frame sampling and temporal order</summary>
+       <p data-zh="按相同预算比较有序帧、乱序帧和重复单帧。时序对照保持题面不变。双机位输入在各视角内分别处理，避免打乱相机分界。">Compare ordered frames, shuffled frames and repeated single frames with the same budget and prompt. Keep the two camera segments separate in temporal controls.</p>
+       <p data-zh="事件题按原视频从第 0 帧开始编号。两帧相邻且都落在某时刻的 ±125 毫秒内，该时刻才有连续帧对覆盖。抽帧覆盖只说明送入了哪些图像。">Event answers use zero-based source indices. A sampled pair covers a time if its two consecutive source frames are both within ±125 ms of it. Coverage describes the images supplied.</p>
+       <a class="nb-text" data-protocol="order" href="metrics/?lang=en&amp;build=8502b12073fe#order" data-zh="比较抽帧策略">Compare sampling schedules</a>
       </details>
       <details><summary data-zh="双目三维跟踪协议">Stereo 3D tracking protocol</summary>
-       <p data-zh="每题给出两段同步的 96 帧噪声视频、机位标定和一个起点。在两个视角中标出同一个表面点，用两条视线估计它的三维位置。随后 7 个时刻的误差阈值取起点深度的 2%。">Each trial supplies two synchronized 96-frame views, calibrated cameras and one 3D starting point. Mark the same surface point in each view and triangulate its position at seven more instants. The hit radius is 2% of the initial depth.</p>
-       <a class="nb-text" data-two-views="N03" href="paths/index.html?scene=N03" data-zh="打开双机位工作台">Open the two views</a>
+       <p data-zh="输入按 A、B 两段依次存放同步视角。用 split_at_frame 切分，按 times 对齐。给定起点和标定，预测同一表面点后续 7 个三维位置。误差不超过起点深度的 2% 记为命中。">Views A and B are stored consecutively. Split at split_at_frame and align them using times. Given the start and calibration, predict seven subsequent 3D positions of the same surface point. A hit is within 2% of the initial depth.</p>
+       <a class="nb-text" data-two-views="N03" href="paths/index.html?scene=N03&amp;build=8502b12073fe" data-zh="打开双机位工作台">Open the two views</a>
       </details>
       <details><summary data-zh="单帧线索与时序信号检验">Single-frame cues and temporal signal</summary>
        <p data-zh="二值噪点实验让前景和背景服从同一分布，表面上的点随物体一起运动。插值、视频压缩或其他样式的噪声仍可能留下静态线索，所以还要测单帧、乱序和无图对照。">In the binary-dot experiments the foreground and background follow the same distribution. Surface samples move together. Interpolation, compression and other noise patterns can still leave static clues. We test single frames, shuffled sequences and text alone as controls.</p>
-       <p data-word-check data-zh="旋转单词实验使用三种噪声，每种 96 帧。区分字母和附近背景时，单看亮度、局部均值、标准差或边缘强度，平均 AUC 为 0.49–0.52，接近随机猜测的 0.50。用相邻两帧的局部亮度变化，平均 AUC 升至 0.92–0.98。这项检查只测像素能否区分，不计识字得分。">We compared pixels on the letters with nearby background pixels across 96 frames in each of the three noise patterns. Brightness, local mean, standard deviation and edge strength gave mean AUCs of 0.49–0.52 (chance is 0.50). Local brightness changes between adjacent frames gave 0.92–0.98. This test measures how easy it is to separate the pixels. Reading the word is a separate task.</p>
+       <p data-zh="单帧可能通过位置、姿势或遮挡泄露答案。应固定任务和输入预算，检查模型对帧序和时间间隔的依赖。单帧线索诊断不计入主卷成绩。">A single image may reveal a position, pose or occlusion. Hold the task and input budget fixed to test dependence on frame order and spacing. Single-frame diagnostics do not contribute to the core score.</p>
       </details>
       <details><summary data-zh="场景维度与输入形式">Scene dimensionality and input modalities</summary>
        <p data-zh="二维题在画面平面里移动图形。静态三维场景也能拍成视频，只有相机在变。动态三维场景中的物体会转动、平移或改变构型。题面会说明参考系。">A 2D task moves shapes in a plane. A static 3D scene can still be a video when only the camera moves. In dynamic 3D, objects translate, rotate or change configuration. Each question defines its frame of reference.</p>
       </details>
       <details><summary data-zh="模型输入、抽帧与可比性">Model inputs, frame sampling and comparability</summary>
-       <p data-zh="每题独立发起请求，模型只接收题面和指定输入，使用自身视觉编码器。禁用工具和外部识图。原生视频与固定顺序帧分开报告，通用与专用模型只比较输入、任务和输出协议一致的部分。">Each question starts a fresh request with only the prompt and its designated input. Models use their own visual encoders with tools and external vision disabled. Native video and ordered frames are separate tracks. General and specialist models share a comparison only when inputs, tasks and outputs match.</p>
-       <p data-zh="缆车示例展示了三种网格重建结果在新机位上的得分。通用模型仍在小样本试跑阶段，尚未发布排名。">The cable car demo compares three mesh predictions from a new viewpoint. Model runs are small pilots. There are no leaderboard scores yet.</p>
+       <p data-zh="每段都在新会话中独立作答。主卷只用模型自身视觉编码器。仅动态网格重建允许写代码和使用获准的工具。所有题均禁用光流。原生视频和抽帧分开报告，记录帧号、分辨率与采样方式。">Use a fresh session for each take. Core trials use the model’s own vision only. Only mesh reconstruction permits code and approved tools. Optical flow is prohibited throughout. Report native video and sampled frames separately, including frame indices, resolution and sampling policy.</p>
+       <p data-zh="缆车网格仅用于说明各项指标。正式比较应匹配题目、输入方式、输出格式和版本。">The gondola meshes illustrate the scoring rules. Match the tasks, input mode, output format and release for comparisons.</p>
       </details>
-      <details><summary data-zh="动作加试的计分范围">Scope of the gesture test</summary>
-       <p data-zh="动作加试来自一段已有的视频，可以用它观察人如何把一起运动的点看成一个整体。我们分别检查动作选择和画面位移，再用镜像、倒放等对照检查方向。它没有三维标定，单独报告。">The gesture challenge uses an existing clip to explore how moving points form a figure. We check the action and the shift separately, then use mirrored and reversed clips to test direction. This clip has no 3D calibration and has its own score.</p>
+      <details><summary data-zh="八点动作演示">Eight-dot motion demo</summary>
+       <p data-zh="这段视频演示了视觉分组。先辨认动作，再判断画面中的位移方向。演示不计入主卷或重建成绩。">This clip illustrates visual grouping. Identify the action, then judge the direction of motion. The demo is excluded from both the core and reconstruction scores.</p>
        <a class="nb-text" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3482144/" target="_blank" rel="noopener noreferrer" data-zh="延伸阅读 · 视觉分组与图底分离">Reading · Visual grouping and figure–ground organization</a>
       </details>
     </div>
@@ -370,20 +370,18 @@
     <div class="nb-outro">
       <a href="#trailer" aria-label="Watch the trailer" data-label="播放预告片" class="nb-key"><img src="feature/poster.webp?v=7ad85f592535" alt="" loading="lazy"><span><svg><use href="#play"/></svg> 1:06</span></a>
       <div id="resources-links">
-       <a data-review href="metrics/NoisyBench-Review-en.pdf?v=6841f1a72cf4"><span data-zh="评测指标与实验设计">Evaluation protocol</span><small>PDF</small></a>
-       <a href="metrics/NoisyBench-Metrics.csv?v=7a8a33a4d41a" download><span data-zh="指标名称、字段与单位">Metric names, fields and units</span><small>CSV</small></a>
-       <a href="metrics/reconstruction-selection.csv?v=41148fdec7e4" download><span data-zh="重建场景与入选理由">Reconstruction scenes and selection criteria</span><small>CSV</small></a>
-       <a data-iv="skills" href="inventory/#skills"><span data-zh="按能力浏览题目">Browse by motion skill</span><small data-zh="查看">Open</small></a>
-       <a href="skeleton/" data-subset><span data-zh="Skeleton 小卷">Skeleton</span><small data-zh="30 题 · 60 段 · 含答案">30 questions · 60 clips · Answers</small></a>
-       <a href="feature/NoisyBench-Motion.csv?v=22160de1b9a2" download><span data-zh="当前题库 · 运动感知任务图">Motion map · current set</span><small>CSV</small></a>
+       <a data-review href="metrics/NoisyBench-Review-en.pdf?v=f0e934b0dcf5"><span data-zh="v48 评测指标与实验设计">v48 evaluation protocol</span><small>PDF</small></a>
+       <a href="metrics/NoisyBench-Metrics.csv?v=0880ebd4674c" download><span data-zh="v48 指标字段与单位">v48 metric fields and units</span><small>CSV</small></a>
+       <a href="metrics/reconstruction-selection.csv?v=41148fdec7e4" download><span data-zh="9 个重建场景与入选理由">Nine reconstruction scenes and selection criteria</span><small>CSV</small></a>
+       <a data-iv="skills" href="inventory/?build=8502b12073fe#skills"><span data-zh="按能力浏览题目">Browse by motion skill</span><small data-zh="查看">Open</small></a>
+       <a href="skeleton/?build=8502b12073fe" data-subset><span data-zh="Skeleton 小卷">Skeleton</span><small data-zh="30 题 · 60 段 · 含答案">30 questions · 60 clips · Answers</small></a>
+       <a href="feature/NoisyBench-Motion.csv?v=400fc2903918" download><span data-zh="当前题库 · 运动感知任务图">Motion map · current set</span><small>CSV</small></a>
        <a href="assets/noisybench.mp4?film=11" download="NoisyBench-Trailer.mp4"><span data-zh="预告片">Trailer</span><small>16∶9 · MP4</small></a>
        <a href="feature/short.mp4" download="NoisyBench-Short.mp4"><span data-zh="竖屏短片">Vertical short</span><small>9∶16 · MP4</small></a>
-       <a href="memes/" data-core-clips><span data-zh="主卷短片">Core clips</span><small data-zh="查看">Open</small></a>
-       <a href="memes/index.html?duel=1" data-meme="pair"><span data-zh="同帧挑战 · 看动作，猜梗">Same-frame challenge</span><small data-zh="双屏演示">Dual view</small></a>
-       <a href="memes/index.html?scene=swap" data-meme="swap"><span data-zh="途中换位 · 三幕">Trading places</span><small>8 s</small></a>
-       <a href="memes/motion.mp4"><span data-zh="梗图短片 · 无字版">Meme short</span><small>17 s · MP4</small></a>
-       <a href="challenge.html" id="challengeLink"><span data-zh="猜动作 · 独立挑战页">Motion challenge</span><small data-zh="单独分享">Share</small></a>
-       <a data-story-link href="?demo=1"><span data-zh="八个点与旋转单词">Eight dots and a rotating word</span><small data-zh="互动演示">Interactive demo</small></a>
+       <a href="memes/?build=8502b12073fe" data-core-clips><span data-zh="主卷短片">Core clips</span><small data-zh="查看">Open</small></a>
+       <a href="memes/index.html?duel=1&amp;build=8502b12073fe" data-meme="pair"><span data-zh="同帧挑战 · 看动作，猜梗">Same-frame challenge</span><small data-zh="双屏演示">Dual view</small></a>
+       <a href="challenge.html?build=8502b12073fe" id="challengeLink"><span data-zh="猜动作 · 独立挑战页">Motion challenge</span><small data-zh="单独分享">Share</small></a>
+       <a data-story-link href="?demo=1&amp;build=8502b12073fe"><span data-zh="八个点与旋转单词">Eight dots and a rotating word</span><small data-zh="互动演示">Interactive demo</small></a>
       </div>
     </div>
   </section>
@@ -394,20 +392,20 @@
 <dialog id="nbScene" class="nb-dialog" aria-labelledby="worldName"></dialog>
 <dialog id="nbTask" aria-label="Try a question" data-label="试答题目"></dialog>
 <output id="nbToast" hidden aria-live="polite"></output><script src="texture.js?v=38a62ef7bcc0"></script>
-<script src="feature/index-data.js?v=1f03aa2d964c"></script>
+<script src="feature/index-data.js?v=b0e2b43b0d04"></script>
 <script src="feature/diagrams.js?v=4187811f97ae"></script>
-<script src="feature/map.js?v=c8fc93365d26"></script>
-<script src="feature/challenge.js?v=7d3f830bca49"></script>
-<script src="feature/worlds.js?v=5a3ac7f32c1f"></script>
-<script src="feature/request.js?v=4847c7cb7cef"></script>
-<script src="feature/mid/studies.js?v=b4be5b7dce88"></script>
-<script src="feature/mid/player.js?v=84baa94c3168"></script>
-<script src="feature/mid/studio.js?v=38663719a400"></script>
-<script src="feature/point-playback.js?v=ff3dd351f399"></script>
-<script src="feature/motion.js?v=69bfb69e1ed3"></script>
-<script src="feature/display.js?v=2c4e72fd5549"></script>
-<script src="feature/edition.js?v=a49252ae6e24"></script>
-<script src="feature/story.js?v=9876acaaaf9e"></script>
-<script>document.querySelectorAll('a[data-iv]').forEach(function(a){ a.href='inventory/?lang='+document.documentElement.lang+'#'+a.dataset.iv; });</script>
-<script>document.querySelectorAll('[data-subset]').forEach(function(a){a.href='skeleton/?lang='+document.documentElement.lang});</script>
+<script src="feature/map.js?v=77337164caa4"></script>
+<script src="feature/challenge.js?v=373b01450192"></script>
+<script src="feature/worlds.js?v=73d81be9ab36"></script>
+<script src="feature/request.js?v=9571546311e7"></script>
+<script src="feature/mid/studies.js?v=813772bb5737"></script>
+<script src="feature/mid/player.js?v=9ed0a5683f77"></script>
+<script src="feature/mid/studio.js?v=2d9f7fc7d2be"></script>
+<script src="feature/point-playback.js?v=abe9966b184a"></script>
+<script src="feature/motion.js?v=e9f5973d3e9c"></script>
+<script src="feature/display.js?v=ffd809b5cd49"></script>
+<script src="feature/edition.js?v=1e5991fc0bab"></script>
+<script src="feature/story.js?v=37eaa4951b9f"></script>
+<script>document.querySelectorAll('a[data-iv]').forEach(function(a){ a.href='inventory/?lang='+document.documentElement.lang+'&build=8502b12073fe'+'#'+a.dataset.iv; });</script>
+<script>document.querySelectorAll('[data-subset]').forEach(function(a){a.href='skeleton/?lang='+document.documentElement.lang+'&build=8502b12073fe'});</script>
 </body></html>

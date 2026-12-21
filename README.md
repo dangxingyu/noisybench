@@ -12,6 +12,8 @@ Explore motion perception in point-light displays, 3D cartoons and full scenes. 
 - [中文](https://dangxingyu.github.io/noisybench/?lang=zh) · [中文小卷](https://dangxingyu.github.io/noisybench/skeleton/?lang=zh)
 - [Credits](CREDITS.md)
 
-## Revision 47
+## Revision 48
 
-The 255 core questions yield 285 trials. For 10 scene questions, each prompt is shared by four videos with distinct correct answers. The [Skeleton viewer](https://dangxingyu.github.io/noisybench/skeleton/?lang=en#Q061) shows 30 questions and 60 trials, with answers and synchronized color references where available. Score each take separately and give its question one vote. The historical cable-car demonstration retains its original video and predictions. The nine reconstruction tasks use updated stimuli. Older scores do not apply to the new videos.
+The core contains 255 questions across 92 basic trials, 40 cartoons and 123 full-scene questions. Ten scene questions each have four takes, giving 285 trials in total. The [Skeleton viewer](https://dangxingyu.github.io/noisybench/skeleton/?lang=en#Q061) covers 30 questions across 60 trials. Score each take separately and average within each question. The nine dynamic reconstruction tasks are scored separately.
+
+Scored videos use a 60 Hz clock and vary in duration. For the current scoring definitions, see the [evaluation protocol](https://dangxingyu.github.io/noisybench/metrics/?lang=en). The eight-dot gesture challenge and rotating-word demo are unscored.

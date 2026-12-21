@@ -454,12 +454,33 @@ function init(canvas){
  const ab=anchors.map(()=>gl.createFramebuffer()),adz=gl.createRenderbuffer()
  gl.disable(G.DITHER)
  const fb=gl.createFramebuffer()
+ /* nb-quad-tile-48 */
+ // The original resolve must run at (0,0). Translating the viewport can
+ // change interpolated UVs. Reuse one RGBA8 target and only copy integers.
+ let cell=null,attempted=false
+ function quadReady(){
+  if(attempted)return !!cell
+  attempted=true
+  const target=gl.createFramebuffer(),storage=gl.createRenderbuffer()
+  if(target&&storage){
+   gl.bindFramebuffer(G.FRAMEBUFFER,target)
+   gl.bindRenderbuffer(G.RENDERBUFFER,storage)
+   gl.renderbufferStorage(G.RENDERBUFFER,G.RGBA8,640,360)
+   gl.framebufferRenderbuffer(G.FRAMEBUFFER,G.COLOR_ATTACHMENT0,G.RENDERBUFFER,storage)
+   const ok=gl.checkFramebufferStatus(G.FRAMEBUFFER)===G.FRAMEBUFFER_COMPLETE
+   gl.bindFramebuffer(G.FRAMEBUFFER,null);gl.bindRenderbuffer(G.RENDERBUFFER,null)
+   if(ok){cell=target;return true}
+  }
+  if(target)gl.deleteFramebuffer(target)
+  if(storage)gl.deleteRenderbuffer(storage)
+  return false
+ }
  let cachedColor=null,w=0,h=0,mx=0,my=0,aw=0,ah=0
- function resize(colorOnly){
+ function resize(colorOnly,width,height){
   // Resolve spatial samples inside one pose. Do not multisample the
   // categorical correspondence buffers: interpolating point IDs is invalid.
-  const scale=canvas.width<=1024&&(colorOnly||!locked)?4:2
-  const rw=scale*canvas.width,rh=scale*canvas.height
+  const scale=width<=1024&&(colorOnly||!locked)?4:2
+  const rw=scale*width,rh=scale*height
   if(rw<2||rh<2||rw>4096||rh>4096)throw new RangeError('Canvas exceeds correspondence packing')
   if(w===rw&&h===rh&&cachedColor===colorOnly)return
   cachedColor=colorOnly
@@ -547,12 +568,13 @@ function init(canvas){
   gl.bindVertexArray(null)
  }
  const matrices=Array.from({length:3},()=>new Float32Array(16)),eye=new Float32Array(3)
- function show(v,j,style='color',seed=1){
-  if(style!=='color')draw(v,j,style,seed+1800000,true)
-  draw(v,j,style,seed,false)
+ function show(v,j,style='color',seed=1,tile=-1){
+  if(style!=='color')draw(v,j,style,seed+1800000,true,tile)
+  draw(v,j,style,seed,false,tile)
  }
- function draw(v,j,style,seed,local){
-  resize(style==='color');gl.viewport(0,0,w,h)
+ function draw(v,j,style,seed,local,tile){
+  const width=tile<0?canvas.width:640,height=tile<0?canvas.height:360
+  resize(style==='color',width,height);gl.viewport(0,0,w,h)
   const {S,n,F,pos,index,cam}=data
   if(!Number.isFinite(j)||!Number.isInteger(v)||v<0||v>3||!['color','noise','fine'].includes(style))throw Error('Invalid frame, version or mode')
   j=Math.max(0,Math.min(n-1,j))
@@ -630,17 +652,23 @@ function init(canvas){
   gl.drawElements(G.TRIANGLES,F*3,G.UNSIGNED_INT,0)
   gl.bindVertexArray(null)
   if(local)return
-  gl.bindFramebuffer(G.FRAMEBUFFER,null);gl.disable(G.DEPTH_TEST)
-  gl.viewport(0,0,canvas.width,canvas.height)
+  gl.bindFramebuffer(G.FRAMEBUFFER,tile<0?null:cell);gl.disable(G.DEPTH_TEST)
+  gl.viewport(0,0,width,height)
   gl.useProgram(post.p)
   gl.uniform1ui(post.u.fresh,seed+840000)
-  gl.uniform1f(post.u.ss,w/canvas.width)
+  gl.uniform1f(post.u.ss,w/width)
   gl.uniform1f(post.u.fine,style==='fine'?1:0)
   gl.uniform1i(post.u.tex,0);gl.uniform1i(post.u.depth,1)
   gl.uniform2f(post.u.grid,w,h);gl.uniform1i(post.u.grain,grain)
   gl.drawArrays(G.TRIANGLES,0,3)
+  if(tile>=0){
+    const x=(tile%2)*width,y=(1-(tile>>1))*height
+    gl.bindFramebuffer(G.DRAW_FRAMEBUFFER,null)
+    gl.blitFramebuffer(0,0,width,height,x,y,x+width,y+height,G.COLOR_BUFFER_BIT,G.NEAREST)
+    gl.bindFramebuffer(G.READ_FRAMEBUFFER,null)
+  }
  }
- return {bind,show,canvas,error:()=>gl.getError(),lost:()=>gl.isContextLost(),clear(){data=null}}
+ return {bind,show,quadReady,canvas,error:()=>gl.getError(),lost:()=>gl.isContextLost(),clear(){data=null}}
 }
 global.NBMotion3D={load,init}
 })(globalThis)

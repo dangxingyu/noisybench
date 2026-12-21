@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   const $=id=>document.getElementById(id), all=s=>[...document.querySelectorAll(s)];
-  const {W,H,frames,stride,clamp}=geo, ids=Object.keys(scenes);
+  const {W,H,stride,clamp}=geo, ids=Object.keys(scenes);
   const url=new URL(location.href), params=url.searchParams;
   const studio=Studio($('world'));
   const views=all('.sensor'), pixels=all('.noise'), labels=all('.coords');
@@ -9,8 +9,8 @@
   const rgba=drawings.map(c=>c.createImageData(W,H));
   const saved=new Map();
   let closeUp=false,zh=document.documentElement.lang==='zh',review=params.get('review')==='1';
-  let id,scene,rigs,marks,guesses,bits,loader,frame=0,held=0,k=0,fps=24,playing=false;
-  let then=0,request=0,drag=null,detail=0,loading=true,failed=false,step=1,markButtons=[];
+  let id,scene,rigs,marks,guesses,bits,loader,frame=0,held=0,k=0,fps=60,frames=0,playing=false;
+  let epoch=null,origin=0,request=0,drag=null,detail=0,loading=true,failed=false,step=1,markButtons=[];
   const t=(en,cn)=>zh?cn:en, dot=i=>i?'B':'A';
   const fmt=(v,digits=4)=>v.map(x=>x.toFixed(digits)).join(', ');
   const truePoint=i=>(!i||review)?(i===0?scene.start:scene.points[i-1]):null;
@@ -20,10 +20,10 @@
   const inFrame=()=>k>0&&!!bits&&!playing;
   function saveURL(){
     params.set('scene',id);
-    params.set('lang',zh?'zh':'en');
+    params.set('build','8502b12073fe');params.set('lang',zh?'zh':'en');
     if(review)params.set('review','1');else params.delete('review');
     history.replaceState(null,'',url);
-    $('backlink').href='../?lang='+(zh?'zh':'en')+'#tasks';
+    $('backlink').href='../?lang='+(zh?'zh':'en')+'&build=8502b12073fe'+'#tasks';
   }
   function language(){
     document.documentElement.lang=zh?'zh':'en';
@@ -54,7 +54,7 @@
     $('report-title').textContent=id+t(' positions',' 的坐标');
     markButtons=scene.times.map((n,i)=>{
       const b=document.createElement('button');
-      b.textContent=n;b.style.left=(100*n/95)+'%';
+      b.textContent=n;b.style.left=(100*n/(frames-1))+'%';
       b.setAttribute('aria-label',sampleName(n));
       b.onclick=()=>seek(n);return b;
     });
@@ -81,8 +81,10 @@
     loader=new AbortController();
     const {signal}=loader;
     bits=null;loading=true;failed=false;loadingIndicator();
+    // A new scene has already taken ownership of the frame labels.
+    for(const c of drawings)c.clearRect(0,0,W,H);
     try{
-      const raw=await NBViews.read(scene.file.slice(0,-4),signal);
+      const raw=await NBViews.read(scene.file.slice(0,-4),signal,frames);
       if(raw.length!==2*frames*stride)throw new Error('shape');
       if(signal.aborted)return;
       bits=raw;
@@ -93,7 +95,14 @@
     loading=false;loadingIndicator();paint(true);
   }
   function select(s){
-    pause();id=Object.hasOwn(scenes,s)?s:'N03';scene=scenes[id];
+    pause();
+    const previous=scene;
+    id=Object.hasOwn(scenes,s)?s:'N03';scene=scenes[id];
+    frames=scene.frames;
+    if(!previous || fps===previous.fps)fps=scene.fps;
+    $('fps').value=String(fps);
+    $('seek').max=frames-1;
+    $('last-frame').textContent=frames-1;
     frame=k=held=0;drag=null;closeUp=false;
     rigs=scene.times.map((_,i)=>scene.cameras.map(r=>geo.camera(r[i])));
     if(!saved.has(id))saved.set(id,scene.times.map(()=>[null,null]));
@@ -105,20 +114,52 @@
     if(!playing)return;
     cancelAnimationFrame(request);playing=false;buttonLabels();
   }
-  function seek(n){pause();frame=clamp(n,0,95);paint(true)}
+  function seek(n){pause();frame=clamp(n,0,frames-1);paint(true)}
+  // Display cadence. One slot is half a 60 Hz source frame. RAF may round
+  // timestamps to whole milliseconds, so first check adjacent differences.
+  // Keep the presentation time within 5 ms of the monotonic elapsed time.
+  let lastStamp=0, slots=0, displayMs=0, aligned=true;
+  function displayElapsed(now){
+    if(epoch===null){
+      epoch=lastStamp=now;
+      slots=displayMs=0;
+      aligned=true;
+      return 0;
+    }
+    const delta=now-lastStamp, actual=Math.max(0,now-epoch);
+    lastStamp=now;
+    const step=Math.round(delta*120/1000);
+    // Only bridge missed refreshes if the preceding interval was also regular.
+    if(step>0&&(step<=4||aligned)&&Math.abs(delta-step*1000/120)<=1.05){
+      aligned=true;
+      slots+=step;
+      const drift=actual-slots*1000/120;
+      // Rephase once beyond half a slot, with hysteresis against rounding.
+      if(Math.abs(drift)>5)slots=Math.round(actual*120/1000);
+      displayMs=Math.max(displayMs,slots*1000/120);
+    }else if(delta!==0){
+      // A nonstandard refresh interval or a stall follows elapsed time.
+      slots=Math.round(actual*120/1000);
+      aligned=false;
+      displayMs=Math.max(displayMs,actual);
+    }
+    return displayMs;
+  }
+
   function play(now){
     if(!playing)return;
-    const duration=fps===0?950:1000/fps,steps=Math.floor((now-then)/duration);
-    if(steps>0){
-      then+=duration*steps;frame=fps===0?scene.times[(held+steps)%8]:(frame+steps)%frames;paint();
-    }
+    if(epoch===null)origin=fps===0?held:frame;
+    const elapsed=displayElapsed(now)+0.25;
+    const steps=fps===0?Math.floor(elapsed/950):Math.floor(elapsed*fps/1000);
+    const next=fps===0?scene.times[(origin+steps)%scene.times.length]:(origin+steps)%frames;
+    if(next!==frame){frame=next;paint()}
     request=requestAnimationFrame(play);
   }
   function toggle(){
     if(!bits)return;
     if(!playing && fps===0)frame=scene.times[held];
     if(playing){pause();paint(true);return}
-    playing=true;then=performance.now();buttonLabels();paint(true);request=requestAnimationFrame(play);
+    playing=true;epoch=null;buttonLabels();paint(true);request=requestAnimationFrame(play);
   }
   function moveSample(dir){
     const times=scene.times;
@@ -126,11 +167,11 @@
     seek(n??times[dir>0?0:7]);
   }
   function paint(force=false){
-    const prev=held;
+    const prev=held,prevK=k;
     held=scene.times.reduce((i,n,j)=>n<=frame?j:i,0);
     k=scene.times[held]===frame?held:-1;
     $('seek').value=frame;$('number').textContent=frame;
-    $('seek').parentElement.style.setProperty('--at',100*frame/95+'%');
+    $('seek').parentElement.style.setProperty('--at',100*frame/(frames-1)+'%');
     markButtons.forEach((b,i)=>{
       if(i===k)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');
       b.classList.toggle('done',!!guesses[i]);
@@ -139,6 +180,12 @@
     overlays();
     if(force||held!==prev)show3D();
     if(force)report();
+    else if(k!==prevK){
+      // Keep the table in step without rebuilding its focused buttons.
+      const rows=$('samples').rows;
+      if(prevK>=0)rows[prevK].querySelector('button').removeAttribute('aria-current');
+      if(k>=0)rows[k].querySelector('button').setAttribute('aria-current','true');
+    }
     if(force||!playing)hint();
   }
   function show3D(){
@@ -323,7 +370,7 @@
   $('power').onclick=toggle;
   $('seek').oninput=e=>seek(+e.target.value);
   $('fps').onchange=e=>{
-    fps=+e.target.value;then=performance.now();
+    fps=+e.target.value;epoch=null;
     if(fps===0){frame=scene.times[held];paint(true)}
   };
   document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing){pause();paint(true)}});

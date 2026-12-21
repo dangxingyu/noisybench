@@ -5,7 +5,8 @@
   let zh = (new URLSearchParams(location.search).get('lang') || navigator.language || 'en').toLowerCase().startsWith('zh');
   const t = (en, cn) => zh ? cn : en;
   const home = model => model === 2 ? {yaw:.807, pitch:.47, zoom:.824} : {yaw:.27,pitch:-.28,zoom:.798};
-  const state = {...home(2), model:2, frame:39, dots:false, sensor:false, trail:true, hidden:0, overhead:false};
+  const count = N03.camera.length, lastFrame = count - 1, crossing = N03.frames[3];
+  const state = {...home(2), model:2, frame:crossing, dots:false, sensor:false, trail:true, hidden:0, overhead:false};
   const visible = part => !(state.hidden & (1 << part));
   const samples = N03.frames, clamp = Lab3D.clamp;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -41,7 +42,7 @@
   const alt = $('.photo img').alt;
   const field = new URL(location.href);
   const suppliedFrame = field.searchParams.get('frame');
-  if (suppliedFrame && /^\d{1,2}$/.test(suppliedFrame) && +suppliedFrame <= 95) {
+  if (suppliedFrame && /^\d+$/.test(suppliedFrame) && +suppliedFrame <= lastFrame) {
     state.frame = +suppliedFrame;
     wantsPlay = false;
   }
@@ -67,7 +68,7 @@
       else node.setAttribute('aria-label', msg);
     }
     $('.photo img').alt = t(alt, $('.photo img').dataset.alt);
-    for (const node of $$('[data-return]')) node.href = '../?lang=' + lang + '#' + node.dataset.return;
+    for (const node of $$('[data-return]')) node.href = '../?lang=' + lang+'&build=8502b12073fe' + '#' + node.dataset.return;
     for (const button of markerGroup.children) setHint(button, t('Scored frame ', '评分帧 ') + button.dataset.frame);
     const open = $$('#plot details').map(node => node.open);
     $('#plot').replaceChildren();
@@ -135,11 +136,11 @@
     const moving = '<span class="warm">' + t('orange','橙色') + '</span>';
     const mint = '<span class="mint">' + t('mint','薄荷绿') + '</span>';
     $('#crossing').hidden = state.model !== 2;
-    $('#crossing').textContent = state.sensor && state.model === 2 && state.frame === 39 && !wantsPlay && visible(2)
+    $('#crossing').textContent = state.sensor && state.model === 2 && state.frame === crossing && !wantsPlay && visible(2)
       ? (visible(1) ? t('Hide near car','隐藏近车') : t('Show near car','显示近车'))
       : t('See the crossing','查看交会');
     const guideText = state.model === 2
-      ? state.sensor && state.frame === 39 && !wantsPlay && visible(2) && !state.dots && state.trail && !visible(0)
+      ? state.sensor && state.frame === crossing && !wantsPlay && visible(2) && !state.dots && state.trail && !visible(0)
         ? (visible(1)
             ? t('The ' + mint + ' ring marks a point hidden behind the near car.', mint + '圆环标出了被近车遮挡的一个点。')
             : t('The far car was behind the near one. Its predicted surface is incomplete.', '远车原本被近车遮住了。它的预测表面并不完整。'))
@@ -194,8 +195,8 @@
   function frameUI() {
     if (picked) inspect();
     seek.value = state.frame;
-    $('.track').style.setProperty('--tick', state.frame / 95 * 100 + '%');
-    frameLabel.firstChild.nodeValue = String(state.frame).padStart(2, '0');
+    $('.track').style.setProperty('--tick', state.frame / lastFrame * 100 + '%');
+    frameLabel.firstChild.nodeValue = String(state.frame).padStart(String(lastFrame).length, '0');
     for (const marker of markerGroup.children) {
       marker.classList.toggle('past', +marker.dataset.frame <= state.frame);
       if (+marker.dataset.frame === state.frame) marker.setAttribute('aria-current', 'step');
@@ -309,17 +310,49 @@
     }
   }
 
+  // Display cadence. One slot is half a 60 Hz source frame. RAF may round
+  // timestamps to whole milliseconds, so first check adjacent differences.
+  // Keep the presentation time within 5 ms of the monotonic elapsed time.
+  let lastStamp=0, slots=0, displayMs=0, aligned=true;
+  function displayElapsed(now){
+    if(epoch===null){
+      epoch=lastStamp=now;
+      slots=displayMs=0;
+      aligned=true;
+      return 0;
+    }
+    const delta=now-lastStamp, actual=Math.max(0,now-epoch);
+    lastStamp=now;
+    const step=Math.round(delta*120/1000);
+    // Only bridge missed refreshes if the preceding interval was also regular.
+    if(step>0&&(step<=4||aligned)&&Math.abs(delta-step*1000/120)<=1.05){
+      aligned=true;
+      slots+=step;
+      const drift=actual-slots*1000/120;
+      // Rephase once beyond half a slot, with hysteresis against rounding.
+      if(Math.abs(drift)>5)slots=Math.round(actual*120/1000);
+      displayMs=Math.max(displayMs,slots*1000/120);
+    }else if(delta!==0){
+      // A nonstandard refresh interval or a stall follows elapsed time.
+      slots=Math.round(actual*120/1000);
+      aligned=false;
+      displayMs=Math.max(displayMs,actual);
+    }
+    return displayMs;
+  }
+
   function tick(now) {
     if (!operating) return;
-    if (epoch === null) { epoch = now; frameOrigin = state.frame; }
-    const i = (frameOrigin + Math.floor((now - epoch) * 0.024 * speed)) % 96;
+    if (epoch === null) frameOrigin = state.frame;
+    const elapsed = displayElapsed(now) + 0.25;
+    const i = (frameOrigin + Math.floor(elapsed * N03.fps * speed / 1000)) % count;
     if (state.frame !== i) { state.frame = i; redraw(true); }
     raf = requestAnimationFrame(tick);
   }
   function sync() {
     const animate = wantsPlay && !document.hidden && onScreen && mesh && frames;
-    epoch = null;
     if (animate && !operating) {
+      epoch = null;
       operating = true;
       raf = requestAnimationFrame(tick);
     }
@@ -356,7 +389,7 @@
     const marker = document.createElement('button');
     marker.textContent = frame;
     marker.dataset.frame = frame;
-    marker.style.left = frame / 95 * 100 + '%';
+    marker.style.left = frame / lastFrame * 100 + '%';
     marker.addEventListener('click', () => goto(frame));
     markerGroup.append(marker);
   }
@@ -369,12 +402,12 @@
     updateControls(); redraw();
   });
   $('#crossing').addEventListener('click', () => {
-    if (state.sensor && state.frame === 39 && !wantsPlay && visible(2)) {
+    if (state.sensor && state.frame === crossing && !wantsPlay && visible(2)) {
       $('[data-part="1"]').click();
       return;
     }
     Object.assign(state,{sensor:true,hidden:1,dots:false,trail:true});
-    goto(39);
+    goto(crossing);
   });
   $('#overhead').addEventListener('click', () => {
     if (state.overhead && !state.sensor) return reset();
@@ -395,7 +428,7 @@
   }
   for (const button of [play, playback]) button.addEventListener('click', playPause);
   seek.addEventListener('input', () => goto(+seek.value));
-  jump.addEventListener('click', () => goto([...samples].reverse().find(i => i < state.frame) ?? 95));
+  jump.addEventListener('click', () => goto([...samples].reverse().find(i => i < state.frame) ?? lastFrame));
   skip.addEventListener('click', () => goto(samples.find(i => i > state.frame) ?? 0));
   $('#rate').addEventListener('click', () => {
     speed = speed === 1 ? .5 : speed === .5 ? .25 : 1;
@@ -405,7 +438,7 @@
   $('#language').addEventListener('click', () => {
     zh = !zh;
     const url = new URL(location.href);
-    url.searchParams.set('lang', t('en','zh'));
+    url.searchParams.set('build','8502b12073fe');url.searchParams.set('lang', t('en','zh'));
     history.replaceState({},'',url);
     setCopy(); frameUI(); redraw();
   });
@@ -499,8 +532,8 @@
     return result.arrayBuffer();
   }
   setCopy(); frameUI();
-  Promise.all([binary('scene.bin'),binary('signal.bin')]).then(([data, bits]) => {
-    if (bits.byteLength !== 288*192*96/8) throw Error('Unexpected signal size');
+  Promise.all([binary('scene.bin'),binary('signal.bin?v=8c7c37ffb4f0')]).then(([data, bits]) => {
+    if (bits.byteLength !== signal.width*signal.height*count/8) throw Error('Unexpected signal size');
     frames = new Uint8Array(bits);
     mesh = Lab3D.create(surface, data);
     defaults = mesh.models.map(m => m.paths.map((_,part) => representative(m,part)));

@@ -6,14 +6,14 @@
   const active=Object.keys(scenes).filter(scene=>scope.included(ids[scene]));
   const u=new URL(location.href);
   const requested=u.searchParams.get('scene');
-  if(!Object.hasOwn(scenes,requested)&&active.length){
+  if(!active.includes(requested)&&active.length){
     u.searchParams.set('scene',active[0]);
     history.replaceState(history.state,'',u);
   }
   window.addEventListener('DOMContentLoaded',()=>{
     const $=id=>document.getElementById(id);
     if(!active.length&&!Object.hasOwn(scenes,requested)){
-      location.replace('../inventory/?lang='+document.documentElement.lang+'#skill-C3');
+      location.replace('../inventory/?lang='+document.documentElement.lang+'&build=8502b12073fe'+'#skill-C3');
       return;
     }
     const choice=$('scene');

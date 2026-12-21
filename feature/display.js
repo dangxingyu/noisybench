@@ -62,6 +62,8 @@ function reduceColour(host,video,cover,d) {
  const rect=host.getBoundingClientRect()
  const w=Math.round(rect.width*d),h=Math.round(rect.height*d)
  if(!video.requestVideoFrameCallback||!video.cancelVideoFrameCallback||!(w&&h))return
+ // nb-reduce-half-48. Prefilter only small RGB views. Intermediates hold the same exposure.
+ let half=null,filter=null
  let top=null,twice=null,ctx=null,pen=null,id=null,dead=false
  const visible=()=>!dead && !video.hidden && (!cover || cover.hidden)
  const supported=()=>video.videoWidth>w && video.videoHeight>h &&
@@ -91,7 +93,16 @@ function reduceColour(host,video,cover,d) {
        if(cover)cover.after(top)
        else video.after(top)
      }
-     pen.drawImage(video,0,0,2*w,2*h)
+     const small=video.videoWidth===864 && video.videoHeight===576 && w<360 && h<240
+     if(small&&!half){
+       half=document.createElement('canvas')
+       half.width=Math.ceil(video.videoWidth/2)
+       half.height=Math.ceil(video.videoHeight/2)
+       filter=half.getContext('2d',{alpha:false})
+       if(filter){filter.imageSmoothingEnabled=true;filter.imageSmoothingQuality='low'}
+     }
+     if(small&&filter)filter.drawImage(video,0,0,half.width,half.height)
+     pen.drawImage(small&&filter?half:video,0,0,2*w,2*h)
      ctx.drawImage(twice,0,0,w,h)
      top.style.display='block'
      if(!video.paused && id===null)id=video.requestVideoFrameCallback(next)

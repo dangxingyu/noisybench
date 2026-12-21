@@ -61,7 +61,7 @@ function timeline(beats, reduced = false) {
 }
 
 const story={"title": "NoisyBench", "subtitle": "Inverse Graphics from Noise", "beats": [{"title": ["Opening", "序幕"], "screens": 0.92, "seconds": 4.9, "hold": 0.08, "switchAt": 0.49, "pose": {"dissolve": 0, "transport": 0, "reveal": 0}}, {"title": ["One frame", "单帧"], "screens": 0.84, "seconds": 3.8, "hold": 0.25, "switchAt": 0.53, "pose": {"dissolve": 1, "transport": 0, "reveal": 0}}, {"title": ["Motion", "运动"], "screens": 1.06, "seconds": 7.6, "hold": 0.34, "switchAt": 0.51, "pose": {"dissolve": 1, "transport": 1, "reveal": 0}}, {"title": ["Reveal", "揭晓"], "screens": 0, "seconds": 4.0, "hold": 0.25, "pose": {"dissolve": 1, "transport": 1, "reveal": 1}}]}
-const chapters=[[0,"","八个点","Eight dots","猜猜是什么动作","Name the move","#challenge"],[6.4,"201","猜动作","Name the move","你猜到了吗？","Try the challenge","#challenge"],[12.9,"U02","涩谷路口","Shibuya crossing","跟踪出租车","Track the taxi","#q-059"],[19.9,"P03","旋转单词","Rotating word","再读一组字符","Try another sequence","#q-035"],[23.9,"P05","转盘缺口","Spinning disc","判断旋转方向","Judge the spin","#q-011"],[26.4,"HF04","分腿挺举","Split jerk","标记动作时刻","Time the lift","#q-182"],[29.4,"HF03","运球跳投","Jump shot","跟踪篮球","Track the ball","#q-179"],[35.9,"R01","机械臂取件","Robot pickup","跟踪纸箱","Track the box","#q-169"],[39.4,"U03","列车进站","At the station","对照车门状态","Compare the doors","#scene-U03"],[42.4,"R08","水下巡检","Underwater","跟踪相机组件","Track the mount","#q-099"],[44.4,"H04","从噪声估深度","Depth from noise","查看深度重建","Explore depth","#rebuild-H04"],[48.9,"H04","花市交接","The handoff","标出关键帧","Mark the event","#q-152"],[51.4,"","三十个场景","Thirty scenes","按能力看题目","Browse by skill","#taxonomy"],[55.9,"N03","雪岭缆车","Above the snow","查看三维重建","Inspect the reconstruction","reconstruct/index.html"],[58.9,"","NoisyBench","NoisyBench","探索任务图","Browse the map","#taxonomy"]].map(row=>{if(row[6].startsWith('lab.html#'))row[6]=row[6].replace('lab.html#','lab.html?lang='+document.documentElement.lang+'#');if(row[6]==='reconstruct/index.html')row[6]+='?lang='+document.documentElement.lang;return row})
+const chapters=[[0,"","八个点","Eight dots","猜猜是什么动作","Name the move","#challenge"],[6.4,"","猜动作","Name the move","你猜到了吗？","Try the challenge","#challenge"],[12.9,"U02","涩谷路口","Shibuya crossing","跟踪出租车","Track the taxi","#q-059"],[19.9,"P03","旋转单词","Rotating word","再读一组字符","Try another sequence","#q-035"],[23.9,"P05","转盘缺口","Spinning disc","判断旋转方向","Judge the spin","#q-011"],[26.4,"HF04","分腿挺举","Split jerk","标记动作时刻","Time the lift","#q-182"],[29.4,"HF03","运球跳投","Jump shot","跟踪篮球","Track the ball","#q-179"],[35.9,"HF01","机械臂取件","Robot pickup","跟踪纸箱","Track the box","#q-169"],[39.4,"U03","列车进站","At the station","对照车门状态","Compare the doors","#scene-U03"],[42.4,"R08","水下巡检","Underwater","跟踪相机组件","Track the mount","#q-099"],[44.4,"H04","从噪声估深度","Depth from noise","查看深度重建","Explore depth","#rebuild-H04"],[48.9,"H04","花市交接","The handoff","标出关键帧","Mark the event","#q-152"],[51.4,"","场景概览","Scene overview","按能力看题目","Browse by skill","#taxonomy"],[55.9,"N03","雪岭缆车","Above the snow","查看三维重建","Inspect the reconstruction","reconstruct/index.html"],[58.9,"","NoisyBench","NoisyBench","探索任务图","Browse the map","#taxonomy"]].map(row=>{if(row[6].startsWith('lab.html#'))row[6]=row[6].replace('lab.html#','lab.html?lang='+document.documentElement.lang+'&build=8502b12073fe'+'#');if(row[6]==='reconstruct/index.html')row[6]+='?lang='+document.documentElement.lang+'&build=8502b12073fe';return row})
 ;
 // The title is a moving view of a colour cloud. The experimental frames are drawn separately.
 // Quantised coordinates are in the original scene's axes, relative to the U02 vehicle rig.
@@ -455,11 +455,12 @@ function mount(root,story) {
  let line=timeline(story.beats,prefers.matches)
  let playing=false,autoSeconds=0,ambient=!prefers.matches,manualStart=false
  let paused=prefers.matches,sourceFrame=0,position=0,texture='binary',shuffled=false,loaded=false,loading=false,marks=null
- let copyMotion=null,lastEnd=false,angle=[0,0],mouse=[0,0],material,probe=null,tile=null,lastKey='',lastT=-99
- const reel=new Image(),clean=new Image(),read=one('.se-read'),caption=one('.se-label')
- const perm=Array.from({length:96},(_,i)=>i)
+ let copyMotion=null,lastEnd=false,angle=[0,0],mouse=[0,0],material,wordBits=null,tile=null,lastKey='',lastT=-99
+ const wordCount=240,wordFps=60
+ const backdrop=new Image(),clean=new Image(),read=one('.se-read'),caption=one('.se-label')
+ const perm=Array.from({length:wordCount},(_,i)=>i)
  let state=5940137
- for(let i=95;i>0;i--){
+ for(let i=wordCount-1;i>0;i--){
   state=Math.imul(state,1664525)+1013904223>>>0
   let j=state%(i+1)
   ;[perm[i],perm[j]]=[perm[j],perm[i]]
@@ -484,7 +485,7 @@ function mount(root,story) {
   label(clock,paused?lang('Play sequence','播放序列'):lang('Pause sequence','暂停序列'))
   if(compare&&!compare.hidden)splitAt(Number(split.value))
   clock.innerHTML=icon(paused?'play':'pause')
-  caption.textContent=index<2?lang('Single frame','单帧'):index===2&&shuffled?lang('Shuffled','乱序'):lang('24 fps','24 帧/秒')
+  caption.textContent=index<2?lang('Single frame','单帧'):index===2&&shuffled?lang('Shuffled','乱序'):lang('60 fps','60 帧/秒')
   guide.querySelector('span').textContent=index===0?lang('Scroll to explore','滚动探索'):index===3?lang('Explore scenes','探索场景'):lang('Continue','继续')
   for(const [i,b]of steps.entries()){
    label(b,(i+1)+' · '+title(i))
@@ -494,53 +495,94 @@ function mount(root,story) {
   for(const a of order)a.setAttribute('aria-pressed',String((a.dataset.order==='shuffled')===shuffled))
   for(const b of patterns)b.setAttribute('aria-pressed',String(texture===b.dataset.field))
  }
+ // SEE • 60 Hz • Camera-space projection and three texture views share one clock.
+ function decodeWord(bytes){
+  const data=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength)
+  let p=0
+  const read16=()=>{const u=data.getUint16(p,true);p+=2;return u}
+  const check=v=>{if(!v)throw Error('Invalid SEE motion data')}
+  check(data.getUint32(0,false)===0x53454531);p=4
+  check(read16()===wordCount&&read16()===288&&read16()===192)
+  const cells=288*192,stride=cells/8
+  const bits=new Uint8Array(wordCount*stride)
+  for(let j=0;j<wordCount;j++){
+   const start=j*stride
+   if(j)bits.copyWithin(start,start-stride,start)
+   const runs=read16()
+   for(let i=0;i<runs;i++){
+    const x=read16(),n=read16()
+    check(x+n<=stride&&p+n<=bytes.length)
+    bits.set(bytes.subarray(p,p+n),start+x);p+=n
+   }
+  }
+  const length=read16(),labels=new Uint32Array(length),pos=new Uint16Array(length).fill(65535)
+  for(let i=0;i<length;i++){labels[i]=data.getUint32(p,true);p+=4}
+  const frames=[]
+  for(let j=0;j<wordCount;j++){
+   const changes=read16()
+   for(let i=0;i<changes;i++){
+    const k=read16(),v=read16()
+    check(k<length&&(v<cells||v===65535));pos[k]=v
+   }
+   let n=0
+   for(let k=0;k<length;k++)n+=Number(pos[k]!==65535)
+   const positions=new Uint16Array(n),ids=new Uint32Array(n),order=new Uint16Array(n)
+   for(let k=0,i=0;k<length;k++)if(pos[k]!==65535){
+    positions[i]=pos[k];ids[i]=labels[k];order[i]=i;i++
+   }
+   frames.push({positions,ids,order})
+  }
+  check(p===bytes.length)
+  return {bits,frames}
+ }
  function draw(){
   if(!loaded||index<0||well.hidden)return
-  const n=(Math.floor(position)%96+96)%96
+  // Place the threshold between 120/240 Hz ticks. Quantized timestamps
+  // otherwise straddle half-frame ties and make every third hold uneven.
+  const n=Math.floor(position+1/8)%wordCount
   sourceFrame=index===2&&shuffled?perm[n]:n
   const type=index===3?texture:'binary'
-  const key=[index,sourceFrame,type,Boolean(marks)].join('-')
+  const key=[index,sourceFrame,type,truth.hidden].join('-')
   if(lastKey===key)return
   lastKey=key
-  const col=sourceFrame%8,row=sourceFrame/8|0
-  if(type==='binary'||!marks){
-   ctx.imageSmoothingEnabled=false
-   ctx.drawImage(reel,288*col,192*row,288,192,0,0,plot.width,plot.height)
-  }else{
-   probe.drawImage(reel,288*col,192*row,288,192,0,0,288,192)
-   const data=probe.getImageData(0,0,288,192).data
-   for(let i=0;i<tile.length;i++)tile[i]=data[i*4]>>7
-   material.render(type,false,tile,marks[sourceFrame])
-   ctx.putImageData(material.im,0,0)
-  }
-  plot.dataset.frame=sourceFrame;plot.dataset.texture=marks?type:'binary'
+  const bits=IGBPattern.bitsAt(wordBits,sourceFrame,tile)
+  material.render(type,false,bits,marks[sourceFrame])
+  ctx.putImageData(material.im,0,0)
+  plot.dataset.frame=sourceFrame;plot.dataset.texture=type
   if(!truth.hidden){
-   const sw=clean.naturalWidth/8,sh=clean.naturalHeight/12
-   rgb.drawImage(clean,sw*col,sh*row,sw,sh,0,0,truth.width,truth.height)
+   const col=sourceFrame%12,row=sourceFrame/12|0
+   const sx=truth.width/432,sy=truth.height/288
+   rgb.drawImage(backdrop,0,0,truth.width,truth.height)
+   rgb.drawImage(clean,256*col,168*row,256,168,88*sx,40*sy,256*sx,168*sy)
    truth.dataset.frame=sourceFrame
   }
-  read.textContent=String(sourceFrame+1).padStart(2,'0')+' / 96'
+  read.textContent=String(sourceFrame+1).padStart(3,'0')+' / '+wordCount
   seek.value=sourceFrame
  }
  async function load(){
   if(loaded||loading)return
   loading=true
   status.hidden=false;status.textContent=lang('Loading…','载入中…')
-  reel.src=window.localInputs?.P03||'assets/controls/P03-in.png?v=9c90b2b92f8c'
-  clean.src='assets/controls/P03-ref.webp?v=9870d4ad3d2f'
+  backdrop.src='assets/controls/word60-stage.webp?v=1e851000da8e'
+  clean.src='assets/controls/word60-gold.webp?v=acbbd4ca6879'
   try{
-   await Promise.all([reel.decode(),clean.decode()])
+   const [bytes]=await Promise.all([
+    fetch('assets/controls/word60.bin?v=5515abb89fc9',{signal}).then(r=>{
+     if(!r.ok)throw Error('SEE data unavailable')
+     return r.arrayBuffer()
+    }),
+    backdrop.decode(),clean.decode()
+   ])
    if(signal.aborted)return
-   const c=document.createElement('canvas');c.width=288;c.height=192;probe=c.getContext('2d',{willReadFrequently:true})
+   if(backdrop.naturalWidth!==432||backdrop.naturalHeight!==288||clean.naturalWidth!==3072||clean.naturalHeight!==3360)throw Error('Invalid SEE atlas')
+   const data=decodeWord(new Uint8Array(bytes))
+   wordBits=data.bits;marks=data.frames
    tile=new Uint8Array(288*192);material=IGBPattern.create(2)
    material.im=new ImageData(material.bytes,material.width,material.height)
    loaded=true;status.hidden=true
-   draw()
-   marks=await IGBPattern.load('P03',signal)
-   if(!signal.aborted)draw()
+   draw();invalidate()
   }catch{
-   if(!loaded)status.textContent=lang('Unable to load the study. Reload to try again.','样例载入失败，请刷新后重试。')
-   else for(const a of patterns)if(a.dataset.field!=='binary')a.disabled=true
+   if(!signal.aborted)status.textContent=lang('Unable to load the study. Reload to try again.','样例载入失败，请刷新后重试。')
   }
  }
  function select(i){
@@ -593,7 +635,7 @@ function mount(root,story) {
    if(truth.hidden!==(q<=0))lastKey=''
    truth.hidden=q<=0
    if(q>0)splitAt((compare.hidden?q:1)*Number(split.value))
-   if(visible&&loaded&&!paused&&b>=2)position=(position+24*dt)%96
+   if(visible&&loaded&&!paused&&b>=2)position=(position+wordFps*dt)%wordCount
    draw()
   }else if(visible&&t>.06&&!loading)load()
   const still=prefers.matches||!ambient

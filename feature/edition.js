@@ -5,7 +5,10 @@ const $=(sel,node=document)=>node.querySelector(sel)
 const $$=(sel,node=document)=>Array.from(node.querySelectorAll(sel))
 const cn=document.documentElement.lang==='zh',lang=cn?'zh':'en'
 const T=v=>v[Number(cn)],L=(en,zh)=>cn?zh:en
-const D=NoisyData,groupName=k=>T(D.groups[k].name)
+const activeQByNo=new Map(NoisyData.items.filter(q=>NBActive.kept(NBActive.qid(q.no))).map(q=>[q.no,q]))
+const activeScenes=NBActive.sceneIDs(NoisyData.items)
+const D={...NoisyData,items:[...activeQByNo.values()],scenes:NoisyData.scenes.filter(s=>activeScenes.has(s.id))}
+const groupName=k=>T(D.groups[k].name)
 const lookup=Object.fromEntries(D.scenes.map(x=>[x.id,x]))
 const itemById=Object.fromEntries(D.items.map(q=>[q.id,q]))
 const itemsFor=scene=>D.items.filter(q=>q.phase===2&&q.scene===scene)
@@ -23,23 +26,23 @@ const togglePlay=(el,playing,on,off,full=false)=>{
   setLabel(el,title)
 }
 const menu=$('#nav'),burger=$('#hamburger'),sceneBox=$('#nbScene'),task=$('#nbTask')
-const urlFor=h=>location.origin+location.pathname+'?lang='+lang+h
+const urlFor=h=>location.origin+location.pathname+'?lang='+lang+'&build=8502b12073fe'+h
 function localize(){
  if(cn){
   $$('[data-zh]').forEach(el=>el.textContent=el.dataset.zh)
   $$('[data-label]').forEach(el=>el.setAttribute('aria-label',el.dataset.label))
   $('#lang span').textContent='English'
  }
- $$('[data-two-views]').forEach(el=>el.href='paths/index.html?lang='+lang+'&scene='+el.dataset.twoViews)
- $$('[data-protocol]').forEach(a=>a.href='metrics/?lang='+lang+'#'+a.dataset.protocol)
- $$('[data-reconstruction]').forEach(el=>el.href='reconstruct/index.html?lang='+lang)
- $$('[data-review]').forEach(a=>a.href='metrics/NoisyBench-Review-'+lang+'.pdf?v='+{"zh":"8bac5a5f89ae","en":"6841f1a72cf4"}[lang])
- $$('[data-score-methods]').forEach(el=>el.href='metrics/index.html?lang='+lang)
+ $$('[data-two-views]').forEach(el=>el.href='paths/index.html?lang='+lang+'&build=8502b12073fe'+'&scene='+el.dataset.twoViews)
+ $$('[data-protocol]').forEach(a=>a.href='metrics/?lang='+lang+'&build=8502b12073fe'+'#'+a.dataset.protocol)
+ $$('[data-reconstruction]').forEach(el=>el.href='reconstruct/index.html?lang='+lang+'&build=8502b12073fe')
+ $$('[data-review]').forEach(a=>a.href='metrics/NoisyBench-Review-'+lang+'.pdf?v='+{"zh":"a6d273c492ad","en":"f0e934b0dcf5"}[lang])
+ $$('[data-score-methods]').forEach(el=>el.href='metrics/index.html?lang='+lang+'&build=8502b12073fe')
 
- $('#challengeLink').href='challenge.html?lang='+lang
- $$('[data-meme]').forEach(a=>a.href='memes/index.html?lang='+lang+(a.dataset.meme==='pair'?'&duel=1':a.dataset.meme==='swap'?'&scene=swap':''))
- $$('[data-story-link]').forEach(a=>a.href='?lang='+lang+'&demo=1')
- $('#lang').onclick=()=>{const u=new URL(location.href);u.searchParams.set('lang',L('zh','en'));location.href=u}
+ $('#challengeLink').href='challenge.html?lang='+lang+'&build=8502b12073fe'
+ $$('[data-meme]').forEach(a=>a.href='memes/index.html?lang='+lang+'&build=8502b12073fe'+(a.dataset.meme==='pair'?'&duel=1':''))
+ $$('[data-story-link]').forEach(a=>a.href='?lang='+lang+'&build=8502b12073fe'+'&demo=1')
+ $('#lang').onclick=()=>{const u=new URL(location.href);u.searchParams.set('build','8502b12073fe');u.searchParams.set('lang',L('zh','en'));location.href=u}
 }
 function expand(on){menu.classList.toggle('open',on);burger.setAttribute('aria-expanded',String(on))}
 burger.onclick=()=>expand(!menu.classList.contains('open'))
@@ -67,7 +70,7 @@ function present(d){
  if(!isOpen(d))d.showModal()
 }
 const wall=$('#worlds'),film=$('#contact-sheet'),wallButton=$('#motionWall')
-const reconIds=Object.keys(NBStudies.selection)
+const reconIds=Object.keys(NBStudies.selection).filter(k=>NBActive.kept('3D-'+k))
 const eligibleForReconstruction=r=>reconIds.includes(r.id)
 const domainNames={
  all:L('All','全部'),selected:L('Reconstruction','重建入选'),urban:L('City & transit','城市交通'),robotics:L('Robotics','机器人'),interior:L('Indoors','室内'),
@@ -78,13 +81,20 @@ const domains=$('#domains')
 const pickList=(id,n)=>`<button type="button" data-domain="${id}" aria-pressed="${id==='all'}">${domainNames[id]} <span>${n}</span></button>`
 domains.innerHTML=Object.keys(domainNames).map(k=>pickList(k,D.scenes.filter(s=>k==='selected'?eligibleForReconstruction(s):k==='all'||k===s.domain).length)).join('')
 wall.innerHTML=D.scenes.map((r,i)=>`<button type="button" data-show="${r.id}" data-domain-type="${r.domain}">
-  <span class="nb-still"><img width="288" height="162" src="feature/worlds/${r.id}.webp?v=0a6b39696665" loading="lazy" alt=""><canvas width="288" height="162" aria-hidden="true"></canvas></span>
+  <span class="nb-still"><img width="288" height="162" src="feature/worlds/${r.id}.webp?v=59696469a75b" loading="lazy" alt=""><canvas width="288" height="162" aria-hidden="true"></canvas></span>
   <span class="nb-label">${esc(name(r))}</span></button>`).join('')
 const tiles=$$('canvas',wall).map((el,i)=>({el,ctx:el.getContext('2d',{alpha:false}),i,button:el.closest('button')}))
+/* nb-wall-stage-48 */
+const wallSheet=document.createElement('canvas')
+const wallSource=wallSheet.getContext('2d',{alpha:false})
 function wallPaint(){
  if(film.readyState<2)return
+ if(wallSheet.width!==film.videoWidth||wallSheet.height!==film.videoHeight){
+   wallSheet.width=film.videoWidth;wallSheet.height=film.videoHeight
+ }
+ wallSource.drawImage(film,0,0)
  for(const {el,ctx,i}of activeTiles){
-    ctx.drawImage(film,(i%5)*288,Math.floor(i/5)*162,288,162,0,0,288,162)
+    ctx.drawImage(wallSheet,(i%5)*288,Math.floor(i/5)*162,288,162,0,0,288,162)
     el.classList.add('painted')
  }
 }
@@ -92,7 +102,7 @@ function wallUpdate(){
  wallActive=motion&&wallSeen&&!document.hidden&&!$('dialog[open]')
  togglePlay(wallButton,motion,L('Pause films','暂停场景'),L('Play films','播放场景'),true)
  if(wallActive){
-  if(film.paused)NBClip(film,'feature/worlds.mp4?v=f53e6e9431a8').then(ok=>{if(ok&&wallActive&&film.paused)return film.play()}).catch(e=>{
+  if(film.paused)NBClip(film,'feature/worlds.mp4?v=59696469a75b').then(ok=>{if(ok&&wallActive&&film.paused)return film.play()}).catch(e=>{
     if(e.name==='AbortError'||!wallActive)return
     motion=false;wallUpdate()
   })
@@ -149,13 +159,13 @@ async function getBytes(path,signal){
  return new Uint8Array(await r.arrayBuffer())
 }
 async function unpack(clip,signal){
- const z=await getBytes('play/atlas/bits/'+clip+'.bin?v=0a6b39696665',signal)
+ const z=await getBytes('play/atlas/bits/'+clip+'.bin',signal)
  if(z[0]!==31||z[1]!==139)return z
  const r=new Blob([z]).stream().pipeThrough(new DecompressionStream('gzip'))
  return new Uint8Array(await new Response(r).arrayBuffer())
 }
 async function packWorld(r,packed){
- const rig=await getBytes('feature/rigs/'+r.id+'.npz?v=0a6b39696665')
+ const rig=await getBytes('feature/rigs/'+r.id+'.npz?v='+NBWorlds[r.id].calibration_sha256.slice(0,12))
  const data=NBWorlds[r.id]
  const q={...data.question,question:cn?data.zh:data.question.question}
  const intro=L('The input contains every decoded frame. The frames are binary and packed most significant bit first. No resizing or re-encoding.','输入包含解码后的所有帧。二值像素按时间、行、列排列，每个字节从最高位开始读取。没有缩放或重新编码。')
@@ -190,10 +200,10 @@ if __name__=='__main__':
  setTimeout(()=>URL.revokeObjectURL(url),30000)
 }
 
-/* A single clock drives the colour plate and the exact binary render. */
+/* The colour plate and binary render use the same frame numbers. */
 let disposeScene=null,sceneState='',qActive=0
 const sourceModes=[L('Render','彩色原片'),L('Noise','噪点输入')]
-function screenWorld(r,motion=null){
+function screenWorld(r,motion=null,start=motion){
  if(sceneBox.open&&sceneState===r.id&&Boolean(motion)===sceneBox.classList.contains('nb-probe'))return
  sceneBox.classList.toggle('nb-probe',!!motion)
  disposeScene?.();sceneState=r.id
@@ -205,7 +215,7 @@ function screenWorld(r,motion=null){
  </div>
  <div class="nb-world">
   <div class="nb-left">
-   <div class="nb-lens" style="aspect-ratio:${w}/${h}"><video muted playsinline preload="auto" loop poster="feature/worlds/${r.id}.webp?v=0a6b39696665" aria-label="${esc(name(r))}"></video><canvas width="${w}" height="${h}" hidden></canvas><span class="nb-fail" hidden role="alert"></span></div>
+   <div class="nb-lens" style="aspect-ratio:${w}/${h}"><video muted playsinline preload="auto" loop poster="feature/worlds/${r.id}.webp?v=59696469a75b" aria-label="${esc(name(r))}"></video><canvas width="${w}" height="${h}" hidden></canvas><span class="nb-fail" hidden role="alert"></span></div>
    <div class="nb-timeline">
     <button type="button" data-step="-1" aria-label="${L('Previous frame','上一帧')}" title="${L('Previous frame','上一帧')}"><svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor" style="transform:scaleX(-1)"><path d="M4 4v12l9-6zM14 4h2v12h-2z"/></svg></button>
     <button type="button" data-sc="play" aria-label="${L('Play','播放')}">${svg('play')}</button>
@@ -220,10 +230,10 @@ function screenWorld(r,motion=null){
   </div>
   <div class="nb-worldAside">
    <p class="nb-source-note">${L('Scene preview. A question can use another camera or excerpt. Open it to see its exact input.','这里展示场景全貌。各题可能更换机位或截取片段，打开题目可查看实际评测输入。')}</p>
-   <h3>${L('Five questions','本场景的 5 道题')}</h3>
+   <h3>${L(itemsFor(r.id).length+(itemsFor(r.id).length===1?' question':' questions'),itemsFor(r.id).length+' 题')}</h3>
    ${itemsFor(r.id).map(q=>`<button class="nb-prompt" data-open="${q.no}"><b style="color:${NBMap.colors[q.group][1]}">${num(q.no)}　${esc(skill(q))}</b><span>${esc(T(q.questions))}</span></button>`).join('')}
-   ${itemsFor(r.id).some(q=>q.skill==='surface_path')?`<a class="nb-text nb-point" href="paths/index.html?scene=${r.id}&amp;lang=${lang}">${L('Triangulate a point in two views','在两个机位中标出同一个点')} →</a>`:''}
-   ${r.id==='N03'?`<a class="nb-text nb-point" href="reconstruct/index.html?lang=${lang}">${L('Compare three reconstructions','对比三种重建结果')} →</a>`:''}
+   ${itemsFor(r.id).some(q=>q.skill==='surface_path')?`<a class="nb-text nb-point" href="paths/index.html?scene=${r.id}&amp;lang=${lang}&amp;build=8502b12073fe">${L('Triangulate a point in two views','在两个机位中标出同一个点')} →</a>`:''}
+   ${r.id==='N03'?`<a class="nb-text nb-point" href="reconstruct/index.html?lang=${lang}&amp;build=8502b12073fe">${L('Compare three reconstructions','对比三种重建结果')} →</a>`:''}
    <details class="nb-rec">
      <summary>${L('3D reconstruction','独立三维重建')}</summary>
      <p class="mv-why">${esc(NBStudies.selection[r.id]?.[cn?0:1]||'')}</p>
@@ -244,9 +254,9 @@ function screenWorld(r,motion=null){
  }
  const progress=$s('input'),output=$s('output'),problem=$s('.nb-fail')
  const ctrl=new AbortController()
- let want=motion?motion.running:!reduce.matches
+ let want=start?start.running:!reduce.matches
  const filmReady=NBClip(video,'play/atlas/reference/'+r.id+'.mp4')
- let view=0,idx=-1,blob,fetching,frame=0,ended=false,when=0
+ let view=0,idx=-1,blob,fetching,ended=false,when=0
  const get=async()=>{
    if(blob)return blob
    if(!fetching)fetching=unpack(meta.binary,ctrl.signal).then(value=>{
@@ -262,43 +272,160 @@ function screenWorld(r,motion=null){
      for(let j=0,k=idx*w*h;j<w*h;j++,k++)bytes[j]=(blob[k>>3]>>(7-(k&7)))&1?0xffffffff:0xff000000
      ctx.putImageData(img,0,0)
    }
-   output.value=num(idx)+' / '+num(n-1);progress.value=idx
+   writeClock48(output,num(idx)+' / '+num(n-1));progress.value=idx
    cv.dataset.frame=idx
  }
- const toFrame=t=>Math.min(n-1,Math.max(0,Math.floor(t*fps+.00001)))
- function update(){
-    if(ended)return
-    togglePlay(control('play'),!video.paused,L('Pause','暂停'),L('Play','播放'))
-    paint(toFrame(video.currentTime))
+ const toFrame=t=>Math.min(n-1,Math.max(0,Math.floor(t*fps+.0001)))
+// nb-phase-48. RAF timestamps can round a 16.666 ms interval down
+// and back up. Keep a phase in 120 Hz units referenced to elapsed time,
+// not a delta sum. The 2 ms deadband cannot accumulate with playback.
+// Outside ordinary 60/120 Hz intervals follow actual wall time.
+function phaseClock48(){
+ let first=null,prev=0,phase=0
+ return now=>{
+   if(first===null){first=prev=now;return 0}
+   now=Math.max(now,prev)
+   const exact=(now-first)*.12,delta=(now-prev)*.12,q=Math.round(delta)
+   prev=now
+   if(q&&Math.abs(delta-q)<=.126){
+     phase=Math.min(exact+.24,Math.max(exact-.24,phase+q))
+   }else if(delta>0)phase=exact
+   return phase
  }
+}
+// Change an existing text node. Replacing the node invalidates style for
+// ancestors that use structural selectors, including the large SVG map.
+function writeClock48(out,text){
+ const node=out.firstChild
+ if(node&&node.nodeType===3&&!node.nextSibling){if(node.data!==text)node.data=text}
+ else out.textContent=text
+}
+ /* nb-world-clock-48 */
+ // idx is the last image submitted for display. The other rendition of that
+ // same index is used for swaps. currentTime may already be a frame ahead.
+ let runId=0,raf=0,picture=null,broken=false
  function cancel(){
-   if(video.cancelVideoFrameCallback)video.cancelVideoFrameCallback(frame)
-   else cancelAnimationFrame(frame)
+   ++runId
+   cancelAnimationFrame(raf);raf=0
+   if(picture!==null)video.cancelVideoFrameCallback(picture)
+   picture=null
  }
- function sync(_,meta){
-    if(ended||video.paused)return
-    paint(toFrame(meta?.mediaTime??video.currentTime))
-    frame=video.requestVideoFrameCallback?video.requestVideoFrameCallback(sync):requestAnimationFrame(sync)
+ function status(){
+   togglePlay(control('play'),want,L('Pause','暂停'),L('Play','播放'))
  }
- video.onplaying=()=>{cancel();update();sync()}
- video.onpause=()=>{cancel();update()}
- video.onseeked=update
- function fail(){
+ const lens=$s('.nb-lens')
+ const note=document.createElement('span')
+ note.setAttribute('role','status')
+ note.className='nb-fail'
+ note.hidden=true;lens.appendChild(note)
+ let waitTimer
+ function flush(){
+   clearTimeout(waitTimer);note.hidden=true;lens.removeAttribute('aria-busy')
+ }
+ function hold(){
+   flush()
+   lens.setAttribute('aria-busy','true')
+   ctx.fillStyle='#0e0f12';ctx.fillRect(0,0,w,h)
+   cv.hidden=false
+   waitTimer=setTimeout(()=>{
+     if(ended||!lens.hasAttribute('aria-busy'))return
+     note.hidden=false
+     note.textContent=view?L('Loading noise…','正在加载噪点…'):L('Loading colour…','正在加载彩色原片…')
+   },200)
+ }
+ function problemFor(k){
+   flush()
    if(ended)return
    problem.hidden=false
-   problem.textContent=L('Could not load this sequence. Close and reopen the scene to retry.','画面加载失败。请关闭后重新打开。')
+   problem.textContent=k?
+     L('Noise could not load. Select Noise to retry.','噪点暂时无法加载，请再点一次「噪点输入」。'):
+     L('Colour video unavailable. Try Noise or reopen this scene.','彩色原片无法加载。可以切换到噪点输入，或重新打开场景。')
  }
- video.onerror=fail
- async function play(){
-   if(await filmReady && want && !ended && !task.open){
-     video.play().catch(e=>{if(e.name!=='AbortError'){want=false;update()}})
+ function pin(){
+   if(!broken&&video.readyState>=1&&idx>=0){
+     const t=(idx+.1)/fps
+     if(Math.abs(video.currentTime-t)>.00005)video.currentTime=t
    }
  }
- function run(){
-   want=video.hasAttribute('src')?video.paused:!want
-   if(want)play()
-   else video.pause()
+ function stopOnFrame(){
+   cancel();want=false;video.pause();pin();status()
  }
+ sceneBox.nbStop=stopOnFrame
+ function playable(id){
+   return !ended&&id===runId&&want&&!task.open&&!document.hidden
+ }
+ const hasPictures=video.requestVideoFrameCallback&&video.cancelVideoFrameCallback
+ function followColour(id){
+    if(!playable(id)||view||video.paused)return
+    if(hasPictures){
+      picture=video.requestVideoFrameCallback((_,meta)=>{
+        if(!playable(id)||view)return
+        picture=null
+        if(!video.seeking)paint(Math.max(0,Math.min(n-1,Math.round(meta.mediaTime*fps))))
+        followColour(id)
+      })
+    }else{
+      raf=requestAnimationFrame(()=>{
+        if(!playable(id)||view)return
+        if(!video.seeking)paint(toFrame(video.currentTime))
+        followColour(id)
+      })
+    }
+ }
+ function followNoise(id){
+   const first=idx,pressed=performance.now()
+   const timer=phaseClock48()
+   let offset=null
+   // Keep startup delay in whole frames, and derive subsequent time from RAF.
+   function step(t){
+     if(!playable(id)||!view)return
+     if(offset===null)offset=Math.max(0,Math.round((t-pressed)*fps/1000))
+     const k=offset+Math.floor(timer(t)*fps/120+1e-9)
+     paint((first+k)%n)
+     raf=requestAnimationFrame(step)
+   }
+   raf=requestAnimationFrame(step)
+ }
+ function play(){
+   cancel()
+   if(ended||document.hidden||task.open||(!view&&broken)){
+      want=false;status();return
+   }
+   want=true;status()
+   const id=runId
+   if(view){
+     if(blob)followNoise(id)
+     else if(!fetching)modeButtons[1].onclick()
+     return
+   }
+   filmReady.then(ok=>{
+      if(!ok||!playable(id)||view)return
+      video.play().then(()=>{
+        if(playable(id)&&!view)followColour(id)
+      }).catch(e=>{
+        if(!playable(id)||view)return
+        want=false;status()
+        if(e.name!=='AbortError'&&e.name!=='NotAllowedError')problemFor(0)
+      })
+   })
+ }
+ video.onloadedmetadata=()=>{if(!ended&&(!view||!want))pin()}
+ video.onerror=()=>{
+   if(ended)return
+   broken=true
+   if(!view){cancel();cv.hidden=true;want=false;status();problemFor(0)}
+ }
+ video.onpause=()=>{
+   if(!ended&&!view&&want&&video.paused&&!video.seeking)stopOnFrame()
+ }
+ video.onseeked=()=>{
+   if(!ended&&!view&&!video.seeking&&video.readyState>=2){cv.hidden=true;flush()}
+ }
+ video.onloadeddata=video.onplaying=video.onseeked
+ document.addEventListener('visibilitychange',()=>{
+   if(document.hidden&&!ended)stopOnFrame()
+ },{signal:ctrl.signal})
+ function run(){if(want)stopOnFrame();else play()}
  control('play').onclick=run
  $s('.nb-lens').onclick=run
  const isRebuild=motion&&eligibleForReconstruction(r)&&!motion.preview
@@ -306,27 +433,50 @@ function screenWorld(r,motion=null){
  for(const key of ['prev','next'])control(key).onclick=()=>{
     const set=isRebuild?reconIds.map(id=>lookup[id]):activeTiles.some(t=>t.button.dataset.show===r.id)?activeTiles.map(x=>lookup[x.button.dataset.show]):D.scenes
     const next=set[(set.indexOf(r)+set.length+(key==='prev'?-1:1))%set.length]
-    if(next){updateHash((isRebuild?'#rebuild-':'#scene-')+next.id);screenWorld(next,motion?{running:!video.paused,noise:!!view,frame:0,preview:!isRebuild}:null)}
+    if(next){updateHash((isRebuild?'#rebuild-':'#scene-')+next.id);screenWorld(next,motion?{preview:!isRebuild}:null,{running:want,noise:!!view,frame:0})}
  }
- let stepToken=0
- progress.oninput=async()=>{
-   const to=+progress.value,token=++stepToken
-   want=false;video.pause();paint(to)
-   if(await filmReady&&!ended&&token===stepToken)video.currentTime=(to+.1)/fps
+ /* nb-viewport-controls-48 */
+ progress.onpointerdown=()=>{if(want)stopOnFrame()}
+ progress.oninput=()=>{
+   cancel();want=false;video.pause();paint(+progress.value);pin();status()
  }
  $$('[data-step]',sceneBox).forEach(b=>b.onclick=()=>{
    progress.value=(+progress.value+Number(b.dataset.step)+n)%n;progress.oninput()
  })
  const modeButtons=$$('[data-world-mode]',sceneBox)
  modeButtons.forEach(b=>b.onclick=async()=>{
-    const target=+b.dataset.worldMode,req=++when
-    try{
-      if(target)await get()
-      if(ended||when!==req)return
-      view=target
-      modeButtons.forEach(x=>x.setAttribute('aria-pressed',String(x===b)))
-      problem.hidden=true;cv.hidden=!view;idx=-1;update()
-    }catch(e){fail()}
+   const target=+b.dataset.worldMode,req=++when
+   if(target===view&&(!view||blob)){
+     if(!view&&broken)problemFor(0)
+     else problem.hidden=true
+     return
+   }
+   cancel();video.pause()
+   view=target
+   modeButtons.forEach(x=>x.setAttribute('aria-pressed',String(x===b)))
+   problem.hidden=true
+   flush()
+   if(view){
+     if(!blob){
+       hold()
+       try{await get()}
+       catch(e){
+          if(!ended&&req===when){cancel();want=false;status();problemFor(1)}
+          return
+       }
+       if(ended||req!==when)return
+       flush()
+     }
+     const k=idx
+     idx=-1;paint(k);cv.hidden=false
+     if(!want)pin()
+   }else{
+     if(broken){cv.hidden=true;want=false;status();problemFor(0);return}
+     pin()
+     if(!video.seeking&&video.readyState>=2)cv.hidden=true
+     else hold()
+   }
+   if(want)play();else status()
  })
  control('zip').onclick=async()=>{
     const b=control('zip');b.disabled=true
@@ -338,21 +488,13 @@ function screenWorld(r,motion=null){
  let releaseDisplay=null
  disposeScene=()=>{
    releaseDisplay?.()
-   ended=true;cancel();ctrl.abort();video.releaseClip?.();disposeScene=null;sceneState=''
+   ended=true;cancel();flush();delete sceneBox.nbStop;ctrl.abort();video.releaseClip?.();disposeScene=null;sceneState=''
  }
  if(!eligibleForReconstruction(r))$s('.nb-rec').remove()
- sceneBox.scrollTop=0;present(sceneBox);update();wallUpdate()
+ sceneBox.scrollTop=0;present(sceneBox);paint(Math.max(0,(start?.frame??0)%n));status();wallUpdate()
  releaseDisplay=window.NBDisplay?.attach({host:$s('.nb-lens'),width:w,height:h,reference:video,cover:cv})
- if(motion){
-   filmReady.then(async ok=>{
-      if(!ok||ended||stepToken)return
-      if(motion.noise&&!when)await modeButtons[1].onclick()
-      if(ended||stepToken)return
-      video.currentTime=((motion.frame+(r.id==='HF03'?168:0))%n+.1)/fps
-      update()
-      if(want)play()
-   })
- }else if(want)play()
+ if(start?.noise)modeButtons[1].onclick()
+ else if(want)play()
 }
 
 /* Hash routes point to questions by number. The full rubric and any prior
@@ -361,25 +503,25 @@ let previous='#tasks',priorScene='#scenes',boxKey,embedded,connected=false,entry
 function updateHash(h){history.replaceState(history.state,'',urlFor(h))}
 function visit(h){history.pushState({nb:true},'',urlFor(h))}
 function routeTask(n,scope){
- if(!D.items[n-1])return
+ if(!activeQByNo.has(+n))return
  if(!task.open){entryFrom=document.activeElement;present(task)}
  const details={nb:'visit',item:n,box:scope}
  if(!embedded){
    embedded=document.createElement('iframe')
    embedded.title=L('NoisyBench question','NoisyBench 试题')
-   embedded.src='play/?lang='+lang+'&n='+n+(scope?'&box='+scope:'')
+   embedded.src='play/?lang='+lang+'&build=8502b12073fe'+'&n='+n+(scope?'&box='+scope:'')
    embedded.allow='clipboard-write;fullscreen'
    task.appendChild(embedded)
  }else if(connected)embedded.contentWindow.postMessage(details,location.origin)
  else{
-   embedded.src='play/?lang='+lang+'&n='+n+(scope?'&box='+scope:'')
+   embedded.src='play/?lang='+lang+'&build=8502b12073fe'+'&n='+n+(scope?'&box='+scope:'')
  }
  qActive=n
- if(sceneBox.open)$('video',sceneBox).pause()
+ if(sceneBox.open)sceneBox.nbStop?.()
 }
 function goTask(n,scope,back){
  const h='#q-'+num(n)
- if(!D.items[n-1])return
+ if(!activeQByNo.has(+n))return
  previous=back||location.hash||'#tasks';boxKey=scope
  visit(h);routeTask(n,scope)
 }
@@ -396,7 +538,7 @@ window.addEventListener('message',e=>{
  if(d.nb==='ready'){connected=true;return}
  if(!task.open)return
  if(d.nb==='close')dismiss(true)
- if(d.nb==='page'&&Number.isInteger(d.item)&&D.items[d.item-1]){
+ if(d.nb==='page'&&Number.isInteger(d.item)&&activeQByNo.has(d.item)){
     qActive=d.item
     updateHash('#q-'+num(qActive))
  }
@@ -483,22 +625,19 @@ window.addEventListener('scroll',()=>{
   if(!changing)changing=requestAnimationFrame(()=>{changing=0;highlight()})
 },{passive:true})
 function route(){
- const h=location.hash
+ const h=NBActive.home(location.hash,activeScenes)
+ if(h!==location.hash)history.replaceState(history.state,'',h)
  if(['#catalog','#coverage','#phase-1','#phase-2'].includes(h)){
-   location.replace('inventory/?lang='+lang+'#'+({'#phase-1':'L','#phase-2':'H','#coverage':'skills'}[h]||'main'));return
+   location.replace('inventory/?lang='+lang+'&build=8502b12073fe'+'#'+({'#phase-1':'L','#phase-2':'H','#coverage':'skills'}[h]||'main'));return
  }
- const alt=/^#q-(\d{1,3})$/.exec(h)
- const remap={"24":"07","23":"08","25":"09","26":"10","49":"23","48":"24","47":"25","50":"26"}
- if(alt&&remap[+alt[1]]){location.replace('#basic-'+remap[+alt[1]]);return}
- 
  const q=/^#q-(\d{1,3})$/.exec(h)
  const e=/^#(?:scene|rebuild)-([A-Z]{1,2}\d{2})$/.exec(h)
  if(!q&&task.open){
     if(embedded&&connected)embedded.contentWindow.postMessage({nb:'end'},location.origin)
     dismiss(false)
  }
- if(q&&+q[1]===201){updateHash('#challenge');$('#challenge').scrollIntoView({behavior:'instant'});return}
- if(q&&D.items[+q[1]-1]){
+ if((q||e)&&document.querySelector('#motion-trial[open]'))NBMotion.route(h)
+ if(q&&activeQByNo.has(+q[1])){
     if(!task.open)previous='#tasks'
     if(qActive!==+q[1]||!task.open)routeTask(+q[1],boxKey)
     return
@@ -511,6 +650,9 @@ function route(){
     return
  }
  if(sceneBox.open)closeScene()
+ if(h==='#inventory'){
+  NBMotion.route(h);$('#inventory').scrollIntoView({behavior:'instant'});highlight();return
+ }
  if(h==='#scenes'||h==='#recon'){
   select(h==='#recon'?'selected':'all')
   NBMotion.route(h);$('#scenes').scrollIntoView({behavior:'instant'});highlight();return
@@ -525,5 +667,5 @@ else route()
 })();
 /* N03 measured fits */
 ;document.querySelectorAll('[data-mesh-example]').forEach(a=>{
-    const u=new URL(a.href);u.searchParams.set('lang',document.documentElement.lang==='zh'?'zh':'en');a.href=u.href
+    const u=new URL(a.href);u.searchParams.set('build','8502b12073fe');u.searchParams.set('lang',document.documentElement.lang==='zh'?'zh':'en');a.href=u.href
   })

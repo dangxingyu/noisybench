@@ -9,15 +9,15 @@
   <link rel="icon" href="../feature/icon.svg">
   <link rel="preload" href="../assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/instrument-regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="paths.css?v=b8c0986eed16">
+  <link rel="stylesheet" href="paths.css?v=14899fb3b198">
   <script>document.documentElement.lang=new URLSearchParams(location.search).get('lang')==='zh'?'zh':'en'</script>
-  <script defer src="scenes.js?v=aabb0030a901"></script>
-  <script defer src="geometry.js?v=4c195599ada0"></script>
+  <script defer src="scenes.js?v=dac0656ee5c6"></script>
+  <script defer src="geometry.js?v=080c8c034bac"></script>
   <script defer src="studio.js?v=2ae696922f13"></script>
-  <script defer src="../play/js/read-views.js?v=f03288c47444"></script><script defer src="../inventory/selected.js?v=f6104da7fc26"></script>
-<script defer src="../inventory/selection.js?v=c7ee0202422d"></script>
-<script defer src="selection.js?v=86a0295281a2"></script>
-<script defer src="player.js?v=11b80248fc62"></script>
+  <script defer src="../play/js/read-views.js?v=04a3f2395e93"></script><script defer src="../inventory/selected.js?v=f28359761c79"></script>
+<script defer src="../inventory/selection.js?v=a24607e53f96"></script>
+<script defer src="selection.js?v=088cf2205fb8"></script>
+<script defer src="player.js?v=d9424f7d3e07"></script>
 </head>
 <body>
 <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -40,7 +40,7 @@
   <div class="theatre">
     <div class="wrap">
       <nav>
-        <a id="backlink" href="../#tasks"><svg><use href="#back"/></svg><span data-zh="任务图">Task map</span></a>
+        <a id="backlink" href="../?build=8502b12073fe#tasks"><svg><use href="#back"/></svg><span data-zh="任务图">Task map</span></a>
         <span class="crumb" data-zh="三维点跟踪">3D point tracking</span>
         <a href="#scoring" class="method"><span data-zh="评分方法">Scoring</span><svg><use href="#down"/></svg></a>
         <button id="language"><svg><use href="#globe"/></svg><span data-zh="English">中文</span></button>
@@ -112,14 +112,14 @@
             <button id="after" aria-label="Next sample" data-label="下一个采样帧"><svg><use href="#step"/></svg></button>
           </div>
           <div class="timeline">
-            <input type="range" id="seek" min="0" max="95" step="1" value="0" aria-label="Frame" data-label="帧">
+            <input type="range" id="seek" min="0" max="0" step="1" value="0" aria-label="Frame" data-label="帧">
             <div id="ticks" role="group" aria-label="Sample frames" data-label="采样帧"></div>
           </div>
           <div class="speed">
-            <output for="seek" aria-live="off"><b id="number">0</b> / 95</output>
+            <output for="seek" aria-live="off"><b id="number">0</b> / <span id="last-frame">0</span></output>
             <label>
               <select id="fps" aria-label="Playback speed" data-label="播放速度">
-                <option value="24">24 fps</option><option value="12">12 fps</option>
+                <option value="60">60 fps</option><option value="30">30 fps</option><option value="24">24 fps</option><option value="15">15 fps</option><option value="12">12 fps</option>
                 <option value="6">6 fps</option><option value="3">3 fps</option><option value="1">1 fps</option><option value="0" data-zh="采样帧">Samples</option>
               </select><svg><use href="#down"/></svg>
             </label>
@@ -140,7 +140,7 @@
       <p id="threshold"></p>
       <details>
         <summary data-zh="如何读图？">How do I read the diagram?</summary>
-        <p data-zh="两幅画面分别显示同一段视频的前 96 帧和后 96 帧，按时刻对齐。速度菜单中的「采样帧」只播放有标记的时刻。两台相机都在动。三维图显示最近经过的采样帧，相机前的小矩形是缩放后的成像平面。金色表示目标点，蓝色和紫色表示两台相机。只有 8 个采样帧上有实测位置，虚线仅供辨认顺序。">Each view plays one half of the same clip, synchronized over 96 frames. Choose Samples in the speed menu to step through the measured frames automatically. Both cameras move. The 3D diagram holds the most recent sample. Small rectangles show scaled image planes. Gold marks the point. Blue and violet follow the cameras. Only the eight sample times are measured. Dashed paths are visual guides.</p>
+        <p data-zh="视频前半段来自机位 A，后半段来自机位 B。这里按同一时刻并排播放。速度菜单中的「采样帧」只播放有标记的时刻。三维图显示最近经过的采样帧，相机前的小矩形是缩放后的成像平面。金色表示目标点，蓝色和紫色表示两台相机。只有 8 个采样帧上有实测位置，虚线仅供辨认顺序。">The first half of the clip shows A and the second half shows B. The two views play in sync here. Choose Samples in the speed menu to step through the measured frames automatically. The 3D diagram holds the most recent sample. Small rectangles show scaled image planes. Gold marks the point. Blue and violet follow the cameras. Only the eight sample times are measured. Dashed paths are visual guides.</p>
         <p data-zh="坐标以第 0 帧的相机 A 为准，x 向右，y 向下，z 向前。评分使用给定尺度下的三维欧氏距离，不使用像素距离。">Coordinates use camera A at frame 0. Positive x points right, y down and z forward. Scoring uses Euclidean distance in these 3D units.</p>
       </details>
       <details>

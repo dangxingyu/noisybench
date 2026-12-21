@@ -13,11 +13,11 @@ const motion=matchMedia('(prefers-reduced-motion: reduce)')
 const posters=window.NB3DPosters||[]
 const still=k=>posters[k]||'feature/mid/'+groups[k].poster
 const modes=L(['彩色对照','噪声','细噪声'],['RGB','Noise','Fine noise'])
-const home=window.NB3DOffline?'https://dangxingyu.github.io/noisybench/metrics/?lang='+L('zh','en'):''
+const home=window.NB3DOffline?'https://dangxingyu.github.io/noisybench/metrics/?lang='+L('zh','en')+'&build=8502b12073fe':''
 root.innerHTML=`<div class="mv-head">
   <div><h2 id="mv-title">${L('中阶 · 3D 卡通场景','Intermediate 3D scenes')}</h2>
   <p>${L('7 个场景，10 组题。每组用同一道问题测试四段动画，四个选项各有一次是正确答案。','Seven scenes, ten question groups. Each group uses one prompt and four animations, one for each answer.')}</p></div>
-  <a href="${home||'metrics/?lang='+L('zh','en')}#groups">${L('出题与评分','Design and scoring')}</a>
+  <a href="${home||'metrics/?lang='+L('zh','en')+'&build=8502b12073fe'}#groups">${L('出题与评分','Design and scoring')}</a>
  </div>
  <div class="mv-feature">
   <div class="mv-player">
@@ -54,10 +54,11 @@ root.innerHTML=`<div class="mv-head">
  <div class="mv-menu">${groups.map((g,i)=>`<a href="${link(i*4)}" data-series="${i}">
   <img loading="lazy" src="${still(i)}" alt="" width="320" height="180">
   <b>${at(g.title)}</b><span>${cue[i]}</span></a>`).join('')}</div>
- <p class="mv-foot">${L('场景来自 Haven Feng 的 Blender 源文件。正式输入为噪声视频，彩色对照与细噪声预览使用相同的动作和相机。40 道题按 10 组报告，另列四版全对率。','Adapted from Haven Feng’s Blender scenes. Score the noise clips. RGB controls and fine-noise previews use the same motion and cameras. Report the 40 answers by group, including the share of groups correct on all four takes.')}</p>`
+ <p class="mv-foot">${L('场景来自 Haven Feng 的 Blender 源文件。正式评测使用噪声 MP4。彩色对照与细噪声预览共用动作和机位，网页实时绘制的像素可能因设备略有不同。40 道题按 10 组报告，另列四版全对率。','Adapted from Haven Feng’s Blender scenes. Score the noise MP4s. RGB controls and fine-noise previews share the motion and cameras. Live rendering can vary slightly by device. Report the 40 answers by group, including the share of groups correct on all four takes.')}</p>`
 const canvas=$('.mv-film'),quad=$('.mv-quad'),ctx=quad.getContext('2d',{alpha:false}),rail=$('.mv-timeline input'),out=$('.mv-timeline output')
+const frameText=out.appendChild(document.createTextNode(''))
 let which=24, g=groups[6], selected=g.versions[0],visible=false,played=!motion.matches,view=0,quadMode=false,active=false
-let current=null,loading=null,player,raf,tt=0,t=0,shown=-1,rate=1,review=false,failed=false
+let current=null,loading=null,player,raf,tt=null,t=0,sample=0,shown=-1,rate=1,review=false,failed=false
 let lost=false,generation=0
 const results=new Map()
 const mark=(b,p)=>b.setAttribute('aria-pressed',String(p))
@@ -115,32 +116,60 @@ function updateText(){
  rail.max=g.n-1;canvas.setAttribute('aria-label',at(g.title)+' · '+selected.id)
  answer();progress();buttonUpdate()
 }
+/* nb-viewport-48 */
+/* nb-mid-clock-48 */
+// t is elapsed source time in frames. sample selects the last displayed
+// pose independently of later speed changes. Only regular refreshes use
+// phase continuity. Allow millisecond timer quantization and use a narrow
+// hysteresis around the half-step correction. No elapsed time is discarded.
+function frameIndex(){return Math.floor(sample+1.e-7)%g.n}
+function advance(ms){
+ const delta=ms*.001*g.fps
+ t+=delta*rate
+ const step=Math.round(2*delta)*.5
+ if(Math.abs(step-delta)>.08){sample=Math.max(sample,t);return}
+ const predicted=sample+step*rate
+ const drift=(t-predicted)/rate
+ const quantum=step===.5 ? .5 : 1
+ const correction=Math.abs(drift)>.5*quantum+.08?Math.round(drift/quantum)*quantum:0
+ sample=Math.max(sample,predicted+correction*rate)
+}
 function progress(){
- const current=Math.floor(t)
- rail.value=current;out.textContent=String(current).padStart(3,'0')+' / '+(g.n-1)
+ const current=frameIndex()
+ if(rail.valueAsNumber!==current)rail.value=current
+ const label=String(current).padStart(3,'0')+' / '+(g.n-1)
+ if(frameText.nodeValue!==label)frameText.nodeValue=label
 }
 function render(force=false){
  // Use the same continuous rig pose at each display sample as in the authored sequence.
- const k=Math.max(0,Math.min(g.n-1,Math.floor(t)))
+ const k=Math.max(0,Math.min(g.n-1,frameIndex()))
  const j=k*(g.keys-1)/(g.n-1)
  if(shown===j&&!force)return
  progress()
  if(lost||!player||current!==g){syncPoster();return}
  const mode=['color','noise','fine'][view]
- const w=view||quadMode?640:1152
+ /* nb-quad-sheet-48 */
+ const sheet=quadMode&&player.quadReady?.()
+ const w=sheet?1280:view||quadMode?640:1152
  if(canvas.width!==w){canvas.width=w;canvas.height=w*9/16}
- if(quadMode){
-  g.versions.forEach(({index},i)=>{
-   player.show(index,j,mode,g.seed)
+ const drawTake=(take,tile=-1)=>player.show(take.index,j,mode,mode==='color'?g.seed:(take.seed??g.seed),tile)
+ if(sheet){
+  g.versions.forEach(drawTake)
+  ctx.drawImage(canvas,0,0)
+ }else if(quadMode){
+  g.versions.forEach((take,i)=>{
+   drawTake(take)
    ctx.drawImage(canvas,(i%2)*640,Math.floor(i/2)*360,640,360)
   })
- }else player.show(selected.index,j,mode,g.seed)
- $('.mv-poster').hidden=true;canvas.hidden=quadMode;quad.hidden=!quadMode;$('.mv-keys').hidden=!quadMode
+ }else drawTake(selected)
+ if(force){
+  poster.hidden=true;canvas.hidden=quadMode;quad.hidden=!quadMode;$('.mv-keys').hidden=!quadMode
+ }
  shown=j
 }
 function tick(now){
  if(!active)return
- if(tt)t=(t+Math.max(0,Math.min(180,now-tt))*.001*g.fps*rate)%g.n
+ if(tt!==null)advance(Math.max(0,now-tt))
  tt=now;render()
  raf=requestAnimationFrame(tick)
 }
@@ -169,22 +198,24 @@ async function ensure(){
  }
 }
 function run(){
- cancelAnimationFrame(raf);tt=0
  const ok=visible&&!lost&&!document.hidden&&!document.querySelector('dialog[open]')
  if(ok&&!failed&&current!==g)ensure()
- active=ok&&played&&current===g&&!failed
+ const next=ok&&played&&current===g&&!failed
+ if(next===active)return
+ active=next
+ cancelAnimationFrame(raf);tt=null
  if(active)raf=requestAnimationFrame(tick)
 }
 function play(on){
  played=on
- if(!on){t=Math.floor(t);render()}
+ if(!on){t=sample=frameIndex();render()}
  buttonUpdate();run()
 }
-function seek(j){t=Math.max(0,Math.min(g.n-1,j));play(false)}
+function seek(j){t=sample=Math.max(0,Math.min(g.n-1,j));play(false)}
 function change(k){
  if(k<0||k>=40)return
  const was=g;which=k;g=groups[k>>2];selected=g.versions[k%4]
- if(g!==was){t=0;shown=-1;failed=review=false;$('.mv-fail').hidden=true;canvas.hidden=quad.hidden=$('.mv-keys').hidden=true}
+ if(g!==was){t=sample=0;shown=-1;failed=review=false;$('.mv-fail').hidden=true;canvas.hidden=quad.hidden=$('.mv-keys').hidden=true}
  updateText();render(true);run()
 }
 function navigate(k,scroll=false){
@@ -210,13 +241,15 @@ root.addEventListener('click',e=>{
  else if(d.answer!==undefined){results.set(which,+d.answer);answer()}
  else if(d.look!==undefined){
   view=+d.look;all('[data-look]').forEach(x=>mark(x,x===b));render(true)
- }else if(d.move)seek(Math.floor(t)+Number(d.move))
+ }else if(d.move)seek(frameIndex()+Number(d.move))
  else if(b.id==='mv-evidence'){review=!review;answer()}
  else if(b.id==='mv-all'){quadMode=!quadMode;mark(b,quadMode);render(true)}
  else if(b.id==='mv-next')navigate((which+1)%40)
  else if(b.id==='mv-retry'){failed=false;$('.mv-fail').hidden=true;current=null;run()}
  else if(b.matches('.mv-go,.mv-cover'))play(!played)
 })
+/* nb-viewport-controls-48 */
+rail.onpointerdown=()=>{if(played)play(false)}
 rail.oninput=()=>seek(+rail.value)
 $('.mv-timeline select').onchange=e=>{rate=+e.target.value}
 canvas.addEventListener('webglcontextlost',e=>{
@@ -231,6 +264,6 @@ new MutationObserver(run).observe(document.body,{attributes:true,subtree:true,at
 document.addEventListener('visibilitychange',run)
 motion.addEventListener?.('change',()=>{if(motion.matches)play(false)})
 updateText()
-globalThis.NB3DPage={route,get current(){return selected.id},get ready(){return current===g&&!!player},get frame(){return Math.floor(t)},get hash(){return link(which)}}
+globalThis.NB3DPage={route,get current(){return selected.id},get ready(){return current===g&&!!player},get frame(){return frameIndex()},get hash(){return link(which)}}
 if(window.NB3DOffline){window.addEventListener('hashchange',()=>route(location.hash));route(location.hash)}
 })()

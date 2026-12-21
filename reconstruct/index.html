@@ -6,14 +6,14 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="theme-color" content="#090a0d">
   <title>Cable cars from noise · NoisyBench</title>
-  <meta name="description" content="Explore three mesh predictions from the same four seconds of noise. Rotate the scene, track a surface point and compare depth and motion scores on unseen camera paths.">
+  <meta name="description" content="Explore the 60 fps N03 video alongside three earlier mesh predictions. Rotate the scene, track a surface point and compare depth and motion scores on unseen camera paths.">
   <link rel="icon" href="../feature/icon.svg">
   <link rel="preload" href="../assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/instrument-regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="lab.css?v=d1976fcc743e">
-  <script defer src="data.js?v=fd36ac40afee"></script>
-  <script defer src="render.js?v=0287019bd5d4"></script>
-  <script defer src="lab.js?v=db33b2711a56"></script>
+  <link rel="stylesheet" href="lab.css?v=acf1b385c0ac">
+  <script defer src="data.js?v=4cd6f23e4af5"></script>
+  <script defer src="render.js?v=af65805669cd"></script>
+  <script defer src="lab.js?v=17d4b6a020b3"></script>
 </head>
 <body>
 <svg aria-hidden="true" class="symbols">
@@ -36,7 +36,7 @@
   <section class="theatre" aria-labelledby="heading">
     <div class="wrap">
       <nav>
-        <a data-return="recon" href="../?lang=en#recon"><svg><use href="#back"/></svg><span data-zh="场景">Scenes</span></a>
+        <a data-return="recon" href="../?lang=en&amp;build=8502b12073fe#recon"><svg><use href="#back"/></svg><span data-zh="场景">Scenes</span></a>
         <span class="crumb" data-zh="N03　/　动态重建">N03　/　Dynamic reconstruction</span>
         <a href="#scores" class="jump"><span data-zh="看评分">Scores</span><svg><use href="#down"/></svg></a>
         <a href="#task" class="jump" data-zh="任务文件">Task files</a>
@@ -45,7 +45,7 @@
       <div class="bench">
         <div class="copy">
           <h1 id="heading" data-zh="从噪点到缆车">Cable cars<br>from noise</h1>
-          <p data-zh="历史演示 · 这里保留旧版的 4 秒噪声输入、相机和三份预测，分数仅对应这组旧素材。新版重建输入见主站场景页。">Historical example. These predictions and scores use the earlier four-second clip. The scene library provides the current reconstruction inputs.</p>
+          <p data-zh="播放新版 60 帧/秒的缆车视频，查看三份早期网格在相同八个时刻的表现。">Play the new 60 fps clip alongside three earlier mesh submissions. Compare their predictions at the same eight instants.</p>
         </div>
         <figure class="film">
           <button id="signal-switch" aria-label="Pause the video and mesh" data-label="暂停视频和网格">
@@ -56,7 +56,7 @@
           </button>
           <figcaption>
             <span data-zh="输入 · 相机 A">Input · Camera A</span>
-            <span>288 × 192<span class="fps"> · 24 fps</span></span>
+            <span>288 × 192<span class="fps"> · 60 fps</span></span>
           </figcaption>
         </figure>
         <div class="viewer">
@@ -101,11 +101,11 @@
           </div>
           <div class="track">
             <div class="rule"><span></span></div>
-            <input type="range" id="seek" min="0" max="95" step="1" value="39" aria-label="Frame number" data-label="帧编号">
+            <input type="range" id="seek" min="0" max="359" step="1" value="147" aria-label="Frame number" data-label="帧编号">
             <div id="markers" role="group" aria-label="Eight scored frames" data-label="八个评分帧"></div>
           </div>
           <div class="readout">
-            <output id="frame" for="seek" aria-live="off">39<span> / 95</span></output>
+            <output id="frame" for="seek" aria-live="off">147<span> / 359</span></output>
             <button id="rate" aria-label="Playback speed" data-label="播放速度">1×</button>
           </div>
         </div>
@@ -149,23 +149,24 @@
   </section>
   <section class="wrap task" id="task" aria-labelledby="download">
     <div class="intro">
-      <h2 id="download" data-zh="用同一段视频试试">Try the same input</h2>
+      <h2 id="download" data-zh="下载当前任务">Try the current task</h2>
       <p data-zh="从视频和相机参数恢复一个三角网格。八个时刻共用顶点和三角面，每个部件都有自己的位姿。">Recover one triangle mesh from the video and camera calibration. Keep the same vertices and faces across all eight instants and give each part a pose at every instant.</p>
-      <a class="download" download="N03-request.zip" href="N03-request.zip"><svg><use href="#save"/></svg><span data-zh="下载 N03 任务包">Download N03 task</span><small>4.6 MiB</small></a>
+      <a class="download" download="N03-request.zip" href="N03-request.zip?v=4f5c9ba9fb40"><svg><use href="#save"/></svg><span data-zh="下载 N03 任务包">Download N03 task</span><small>7.4 MiB</small></a>
       <p class="included">input.mp4 · calibration.npz · question.json</p>
     </div>
     <div class="notes">
       <details>
         <summary data-zh="如何读这段演示？">What am I seeing?</summary>
-        <p data-zh="三个网格用同样的 96 帧二值视频和相机参数估计。蓝色表示静止部分。双车预测里，橙色是近车，薄荷绿是远车。双车视图初始隐藏背景。点击图层名可隐藏或显示该部分，评分始终针对完整提交。">All three meshes use the same 96 binary frames and camera calibration. Blue marks fixed surfaces. In the two-car fit, orange marks the near car and mint marks the far car. The two-car view starts with the background hidden. Select a layer name to hide or reveal it. Scores always refer to the complete submission.</p>
+        <p data-zh="播放器和下载包使用同一份 360 帧噪声视频。三份网格来自旧版输入，保留了八个测量时刻的原始提交。我们用原来的评测目标复核了全部分数。蓝色表示静止部分。双车预测里，橙色是近车，薄荷绿是远车。双车视图初始隐藏背景。点击图层名可隐藏或显示该部分，评分始终针对完整提交。">The player and download share this 360-frame input. The three meshes come from an earlier clip. We checked their original poses at all eight instants against the unchanged scoring targets. Blue marks fixed surfaces. In the two-car fit, orange marks the near car and mint marks the far car. The two-car view starts with the background hidden. Select a layer name to hide or reveal it. Scores always refer to the complete submission.</p>
         <p data-zh="静态方法用视差估计深度。早期的单层平移方法跟踪一起移动的噪点。双车方法另外假设主车朝正 x 方向运行，两车平移量大小相等、方向相反。它在两个随车移动的坐标系中分别搜索深度，再与静态网格合并。这份提交有 69,581 个顶点和 130,900 个三角面。车厢背面没有补全。">The static fit estimates depth from parallax. The early prototype tracks specks that move together and fits one translating patch. The two-car fit assumes the main car moves towards positive x and the other has the opposite displacement. It searches for depth separately in each moving coordinate frame, then combines both surfaces with a fixed mesh. This submission has 69,581 vertices and 130,900 triangles. The backs of the cars remain incomplete.</p>
         <p data-zh="时间轴上的八个编号对应提交的位姿。回放在它们之间做线性插值。每条轨迹跟踪一个预测顶点。深度是该顶点在当前相机 A 坐标系中的 z 值。噪点视频中的圆环标出这个点的投影，即使它被遮挡也会显示。">The eight numbered frames are the submitted poses. Playback interpolates linearly between them. Each trail tracks a predicted vertex. Depth is its z coordinate in the current camera A frame. Rings on the input mark the projected vertices even when another surface occludes them.</p>
-        <p data-zh="点选网格上的一个顶点，查看当前采样区间的三维位移。Δ 表示后一位姿的坐标减去前一位姿的坐标，长度按首帧正深度中位数计。最后一帧的位移向前回看。">Select a vertex to see its 3D displacement over the current sample interval. The components of Δ are coordinate differences in units of the first frame’s median positive depth. At frame 95 the vector points back to frame 80.</p>
-        <p data-zh="选第 39 帧，切换到「相机 A」，再隐藏近车，看看被遮住的远车。即使整个网格静止，移动的相机也能让投影发生变化。">At frame 39, switch to Camera A and hide the near car to reveal the car behind it. Even a static mesh moves on screen when the camera moves.</p>
+        <p data-zh="点选网格上的一个顶点，查看当前采样区间的三维位移。Δ 表示后一位姿的坐标减去前一位姿的坐标，长度按首帧正深度中位数计。最后一帧的位移向前回看。">Select a vertex to see its 3D displacement over the current sample interval. The components of Δ are coordinate differences in units of the first frame’s median positive depth. At frame 359 the vector points back to frame 302.</p>
+        <p data-zh="选第 147 帧，切换到「相机 A」，再隐藏近车，看看被遮住的远车。即使整个网格静止，移动的相机也能让投影发生变化。">At frame 147, switch to Camera A and hide the near car to reveal the car behind it. Even a static mesh moves on screen when the camera moves.</p>
       </details>
       <details>
         <summary data-zh="如何提交网格？">What goes in the answer?</summary>
         <p data-zh="N03 以第 0 帧的相机 A 为坐标系。x 向右、y 向下、z 向前。第 0 帧正深度的中位数为 1。相机矩阵将世界坐标列向量变换到相机坐标。">N03 uses camera A at frame 0 as its coordinate frame. The axes point right, down and forward. One unit is the median positive depth in frame 0. Camera matrices map world column vectors to camera coordinates.</p>
+        <p data-zh="这项重建允许编写、运行代码和使用获准的工具。禁止计算或调用光流。评分器用网格顶点计算三维位移。">For this reconstruction task you may run code and use approved tools. Do not compute or call optical flow. The scorer derives 3D displacement from mesh vertices.</p>
         <p data-zh="提交 answer.npz，只包含四个数值数组。">Submit answer.npz with exactly four numeric arrays.</p>
         <dl>
           <dt>vertices [V,3]</dt><dd data-zh="各部件局部坐标系中的顶点，浮点数。">Floating-point vertices in local part coordinates.</dd>
@@ -182,16 +183,16 @@
         <p data-zh="先在每条轨迹内汇总八个时刻，再对每个场景的有效新视角轨迹取平均，最后让每个有效场景权重相等。分母为零时，该指标没有得分。">Counts pool across the eight instants of a path. Valid novel paths are averaged per scene, then eligible scenes receive equal weight. A zero denominator leaves the metric unscored.</p>
       </details>
       <details>
-        <summary data-zh="10 项动态重建如何计分？">How are the ten reconstructions scored?</summary>
-        <p data-zh="30 个场景各有 5 道题。另选 10 个场景，每个提交一份动态网格，在两个未见机位各取 8 个时刻评测。">Each of 30 scenes has five questions. For the ten selected scenes, submit one animated mesh each. Score each mesh on two unseen camera paths at eight times.</p>
-        <p data-zh="20 条保留相机轨迹的评测网格均为 288 × 192。以该场景输入首帧正深度的中位数作为尺度单位。">The 20 held-out paths use a 288 × 192 grid. One unit equals the median positive depth in the first input frame of the scene.</p>
+        <summary data-zh="9 项动态重建如何计分？">How are the nine reconstructions scored?</summary>
+        <p data-zh="独立重建评测包含 9 个场景。每个场景提交一份动态网格，在两个未见机位各取 8 个时刻评测。">The reconstruction track covers nine scenes. Submit one animated mesh per scene. Score each mesh on two unseen camera paths at eight times.</p>
+        <p data-zh="18 条保留相机轨迹的评测网格均为 288 × 192。以该场景输入首帧正深度的中位数作为尺度单位。">The 18 held-out paths use a 288 × 192 grid. One unit equals the median positive depth in the first input frame of the scene.</p>
       </details>
     </div>
   </section>
 </main>
 <footer class="wrap">
-  <a data-return="recon" href="../?lang=en#recon"><svg><use href="#back"/></svg><span data-zh="返回入选的 10 个场景">Ten selected scenes</span></a>
-  <a data-return="evaluation" href="../?lang=en#evaluation"><span data-zh="评测方法">How evaluation works</span><svg><use href="#back"/></svg></a>
+  <a data-return="recon" href="../?lang=en&amp;build=8502b12073fe#recon"><svg><use href="#back"/></svg><span data-zh="返回重建场景">Reconstruction scenes</span></a>
+  <a data-return="evaluation" href="../?lang=en&amp;build=8502b12073fe#evaluation"><span data-zh="评测方法">How evaluation works</span><svg><use href="#back"/></svg></a>
 </footer>
 </body>
 </html>

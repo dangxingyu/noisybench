@@ -6,7 +6,10 @@ function renderTexture(q,signal){
    function abort(){worker?.terminate();reject(new DOMException('Selection changed','AbortError'))}
    if(signal.aborted)return abort()
    signal.addEventListener('abort',abort,{once:true})
-   worker=new Worker(q.recipe.transport==='disc47'?'js/disc47.js?v=45b8d11fb85e':'js/geometry.js?v=17a901fcf678')
+   const modules={rigid48:'js/rigid48.js?v=fd2d7eb97f7e',ocr48:'js/ocr48-worker.js?v=52814dfb831e'}
+   const script=modules[q.recipe.transport]
+   if(!script)throw Error('Unknown geometry source')
+   worker=new Worker(script)
    worker.onmessage=e=>{
     worker.terminate();signal.removeEventListener('abort',abort)
     if(e.data.failed)return reject(Error(e.data.failed))
@@ -32,14 +35,32 @@ async function fetchPixels(q,signal){
   return {pixels,palette:[0,0]}
  }
  if(NBViews.contains(base))return {pixels:await NBViews.read(base,signal),palette:[0,255]}
- const addr='atlas/bits/'+base+'.bin?v=bb13e0b9843b'
+ const addr='atlas/bits/'+base+'.bin'
  const r=await fetch(addr,{signal})
  if(!r.ok)throw Error('Missing source')
  const gz=new Uint8Array(await r.arrayBuffer())
- const pixels=gz[0]===31 && gz[1]===139 && gz.length!==q.w*q.h*q.n/8?NBRig.gunzip(gz):gz
- return {pixels,palette:[0,255]}
+ const pixels=await NBUnpack48(gz,q)
+ return {pixels,palette:q.cells?[40,220]:[0,255]}
 }
 
+/* nb-cadence48 */
+// 12,000 units per millisecond. Both 60 Hz frames and 1/64 of
+// their full clip duration have integral boundaries in this timebase.
+const clockHz=12000000;
+function frameElapsed(start){
+ // Use the first refresh as origin, independent of when Play was clicked.
+ // Keep quantization noise inside a 2 ms band. Admit only excess drift
+ // so fractional refresh rates still track wall time without snapping back.
+ let anchor,phase=0;
+ return stamp=>{
+   if(anchor===undefined)anchor=stamp;
+   const dt=stamp-anchor,cycles=Math.round((dt-phase)*.12);
+   const error=dt-(cycles/.12+phase);
+   if(error>2)phase+=error-2;
+   else if(error< -2)phase+=error+2;
+   return Math.max(0,Math.round((anchor-start+phase)*12000)+cycles*100000)
+ }
+}
 window.NBPixels=function(question){
  const controller=new AbortController();
  const el=document.createElement('canvas');
@@ -50,9 +71,18 @@ window.NBPixels=function(question){
  const rgba=new Uint32Array(frame.data.buffer);
  const length=n/fps, frameSize=w*h;
  let start=-1,pos=0,last=-1,rate=1,ok=0,disposed=false,payload;
- const time=()=>start<0?pos:(pos+(performance.now()-start)*.001*rate)%length;
+ let elapsed,shown=0;
+ const anchor=()=>{start=performance.now();elapsed=frameElapsed(start)};
+ const time=()=>start<0?pos:(pos+Math.max(0,performance.now()-start)*.001*rate)%length;
+ // Wrap the rounded frame, including the last fraction of the last frame.
+ el.paintAt=stamp=>{
+   const units=Math.round(pos*clockHz)+elapsed(stamp)*rate;
+   const shownAt=(Math.floor(units*fps/clockHz)%n)/fps;
+   render(shownAt);return shownAt
+ };
  function render(seconds){
   if(!payload)return;
+  shown=seconds;
   const j=Math.min(n-1,Math.max(0,Math.floor(seconds*fps+.0001)));
   if(last===j)return;
   const {pixels,palette:[lo,hi]}=payload;
@@ -71,12 +101,12 @@ window.NBPixels=function(question){
  Object.defineProperties(el,{
   paused:{get:()=>start<0},readyState:{get:()=>ok},ended:{value:false},seeking:{value:false},
   duration:{value:length},videoWidth:{value:w},videoHeight:{value:h},
-  playbackRate:{get:()=>rate,set:v=>{if(!(v>0))return;pos=time();rate=v;if(start>=0)start=performance.now()}},
-  currentTime:{get:()=>{let t=time();render(t);return t},
-   set:v=>{pos=Math.max(0,Math.min(length,v));if(start>=0)start=performance.now();render(pos)}}
+  playbackRate:{get:()=>rate,set:v=>{if(!(v>0)||rate===v)return;pos=time();rate=v;if(start>=0)anchor()}},
+  currentTime:{get:()=>time(),
+   set:v=>{pos=Math.max(0,Math.min(length,v));if(start>=0)anchor();render(pos)}}
  });
- el.pause=()=>{if(start<0)return;pos=time();start=-1;render(pos);el.onpause?.()};
- el.play=async()=>{if(disposed)return;if(start<0){start=performance.now();el.onplay?.()}};
+ el.pause=()=>{if(start<0)return;pos=shown;start=-1;el.onpause?.()};
+ el.play=async()=>{if(disposed)return;if(start<0){anchor();el.onplay?.()}};
  el.load=()=>{disposed=true;controller.abort();payload=null};
  el.begin=()=>fetchPixels(question,controller.signal).then(data=>{
    if(disposed)return;

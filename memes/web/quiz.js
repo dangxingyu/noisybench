@@ -5,7 +5,8 @@ const el=(tag,cl='',v='')=>{const o=document.createElement(tag);o.className=cl;o
 const icon=id=>'<svg aria-hidden="true"><use href="#i-'+id+'"/></svg>';
 const caption=(s,v)=>{const b=$(s);b.setAttribute('aria-label',v);b.title=v};
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-const W=288,H=216,N=96,area=W*H,stride=area/8,rate=24;
+const W=288,H=216,area=W*H,stride=area/8;
+let N=0,rate=60;
 const screen=$('#screen'),ctx=screen.getContext('2d',{alpha:false});
 const low=el('canvas');low.width=W;low.height=H;
 const mini=low.getContext('2d',{alpha:false}), frameData=mini.createImageData(W,H);
@@ -13,7 +14,7 @@ const pixels=new Uint32Array(frameData.data.buffer);
 const l0=0xff000000,l1=0xffffffff;
 const code=i=>String(i).padStart(2,'0');
 const query=new URLSearchParams(location.search);
-let lang=Number(query.get('lang')==='en'),index=0,mode='noise',pos=0,speed=1,running=false,last=performance.now(),seen=-1;
+let lang=Number(query.get('lang')==='en'),index=0,mode='noise',pos=0,speed=1,running=false,seen=-1;
 let field=null,colors=null,imgs=new Map(),loadingId=0,split=.5,revealing=0,pausedByDialog=false,operational=false;
 const loading=new Map();
 const {archive,high,state:clipState}=NBClipSet;
@@ -43,13 +44,61 @@ function dots(phase){
   }
   g.globalAlpha=1;
 }
+function unpackMX(b64,n){
+  const raw=atob(b64),a=new Uint8Array(n*stride);
+  let i=0,j=0;
+  while(i<raw.length){
+    const code=raw.charCodeAt(i++),count=(code&127)+1;
+    if(j+count>a.length || (!(code&128)&&i+count>raw.length))throw Error('Invalid run');
+    if(code&128)j+=count;
+    else for(let k=0;k<count;k++)a[j++]=raw.charCodeAt(i++);
+  }
+  if(j!==a.length)throw Error('Truncated field');
+  for(let k=stride;k<a.length;k++)a[k]^=a[k-stride];
+  return a;
+}
+// mx-raf-origin-48. Use the first visible RAF as the epoch. On displays
+// close to 60/120 Hz, retain the actual difference from the nearest refresh
+// slots and settle up to half a frame at a time. Quantized timestamps then
+// cannot toggle back and forth across a cut. Other rates use elapsed time.
+function mxClock(){
+  let last=null,carry=0,drift=0;
+  function reset(){last=null;carry=drift=0}
+  function step(now,fps,limit){
+    if(last===null){last=now;return 0}
+    const dt=Math.max(0,Math.min(limit,now-last));
+    last=Math.max(last,now);
+    const raw=dt*fps/1000, slots=Math.round(dt*.12);
+    if(slots&&Math.abs(dt-slots/.12)<=1.05){
+      const advance=slots*fps/120;
+      carry+=advance;
+      drift+=raw-advance;
+      if(Math.abs(drift)>=.5){
+        // At e.g. 90 fps on a 120 Hz screen, settle at most 0.25 so
+        // one refresh never advances two frames just to repay the debt.
+        const payment=Math.sign(drift)*Math.min(.5,advance,Math.ceil(advance)-advance||.5);
+        carry+=payment;
+        drift-=payment
+      }
+    }else{
+      carry+=raw+drift;
+      drift=0
+    }
+    const n=Math.max(0,Math.floor(carry+1e-8));
+    carry-=n;
+    return n
+  }
+  return {reset,step}
+}
+const quizTime=mxClock();
+document.addEventListener('visibilitychange',quizTime.reset);
+const mxVersions={"bc3643e655e99de0ad49.bits":"7480421cbad6","bc3643e655e99de0ad49.rgb":"f5fa843501c0","b5f1cf4c6d4f1aad1274.bits":"ce9f99083653","b5f1cf4c6d4f1aad1274.rgb":"7f5aa72ed67f","0554172942822567aefc.bits":"a41d4679361e","0554172942822567aefc.rgb":"38183426be42","f234d38b14bdebf80a80.bits":"718945942fc4","f234d38b14bdebf80a80.rgb":"e3701e378e44","c0f95014b7c05a196129.bits":"afbfa1552fff","c0f95014b7c05a196129.rgb":"4cb095323a60","8b0ab7d9af13dd5305ae.bits":"a9642919c64b","8b0ab7d9af13dd5305ae.rgb":"c1124c6686d1","121d1c23e7d01c7e859c.bits":"36f11ad204ca","121d1c23e7d01c7e859c.rgb":"8b7ba39638ec","ed6928a434c3d989edd4.bits":"ab96d1f031b7","ed6928a434c3d989edd4.rgb":"a8d7f46a42b0"};
 function media(key){
   if(window.INLINE&&Object.hasOwn(window.INLINE,key))return Promise.resolve(window.INLINE[key]);
   if(loading.has(key))return loading.get(key).promise;
   let resolve,reject;
   const promise=new Promise((a,b)=>{resolve=a;reject=b});
-  const mxNoiseVersion='ee911d8bacb5';
-  const tag=el('script');tag.src='web/'+key+'.js'+(key.endsWith('.bits')?'?v='+mxNoiseVersion:'');
+  const tag=el('script');tag.src='web/'+key+'.js?v='+mxVersions[key];
   const fail=()=>{tag.remove();loading.delete(key);reject(Error(key))};
   tag.onerror=fail;
   tag.onload=()=>{if(loading.has(key))fail()};
@@ -76,7 +125,7 @@ function showLoop(){
 }
 function playing(on){
   if(on&&field&&!loopClip&&pos>=N-1){pos=0;seen=-1;draw()}
-  last=performance.now();running=on&&!!field;
+  quizTime.reset();running=on&&!!field;
   $('#play use').setAttribute('href','#i-'+(running?'pause':'play'));
   caption('#play',running?t('暂停','Pause'):t('播放','Play'));
 }
@@ -132,9 +181,8 @@ function draw(){
 }
 
 function tick(now){
-  const dt=Math.max(0,Math.min(110,now-last));last=now;
   if(running&&!document.hidden&&field){
-    const next=pos+rate*speed*dt/1000;
+    const next=pos+quizTime.step(now,rate*speed,110);
     if(!loopClip&&next>=N){pos=N-1;playing(false);draw()}
     else pos=next%N;
   }
@@ -146,6 +194,7 @@ function modeBar(){
   const holder=$('#modes');holder.hidden=!active().done;
   holder.replaceChildren();
   if(active().done)for(const [value,z,en] of [['noise','噪声','Noise'],['trace','帧差','Change'],['split','对照','Split'],['color','原片','Color']]){
+    if(!card().hasColor&&(value==='split'||value==='color'))continue;
     const button=el('button','',t(z,en));button.dataset.mode=value;
     button.setAttribute('aria-pressed',String(mode===value));
     button.onclick=()=>change(value);holder.append(button)
@@ -160,6 +209,7 @@ function modeBar(){
 }
 async function change(value,wipe=false){
   if(!field||(value!=='noise'&&!active().done))return;
+  if(!card().hasColor&&(value==='split'||value==='color')){value='trace';wipe=false}
   const file=card().id,epoch=++loadingId;
   if(value==='split'||value==='color'){
     if(!colors){
@@ -167,7 +217,7 @@ async function change(value,wipe=false){
       try{data=await media(file+'.rgb')}catch{if(loadingId===epoch)fail();return}
       if(loadingId!==epoch)return;
       colors=data.frames;
-      if(colors.length!==N){fail();return}
+      if(data.fps!==rate||data.n!==N||colors.length!==N){fail();return}
     }
   }
   mode=value;seen=-1;split=.5;revealing=wipe&&!reduced.matches?performance.now():0;
@@ -177,6 +227,9 @@ async function go(i){
   if(i<0||i>=DECK.length)return;
   const token=++loadingId;
   playing(false);mode='noise';field=null;colors=null;imgs=new Map();index=i;split=.5;revealing=0;pos=0;seen=-1;
+  N=card().frames;rate=card().fps;
+  $('#seek').max=N-1;$('#seek').value=0;$('#seek').style.setProperty('--pos','0%');
+  $('#counter').value=code(1)+' / '+N;
   const loadingBox=$('#loading');
   loadingBox.textContent='···';loadingBox.onclick=null;loadingBox.hidden=false;
   $('#play').disabled=true;$('#seek').disabled=true;
@@ -184,11 +237,13 @@ async function go(i){
   const key=card().id;
   try{
     const packet=await media(key+'.bits');if(loadingId!==token)return;
-    const packed=atob(packet.b64);
-    if(packed.length!==stride*N)throw Error('Invalid size');
-    field=new Uint8Array(packed.length);for(let j=0;j<field.length;j++)field[j]=packed.charCodeAt(j)
+    if(packet.id!==key||packet.n!==N||packet.fps!==rate||packet.encoding!=='xor-rle')
+      throw Error('Stale clip');
+    field=unpackMX(packet.b64,N);
     loadingBox.hidden=true;
-    $('#play').disabled=false;$('#seek').disabled=false;updateButtons();draw();playing(!reduced.matches&&!$('#modal').open);
+    $('#play').disabled=false;$('#seek').disabled=false;updateButtons();draw();
+    if($('#modal').open)pausedByDialog=!reduced.matches;
+    else playing(!reduced.matches);
     operational=true;
   }catch{if(loadingId===token)fail()}
 }
@@ -198,15 +253,15 @@ function updateText(){
   document.documentElement.lang=t('zh-Hans','en');
   put('#title',t('看动作，猜梗','Catch the meme'));
   put('#sub',archive?t('历史题号 · 含已退出','History · includes removed IDs'):t('主卷短片','Core clips'));
-  if(!query.has('scene')&&!query.has('duel')){
+  {
     const u=new URL(location.href);
-    u.searchParams.set('lang',t('zh','en'));u.searchParams.set('clip',card().ref);
+    u.searchParams.delete('set');u.searchParams.delete('scene');
+    u.searchParams.set('build','8502b12073fe');u.searchParams.set('lang',t('zh','en'));u.searchParams.set('clip',card().ref);
     history.replaceState(history.state,'',u);
   }
   document.title='NoisyBench · '+$('#title').textContent;
   put('#lang span',t('English','中文'));
   put('#help span',t('玩法','How to play'));
-  put('#cinema span',t('换位短片','Shorts'));caption('#cinema',t('观看两幕和换位短片','Watch the two rides and the exchange'));
   put('#duel span',t('同帧挑战','Same frame'));caption('#duel',t('同帧挑战','Same-frame challenge'));
   caption('#help',t('玩法','How to play'));caption('#lang',t('Switch to English','切换到中文'));
   caption('#results',t('查看成绩','View score'));
@@ -215,7 +270,7 @@ function updateText(){
   caption('#speed',t('播放速度','Playback speed'));caption('#close',t('关闭','Close'));
   caption('#expand',document.body.classList.contains('expanded')?t('缩小','Exit theater'):t('放大','Theater mode'));
   caption('#play',running?t('暂停','Pause'):t('播放','Play'));
-  $('#screen').setAttribute('aria-label',t('四秒片段。点画面暂停或播放。','Four-second clip. Click to pause or play.'));
+  $('#screen').setAttribute('aria-label',t(N/rate+' 秒短片。点画面暂停或播放。',N/rate+' seconds. Click to pause or play.'));
   $('#prev').disabled=index===0;$('#next').disabled=index===DECK.length-1;
   const question=card().questions[0];
   const tier=high.has(question.label)?t('完整场景','Full scenes'):t('基础实验','Basic stimuli');
@@ -242,11 +297,11 @@ function updateText(){
   const legend=$('#legend');legend.replaceChildren();
   const total=DECK.reduce((n,c)=>n+c.questions.length,0);
   const info=el('span','',t(DECK.length+' 段短片，'+total+' 问',DECK.length+' clips, '+total+' questions'));
-  info.append(el('small','','　·　24 fps'));
+  info.append(el('small','','　·　'+rate+' fps'));
   const done=el('button','',t('查看成绩','See results'));done.insertAdjacentHTML('beforeend',icon('next'));done.onclick=results;
   if(archive){
     done.textContent=t('返回当前题库','Back to current set');
-    done.onclick=()=>location.assign('./?lang='+t('zh','en'));
+    done.onclick=()=>location.assign('./?lang='+t('zh','en')+'&build=8502b12073fe');
   }
   legend.append(info,done);
 }
@@ -263,26 +318,10 @@ function filled(q,a){
 function updateButtons(){
   const r=active(),next=$('#commit');
   next.disabled=!field||(!r.done&&!card().questions.every((q,j)=>filled(q,r.draft[j])));
-  next.innerHTML=(r.done?(finished()===DECK.length?(archive?t('返回当前题库','Back to current set'):t('看成绩','See results')):t('下一段','Next clip')):t('揭晓原片','Reveal'))+icon('next');
+  next.innerHTML=(r.done?(finished()===DECK.length?(archive?t('返回当前题库','Back to current set'):t('看成绩','See results')):t('下一段','Next clip')):t(card().hasColor?'揭晓原片':'揭晓答案','Reveal'))+icon('next');
   const skip=$('#skip');skip.disabled=!field;
   skip.textContent=r.done?t('再看一遍','Replay'):t('跳过看答案','Skip & reveal');
   skip.title=r.done?t('从头播放','Play from the start'):archive?t('查看参考答案','View reference'):t('跳过本段记 0 分','Skip this clip for zero points');
-}
-function note(c){
-  const [a,b]=c.questions.map(q=>q.key);
-  const side=k=>k==='left'?t('左','left'):t('右','right');
-  if(c.family==='d'){
-    const main=a==='bear'?t('秦始皇骑北极熊。看熊掌轮流着地，骑手跟着起伏。','The emperor rides the bear. Watch the paws land and the rider bob.'):
-        t('换班了。这次秦始皇背着北极熊，两只靴子在跑。','Shift change. Now the emperor carries the bear. Two boots do the running.');
-    return main+t(' 他们朝'+side(b)+'跑。',' They run to the '+side(b)+'.')
-  }
-  if(c.family==='n'){
-    const first=a[b==='left'?0:1];
-    return t('从左往右是 '+a+'。'+side(b)+'边的 '+first+' 开始上升，另一边同时往下落。','It reads '+a+'. The '+first+' on the '+side(b)+' rises as the other digit drops.')
-  }
-  const pass=t('交叉时，'+a+' 从前面经过。','The '+a+' passes in front. ');
-  return pass+(b==='together'?t('换边后，两个数字一起升降。','After swapping sides, both digits rise and fall together.'):
-    t('换边后，一个升到顶，另一个降到底。','After swapping sides, one rises as the other falls.'))
 }
 function renderQuestions(){
   const c=card(),r=active(),host=$('#fields');host.replaceChildren();
@@ -323,7 +362,6 @@ function renderQuestions(){
   if(r.done){
     const grade=archive?t('参考答案','Reference'):r.skipped?t('本段已跳过','Skipped'):t('答对 ','Score ')+r.correct.filter(Boolean).length+' / '+c.questions.length;
     fb.append(el('strong','',grade));
-    if(c.questions.length===2)fb.append(el('span','',note(c)));
   }
   updateButtons();
 }
@@ -335,7 +373,7 @@ function submit(skip=false){
       let i=(d+index)%DECK.length;
       if(!answers[i].done){navigate(i);return}
     }
-    if(archive)location.assign('./?lang='+t('zh','en'));else results();
+    if(archive)location.assign('./?lang='+t('zh','en')+'&build=8502b12073fe');else results();
     return
   }
   if(!skip&&$('#commit').disabled)return;
@@ -343,13 +381,13 @@ function submit(skip=false){
   r.correct=card().questions.map((q,j)=>!skip&&table(q.key)===table(r.draft[j]));
   if(skip)r.draft=card().questions.map(()=>'');
   updateText();renderQuestions();modeBar();
-  change('color',true);
+  change(card().hasColor?'color':'trace',card().hasColor);
   if($('#screen').getBoundingClientRect().top< -100)$('#player').scrollIntoView({block:'start',behavior:reduced.matches?'instant':'smooth'});
 }
 function replay(){if(!field)return;pos=0;seen=-1;playing(true);draw()}
 function dialog(title){
   const d=$('#modal');
-  if(!d.open){pausedByDialog=running;playing(false)}
+  if(!d.open){pausedByDialog=pausedByDialog||running;playing(false)}
   put('#dialogTitle',title);const body=$('#dialogBody');body.replaceChildren();
   if(!d.open)d.showModal();
   return body;
@@ -357,9 +395,9 @@ function dialog(title){
 function help(){
   const d=dialog(t('怎么玩？','How to play'));
   for(const text of [
-    t('每段 4 秒，默认循环。点「循环」可切换为单次播放。按空格或点画面暂停，拖动进度条逐帧看。','Each four-second clip loops by default. Tap Loop to stop at the end. Tap the picture or press Space to pause. Scrub the bar to inspect a frame.'),
+    t('每段以每秒 60 帧循环播放。点「循环」可切换为单次播放。按空格或点画面暂停，拖动进度条逐帧看。','Each clip loops at 60 frames per second. Tap Loop to stop at the end. Tap the picture or press Space to pause. Scrub the bar to inspect a frame.'),
     archive?t('历史题号仅供查询。','Historical questions are shown for reference.'):t('每段一问，答对得 1 分。跳过该段记 0 分。','Each clip has one question worth one point. Skipping a clip scores zero.'),
-    t('揭晓后，试试「帧差」或拖动「对照」里的白线。帧差只显示相邻两帧发生变化的位置。','After revealing the scene, try Change or drag the divider in Split. Change shows which pixels differ between adjacent frames.'),
+    !card().hasColor?t('揭晓后，帧差视图会标出相邻两帧发生变化的位置。','After answering, Change shows which pixels differ between adjacent frames.'):t('揭晓后，试试「帧差」或拖动「对照」里的白线。帧差只显示相邻两帧发生变化的位置。','After revealing the scene, try Change or drag the divider in Split. Change shows which pixels differ between adjacent frames.'),
     archive?t('可从题单下方返回当前题库。','Use the link below the clips to return to the current set.'):t('这些短片题计入主卷。作答只在本页保留，刷新前可以导出。','These questions count toward the core set. Answers stay on this page. Download them before refreshing.')
   ])d.append(el('p','',text));
   const ok=el('button','primary',t('继续','Continue'));ok.onclick=()=>$('#modal').close();d.append(ok);
@@ -415,7 +453,11 @@ $('#quiz').onsubmit=e=>{e.preventDefault();submit()};
 $('#skip').onclick=()=>{if(active().done)replay();else submit(true)};
 $('#help').onclick=help;$('#results').onclick=results;
 $('#close').onclick=()=>$('#modal').close();
-$('#modal').onclose=()=>{if(pausedByDialog)playing(true)};
+$('#modal').onclose=()=>{
+  if($('#modal').open)return;
+  if(pausedByDialog)playing(true);
+  pausedByDialog=false
+};
 $('#modal').onclick=e=>{if(e.target!==$('#modal'))return;const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientY<r.top||e.clientX>r.right||e.clientY>r.bottom)e.target.close()};
 $('#lang').onclick=()=>{lang=1-lang;updateText();renderQuestions();modeBar()};
 const visual=$('#visual');
@@ -443,4 +485,4 @@ if(DECK.length){
   narrow.addEventListener('change',columns);columns();
   go(Math.max(0,DECK.findIndex(c=>c.ref===NBClipSet.ref)));
   requestAnimationFrame(tick);
-}else location.replace('../inventory/?lang='+t('zh','en')+'#main');
+}else location.replace('../inventory/?lang='+t('zh','en')+'&build=8502b12073fe'+'#main');

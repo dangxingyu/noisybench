@@ -7,7 +7,7 @@ const Lab3D = (() => {
   const mix = (a, b, t) => sum(a, sum(b, a, -1), t);
   const dot = (a, b) => a[0]*b[0] + a[1]*b[1] + a[2]*b[2];
   const transform = (c, v) => [dot(c[0],v)+c[0][3], dot(c[1],v)+c[1][3], dot(c[2],v)+c[2][3]];
-  const origin47 = N03.camera[47][2];
+  const shadeAxis = N03.shadeAxis;
   const center = [0.0314, 0.0045, 0.1661];
 
   function unpack(bytes) {
@@ -99,7 +99,7 @@ const Lab3D = (() => {
     for (let j=0; j<dots.length; j++) {
       const i = j*4, part = p[i+3];
       layers[part].vertices.push(j);
-      ref[j] = origin47[0]*p[i] + origin47[1]*p[i+1] + origin47[2]*p[i+2] + origin47[3];
+      ref[j] = shadeAxis[0]*p[i] + shadeAxis[1]*p[i+1] + shadeAxis[2]*p[i+2] + shadeAxis[3];
       dots[j] = color(ref[j],part,1.17,true);
       // Only the translucent copies use a subset of vertices.
       if (part && Math.abs(Math.sin(j*12.9898)*43758.5453)%1 < .23) layers[part].sparse.push(j);

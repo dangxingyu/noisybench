@@ -65,12 +65,17 @@ function url(extra={}){
  }
 }
 const viewer=createViewer({L,T,esc,groupName,icon,round,num,skill,sceneName,scene,button,segment,url,onClose:()=>{
- if(envelope)notify('close');else location.replace('../?lang='+L('en','zh')+'#tasks')
+ if(envelope)notify('close');else location.replace('../?lang='+L('en','zh')+'&build=8502b12073fe'+'#tasks')
 }})
+const currentQuestions=D.items.filter(x=>NBActive.question(x.no))
 function openNo(no,box,review,at){
- const q=D.items.find(x=>x.no===Number(no))
- if(!q)return
- let pool=box==='scene'?D.items.filter(r=>r.scene===q.scene):box==='p1'?D.items.filter(r=>r.phase===1):box==='p2'?D.items.filter(r=>r.phase===2):box==='all'?D.items:D.items.filter(r=>r.group===q.group)
+ const q=currentQuestions.find(x=>x.no===Number(no))
+ if(!q){
+   if(!envelope)location.replace('../inventory/?lang='+L('en','zh')+'&build=8502b12073fe'+'#main')
+   return
+ }
+ const choices=currentQuestions.filter(x=>x===q||NBActive.kept(NBActive.qid(x.no)))
+ let pool=box==='scene'?choices.filter(r=>r.scene===q.scene):box==='p1'?choices.filter(r=>r.phase===1):box==='p2'?choices.filter(r=>r.phase===2):box==='all'?choices:choices.filter(r=>r.group===q.group)
  const bookmark=new URLSearchParams()
  if(review)bookmark.set('review','1')
  if(/^\d+$/.test(String(at)))bookmark.set('at',at)
@@ -87,6 +92,6 @@ addEventListener('message',e=>{
 })
 let q=Number(query.get('n'))
 if(q>=1&&q<=200)openNo(q,query.get('box'),query.get('review')==='1',query.get('at'))
-else if(!envelope)location.replace('../?lang='+L('en','zh')+'#tasks')
+else if(!envelope)location.replace('../?lang='+L('en','zh')+'&build=8502b12073fe'+'#tasks')
 notify('ready')
 })();

@@ -97,7 +97,7 @@ figcaption strong,.topline strong,.bar strong {font-weight:580}
 #ticks button.done:before {background:var(--mint);transform:rotate(45deg);border-radius:0}
 #ticks button.done {color:var(--mint)}
 .speed {font-size:15px;gap:19px}
-.speed output {white-space:nowrap;color:var(--dim);text-align:right;min-width:52px}
+.speed output {white-space:nowrap;color:var(--dim);text-align:right;min-width:72px;font-variant-numeric:tabular-nums}
 .speed b {font-weight:600;color:var(--text)}
 .speed label {display:inline-flex;position:relative;align-items:center}
 .speed label svg {position:absolute;right:8px;width:13px}
@@ -250,3 +250,5 @@ body:has(dialog[open]) {overflow:hidden}
 }
 
 @media(min-width:861px){.theatre{min-height:min(100svh,1080px)}}
+/* nb-viewport-layout-48 */
+@media(max-width:680px){.feedback{min-height:90px}}

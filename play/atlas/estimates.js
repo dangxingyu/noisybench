@@ -8,6 +8,15 @@ const dot=(a,b)=>a.reduce((v,x,i)=>v+x*b[i],0)
 const tr=m=>m[0].map((_,j)=>m.map(row=>row[j]))
 const mul=(m,n)=>m.map(row=>tr(n).map(col=>dot(row,col)))
 const deg=Math.PI/180
+const inclusive=(value,limit)=>value<=limit+1e-12*Math.max(1,Math.abs(limit))
+function exactToken(kind,v){
+  if((kind==='front'||kind==='digits')&&Number.isInteger(v))v=String(v)
+  if(typeof v!=='string'||v.length>128)return null
+  const a=v.normalize('NFKC').trim()
+  if(kind==='digits')return /^[0-9]{2}$/.test(a)?a:null
+  if(kind==='front')return /^[0-9]$/.test(a)?a:null
+  return (kind==='heading'?['left','right']:['together','opposite']).includes(a.toLowerCase())?a.toLowerCase():null
+}
 const I=[[1,0,0],[0,1,0],[0,0,1]]
 const cross=([x,y,z],[a,b,c])=>[y*c-z*b,z*a-x*c,x*b-y*a]
 const point=(p,x)=>p.R.map((r,i)=>dot(r,x)+p.translation[i])
@@ -78,7 +87,7 @@ function distance(a,b){
 function surfaceScores(a,b,q){
   const depth=q.context.xyz0[2],limit=.02*depth
   const errors=a.map((p,i)=>norm(sub(p,b[i])))
-  const hits=errors.filter(d=>d<=limit).length
+  const hits=errors.filter(d=>inclusive(d,limit)).length
   const ADE=errors.reduce((sum,d)=>sum+d,0)/errors.length,FDE=errors.at(-1)
   return {errors,hits,limit,metrics:{PCK_2pct:hits/errors.length,ADE,FDE,
     ADE_over_initial_depth:ADE/depth,FDE_over_initial_depth:FDE/depth}}
@@ -88,6 +97,7 @@ function scores(fmt,a,b,q={}){
   const out={}
   if(fmt==='frame'){
     const frames=Math.abs(a-b)
+    out.within_125ms=+(frames*8<=q.fps)
     out.within_3_frames=+(frames<=3)
     out.absolute_error_frames=frames
     out.absolute_error_seconds=frames/q.fps
@@ -134,27 +144,28 @@ function scores(fmt,a,b,q={}){
     if(fmt==='se2'){
       const rot=Math.abs(((a[2]-b[2])%360+540)%360-180)
       out.rotation_error_deg=rot
-      out.within_quarter_cell_5deg=+(dist<=.25&&rot<=5)
-    }else out.within_quarter_cell=+(dist<=.25)
+      out.within_quarter_cell_5deg=+(inclusive(dist,.25)&&inclusive(rot,5))
+    }else out.within_quarter_cell=+inclusive(dist,.25)
   }else if(fmt==='camera'||fmt==='pose'){
     const angle=angular(proper(a.R),proper(b.R)),dist=norm(sub(a.translation,b.translation))
     out.rotation_error_deg=angle
     out.translation_error_units=dist
-    out.pose_5deg_0p10=+(angle<=5&&dist<=.1)
+    out.pose_5deg_0p10=+(inclusive(angle,5)&&inclusive(dist,.1))
     if(fmt==='camera'){
       out.baseline_error_deg=Math.atan2(norm(cross(a.translation,b.translation)),dot(a.translation,b.translation))/deg
     }
-  }else if(fmt==='point96'){
+  }else if(fmt==='point96'||fmt==='point_track'){
+    if(a.length!==b.length||(q.n!=null&&a.length!==q.n))throw Error('Expected one row per original frame')
     const e=[]
     b.forEach(([x,y,visible],i)=>{
       if(visible)e.push(Math.sqrt((288*(x-a[i][0]))**2+(192*(y-a[i][1]))**2))
     })
     if(!e.length)throw Error('Expected at least one reference-visible centre')
     out.visible_ADE_px=e.reduce((s,v)=>s+v,0)/e.length
-    out.visible_point_6px=e.filter(v=>v<=6).length/e.length
+    out.visible_point_6px=e.filter(v=>inclusive(v,6)).length/e.length
     out.visibility_F1=visibleF1(b.map(v=>v[2]),a.map(v=>v[2]))
   }else{
-    out.exact=+(a===b)
+    out.exact=+((['heading','phase','digits','front'].includes(fmt)?exactToken(fmt,a):a)===b)
     if(fmt==='count')out.absolute_error=Math.abs(a-b)
     if(['text3','text4','code'].includes(fmt))out.CER=distance(a,b)/b.length
   }
@@ -189,6 +200,7 @@ function path(mark,from='',until='',n=96){
   return {curve,slots,hidden,next,issue,answer:issue?null:curve}
 }
 function literal(kind,value,context){
+  if(['heading','phase','digits','front'].includes(kind))return exactToken(kind,value)
   if(kind==='code'){
     const pattern=context?.digitsOnly?/^[0-9]{1,32}$/:/^[0-9a-zA-Z-]{1,32}$/
     return typeof value==='string'&&pattern.test(value)?value:null
@@ -204,7 +216,7 @@ function literal(kind,value,context){
   const regex={text3:/^[a-zA-Z0-9]{3}$/,text4:/^[A-Z0-9]{4}$/}
   return regex[kind]&&!regex[kind].test(x)?null:x
 }
-const api={I,deg,norm,sub,dot,tr,mul,cross,between,point,angles,unwrap,proper,angular,
+const api={I,deg,inclusive,norm,sub,dot,tr,mul,cross,between,point,angles,unwrap,proper,angular,
   read,pose,plane,scores,surfaceScores,path,literal}
 if(typeof module!=='undefined'&&module.exports)module.exports=api
 else root.NBEstimates=api

@@ -31,19 +31,60 @@ const fmt=n=>String(Number(n.toFixed(4)));
 const human=x=>Array.isArray(x)?'['+x.map(n=>typeof n==='number'?fmt(n):human(n)).join(', ')+']':String(x);
 const label=t=>`<span class="now-label">${esc(t)}</span>`;
 const angle=M=>Math.acos(clamp((M[0][0]+M[1][1]+M[2][2]-1)/2,-1,1))*180/Math.PI;
+// Static geometry changes when the scene or queried pair changes.
+// Moving the cursor alone leaves both SVG paths and the cut boundaries intact.
+let lastRig=null;
+function rigPlot(scene,highlight){
+ const tag=highlight.join(',');
+ if(lastRig?.scene===scene&&lastRig.tag===tag)return lastRig;
+ const raw=scene.centres.map(([x,y,z])=>[.86*x-.5*z,.3*x+.5*z+.84*y]);
+ const cuts=new Set(scene.cuts||[]);
+ function project(lo,hi,cx,cy,w,h){
+  const segment=raw.slice(lo,hi+1),xs=segment.map(p=>p[0]),ys=segment.map(p=>p[1]);
+  const x=Math.min(...xs),y=Math.min(...ys),dx=Math.max(...xs)-x,dy=Math.max(...ys)-y;
+  const scale=Math.min(w/(dx||1e-6),h/(dy||1e-6));
+  const xy=segment.map(([a,b])=>[cx+(a-x-dx/2)*scale,cy+(b-y-dy/2)*scale].map(z=>+z.toFixed(3)));
+  const path=xy.map(([a,b],i)=>(!i||cuts.has(lo+i)?'M':'L')+a+' '+b).join('');
+  return {at:i=>xy[i-lo],path,lo,hi};
+ }
+ const all=project(0,raw.length-1,180,55,305,82);
+ const [i,j]=highlight;
+ let local=null;
+ if(highlight.length===2&&0<=i&&i<j&&j<raw.length){
+  const a=all.at(i),b=all.at(j);
+  if(Math.hypot(a[0]-b[0],a[1]-b[1])<18)local=project(i,j,222,150,215,43);
+ }
+ return lastRig={scene,tag,all,local};
+}
 function rigFigure(scene,t=0,highlight=[]){
- const pts=scene.centres;
- const xyz=pts.map(([x,y,z])=>[.86*x-.5*z,.3*x+.5*z+.84*y]);
- let sx=xyz.map(p=>p[0]),sy=xyz.map(p=>p[1]);
- let minX=Math.min(...sx),minY=Math.min(...sy),dx=Math.max(...sx)-minX,dy=Math.max(...sy)-minY;
- let s=Math.min(305/(dx||1e-6),82/(dy||1e-6));
- const pos=i=>[180+(sx[i]-minX-dx/2)*s,55+(sy[i]-minY-dy/2)*s];
- const dot=(i,r,c,stroke="#fff")=>`<circle cx="${pos(i)[0]}" cy="${pos(i)[1]}" r="${r}" fill="${c}" stroke="${stroke}" stroke-width="1.6"/>`;
- const cuts=scene.cuts||[];
- let path=pts.map((_,i)=>((!i||cuts.includes(i))?'M':'L')+pos(i).map(z=>z.toFixed(2)).join(' ')).join('');
- return `<svg class="rig" viewBox="0 0 360 110" aria-hidden="true"><path d="${path}" fill="none" stroke="#de493b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
-  ${highlight.map(i=>dot(i,4.6,'#d93123')).join('')}${dot(0,4.3,'#242733')}
-  <g id="rigCursor">${dot(t,6.5,'#2463ef')}</g></svg>`;
+ const {all,local}=rigPlot(scene,highlight);
+ const dot=(xy,r,c)=>xy?`<circle cx="${xy[0]}" cy="${xy[1]}" r="${r}" fill="${c}" stroke="#fff" stroke-width="1.6"/>`:'';
+ function plot(g,id,query){
+  const p=g.at(t);
+  return `<path d="${g.path}" fill="none" stroke="#de493b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+    ${query?'':dot(g.at(0),4.3,'#242733')}
+    ${highlight.map(i=>dot(g.at(i),4.6,'#d93123')).join('')}
+    <g id="${id}" visibility="${p?'visible':'hidden'}" transform="translate(${p||[0,0]})">
+      <circle r="7.5" stroke="#fff" stroke-width="4.5" fill="none"/>
+      <circle r="7.5" stroke="#2463ef" stroke-width="2.6" fill="none"/>
+    </g>`;
+ }
+ const zoom=local?`<path d="M12 110H348" stroke="#c8cfd9"/>
+   <text x="14" y="144" font-size="12" font-weight="600" fill="#323c4f">${L('Detail','局部放大')}</text>
+   <text x="14" y="161" font-size="12" fill="#323c4f">${local.lo}–${local.hi}</text>
+   ${plot(local,'rigDetailCursor',true)}`:'';
+ return `<svg class="rig" viewBox="0 0 360 ${local?190:110}" aria-hidden="true">${plot(all,'rigCursor',false)}${zoom}</svg>`;
+}
+function moveRig(diag,scene,f,hi){
+ const {all,local}=rigPlot(scene,hi);
+ function move(id,xy){
+  const node=diag.querySelector('#'+id);
+  if(!node)return;
+  node.setAttribute('visibility',xy?'visible':'hidden');
+  if(xy)node.setAttribute('transform','translate('+xy+')');
+ }
+ move('rigCursor',all.at(f));
+ if(local)move('rigDetailCursor',local.at(f));
 }
 function posePanel(a){
  const rows=a.R.map((r,i)=>r.concat([a.translation[i]]));
@@ -54,7 +95,7 @@ function posePanel(a){
 // uses absolute film frames. The point and calibration tables use time within a view.
 function pathURL(){
  const remote=window.NB_PUBLIC ?? /\/play\/(?:index\.html)?$/.test(location.pathname);
- const params=new URLSearchParams({lang:L('en','zh'),scene:q.scene});
+ const params=new URLSearchParams({lang:L('en','zh'),scene:q.scene});params.set('build','8502b12073fe');
  if(opened)params.set('review','1');
  return (remote?'../':'')+'paths/index.html?'+params;
 }
@@ -107,7 +148,7 @@ function context(){
  if(q.fmt==='camera')return `<div class="frame-list">${jump(c.frame_i,'i')+jump(c.frame_j,'j')}</div>
    <div class="technical"><code>f = ${human(c.focal_length_pixels)} px</code><code>c = ${human(c.principal_point_xy)}</code><code>δ = ${human(c.sample_offset_xy)}</code></div>`;
  if(q.skill==='scene_ocr')return `<div class="frame-list">${jump(0,L('Scene','环境'))+jump(c.split_at_frame,L('Close-up','近景'))}</div>`;
- if(c.split_at_frame)return `<div class="frame-list">${jump(0,L('Shot A','镜头 A'))+jump(c.split_at_frame,L('Shot B','镜头 B'))}</div>`;
+ if(c.split_at_frame)return `<div class="frame-list">${jump(0,L('First clip','前段'))+jump(c.split_at_frame,L('Second clip','后段'))}</div>`;
  if(c.measurement_frames)return `<div class="frame-list">${c.measurement_frames.map(i=>jump(i)).join('')}</div>`;
  if(c.window)return `<div class="frame-list">${jump(c.window[0],L('Start','起'))+jump(c.window[1]-1,L('End','止'))}</div>`;
  return ''
@@ -135,10 +176,10 @@ function scoring(){
     const limit=Number((.02*q.context.xyz0[2]).toPrecision(7));
     return L('PCK is the fraction of seven positions with 3D error at or below 2% of the starting depth (about '+limit+' here). The seed is excluded.','PCK 是后续七个位置中，三维误差不超过起始深度 2%（本题约为 '+limit+'）的比例。起点不计分。');
   }
-  case 'frame':return L('Absolute frame error and whether it falls within ±3 frames.','报告绝对帧误差及是否落在 ±3 帧内。');
+  case 'frame':return L('A hit is within 125 ms (±'+Math.floor(q.fps/8)+' frames). The ±3-frame result is diagnostic.','误差不超过 125 毫秒（±'+Math.floor(q.fps/8)+' 帧）即命中。±3 帧结果仅供参考。');
   case 'camera':case 'pose':return L('Rotation angle error and translation error. A joint hit is within 5° and 0.1 units.','报告旋转角误差、平移误差，以及是否同时落在 5° 和 0.1 单位内。');
   case 'boxes':return L('Report IoU on visible targets and F1 for both states. Recovery requires every hidden probe in a gap to be marked hidden and the next visible box to reach IoU ≥ 0.50.','可见帧算框的交并比。可见、遮挡两类各算 F1。一段遮挡的计分点全部填零框，且重现后的首个计分框 IoU ≥ 0.50，计为一次成功找回。');
-  case 'point96':return L("On frames with a visible reference centre, report mean Euclidean error and the fraction within 6 px on the 288 × 192 grid. Visibility F1 uses all 96 frames, with visible as the positive class.","仅对真值圆心可见帧，按 288 × 192 网格报告平均欧氏误差及误差不超过 6 像素的比例。全部 96 帧以可见为正类计算 F1。");
+  case 'point96':case 'point_track':return L("On frames with a visible reference centre, report mean Euclidean error and the fraction within 6 px on the 288 × 192 grid. Visibility F1 uses all "+q.n+" frames, with visible as the positive class.","仅对真值圆心可见帧，按 288 × 192 网格报告平均欧氏误差及误差不超过 6 像素的比例。全部 "+q.n+" 帧以可见为正类计算 F1。");
   case 'translation2':case 'se2':return L('Euclidean error in cells. A hit requires translation within ¼ cell and any requested turn within 5° modulo 360°.','平移按格点欧氏误差计，命中容差为四分之一格。如有转动，周期角度误差还需在 5° 内。');
   case 'count':return L('Exact match and absolute count error.','计数完全匹配及绝对误差。');
   case 'code':case 'text3':case 'text4':return L('Exact transcription and character error rate.','报告精确匹配和字符错误率。');
@@ -159,7 +200,7 @@ function review(){
  else if(q.fmt==='boxes'){
    value=L('Eight target boxes','八个目标框');
    body+=`<div class="answer-frames">${a.map((b,j)=>`<div>${jump(c.frames[j])}<code>${human(b)}</code></div>`).join('')}</div>`
- }else if(q.fmt==='point96'){
+ }else if((q.fmt==='point96'||q.fmt==='point_track')){
    value=L('Centre trajectory','圆心轨迹');
    body=`<p class="muted">${L('Only the solid portion counts toward position accuracy. The dashed portion shows the simulated hidden path for context.','实线为计分的可见轨迹，虚线仅展示模拟中的被挡轨迹。')}</p>`;
  }else if(['camera','pose'].includes(q.fmt)){
@@ -170,8 +211,8 @@ function review(){
  else if(src.observations)at=src.observations.filter(x=>Number.isInteger(x)&&x<q.n);
  if(at.length)body+=`<div class="frame-list">${at.map(i=>jump(i)).join('')}</div>`;
  if(q.skill==='scene_ocr'){
-  body+=`<figure class="parallax"><div><figure><img width="288" height="192" src="atlas/parallax/${q.id}-still.png" alt=""><figcaption>${L('One frame','单帧')}</figcaption></figure>
-    <figure><img width="288" height="192" src="atlas/parallax/${q.id}.png" alt=""><figcaption>${L('96-frame change','96 帧变化')}</figcaption></figure></div></figure>`
+  body+=`<figure class="parallax"><div><figure><img width="288" height="192" src="atlas/parallax/${q.id}-still.png?v=993f8e0f6185" alt=""><figcaption>${L('One frame','单帧')}</figcaption></figure>
+    <figure><img width="288" height="192" src="atlas/parallax/${q.id}.png?v=993f8e0f6185" alt=""><figcaption>${L('Movement in the close-up','近景中的变化')}</figcaption></figure></div></figure>`
  }
  foot=q.evidence?T(q.evidence):'';
  const has=chosen!=null&&chosen!=='';
@@ -225,8 +266,8 @@ function paint(i){
    }
  }
  if(q.fmt==='path3d')art+=pathOverlay(i);
- if(q.fmt==='point96')art+=entry?.drawing(i)||'';
- if(q.fmt==='point96'&&opened){
+ if((q.fmt==='point96'||q.fmt==='point_track'))art+=entry?.drawing(i)||'';
+ if((q.fmt==='point96'||q.fmt==='point_track')&&opened){
     const p=q.answer.slice(0,entry?.slots().length?q.n:i+1).map(([x,y])=>[q.w*x,q.h*y]);
     art+=trail(p,q.answer.map(a=>a[2]));
     art+=mark(...p[i],q.w/95,q.answer[i][2]?'#6bffd2':'#ffd979')
@@ -235,7 +276,7 @@ function paint(i){
  if(opened&&marks)art+=marks.draw(i);
  svg.innerHTML=art;
  const note=$('#ff');let info='';
- if(c.split_at_frame&&q.fmt!=='path3d')info=i<c.split_at_frame?L('Shot A','镜头 A'):L('Shot B','镜头 B');
+ if(c.split_at_frame&&q.fmt!=='path3d')info=i<c.split_at_frame?L('First clip','前段'):L('Second clip','后段');
  if(q.skill==='scene_ocr')info=i<c.split_at_frame?L('Scene','环境'):L('Close-up','近景');
  if(q.fmt==='boxes'&&c.seed_frame===i)info=L('Seed frame','初始帧');
  if(q.fmt==='boxes'&&c.frames.includes(i))info=L('Target ','目标帧 ')+(c.frames.indexOf(i)+1)+'/8';
@@ -261,7 +302,7 @@ function showPanel(){
    </div>
  </div>
  <div class="review-grid"><div class="left-film">
-   ${q.quartet?`<div class="nb-four"><span>${L('Take 1 of 4','当前为片段 1 / 4')}</span><a target="_top" href="../skeleton/?lang=${L('en','zh')}#Q${num(q.no)}">${L('Compare all four takes','对比同题的四段视频')}</a></div>`:''}
+   ${q.quartet?`<div class="nb-four"><span>${L('Take 1 of 4','当前为片段 1 / 4')}</span><a target="_top" href="../skeleton/?lang=${L('en','zh')}&amp;build=8502b12073fe#Q${num(q.no)}">${L('Compare all four takes','对比同题的四段视频')}</a></div>`:''}
    <div class="player" id="stage">
     <div id="screen" style="aspect-ratio:${q.w}/${q.h};--ar:${q.w/q.h}">
       <video id="input-video" playsinline muted preload="auto" disablepictureinpicture></video>
@@ -322,7 +363,7 @@ function modeNote(){
    L('Gold marks the starting point in both views. Each column pairs two synchronized frames.','金色标记表示两个视角下的起点。上下两行同列的画面对应同一时刻。');
  if(!opened)return L('Press Space to play. Use ← and → to step one frame.','空格播放或暂停，左右方向键逐帧查看。');
  if(mode===0)return L('Original input. Reference overlays are for review only.','原始输入。复核时的叠加标注不提供给模型。');
- if(mode===1&&q.referenceFps===60)return L('60 fps reference. Frame numbers follow the 24 fps input.','60 fps 彩色对照。帧号沿用 24 fps 的评测输入。');
+ if(mode===1&&q.referenceFps===60)return L('Colour and input share the same 60 fps timeline.','彩色对照与噪声输入共用 60 fps 时间轴。');
  if(q.noLegacy&&q.skill==='paired_motion')return L('Synchronized reference clip for this view. The model sees only the input.','当前视角的同步参考画面。模型只接收输入视频。');
  if(q.skill==='paired_motion'){
    if(mode===1&&dual())return L('The contour follows the visible part. The dot projects its 3D anchor, even behind another surface.','轮廓沿实测部件的可见区域绘制。圆点是三维锚点的投影，被遮挡时也显示。');
@@ -352,15 +393,24 @@ function update(f,force=false){
  if(diag&&q.phase===2){
    const c=q.context;
    const hi=reading?c.frames:[c.frame_i,c.frame_j];
-   diag.outerHTML=rigFigure(scene(q.scene),f,hi)
+   moveRig(diag,scene(q.scene),f,hi)
  }
 }
-function seek(f,stop=true,automatic=false){
+function present(media){
+ if(media!==currentMedia||!media.isConnected||!dialog.open)return;
+ ref.hidden=media!==ref;vid.hidden=media!==vid;
+ if(geometry)geometry.hidden=media!==geometry
+}
+function seek(f,stop=true,automatic=false,resume=false){
  if(!automatic){run++;playWhenReady=false}
  if(stop)currentMedia.pause();
  const i=clamp(Math.round(f),0,q.n-1);
- const media=currentMedia, requested=timeAt(i);
- if(media.tagName==='CANVAS')media.currentTime=requested;
+ const media=currentMedia, requested=timeAt(i),ticket=run;
+ if(media.tagName==='CANVAS'){
+   media.currentTime=requested;
+   if(media.readyState>=2)present(media);
+   if(resume&&playWhenReady)play(media)
+ }
  else{
    // When the user scrubs quickly, only send the last position to the
    // decoder. Identical overlapping seeks can strand a paused video.
@@ -368,14 +418,23 @@ function seek(f,stop=true,automatic=false){
    media.seekRequest=requestAnimationFrame(()=>{
      media.seekRequest=0;
      if(media!==currentMedia||!media.isConnected||!dialog.open)return;
-     if(Math.abs(media.currentTime-requested)>.00001||media.readyState<2)media.currentTime=requested
+     if(media.readyState<1)return;
+     if(Math.abs(media.currentTime-requested)>.00001||media.readyState<2)media.currentTime=requested;
+     if(!media.seeking&&media.readyState>=2)present(media);
+     if(ticket===run&&resume&&playWhenReady)play(media)
    });
  }
  update(i,true);
  playerState()
 }
+/* nb-viewport-48 */
+document.addEventListener('visibilitychange',()=>{
+ if(!document.hidden||!dialog.open||!currentMedia)return;
+ playWhenReady=false;
+ if(!currentMedia.paused)seek(displayed);
+});
 function play(v=currentMedia){
- if(!v||v!==currentMedia||!dialog.open)return;
+ if(!v||v!==currentMedia||!dialog.open||document.hidden)return;
  if(v.ended)seek(0);
  v.playbackRate=speed;
  v.muted=true;
@@ -389,12 +448,11 @@ function toggle(){
  run++;playWhenReady=resume;
  if(resume)play();else currentMedia.pause()
 }
-function showMode(next,continuePlay=!currentMedia.paused,f=displayed){
+function showMode(next,continuePlay=!currentMedia.paused||!!(playWhenReady&&(currentMedia.readyState<2||currentMedia.seekRequest)),f=displayed){
  const serial=++run;mode=next;playWhenReady=continuePlay;
  vid.pause();ref.pause();geometry?.pause();
  currentMedia=mode===2?geometry:mode===1?ref:vid;
- ref.hidden=mode!==1;vid.hidden=mode!==0;
- if(geometry)geometry.hidden=mode!==2;
+ // Leave the previous frame visible until the replacement arrives at the requested time.
  $('#media-error').hidden=!currentMedia.dataset.unavailable;
  $('#modes').innerHTML=opened&&(q.fmt!=='path3d'||q.ref)?segment(modes(),mode,'mode',L('Display','显示模式')):label(L('Model input','模型输入'));
  $('#media-note').textContent=modeNote();
@@ -404,21 +462,22 @@ function showMode(next,continuePlay=!currentMedia.paused,f=displayed){
    if(media!==currentMedia||!media.isConnected||!dialog.open)return;
    // A manual seek cancels autoplay, not the loaded state of the current media.
    $('#build').hidden=true;
-   if(serial!==run)return;
+   media.onloadedmetadata=null;
    media.playbackRate=speed;
-   seek(f,true,true);if(continuePlay)play(media);else playerState()
+   seek(serial===run?f:displayed,true,true,serial===run&&continuePlay)
  }
  if(media.readyState>=1)ready();else{
-   media.addEventListener('loadedmetadata',ready,{once:true});
+   media.onloadedmetadata=ready;
    if(mode&&!media.getAttribute('src')){
      NBClip(media,mode===2?'atlas/geometry/'+q.scene+'.mp4':'atlas/reference/'+q.ref+(q.basicRev47?'?v='+q.basicRev47:''))
    }
  }
 }
-function motion(){
+/* nb-cadence48 */
+function motion(stamp){
  const media=currentMedia;
  if(!dialog.open)return;
- if(!media.seekRequest&&!media.paused&&!media.seeking&&!dragging&&!media.requestVideoFrameCallback)update(frameAt(media.currentTime));
+ if(!media.seekRequest&&!media.paused&&!media.seeking&&!dragging&&!media.requestVideoFrameCallback)update(frameAt(media.paintAt&&stamp!==undefined?media.paintAt(stamp):media.currentTime));
  clock=requestAnimationFrame(motion)
 }
 function switchToRaster(){
@@ -426,13 +485,18 @@ function switchToRaster(){
  const old=vid, showing=currentMedia===old;
  const resume=old.readyState===0?playWhenReady:!old.paused;
  old.onerror=old.onpause=old.onseeked=old.onplay=old.onplaying=null;
- old.pause();old.removeAttribute('src');old.load();
+ stopWatching(old);old.pause();old.removeAttribute('src');old.load();
  vid=NBPixels(q);vid.id='input-video';vid.hidden=!showing;
  old.replaceWith(vid);observe(vid);
- if(q.no>=1&&q.no<=46&&(q.recipe||q.exactGray))vid.nbBasic47=window.NBBasic?.attach(vid);
+ if(q.no>=1&&q.no<=46&&(q.recipe||q.exactGray||q.cells))vid.nbBasic47=window.NBBasic?.attach(vid);
  else if(q.no>50&&q.texture!=='pointlight')vid.nbBasic47=window.NBSoft?.attach(vid,{zh:L('en','zh')==='zh',after:document.getElementById('media-note')});
  if(showing){currentMedia=vid;showMode(0,resume,displayed)}
  vid.begin();return true
+}
+function stopWatching(media){
+ media.onloadedmetadata=null;
+ if(media.nbVideoFrame!=null)media.cancelVideoFrameCallback?.(media.nbVideoFrame);
+ media.nbVideoFrame=null
 }
 function observe(media){
  media.loop=true;media.muted=true;
@@ -443,25 +507,30 @@ function observe(media){
    if(media.tagName==='CANVAS'&&media.readyState>=1&&!dragging)update(frameAt(media.currentTime));
    playerState()
  };
- media.onseeked=()=>{if(current()&&!media.seekRequest&&!media.seeking&&!dragging)update(frameAt(media.currentTime))};
+ media.onseeked=()=>{
+   if(current()&&!media.seekRequest&&!media.seeking){
+     present(media);
+     if(!dragging&&(media.paused||!media.requestVideoFrameCallback))update(frameAt(media.currentTime))
+   }
+ };
  media.onerror=()=>{
    if(media===vid&&dialog.open&&switchToRaster())return;
    if(current()&&(media.getAttribute('src')||media.dataset.unavailable)){$('#build').hidden=true;$('#media-error').hidden=false;playerState()}
  };
  if(media.requestVideoFrameCallback){
    function frame(_,info){
-    if(!dialog.open||!media.isConnected)return;
-    if(current()&&!media.seekRequest&&!media.paused&&!dragging&&!media.seeking)update(frameAt(info.mediaTime));
-    media.requestVideoFrameCallback(frame)
+    if(!dialog.open||!media.isConnected||media.nbVideoFrame===null)return;
+    if(current()&&!media.hidden&&!media.seekRequest&&!media.paused&&!dragging&&!media.seeking)update(frameAt(info.mediaTime));
+    media.nbVideoFrame=media.requestVideoFrameCallback(frame)
    }
-   media.requestVideoFrameCallback(frame)
+   media.nbVideoFrame=media.requestVideoFrameCallback(frame)
  }
 }
 function marksFor(){
  let c=q.context;
  if(q.fmt==='path3d')return [...c.times,...c.times.map(t=>t+c.split_at_frame)];
  if(q.fmt==='boxes')return [c.seed_frame,...c.frames];
- if(q.fmt==='point96')return entry?.slots()||[];
+ if((q.fmt==='point96'||q.fmt==='point_track'))return entry?.slots()||[];
  if(reading)return c.frames;
  if(q.fmt==='camera')return [c.frame_i,c.frame_j];
  if(c.measurement_frames)return c.measurement_frames;
@@ -616,7 +685,7 @@ function quit(){
  nbPointVideo?.destroy();nbPointVideo=null;
  marks=measurements=frameReadout=null;
  run++;cancelAnimationFrame(clock);
- for(let v of [vid,ref,geometry])if(v){cancelAnimationFrame(v.seekRequest);v.pause();v.onerror=v.onseeked=v.onplay=v.onpause=v.onplaying=null;v.releaseClip?.();v.removeAttribute('src');v.load()}
+ for(let v of [vid,ref,geometry])if(v){stopWatching(v);cancelAnimationFrame(v.seekRequest);v.pause();v.onerror=v.onseeked=v.onplay=v.onpause=v.onplaying=null;v.releaseClip?.();v.removeAttribute('src');v.load()}
  if(dialog.classList.contains('wide-player'))dialog.classList.remove('wide-player')
 }
 function act(key){

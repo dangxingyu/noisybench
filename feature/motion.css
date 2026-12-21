@@ -798,3 +798,8 @@ body:has(.nb-premiere) section.nb-page{scroll-margin-top:0}
 .nf-head a.nf-memes:hover{color:#fff;background:#234cd6}
 @media(max-width:1030px){.nf-head>div{display:flex;flex-wrap:wrap;gap:6px 14px}.nf-head>p{flex-shrink:2}}
 @media(max-width:560px){.nf-head>div p{order:3;width:100%}.nf-head a.nf-memes{font-size:13px}}
+/* nb-viewport-layout-48 */
+.nm-time output{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-variant-numeric:tabular-nums;white-space:nowrap;flex:none}
+@media(max-width:405px){.nf-family[data-cue=pace] .nf-label{left:50%;transform:translateX(-50%);padding-inline:.19em;gap:.19em}}
+/* nb-cadence-map-48 */
+.nf-stage{will-change:transform}

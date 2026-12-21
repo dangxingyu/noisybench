@@ -1,6 +1,6 @@
 // Coordinates are those of camera A at frame zero. Image coordinates are continuous.
 const geo = (() => {
-  const W = 288, H = 192, frames = 96, stride = W * H / 8;
+  const W = 288, H = 192, stride = W * H / 8;
   const add = (a,b) => a.map((v,i)=>v+b[i]);
   const sub = (a,b) => a.map((v,i)=>v-b[i]);
   const mul = (a,s) => a.map(v=>v*s);
@@ -51,6 +51,8 @@ const geo = (() => {
     return {distance,hit:distance<=.02*scene.start[2]};
   }
   function frame(bits,cam,t,image) {
+    const frames=bits.length/(2*stride);
+    if (!Number.isInteger(frames) || !Number.isInteger(t) || t<0 || t>=frames || (cam!==0 && cam!==1)) throw Error('Bad stereo frame');
     const start=(cam*frames+t)*stride, out=image.data;
     for (let i=start,k=0;i<start+stride;i++) {
       const byte=bits[i];
@@ -61,5 +63,5 @@ const geo = (() => {
     }
     return image;
   }
-  return {W,H,frames,stride,add,sub,mul,dot,norm,unit,cross,mid,clamp,camera,epipolar,estimate,score,frame};
+  return {W,H,stride,add,sub,mul,dot,norm,unit,cross,mid,clamp,camera,epipolar,estimate,score,frame};
 })();
