@@ -48,7 +48,8 @@ function media(key){
   if(loading.has(key))return loading.get(key).promise;
   let resolve,reject;
   const promise=new Promise((a,b)=>{resolve=a;reject=b});
-  const tag=el('script');tag.src='web/'+key+'.js';
+  const mxNoiseVersion='ee911d8bacb5';
+  const tag=el('script');tag.src='web/'+key+'.js'+(key.endsWith('.bits')?'?v='+mxNoiseVersion:'');
   const fail=()=>{tag.remove();loading.delete(key);reject(Error(key))};
   tag.onerror=fail;
   tag.onload=()=>{if(loading.has(key))fail()};
@@ -65,7 +66,16 @@ function fail(){
   $('#loading').onclick=e=>{e.stopPropagation();go(index)};
   playing(false);
 }
+let loopClip=true;
+function showLoop(){
+  const b=$('#loop');
+  b.textContent=loopClip?t('循环','Loop'):t('单次','Once');
+  b.setAttribute('aria-pressed',String(loopClip));
+  b.setAttribute('aria-label',t('循环播放','Loop playback'));
+  b.title=loopClip?t('改为单次播放','Stop at the end'):t('改为循环播放','Repeat the clip');
+}
 function playing(on){
+  if(on&&field&&!loopClip&&pos>=N-1){pos=0;seen=-1;draw()}
   last=performance.now();running=on&&!!field;
   $('#play use').setAttribute('href','#i-'+(running?'pause':'play'));
   caption('#play',running?t('暂停','Pause'):t('播放','Play'));
@@ -122,8 +132,12 @@ function draw(){
 }
 
 function tick(now){
-  const dt=Math.min(110,now-last);last=now;
-  if(running&&!document.hidden&&field){pos=(pos+rate*speed*dt/1000+N)%N}
+  const dt=Math.max(0,Math.min(110,now-last));last=now;
+  if(running&&!document.hidden&&field){
+    const next=pos+rate*speed*dt/1000;
+    if(!loopClip&&next>=N){pos=N-1;playing(false);draw()}
+    else pos=next%N;
+  }
   if(running||revealing)draw();
   requestAnimationFrame(tick)
 }
@@ -180,6 +194,7 @@ async function go(i){
 }
 
 function updateText(){
+  showLoop();
   document.documentElement.lang=t('zh-Hans','en');
   put('#title',t('看动作，猜梗','Catch the meme'));
   put('#sub',archive?t('历史题号 · 含已退出','History · includes removed IDs'):t('主卷短片','Core clips'));
@@ -342,7 +357,7 @@ function dialog(title){
 function help(){
   const d=dialog(t('怎么玩？','How to play'));
   for(const text of [
-    t('每段 4 秒，循环播放。按空格或点画面暂停，拖动进度条逐帧看。','Each four-second clip loops. Tap the picture or press Space to pause. Scrub the bar to inspect a frame.'),
+    t('每段 4 秒，默认循环。点「循环」可切换为单次播放。按空格或点画面暂停，拖动进度条逐帧看。','Each four-second clip loops by default. Tap Loop to stop at the end. Tap the picture or press Space to pause. Scrub the bar to inspect a frame.'),
     archive?t('历史题号仅供查询。','Historical questions are shown for reference.'):t('每段一问，答对得 1 分。跳过该段记 0 分。','Each clip has one question worth one point. Skipping a clip scores zero.'),
     t('揭晓后，试试「帧差」或拖动「对照」里的白线。帧差只显示相邻两帧发生变化的位置。','After revealing the scene, try Change or drag the divider in Split. Change shows which pixels differ between adjacent frames.'),
     archive?t('可从题单下方返回当前题库。','Use the link below the clips to return to the current set.'):t('这些短片题计入主卷。作答只在本页保留，刷新前可以导出。','These questions count toward the core set. Answers stay on this page. Download them before refreshing.')
@@ -385,6 +400,7 @@ function results(){
 
 $('#play').onclick=()=>playing(!running);
 $('#replay').onclick=replay;
+$('#loop').onclick=()=>{loopClip=!loopClip;showLoop()};
 $('#seek').oninput=e=>seek(+e.target.value);
 $('#speed').onclick=()=>{speed=({1:.5,.5:.25,.25:1.5,1.5:1})[speed];put('#speed',speed+'×')};
 $('#expand').onclick=()=>{

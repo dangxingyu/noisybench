@@ -6,7 +6,7 @@ function renderTexture(q,signal){
    function abort(){worker?.terminate();reject(new DOMException('Selection changed','AbortError'))}
    if(signal.aborted)return abort()
    signal.addEventListener('abort',abort,{once:true})
-   worker=new Worker('js/geometry.js?v=4a16668f069e')
+   worker=new Worker(q.recipe.transport==='disc47'?'js/disc47.js?v=4169e4b94c59':'js/geometry.js?v=4a16668f069e')
    worker.onmessage=e=>{
     worker.terminate();signal.removeEventListener('abort',abort)
     if(e.data.failed)return reject(Error(e.data.failed))

@@ -261,6 +261,7 @@ function showPanel(){
    </div>
  </div>
  <div class="review-grid"><div class="left-film">
+   ${q.quartet?`<div class="nb-four"><span>${L('Take 1 of 4','当前为片段 1 / 4')}</span><a target="_top" href="../skeleton/?lang=${L('en','zh')}#Q${num(q.no)}">${L('Compare all four takes','对比同题的四段视频')}</a></div>`:''}
    <div class="player" id="stage">
     <div id="screen" style="aspect-ratio:${q.w}/${q.h};--ar:${q.w/q.h}">
       <video id="input-video" playsinline muted preload="auto" disablepictureinpicture></video>

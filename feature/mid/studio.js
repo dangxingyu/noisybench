@@ -11,7 +11,7 @@ const icon=n=>`<svg aria-hidden="true"><use href="#${n}"/></svg>`
 const link=i=>'#mid-'+num(i+1)
 const motion=matchMedia('(prefers-reduced-motion: reduce)')
 const posters=window.NB3DPosters||[]
-const still=k=>posters[k]||'feature/mid/g'+num(k+1)+'.webp?v=03abd56a3c91'
+const still=k=>posters[k]||'feature/mid/g'+num(k+1)+'.webp?v=a6af96765a86'
 const modes=L(['彩色对照','噪声','细噪声'],['RGB','Noise','Fine noise'])
 const home=window.NB3DOffline?'https://dangxingyu.github.io/noisybench/metrics/?lang='+L('zh','en'):''
 root.innerHTML=`<div class="mv-head">
@@ -22,7 +22,7 @@ root.innerHTML=`<div class="mv-head">
  <div class="mv-feature">
   <div class="mv-player">
     <div class="mv-screen">
-     <img alt="" class="mv-poster" loading="lazy">
+     <img alt="" class="mv-poster" hidden>
      <canvas class="mv-film" width="960" height="540" aria-label="${L('三维动画','3D animation')}" role="img" hidden></canvas>
      <canvas class="mv-quad" width="1280" height="720" hidden aria-label="${L('四版同帧对照','Four takes at the same frame')}" role="img"></canvas>
      <button class="mv-cover" type="button" aria-label="${L('播放','Play')}"></button>
@@ -85,9 +85,25 @@ function answer(){
  if(!review)return
  $('#mv-review').innerHTML=`<div class="mv-prov"><h4>${L('四版对照','Four controlled takes')} · ${g.series}</h4><p>${at(g.method)}</p></div><div class="mv-evidence-list">`+g.versions.map((z,k)=>`<a href="${link(4*Math.floor(which/4)+k)}" data-v="${k}" ${z===selected?'aria-current="true"':''}><b>${z.id}　${letters[z.index]} · ${at(g.choices)[z.index]}</b><span>${at(z.e)}</span></a>`).join('')+`</div><small>${L('帧号从 0 开始。切换版本时保留当前帧。','Frames are zero-based. Switching takes preserves time.')}</small>`
 }
+// A group card depicts exactly the first RGB pose of its first take.
+ // Never reveal that card over a different take, a moving playhead, a
+ // noise comparison, or while the previous group's poster is decoding.
+const poster=$('.mv-poster')
+function syncPoster(){
+ const valid=(lost||!player||current!==g)&&!view&&!quadMode&&selected===g.versions[0]&&t===0
+ poster.hidden=true
+ if(!valid)return
+ const file=still(which>>2)
+ if(poster.getAttribute('src')!==file){
+   poster.src=file
+   return
+ }
+ poster.hidden=!(poster.complete&&poster.naturalWidth>0)
+}
+poster.addEventListener('load',syncPoster)
 function updateText(){
  const k=which>>2
- $('.mv-poster').src=still(k)
+ syncPoster()
  $('.mv-kicker span').textContent=g.series+' · '+cue[k]
  $('.mv-takes').innerHTML=g.versions.map((x,i)=>`<a data-v="${i}" href="${link(k*4+i)}" ${x.id===selected.id?'aria-current="true"':''}>${x.id}</a>`).join('')
  $('.mv-test h3').textContent=at(g.title)
@@ -109,7 +125,7 @@ function render(force=false){
  const j=Math.min(g.n-1,played?t:Math.floor(t))
  if(shown===j&&!force)return
  progress()
- if(lost||!player||current!==g)return
+ if(lost||!player||current!==g){syncPoster();return}
  const mode=['color','noise','fine'][view]
  const w=view||quadMode?640:1152
  if(canvas.width!==w){canvas.width=w;canvas.height=w*9/16}
@@ -167,7 +183,7 @@ function seek(j){t=Math.max(0,Math.min(g.n-1,j));play(false)}
 function change(k){
  if(k<0||k>=40)return
  const was=g;which=k;g=groups[k>>2];selected=g.versions[k%4]
- if(g!==was){t=0;shown=-1;failed=review=false;$('.mv-poster').hidden=false;$('.mv-fail').hidden=true;canvas.hidden=quad.hidden=$('.mv-keys').hidden=true}
+ if(g!==was){t=0;shown=-1;failed=review=false;$('.mv-fail').hidden=true;canvas.hidden=quad.hidden=$('.mv-keys').hidden=true}
  updateText();render(true);run()
 }
 function navigate(k,scroll=false){
@@ -206,7 +222,7 @@ canvas.addEventListener('webglcontextlost',e=>{
  e.preventDefault()
  generation++;lost=true;active=false;failed=false;shown=-1
  current=player=loading=null;cancelAnimationFrame(raf)
- $('.mv-poster').hidden=false;canvas.hidden=quad.hidden=$('.mv-keys').hidden=$('.mv-fail').hidden=true
+ syncPoster();canvas.hidden=quad.hidden=$('.mv-keys').hidden=$('.mv-fail').hidden=true
 })
 canvas.addEventListener('webglcontextrestored',()=>{lost=false;run()})
 new IntersectionObserver(es=>{visible=es.at(-1).isIntersecting;run()},{rootMargin:'150px 0px'}).observe($('.mv-feature'))
