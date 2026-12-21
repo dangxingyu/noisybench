@@ -113,7 +113,7 @@ section.nb-resources{padding-top:0;border-top:0!important}
 .nb-left{align-self:start}
 .nb-lens{position:relative;background:#0e0f12;overflow:hidden;border-radius:10px;cursor:pointer}
 .nb-lens video,.nb-lens canvas{object-fit:contain}
-.nb-lens canvas{image-rendering:pixelated}
+.nb-lens canvas{image-rendering:auto}
 .nb-fail{position:absolute;bottom:12px;left:5%;right:5%;padding:14px 16px;border-radius:7px;background:#14161cef;color:white;text-align:center;font-size:14px}
 .nb-timeline{display:flex;align-items:center;gap:15px;min-height:55px}
 .nb-timeline button{flex:none;width:32px;height:32px;border-radius:50%;background:#15161c;color:white;display:grid;place-items:center}
@@ -438,3 +438,5 @@ section.nb-resources{padding-top:0;border-top:0!important}
  .nb-mesh-example table a span{border-bottom:1px dotted #95999f}
  #mc-scope{font-size:13px}
 }
+
+.nb-worldAside .nb-source-note{font-size:13px;line-height:1.55;color:#566272;margin:0 0 14px;max-width:60ch}

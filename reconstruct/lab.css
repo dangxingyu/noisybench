@@ -44,7 +44,7 @@ p:lang(zh){line-height:1.75}
 .film{align-self:start;width:min(100%,clamp(246px,39svh,356px));position:relative;z-index:2}
 #signal-switch,.film canvas,.photo img{display:block;width:100%;height:auto}
 #signal-switch{position:relative;border-radius:7px;overflow:hidden;background:#262931}
-.film canvas{aspect-ratio:3/2;image-rendering:pixelated}
+.film canvas{aspect-ratio:3/2;image-rendering:auto}
 .film-action{
   display:grid;place-items:center;background:#06090cc9;width:37px;height:37px;
   position:absolute;top:9px;left:9px;border-radius:50%;opacity:0;transition:opacity .15s;

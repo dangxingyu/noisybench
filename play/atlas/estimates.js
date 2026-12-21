@@ -145,13 +145,13 @@ function scores(fmt,a,b,q={}){
       out.baseline_error_deg=Math.atan2(norm(cross(a.translation,b.translation)),dot(a.translation,b.translation))/deg
     }
   }else if(fmt==='point96'){
-    const e=b.map(([x,y],i)=>Math.hypot(288*(x-a[i][0]),192*(y-a[i][1])))
-    const average=flag=>{
-      const v=e.filter((_,i)=>b[i][2]===flag)
-      return v.length?v.reduce((s,val)=>s+val,0)/v.length:null
-    }
-    out.visible_ADE_px=average(1);out.hidden_ADE_px=average(0)
-    out.point_6px=e.filter(v=>v<=6).length/e.length
+    const e=[]
+    b.forEach(([x,y,visible],i)=>{
+      if(visible)e.push(Math.sqrt((288*(x-a[i][0]))**2+(192*(y-a[i][1]))**2))
+    })
+    if(!e.length)throw Error('Expected at least one reference-visible centre')
+    out.visible_ADE_px=e.reduce((s,v)=>s+v,0)/e.length
+    out.visible_point_6px=e.filter(v=>v<=6).length/e.length
     out.visibility_F1=visibleF1(b.map(v=>v[2]),a.map(v=>v[2]))
   }else{
     out.exact=+(a===b)

@@ -70,7 +70,7 @@ window.NBMeasurements=function(q,api){
    return {render,attach}
  }
  const takes=shots?shotInfo():null;
- const visibility=NBVisibility(q,api);
+ const visibility=q.noLegacy?null:NBVisibility(q,api);
  const coordinates=curves.map(({v})=>{
     const lo=Math.min(...v),hi=Math.max(...v),range=hi-lo;
     const path=v.map((y,j)=>[+(j/(q.n-1)*500).toFixed(3),range>1e-4?+(38-34*(y-lo)/range).toFixed(3):21]);

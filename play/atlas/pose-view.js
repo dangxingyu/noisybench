@@ -58,7 +58,7 @@ const basis=[[1,0,0],[0,1,0],[0,0,1]]
 const zero=[0,0,0],axis=(i,f)=>basis[i].map(v=>v*f)
 const corners=[[0,2,3,1],[4,5,7,6],[0,1,5,4],[2,6,7,3],[0,4,6,2],[1,3,7,5]]
 function space(q,a,b,yaw=34,elev=27){
- const cam=q.fmt==='camera',block=q.skill==='pose3d'
+ const cam=q.fmt==='camera',block=q.skill==='pose3d'&&!q.noLegacy
  const c=Math.cos(yaw*deg),s=Math.sin(yaw*deg),u=Math.cos(elev*deg),v=Math.sin(elev*deg)
  const look=coord=>{
    // Camera coordinates are right/down/forward. The step frame is Z up.

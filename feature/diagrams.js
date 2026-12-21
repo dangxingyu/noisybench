@@ -228,6 +228,7 @@ draw.seat=()=>line(-6,85,161,85,3,.67)+line(-6,92,161,92,2,.38)+r(16,54,30,28,.3
  rep(2,i=>move(69+i*40,68,layer(r(-15,-4,30,8,1,3)+l(i?'M-17 0L-39 -19L-12 -41L4 -25L-5 -1L-25 -20L-46 9':'M-27 -6L-18 -31L-10 -41L-12 -16L-5 -1L-22 -18L-34 9',4)+dot((i?7:-12),-48,6.5)+line(-32,-22,-51,-18,2),i?.95:.44)))+
  arrow(57,11,127,11,2.6,.93)+line(114,17,114,93,1.8,.76,'4 5')
 draw.wind=()=>ring(80,50,42,2,.6,'3 5')+spin(80,50,rep(4,i=>move(0,0,fill('M-4 -9L-2 -43H17L3 -5Z',i===0?1:.74)+l('M1 -9L-2 -43H18Z',1.4,.51),1,90*i)))+dot(80,50,6)+arc(80,50,52,132,224,3)+arc(80,50,52,312,405,3,.65)
+draw.edgeWalk=()=>'<g fill="none" stroke="white" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 61L29 25L64 40L93 12" opacity=".82"/><path d="M34 86L64 40L107 66L146 35" opacity=".65"/><path d="M29 25L78 83L107 66L132 89" opacity=".45"/></g><g fill="white"><circle cx="93" cy="12" r="6"/><circle cx="146" cy="35" r="6"/><circle cx="132" cy="89" r="6"/></g>'
 draw.pyramid=()=>{
  let pts=[[2,-36],[-37,13],[6,35],[43,14],[-4,-2]]
  return rep(3,j=>move(42+39*j,51,layer(l('M-37 13L2 -36L43 14L6 35ZM6 35L2 -36',2.1,.97)+

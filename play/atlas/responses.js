@@ -91,7 +91,7 @@ function bind(q,host){
     </div>`
   }
   function numberEntry(){
-    const title=kind==='camera'?L('Direction of the baseline','基线方向'):flat?L('Translation in cells','平移格数'):L('Translation in axis lengths','平移量（轴长）')
+    const title=kind==='camera'?L('Direction of the baseline','基线方向'):flat?L('Translation in cells','平移格数'):L('Translation in world units','平移量（世界单位）')
     const input=flat?fields('plane',state.plane,kind==='se2'?['tₓ','tᵧ','θ°']:['Δx','Δy']):fields('translation',state.translation,['tx','ty','tz'])
     return `<div id="estimator" class="rsp-numeric">
       <div class="rsp-head"><span>${title}</span>
@@ -165,7 +165,7 @@ function bind(q,host){
           ${slot('until',L('Last hidden','遮挡末帧'))}
           <button type="button" data-edit="unhide" class="rsp-link">${L('Clear','清空')}</button>
        </div>
-       <p class="rsp-help">${L('Click a label to use the current frame. Blank means visible throughout.','点标签填入当前帧。两个框都留空表示始终可见。')}</p>
+       <p class="rsp-help">${L('Click each label to set the first and last frame with the centre hidden. Leave both blank if always visible. Positions during reference occlusion are unscored.','点击标签填入圆心被挡的首末帧。都留空表示始终可见。真值圆心被挡时不计位置误差。')}</p>
     </div>`
   }
   function footer(){
@@ -394,19 +394,18 @@ function bind(q,host){
 
   let frameStats=null
   function errorPlot(a,b){
-    const E=b.map(([x,y],j)=>Math.hypot((x-a[j][0])*288,(y-a[j][1])*192))
+    const E=b.map(([x,y,visible],j)=>visible?Math.sqrt(((x-a[j][0])*288)**2+((y-a[j][1])*192)**2):null)
     frameStats=E
     const hi=Math.ceil(Math.max(8,...E)*1.06)
     const X=i=>i*4+2,Y=v=>76-70*v/hi
     const shade=(v,h,c)=>v.map((r,i)=>r[2]?'':`<rect x="${4*i}" y="${h}" width="4" height="8" fill="${c}"/>`).join('')
-    const d='M'+E.map((v,i)=>X(i)+','+Y(v)).join('L')
-    const y=Y(6),f=E.indexOf(Math.max(...E))
+    const d=E.map((v,i)=>v===null?'':(E[i-1]==null?'M':'L')+X(i)+','+Y(v)).join('')
+    const y=Y(6),f=E.indexOf(Math.max(...E.filter(Number.isFinite)))
     return `<div class="track-breakdown">
       <div class="rsp-head"><span>${L('Centre error · px','圆心误差 · px')}</span>
       <button type="button" class="rsp-link" data-at="${f}">${L('Peak at ','峰值帧 ')+num(f)}</button></div>
       <div class="err-strip">
        <svg aria-hidden="true" viewBox="0 0 384 105" preserveAspectRatio="none">
-        <path d="${d} L382,76 L2,76 Z" fill="#dae7ff"/>
         <path d="${d}" stroke="#2361d8" stroke-width="2.3" stroke-linejoin="round" fill="none"/>
         <path d="M0,${y} H384" fill="none" stroke="#5e7091" stroke-dasharray="5 3"/>
         <rect y="83" width="384" height="8" fill="#e4e8ee"/>
@@ -429,7 +428,7 @@ function bind(q,host){
     const input=$('#score-frame')
     if(!input)return
     input.value=String(i)
-    const value=num(i)+'  ·  '+fmt(frameStats[i])+' px'
+    const value=num(i)+'  ·  '+(frameStats[i]===null?L('Occluded centre, position unscored','圆心被挡，位置不计分'):fmt(frameStats[i])+' px')
     $('.error-now').textContent=value
     input.setAttribute('aria-valuetext',value)
     $('.err-position').style.left=100*(i+.5)/q.n+'%'
@@ -475,8 +474,8 @@ function bind(q,host){
        reacquisition_mIoU:[L('Reacquisition IoU','重现首框 IoU'),'%'],
        recovery_at_50:[L('Recovery @ .50','遮挡后找回率 @ .50'),'%'],
        visibility_F1:[L('Visibility F1','可见性 F1'),'%'],
-       point_6px:[L('Within 6 px','6 像素以内'),'%'],
-       visible_ADE_px:[L('Visible error','可见位置误差'),' px'],hidden_ADE_px:[L('Occluded error','遮挡位置误差'),' px']
+       visible_point_6px:[L('Visible within 6 px','可见帧 6 像素以内'),'%'],
+       visible_ADE_px:[L('Visible error','可见位置误差'),' px']
       }
       const rows=Object.entries(values).map(([key,val])=>{
         if(!units[key]||val==null)return ''

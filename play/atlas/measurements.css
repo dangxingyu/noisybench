@@ -46,7 +46,7 @@
 .scene-bar{flex-wrap:wrap;gap:8px 12px}
 .scene-bar .segment button{padding-inline:clamp(9px,1.05vw,14px)}
 .scene-actions .segment button{padding-inline:clamp(9px,.75vw,12px)}
-.projection canvas.scene-pixels{image-rendering:pixelated;cursor:pointer;touch-action:manipulation}
+.projection canvas.scene-pixels{image-rendering:auto;cursor:pointer;touch-action:manipulation}
 .projection[data-surface-mode=wipe] canvas.scene-pixels{clip-path:inset(0 0 0 var(--wipe))}
 #scene-wipe{position:absolute;inset:0;z-index:2;user-select:none;-webkit-user-select:none}
 .split-marker{position:absolute;left:var(--wipe);top:0;bottom:0;width:2px;transform:translateX(-50%);background:#fff;box-shadow:0 0 0 1px #1116;pointer-events:none}
@@ -128,7 +128,7 @@
 .vis-window{flex:1;display:flex;align-items:center;justify-content:center;width:100%}
 .vis-key{margin:10px 0 0;gap:5px 14px;font-weight:550}
 .vis-key span:before{content:'';width:8px;height:8px;background:var(--pc);border:1px solid #13203526;border-radius:2px;box-sizing:border-box}
-.vis-window canvas,.vis-pair .vis-cols{image-rendering:pixelated;display:block}
+.vis-window canvas,.vis-pair .vis-cols{image-rendering:auto;display:block}
 .vis-window canvas{width:100%;height:clamp(86px,30cqw,123px);object-fit:contain;margin-top:5px}
 .vis-pair .vis-cols{height:auto;width:calc(100% - 12px);margin:5px 6px 1px}
 .vis-caption{margin-top:6px;color:#536077;font-size:11px;line-height:1.5}

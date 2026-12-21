@@ -77,9 +77,9 @@ function city(canvas,invalidate,signal) {
  uniform vec4 screen;
  uniform vec4 camera;
  uniform vec4 effects;
- varying vec4 tone;
- varying vec2 glint;
- varying float type;
+ varying mediump vec4 tone;
+ varying mediump vec2 glint;
+ varying mediump float type;
  float hash(vec3 p){
    vec3 q=fract(p*vec3(.1031,.1030,.0973));
    q+=dot(q,q.yxz+33.33);
@@ -114,7 +114,7 @@ function city(canvas,invalidate,signal) {
    p*=vec2(1.,screen.x/screen.y);
    vec2 xy=p+screen.zw;
    gl_Position=vec4(2.*xy.x-1.,1.-2.*xy.y,z*.032-.97,1.);
-   if(z<.4)gl_Position=vec4(-4.);
+   if(z<.4)gl_Position=vec4(-4.,-4.,-4.,1.);
    float far=1.-active;
    float shine=smoothstep(.72,1.,luma);
    float flare=shine*smoothstep(.14,.73,h);
@@ -130,7 +130,7 @@ function city(canvas,invalidate,signal) {
    float drop=1.-smoothstep(0.,1.,wind);
    float base=mix(.94,.35+.38*glass+.11*(1.-smoothstep(3.,8.,z)),far);
    float opacity=base*mix(1.,flicker,far+loose*.4)*(1.-.41*loose)*drop;
-   float size=mix((1.98+.73*b+.44*peel)*clamp(6.88/z,.89,1.27),1.12+1.17*b+1.24*flare,far);
+   float size=mix((1.98+.73*b+.44*peel)*clamp(6.88/max(z,.4),.89,1.27),1.12+1.17*b+1.24*flare,far);
    float sf=amount*clamp(screen.x/1200.,.72,1.56);
    gl_PointSize=clamp(sf*size*(1.+.88*loose),1.23,12.);
    type=hot;
@@ -146,9 +146,9 @@ function city(canvas,invalidate,signal) {
  }`.replace(/\bactive\b/g,'vehicle')
  const fragment=`
  precision mediump float;
- varying vec4 tone;
- varying vec2 glint;
- varying float type;
+ varying mediump vec4 tone;
+ varying mediump vec2 glint;
+ varying mediump float type;
  void main(){
   vec2 p=gl_PointCoord*2.-1.;
   if(type>.5){
@@ -185,7 +185,8 @@ function city(canvas,invalidate,signal) {
  gl.clearColor(0,0,0,0)
  gl.enable(gl.BLEND);gl.depthFunc(gl.LESS)
  const fallback=()=>{canvas.classList.remove('ready');canvas.dataset.state='fallback'}
- canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();count=0;fallback()},{signal})
+ let stale=false
+ canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();count=0;stale=true;fallback()},{signal,once:true})
  signal.addEventListener('abort',()=>{gl.deleteBuffer(buffer);gl.deleteProgram(program)},{once:true})
  async function setup(){
   const r=await fetch('assets/traces/city.bin',{signal})
@@ -193,7 +194,8 @@ function city(canvas,invalidate,signal) {
   let bytes=new Uint8Array(await r.arrayBuffer())
   if(bytes[0]===31&&bytes[1]===139)bytes=new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer())
   const n=new DataView(bytes.buffer).getUint32(0,true)
-  if(n*8!==bytes.length-4||!n||signal.aborted)throw Error('bad point field')
+  if(stale||signal.aborted)return
+  if(n*8!==bytes.length-4||!n)throw Error('bad point field')
   const points=new Uint8Array(n*8)
   for(let k=0;k<8;k++){
    let sum=0
@@ -202,7 +204,7 @@ function city(canvas,invalidate,signal) {
   gl.bufferData(gl.ARRAY_BUFFER,points,gl.STATIC_DRAW)
   count=n;canvas.dataset.points=n;invalidate()
  }
- setup().catch(fallback)
+ setup().catch(()=>{if(!stale&&!signal.aborted)fallback()})
  return function paint({w,h,portrait,px,py,elapsed,u,still}){
   if(!count||!w||!h)return
   const ratio=Math.min(2,devicePixelRatio||1,Math.sqrt(3850000/(w*h)))
@@ -702,6 +704,9 @@ function mount(root,story) {
   abort.abort();obs.disconnect();cancelAnimationFrame(raf);copyMotion?.cancel()
   header.classList.remove('night');root.classList.remove('se-live');delete root.essay
  }
+ cloud?.addEventListener('webglcontextrestored',()=>{
+  paint=undefined;initCloud();invalidate()
+ },{signal})
  function initCloud(){
   if(paint!==undefined)return
   paint=null

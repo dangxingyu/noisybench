@@ -70,8 +70,8 @@
     }else{
       const c=DECK.findIndex(x=>x.id===data.id);
       const line=el('div','filmbonus');
-      line.append(el('span','',t('观察脚步，判断谁在背着谁。','Follow the feet to identify the carrier.')));
-      button(line,'filmTrial',t('打开这组题','Open trial')+'',()=>{
+      line.append(el('span','',t('观察脚步和身体朝向。','Watch the footfalls and the direction of travel.')));
+      if(c>=0&&!archive)button(line,'filmTrial',t('打开主卷题目','Open core question'),()=>{
         pausedByDialog=false;box.close();go(c)
       });
       host.append(line)

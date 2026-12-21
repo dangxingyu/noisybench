@@ -2,9 +2,10 @@
 
 [Inverse Graphics from Noise](https://dangxingyu.github.io/noisybench/)
 
-Explore motion perception in point-light displays, 3D cartoons and full scenes.
+Explore motion perception in point-light displays, 3D cartoons and full scenes. The current set keeps question IDs stable across revisions. Updated prompts and videos may differ from earlier evaluations.
 
-- [View the 30 Skeleton questions and answers](https://dangxingyu.github.io/noisybench/skeleton/?lang=en)
+- [View selected Skeleton questions and answers](https://dangxingyu.github.io/noisybench/skeleton/?lang=en)
+- [Try the core short clips](https://dangxingyu.github.io/noisybench/memes/?lang=en)
 - [Browse the question index](https://dangxingyu.github.io/noisybench/inventory/?lang=en)
 - [Explore the task map](https://dangxingyu.github.io/noisybench/?lang=en#taxonomy)
 - [Read the evaluation protocol](https://dangxingyu.github.io/noisybench/metrics/?lang=en)

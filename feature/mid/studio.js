@@ -58,6 +58,7 @@ root.innerHTML=`<div class="mv-head">
 const canvas=$('.mv-film'),quad=$('.mv-quad'),ctx=quad.getContext('2d',{alpha:false}),rail=$('.mv-timeline input'),out=$('.mv-timeline output')
 let which=24, g=groups[6], selected=g.versions[0],visible=false,played=!motion.matches,view=0,quadMode=false,active=false
 let current=null,loading=null,player,raf,tt=0,t=0,shown=-1,rate=1,review=false,failed=false
+let lost=false,generation=0
 const results=new Map()
 const mark=(b,p)=>b.setAttribute('aria-pressed',String(p))
 const buttonUpdate=()=>{
@@ -103,10 +104,12 @@ function progress(){
  rail.value=current;out.textContent=String(current).padStart(3,'0')+' / '+(g.n-1)
 }
 function render(force=false){
- const j=Math.floor(t)
+ // Keyed poses and the evaluation clock are 24 Hz. Only the live preview
+ // interpolates. Seek, pause and frame-step always display a source pose.
+ const j=Math.min(g.n-1,played?t:Math.floor(t))
  if(shown===j&&!force)return
  progress()
- if(!player||current!==g)return
+ if(lost||!player||current!==g)return
  const mode=['color','noise','fine'][view]
  const w=view||quadMode?640:1152
  if(canvas.width!==w){canvas.width=w;canvas.height=w*9/16}
@@ -126,35 +129,41 @@ function tick(now){
  raf=requestAnimationFrame(tick)
 }
 async function ensure(){
- if(current===g||loading===g||failed)return
- const toLoad=g
+ if(lost||current===g||loading===g||failed)return
+ const toLoad=g,epoch=++generation
  loading=toLoad
  try{
   if(!player)player=NBMotion3D.init(canvas)
   const geom=await NBMotion3D.load('feature/mid/'+toLoad.file)
-  if(g!==toLoad)return
+  if(lost||epoch!==generation||g!==toLoad)return
   player.bind(geom,toLoad.series==='G04')
   current=toLoad
   render(true)
  }catch(e){
-  if(g!==toLoad)return
+  if(lost||epoch!==generation||g!==toLoad)return
   failed=true
   const box=$('.mv-fail');box.hidden=false
   box.innerHTML=L('三维动画加载失败。请检查网络或 WebGL 2 支持。','Could not load animation. Check the connection and WebGL 2 support. ')+`<button type="button" id="mv-retry">${L('重试','Retry')}</button>`
  }finally{
-  if(loading===toLoad)loading=null
-  if(toLoad===g)run()
+  if(epoch===generation){
+   if(loading===toLoad)loading=null
+   if(toLoad===g)run()
+  }
  }
 }
 function run(){
  cancelAnimationFrame(raf);tt=0
- const ok=visible&&!document.hidden&&!document.querySelector('dialog[open]')
+ const ok=visible&&!lost&&!document.hidden&&!document.querySelector('dialog[open]')
  if(ok&&!failed&&current!==g)ensure()
  active=ok&&played&&current===g&&!failed
  if(active)raf=requestAnimationFrame(tick)
 }
-function play(on){played=on;buttonUpdate();run()}
-function seek(j){play(false);t=Math.max(0,Math.min(g.n-1,j));render(true)}
+function play(on){
+ played=on
+ if(!on){t=Math.floor(t);render()}
+ buttonUpdate();run()
+}
+function seek(j){t=Math.max(0,Math.min(g.n-1,j));play(false)}
 function change(k){
  if(k<0||k>=40)return
  const was=g;which=k;g=groups[k>>2];selected=g.versions[k%4]
@@ -188,13 +197,18 @@ root.addEventListener('click',e=>{
  else if(b.id==='mv-evidence'){review=!review;answer()}
  else if(b.id==='mv-all'){quadMode=!quadMode;mark(b,quadMode);render(true)}
  else if(b.id==='mv-next')navigate((which+1)%40)
- else if(b.id==='mv-retry'){failed=false;$('.mv-fail').hidden=true;player=null;run()}
+ else if(b.id==='mv-retry'){failed=false;$('.mv-fail').hidden=true;current=null;run()}
  else if(b.matches('.mv-go,.mv-cover'))play(!played)
 })
 rail.oninput=()=>seek(+rail.value)
 $('.mv-timeline select').onchange=e=>{rate=+e.target.value}
-canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();current=player=null;cancelAnimationFrame(raf);$('.mv-poster').hidden=false;canvas.hidden=true})
-canvas.addEventListener('webglcontextrestored',run)
+canvas.addEventListener('webglcontextlost',e=>{
+ e.preventDefault()
+ generation++;lost=true;active=false;failed=false;shown=-1
+ current=player=loading=null;cancelAnimationFrame(raf)
+ $('.mv-poster').hidden=false;canvas.hidden=quad.hidden=$('.mv-keys').hidden=$('.mv-fail').hidden=true
+})
+canvas.addEventListener('webglcontextrestored',()=>{lost=false;run()})
 new IntersectionObserver(es=>{visible=es.at(-1).isIntersecting;run()},{rootMargin:'150px 0px'}).observe($('.mv-feature'))
 new MutationObserver(run).observe(document.body,{attributes:true,subtree:true,attributeFilter:['open']})
 document.addEventListener('visibilitychange',run)

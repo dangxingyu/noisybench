@@ -15,7 +15,11 @@ let previousFocus=null,measurements=null,frameReadout=null;
 const book=NBResponseBook(api);
 let entry=null;
 const clamp=(i,l,h)=>Math.max(l,Math.min(i,h));
-const timeAt=t=>(clamp(t,0,q.n-1)+.14)/q.fps;
+const timeAt=t=>{
+ const j=clamp(t,0,q.n-1);
+ if(mode===1&&q.referenceFps)return (Math.round(j*q.referenceFps/q.fps)+.14)/q.referenceFps;
+ return (j+.14)/q.fps;
+};
 const frameAt=t=>clamp(Math.floor(t*q.fps+.0001),0,q.n-1);
 const stamp=t=>num(t);
 const arrowButton=(action,text,kind,disabled=false)=>round('',kind,text,`data-do="${action}" ${disabled?'disabled':''}`);
@@ -132,7 +136,7 @@ function scoring(){
   case 'frame':return L('Absolute frame error and whether it falls within ±3 frames.','报告绝对帧误差及是否落在 ±3 帧内。');
   case 'camera':case 'pose':return L('Rotation angle error and translation error. A joint hit is within 5° and 0.1 units.','报告旋转角误差、平移误差，以及是否同时落在 5° 和 0.1 单位内。');
   case 'boxes':return L('Report IoU on visible targets and F1 for both states. Recovery requires every hidden probe in a gap to be marked hidden and the next visible box to reach IoU ≥ 0.50.','可见帧算框的交并比。可见、遮挡两类各算 F1。一段遮挡的计分点全部填零框，且重现后的首个计分框 IoU ≥ 0.50，计为一次成功找回。');
-  case 'point96':return L('Pixel errors use the 288 × 192 logical grid. Each cell spans 2 × 2 video pixels.','误差以 288 × 192 的逻辑网格计算，每个网格像素对应视频中的 2 × 2 像素。');
+  case 'point96':return L("On frames with a visible reference centre, report mean Euclidean error and the fraction within 6 px on the 288 × 192 grid. Visibility F1 uses all 96 frames, with visible as the positive class.","仅对真值圆心可见帧，按 288 × 192 网格报告平均欧氏误差及误差不超过 6 像素的比例。全部 96 帧以可见为正类计算 F1。");
   case 'translation2':case 'se2':return L('Euclidean error in cells. A hit requires translation within ¼ cell and any requested turn within 5° modulo 360°.','平移按格点欧氏误差计，命中容差为四分之一格。如有转动，周期角度误差还需在 5° 内。');
   case 'count':return L('Exact match and absolute count error.','计数完全匹配及绝对误差。');
   case 'code':case 'text3':case 'text4':return L('Exact transcription and character error rate.','报告精确匹配和字符错误率。');
@@ -155,7 +159,7 @@ function review(){
    body+=`<div class="answer-frames">${a.map((b,j)=>`<div>${jump(c.frames[j])}<code>${human(b)}</code></div>`).join('')}</div>`
  }else if(q.fmt==='point96'){
    value=L('Centre trajectory','圆心轨迹');
-   body=`<p class="muted">${L('The solid path is visible. A dashed line continues through the occluder.','实线为可见轨迹，虚线标示被遮挡的部分。')}</p>`;
+   body=`<p class="muted">${L('Only the solid portion counts toward position accuracy. The dashed portion shows the simulated hidden path for context.','实线为计分的可见轨迹，虚线仅展示模拟中的被挡轨迹。')}</p>`;
  }else if(['camera','pose'].includes(q.fmt)){
    value=q.fmt==='camera'?'Tᵢ←ⱼ':'[ R | t ]';body=posePanel(a);
    if(q.fmt==='camera'){body+=rigFigure(scene(q.scene),displayed,[c.frame_i,c.frame_j])}
@@ -296,7 +300,7 @@ function showPanel(){
  </div></div>`;
 }
 function dual(){
- return q.skill==='paired_motion'&&NBPairColour.includes(q.scene)
+ return !q.noLegacy&&q.skill==='paired_motion'&&NBPairColour.includes(q.scene)
 }
 function modes(){
  const opts=[[0,L('Input','输入')],[1,modeTitle()]];
@@ -304,7 +308,7 @@ function modes(){
  return opts
 }
 function modeTitle(){
- if(dual())return L('Colour','彩色');
+ if(dual()||(q.skill==='paired_motion'&&q.noLegacy))return L('Colour','彩色');
  if(q.texture==='pointlight')return L('Trails','运动拖影');
  if(q.skill==='paired_motion'||q.phase===1&&q.scene.charAt(0)==='D'||q.phase===1&&q.scene.charAt(0)==='V')return L('Geometry','几何');
  return L('Reference','参考画面')
@@ -315,6 +319,8 @@ function modeNote(){
    L('Gold marks the starting point in both views. Each column pairs two synchronized frames.','金色标记表示两个视角下的起点。上下两行同列的画面对应同一时刻。');
  if(!opened)return L('Press Space to play. Use ← and → to step one frame.','空格播放或暂停，左右方向键逐帧查看。');
  if(mode===0)return L('Original input. Reference overlays are for review only.','原始输入。复核时的叠加标注不提供给模型。');
+ if(mode===1&&q.referenceFps===60)return L('60 fps reference. Frame numbers follow the 24 fps input.','60 fps 彩色对照。帧号沿用 24 fps 的评测输入。');
+ if(q.noLegacy&&q.skill==='paired_motion')return L('Synchronized reference clip for this view. The model sees only the input.','当前视角的同步参考画面。模型只接收输入视频。');
  if(q.skill==='paired_motion'){
    if(mode===1&&dual())return L('The contour follows the visible part. The dot projects its 3D anchor, even behind another surface.','轮廓沿实测部件的可见区域绘制。圆点是三维锚点的投影，被遮挡时也显示。');
    return L('Geometry view. Teal marks the assembly, orange the measured part.','几何回放中，青色标出组件，橙色标出测量部件。')
@@ -390,9 +396,13 @@ function showMode(next,continuePlay=!currentMedia.paused,f=displayed){
  $('#modes').innerHTML=opened&&(q.fmt!=='path3d'||q.ref)?segment(modes(),mode,'mode',L('Display','显示模式')):label(L('Model input','模型输入'));
  $('#media-note').textContent=modeNote();
  const media=currentMedia;
+ $('#build').hidden=media.readyState>=1||!!media.dataset.unavailable;
  function ready(){
-   if(serial!==run||media!==currentMedia||!dialog.open)return;
-   $('#build').hidden=true;media.playbackRate=speed;
+   if(media!==currentMedia||!media.isConnected||!dialog.open)return;
+   // A manual seek cancels autoplay, not the loaded state of the current media.
+   $('#build').hidden=true;
+   if(serial!==run)return;
+   media.playbackRate=speed;
    seek(f,true,true);if(continuePlay)play(media);else playerState()
  }
  if(media.readyState>=1)ready();else{
@@ -409,7 +419,7 @@ function motion(){
  clock=requestAnimationFrame(motion)
 }
 function switchToRaster(){
- if(q.texture==='pointlight'||vid.tagName==='CANVAS')return false;
+ if(q.texture==='pointlight'||q.directVideo||vid.tagName==='CANVAS')return false;
  const old=vid, showing=currentMedia===old;
  const resume=old.readyState===0?playWhenReady:!old.paused;
  old.onerror=old.onpause=old.onseeked=old.onplay=old.onplaying=null;
@@ -422,7 +432,12 @@ function switchToRaster(){
 function observe(media){
  media.loop=true;media.muted=true;
  const current=()=>media===currentMedia&&dialog.open;
- media.onplay=media.onpause=media.onplaying=()=>{if(current())playerState()};
+ media.onplay=media.onplaying=()=>{if(current())playerState()};
+ media.onpause=()=>{
+   if(!current())return;
+   if(media.tagName==='CANVAS'&&media.readyState>=1&&!dragging)update(frameAt(media.currentTime));
+   playerState()
+ };
  media.onseeked=()=>{if(current()&&!media.seekRequest&&!media.seeking&&!dragging)update(frameAt(media.currentTime))};
  media.onerror=()=>{
    if(media===vid&&dialog.open&&switchToRaster())return;
@@ -495,7 +510,7 @@ function reveal(at=undefined){
  }
  for(let b of $$('[data-do="draw"],[data-do="useframe"]'))b.disabled=opened;
  let x=$('#solution');x.hidden=!opened||reading;
- marks=NBLandmarks(opened&&!reading?q:null,api,$('#landmark-key'),()=>paint(displayed));
+ marks=NBLandmarks(opened&&!reading&&!q.noLegacy?q:null,api,$('#landmark-key'),()=>paint(displayed));
  paint(displayed);
  measurements=opened&&!reading?NBMeasurements(q,api):null;
  x.innerHTML=measurements?review():'';
@@ -689,7 +704,8 @@ function open(item,group,bookmark){
  observe(vid);observe(ref);if(geometry)observe(geometry);
  const seed=q.context.seed_frame??0;
  update(seed,true);showMode(0,q.fmt!=='path3d'&&(!document.body.classList.contains('paused')||q.fmt!=='boxes'),seed);
- if(q.fmt==='path3d')switchToRaster();
+ if(q.directVideo)NBClip(vid,'atlas/updates/'+q.clip);
+ else if(q.fmt==='path3d')switchToRaster();
  else if(q.texture!=='pointlight')switchToRaster();
  else {NBClip(vid,'sparse/'+q.clip)}
  dialog.scrollTop=0;motion();$('#closeviewer').focus({preventScroll:true});

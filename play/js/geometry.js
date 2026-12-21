@@ -528,7 +528,7 @@ const workshop=(()=>{
   const t=first?apply(r,first.xyz):[0,0,0]
   return {R:[r.slice(0,3),r.slice(3,6),r.slice(6)],translation:last.xyz.map((v,i)=>v-t[i])}
  }
- function shot(code,roll){
+ function shot(code,roll,openings=false){
   const word=()=>hash(++roll)
   const choose=a=>a[word()%a.length],sign=()=>word()%2?1:-1
   const delta=()=>word()/4294967296
@@ -677,7 +677,9 @@ const workshop=(()=>{
     const r=matrix(.07*cos(t*TAU),.27*sin(t*TAU),dir*2.72*t+phase)
     const group={r,xyz:[9*sin(t*TAU),3*sin(t*PI),0]}
     return [solid('notch',1,[0,0,0],150,[0,0,0],false,group),...[0,1,2].map(i=>
-     solid('wheel',3,[-49+i*18,slide?26*sin(t*TAU):0,13.63],14,[0,0,0],false,group))]
+     openings?{...solid('wheel',3,[-54+i*22,slide?26*sin(t*TAU):0,0],18.5,[0,0,0],false,group),
+      bore:9.25,halfDepth:150*.082}:
+      solid('wheel',3,[-49+i*18,slide?26*sin(t*TAU):0,13.63],14,[0,0,0],false,group))]
    }}
   }
   throw Error('Unsupported study')
@@ -692,11 +694,44 @@ const workshop=(()=>{
   if(!isFinite(q))return 0
   return ((nx*q*127+128|0)<<16)|((ny*q*127+128|0)<<8)|(nz*q*127+128|0)
  }
+ // Subtract an orthographic cylindrical bore from the disc. Rays reaching the
+ // back opening see the same static background as those outside the rim.
+ // Rays hitting the inner wall remain attached to the moving perforated insert.
+ function bore(buffer,body,part){
+  const {scale,depth,id,normal}=buffer,{r,bore:radius,halfDepth:h}=body
+  const width=W*scale,height=H*scale
+  const cx=(144+body.x)*scale-.5,cy=(96-body.y)*scale-.5
+  const reach=scale*(radius+h*Math.hypot(r[2],r[5]))+.01
+  const minX=Math.max(0,Math.ceil(cx-reach)),maxX=Math.min(width-1,Math.floor(cx+reach))
+  const minY=Math.max(0,Math.ceil(cy-reach)),maxY=Math.min(height-1,Math.floor(cy+reach))
+  const a=r[6]*r[6]+r[7]*r[7],r2=radius*radius
+  for(let y=minY;y<=maxY;y++)for(let x=minX;x<=maxX;x++){
+   const p=y*width+x
+   if(id[p]!==1)continue
+   const X=(x-cx)/scale,Y=(cy-y)/scale,Z=depth[p]-body.z
+   const u=r[0]*X+r[3]*Y+r[6]*Z,v=r[1]*X+r[4]*Y+r[7]*Z
+   const inside=r2-u*u-v*v
+   if(inside<=0)continue
+   const dist=(r[2]*X+r[5]*Y+r[8]*Z+h)/r[8]
+   if(a<1e-12||(u-dist*r[6])**2+(v-dist*r[7])**2<r2){
+    id[p]=0;depth[p]=-1000
+    continue
+   }
+   const b=u*r[6]+v*r[7]
+   const drop=(b+Math.sqrt(b*b+a*inside))/a
+   id[p]=part;depth[p]-=drop
+   if(normal){
+    const m=drop*r[6]-u,n=drop*r[7]-v
+    normal[p]=face(r[0]*m+r[1]*n,r[3]*m+r[4]*n,r[6]*m+r[7]*n)
+   }
+  }
+ }
  function drawFrame(meshes,buffer,pose){
   const {depth,id,scale,normal,lit}=buffer,w=W*scale,h=H*scale
   depth.fill(-1000);id.fill(0)
   for(let i=0;i<pose.length;i++){
    const body=pose[i],{name,r,x,y,z,size,mirror}=body
+   if(body.bore){bore(buffer,body,i+1);continue}
    const {xyz,tri}=meshes.get(name)
    if(xyz.length>buffer.points.length)buffer.points=new Float32Array(xyz.length)
    const p=buffer.points
@@ -734,7 +769,7 @@ const workshop=(()=>{
  }
  // Carry sites forward. Rasterization may collapse many projected candidates onto one
  // destination. The closest eligible sample wins there. A source can only be tried once.
- function conveyor(){
+ function conveyor(syncGrid=false){
   let old=new Uint32Array(N),now=new Uint32Array(N)
   let ox=new Float32Array(N),oy=new Float32Array(N),nx=new Float32Array(N),ny=new Float32Array(N)
   const best=new Float32Array(N)
@@ -742,6 +777,15 @@ const workshop=(()=>{
    const base=(frame+1)*N
    for(let p=0;p<N;p++)now[p]=target.id[p]?base+p:p
    nx.fill(0);ny.fill(0)
+   // A sample uncovered by the plate must quantize in lockstep with the
+   // rest of its translating grid, even when it was born between pixels.
+   if(syncGrid){
+    const fx=pose.map(b=>b.name==='grid'?b.x-Math.round(b.x):0)
+    const fy=pose.map(b=>b.name==='grid'?Math.round(b.y)-b.y:0)
+    for(let p=0;p<N;p++)if(target.id[p]){
+     nx[p]=fx[target.id[p]-1];ny[p]=fy[target.id[p]-1]
+    }
+   }
    if(frame){
     const steps=pose.map((b,i)=>between(b.r,pose0[i].r))
     best.fill(10)
@@ -880,16 +924,16 @@ const workshop=(()=>{
     return pixels
    }}
  }
- async function build(code,{seed,signal,progress,observe}={}){
+ async function build(code,{seed,signal,progress,observe,openings=false,syncGrid=false}={}){
   if(!supported.includes(code))throw Error('Unknown control')
   const [design,tone,random]=seed||crypto.getRandomValues(new Uint32Array(3))
-  const chosen=shot(code,design)
+  const chosen=shot(code,design,openings)
   const tri=new Map(await unpack())
   if(chosen.mesh)tri.set('arch',chosen.mesh)
   if(chosen.still)return stillStudy(code,chosen,tri,observe)
   const storage=new Uint8Array(N*96),labels=[],poses=[]
   let a=target(1,false),b=target(1,false)
-  const map=conveyor()
+  const map=conveyor(syncGrid)
   let tick=performance.now(),shade
   for(let j=0;j<96;j++){
    if(signal?.aborted)throw new DOMException('Closed','AbortError')
@@ -1298,7 +1342,7 @@ function flatTrial(key,words,literal,lang,version){
 /* Small deterministic in-browser trial renderer. No inference. */
 async function rebuild(recipe){
   const {key,words,texture}=recipe
-  const trial=trialReplay.planar.includes(key)?flatTrial(key,words,false,'en',2):await workshop.build(key,{seed:words})
+  const trial=trialReplay.planar.includes(key)?flatTrial(key,words,false,'en',2):await workshop.build(key,{seed:words,openings:!!recipe.openings,syncGrid:!!recipe.syncGrid})
   const brush=pattern.create(2)
   const pixels=new Uint8Array(576*384*96)
   for(let i=0,k=0;i<96;i++){

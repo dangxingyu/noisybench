@@ -21,6 +21,9 @@ void main(){
 
   albedo=vec3(color&255,(color>>8)&255,(color>>16)&255)/255.;
   gl_Position=camera*vec4(worldP,1.);
+  // Camera x, y and w are unchanged. Reallocate 24-bit depth precision
+  // to the measured range of these scenes; keep both passes identical.
+  gl_Position.z=((168.0+0.24)*gl_Position.w-2.0*0.24*168.0)/(168.0-0.24);
 }`
 const surfaceFS=`#version 300 es
 precision highp float;
@@ -31,7 +34,8 @@ uniform vec3 eye;
 uniform bool water;
 out vec4 pix;
 void main(){
- vec3 normal=normalize(cross(dFdx(worldP),dFdy(worldP)));
+ vec3 normal=cross(dFdx(worldP),dFdy(worldP));
+ normal*=inversesqrt(max(dot(normal,normal),1.e-27));
  vec3 light=normalize(vec3(-.53,-.46,.83));
  vec3 toEye=normalize(eye-worldP);
  float hemi=normal.z*.5+.5;
@@ -66,6 +70,7 @@ layout(location=0) in ivec3 localP;
 layout(location=2) in int bone;
 uniform highp sampler2D poses;
 uniform mat4 view0,view1,view2;
+uniform vec2 anchorScale;
 uniform int shift;
 out vec4 posA,posB;
 flat out int id;
@@ -80,6 +85,11 @@ void main(){
   vec4 x=view1*world(a,3);
   vec4 y=view2*world(a,6);
   gl_Position=shift==1?x:(shift==2?y:p);
+  // Camera x, y and w are unchanged. Reallocate 24-bit depth precision
+  // to the measured range of these scenes; keep both passes identical.
+  gl_Position.z=((168.0+0.24)*gl_Position.w-2.0*0.24*168.0)/(168.0-0.24);
+  // Guard band: retain off-camera correspondences during a pan.
+  if(shift!=0)gl_Position.xy*=anchorScale;
   posA=shift==0?x:p;
   posB=y;
   id=bone;
@@ -91,8 +101,10 @@ const flowFS=`#version 300 es
 precision highp float;
 precision highp int;
 uniform int shift;
-uniform ivec2 grid;
-uniform sampler2D aback,bback;
+uniform ivec2 grid,pad;
+uniform highp sampler2D aback,bback;
+uniform highp sampler2D recent;
+uniform bool recover;
 uniform uvec3 seeds;
 uniform vec2 mixAB;
 in vec4 posA,posB;
@@ -100,19 +112,20 @@ flat in int id;
 out vec4 pix;
 ${rng}
 ivec2 screen(vec4 p){
- return p.w<=.018 ? ivec2(-1) : ivec2(floor((p.xy/p.w*.5+.5)*vec2(grid)));
+ return p.w<=0.24 ? ivec2(-1) : ivec2(floor((p.xy/p.w*.5+.5)*vec2(grid)));
 }
 bool inside(ivec2 q){return all(greaterThanEqual(q,ivec2(0)))&&all(lessThan(q,grid));}
 ivec4 packPoint(ivec2 q){
- return ivec4(q.x&255,q.y&255,((q.x>>8)<<4)|(q.y>>8),1+(id%254));
+ return ivec4(q.x&255,q.y&255,((q.x>>8)<<4)|(q.y>>8),1+id);
 }
-float carry(sampler2D tx,vec4 src,ivec2 p,uint seed,uint fresh){
- ivec2 q=screen(src);
- if(inside(q)){
+vec2 carry(highp sampler2D tx,vec4 src,ivec2 p,uint seed){
+ if(src.w<=0.24||src.w>168.)return vec2(0.);
+ ivec2 q=screen(src)+pad;
+ if(all(greaterThanEqual(q,ivec2(0)))&&all(lessThan(q,grid+2*pad))){
    ivec4 u=ivec4(round(texelFetch(tx,q,0)*255.));
-   if(all(equal(u,packPoint(p))))return normalAt(q,seed);
+   if(all(equal(u,packPoint(p))))return vec2(normalAt(q,seed),1.);
  }
- return normalAt(p,fresh);
+ return vec2(0.);
 }
 void main(){
  if(shift!=0){
@@ -121,9 +134,18 @@ void main(){
    return;
  }
  ivec2 p=ivec2(gl_FragCoord.xy);
- float a=carry(aback,posA,p,seeds.x,seeds.z);
- float b=carry(bback,posB,p,seeds.y,seeds.z+1u);
- pix=vec4(vec3(.5+.142*(a*mixAB.x+b*mixAB.y)),1.);
+ // A surface seen by just one anchor can still carry its full sample.
+ // Each surviving anchor is injective; their random fields are independent.
+ // Faces turning through a full flip may face away at BOTH distant anchors.
+ // Recover from the nearby pair at the exact same pixel, never a previous frame.
+ vec2 a=carry(aback,posA,p,seeds.x);
+ vec2 b=carry(bback,posB,p,seeds.y);
+ float n;
+ if(a.y+b.y==0.){
+   if(recover){pix=texelFetch(recent,p,0);return;}
+   n=normalAt(p,seeds.z);
+ }else n=a.y*b.y>0.?dot(mixAB,vec2(a.x,b.x)):a.x+b.x;
+ pix=vec4(vec3(.5+.142*n),1.);
 }`
 const quadVS=`#version 300 es
 out vec2 uv;
@@ -134,7 +156,8 @@ void main(){
 }`
 const quadFS=`#version 300 es
 precision highp float;
-uniform sampler2D tex;
+precision highp int;
+uniform highp sampler2D tex;
 uniform highp sampler2D depth;
 uniform vec2 grid;
 uniform bool grain;
@@ -143,41 +166,63 @@ out vec4 color;
 uniform uint fresh;
 uniform float fine;
 ${rng}
+float filled(ivec2 q){
+ // Missing geometry must enter the same bilinear and Gaussian resolve, not a
+ // separate point sample. Use distinct padding outside the visible viewport.
+ if(all(greaterThanEqual(q,ivec2(0)))&&all(lessThan(q,ivec2(grid)))){
+   vec4 t=texelFetch(tex,q,0);
+   if(t.a>.5)return t.r-.5;
+ }
+ float z=normalAt(q+ivec2(16),fresh)*.142;
+ return round(clamp(z+.5,0.,1.)*255.)/255.-.5;
+}
 float point(vec2 p){
  vec4 t=texture(tex,p);
- if(t.a>.999)return t.r-.5;
- return normalAt(ivec2(p*grid),fresh)*.142;
+ vec2 at=p*grid-.5;
+ if(t.a>.999 && all(greaterThanEqual(at,vec2(0.))) && all(lessThan(at,grid-1.)))return t.r-.5;
+ ivec2 q=ivec2(floor(at));
+ vec2 f=fract(at);
+ return mix(mix(filled(q),filled(q+ivec2(1,0)),f.x),
+            mix(filled(q+ivec2(0,1)),filled(q+ivec2(1)),f.x),f.y);
 }
-float z(vec2 q){return .018/(1.-texture(depth,q).r*(1.-.018/168.));}
+float z(vec2 q){return 0.24/(1.-texture(depth,q).r*(1.-0.24/168.));}
 void main(){
  const mat2 R=mat2(-.73737,.67549,-.67549,-.73737);
  vec3 rgb=texture(tex,uv).rgb;
  if(grain){
-  // Separable screen-wide filter with taps [1,4,6,4,1] or [1,2,1].
-  float w0=mix(.375,.5,fine),w1=(1.-w0)*.5;
-  vec2 stepv=mix(1.2,1.,fine)/grid;
-  vec2 x=vec2(stepv.x,0.),y=vec2(0.,stepv.y);
-  float t=w0*w0*point(uv);
-  t+=w0*w1*(point(uv-x)+point(uv+x)+point(uv-y)+point(uv+y));
-  t+=w1*w1*(point(uv-x-y)+point(uv+x-y)+point(uv-x+y)+point(uv+x+y));
-  color=vec4(vec3(.5+t*1.23/mix(.2734375,.375,fine)),1.);
+  // Ten samples per axis packed in five bilinear taps. The center tap
+  // covers both subpixels. Normalize variance across the entire image.
+  vec2 span=mix(vec2(1.88852543,3.78760808),vec2(1.78887373,3.64164174),fine);
+  vec3 wt=mix(vec3(1.00798448,.65700092,.18147969),vec3(1.16331459,.52131609,.04542371),fine);
+  float t=wt.x*wt.x*point(uv);
+  for(int k=0;k<2;k++){
+    vec2 ex=vec2(span[k],0.)/grid,ey=vec2(0.,span[k])/grid;
+    t+=wt[0]*wt[k+1]*(point(uv-ex)+point(uv+ex)+point(uv-ey)+point(uv+ey));
+    for(int j=0;j<2;j++){
+      vec2 d=vec2(span[k],span[j])/grid;
+      t+=wt[k+1]*wt[j+1]*(point(uv+d)+point(uv-d)+point(uv+vec2(-d.x,d.y))+point(uv+vec2(d.x,-d.y)));
+    }
+  }
+  color=vec4(vec3(.5+1.23*t),1.);
   return;
  }
- float d=z(uv);
- if(d>140.){color=vec4(rgb,1.);return;}
- vec2 v=vec2(0.,1.);
  float occ=0.;
- // Opposing depth neighbours cancel planar slopes without a normal buffer.
- for(int i=0;i<8;i++){
-   float r=(1.55+float(i)*1.79)*grid.y/540.;
-   vec2 offset=v*r/grid;
-   vec2 dz=(d-vec2(z(uv+offset),z(uv-offset)))/d;
-   vec2 a=clamp((dz-.0015)*grid.y/(1.15*r),-1.,1.);
-   vec2 roll=1.-smoothstep(vec2(.028),vec2(.275),dz);
-   occ+=clamp(dot(a,roll),0.,1.);
-   v=R*v;
+ vec2 v=vec2(0.,1.);
+ for(int k=0;k<4;k++){
+   vec2 start=uv+(vec2(float(k%2),float(k/2))-.5)/grid;
+   float d=z(start);
+   if(d>140.)continue;
+   for(int i=0;i<5;i++){
+     float r=(1.45+float(i)*2.99)*grid.y/540.;
+     vec2 offset=v*r/grid;
+     vec2 dz=(d-vec2(z(start+offset),z(start-offset)))/d;
+     vec2 a=clamp((dz-.0015)*grid.y/(1.15*r),-1.,1.);
+     vec2 roll=1.-smoothstep(vec2(.028),vec2(.275),dz);
+     occ+=clamp(dot(a,roll),0.,1.);
+     v=R*v;
+   }
  }
- float shade=1.-.32*(occ/8.);
+ float shade=1.-.29*(occ/20.);
  rgb*=vec3(shade,shade,shade*.92+.08);
  vec2 u=uv-.5;
  rgb*=1.035-dot(u,u)*.11;
@@ -207,6 +252,86 @@ async function load(url){
  if(cache.size>3)cache.delete(cache.keys().next().value)
  try{return await job}catch(e){cache.delete(url);throw e}
 }
+// The study indexes the original 24 Hz poses. For live playback, evaluate
+// continuous rigid motion between them. Interpolate symmetric stretch separately
+// so a spinning part cannot shrink. Reflected but consistent rigs are valid.
+function transpose(A){return [A[0],A[3],A[6],A[1],A[4],A[7],A[2],A[5],A[8]]}
+function product(A,B){
+ const C=new Float64Array(9)
+ for(let j=0;j<9;j+=3)for(let i=0;i<3;i++)C[i+j]=A[j]*B[i]+A[j+1]*B[i+3]+A[j+2]*B[i+6]
+ return C
+}
+function polar(A){
+ let m=A.slice()
+ for(let k=0;k<10;k++){
+  const [a,b,c,d,e,f,g,h,i]=m
+  const w=[e*i-f*h,f*g-d*i,d*h-e*g,c*h-b*i,a*i-c*g,b*g-a*h,b*f-c*e,c*d-a*f,a*e-b*d]
+  const det=w[0]*a+w[1]*b+w[2]*c
+  if(Math.abs(det)<1.e-10)throw Error('Degenerate pose')
+  let err=0
+  for(let x=0;x<9;x++){const delta=.5*(w[x]/det-m[x]);m[x]+=delta;err+=delta*delta}
+  if(err<1.e-18)break
+ }
+ return m
+}
+function rotationAt(A,B,u){
+ // R1 R0^T is a proper rotation even when both bases are reflected.
+ const M=product(B,transpose(A))
+ let x=M[7]-M[5],y=M[2]-M[6],z=M[3]-M[1]
+ const d=Math.hypot(x,y,z),tr=M[0]+M[4]+M[8]-1
+ if(d<1.e-9){if(tr<0.)throw Error('Ambiguous half-turn');return A}
+ x/=d;y/=d;z/=d
+ const a=u*Math.atan2(d,tr),s=Math.sin(a),c=Math.cos(a),h=1-c
+ return product([c+x*x*h,x*y*h-z*s,x*z*h+y*s,x*y*h+z*s,c+y*y*h,y*z*h-x*s,x*z*h-y*s,y*z*h+x*s,c+z*z*h],A)
+}
+function keyPose(pos,o){
+ const A=[pos[o],pos[o+1],pos[o+2],pos[o+4],pos[o+5],pos[o+6],pos[o+8],pos[o+9],pos[o+10]]
+ const R=polar(A)
+ return {R,H:product(transpose(R),A)}
+}
+function betweenPoses(frame,d,pos,o,u,cache){
+ if(u===0){for(let k=0;k<12;k++)frame[d+k]=pos[o+k];return}
+ const get=i=>{let v=cache.get(i);if(!v){v=keyPose(pos,i);cache.set(i,v)}return v}
+ const a=get(o),b=get(o+12)
+ const R=rotationAt(a.R,b.R,u),H=a.H.map((v,i)=>v+(b.H[i]-v)*u),m=product(R,H)
+ for(let k=0;k<3;k++){
+  for(let l=0;l<3;l++)frame[d+4*k+l]=m[k*3+l]
+  frame[d+4*k+3]=pos[o+4*k+3]+(pos[o+4*k+15]-pos[o+4*k+3])*u
+ }
+}
+function lens(cam,o){
+ let basis=[],center=[0,0,0],len=[]
+ for(const i of [0,4,12]){
+   const k=o+i,h=Math.hypot(cam[k],cam[k+1],cam[k+2]);len.push(h)
+   for(let j=0;j<3;j++){basis.push(cam[k+j]/h);center[j]-=cam[k+j]*cam[k+3]/(h*h)}
+ }
+ return {basis:polar(basis),center,len}
+}
+function cameraAt(out,cam,o,u){
+ if(u===0){
+   for(let i=0;i<4;i++)for(let k=0;k<4;k++)out[i*4+k]=cam[o+4*k+i]
+   return
+ }
+ const a=lens(cam,o),b=lens(cam,o+16)
+ const B=rotationAt(a.basis,b.basis,u),pt=a.center.map((x,i)=>x+(b.center[i]-x)*u)
+ for(let r=0;r<3;r++){
+   const j=r===2?3:r,len=a.len[r]+(b.len[r]-a.len[r])*u
+   let t=0
+   for(let k=0;k<3;k++){out[4*k+j]=B[3*r+k]*len;t-=pt[k]*out[4*k+j]}
+   out[12+j]=t
+ }
+ for(let k=0;k<4;k++)out[k*4+2]=out[k*4+3]*(168.+.24)/(168.-.24)-(k===3?2*168.*.24/(168.-.24):0.)
+}
+function anchorWindow(j,n,period){
+ // Distribute the remainder, never force a nearly instantaneous last refresh.
+ const end=n-1,count=Math.max(1,Math.round(end/period))
+ let k=Math.min(count-1,Math.floor(j*count/Math.max(end,1)))
+ while(k>0&&j<Math.round(k*end/count))k--
+ while(k<count-1&&j>=Math.round((k+1)*end/count))k++
+ return [Math.round(k*end/count),Math.round((k+1)*end/count)]
+}
+
+
 function init(canvas){
  const gl=canvas.getContext('webgl2',{antialias:false,alpha:false,preserveDrawingBuffer:true,powerPreference:'high-performance'})
  if(!gl)throw new Error('WebGL 2 unavailable')
@@ -235,14 +360,20 @@ function init(canvas){
   for(let param of [G.TEXTURE_WRAP_S,G.TEXTURE_WRAP_T])gl.texParameteri(type,param,type===G.TEXTURE_2D?G.CLAMP_TO_EDGE:G.REPEAT)
   return t
  }
- const color=tx(0,G.TEXTURE_2D,G.LINEAR),dep=tx(1),bones=tx(2),anchors=[tx(3),tx(4)]
+ const color=tx(0,G.TEXTURE_2D,G.LINEAR),dep=tx(1),bones=tx(2),anchors=[tx(3),tx(4)],recent=tx(5)
  const ab=anchors.map(()=>gl.createFramebuffer()),adz=gl.createRenderbuffer()
  gl.disable(G.DITHER)
  const fb=gl.createFramebuffer()
- let w=0,h=0
+ let w=0,h=0,mx=0,my=0,aw=0,ah=0
  function resize(){
-  if(w===canvas.width&&h===canvas.height)return
-  w=canvas.width;h=canvas.height
+  // Render at half-pixel spacing. Never enable multisampling on the
+  // categorical correspondence buffers: interpolating point IDs is invalid.
+  const rw=2*canvas.width,rh=2*canvas.height
+  if(rw<2||rh<2||rw>4096||rh>4096)throw new RangeError('Canvas exceeds correspondence packing')
+  if(w===rw&&h===rh)return
+  w=rw;h=rh
+  // Color presentations can be larger. Only the grain pass needs overscan.
+  mx=w>1600?0:Math.min(352,(4096-w)>>1);my=w>1600?0:Math.min(188,(4096-h)>>1)
   gl.bindFramebuffer(G.FRAMEBUFFER,fb)
   gl.activeTexture(G.TEXTURE0);gl.bindTexture(G.TEXTURE_2D,color)
   gl.texImage2D(G.TEXTURE_2D,0,G.RGBA8,w,h,0,G.RGBA,G.UNSIGNED_BYTE,null)
@@ -251,16 +382,21 @@ function init(canvas){
   gl.texImage2D(G.TEXTURE_2D,0,G.DEPTH_COMPONENT24,w,h,0,G.DEPTH_COMPONENT,G.UNSIGNED_INT,null)
   gl.framebufferTexture2D(G.FRAMEBUFFER,G.DEPTH_ATTACHMENT,G.TEXTURE_2D,dep,0)
   if(gl.checkFramebufferStatus(G.FRAMEBUFFER)!==G.FRAMEBUFFER_COMPLETE)throw new Error('Incomplete render target')
+ }
+ function allocateAnchors(){
+  if(aw===w&&ah===h)return
+  gl.activeTexture(G.TEXTURE5)
+  gl.texImage2D(G.TEXTURE_2D,0,G.RGBA8,w,h,0,G.RGBA,G.UNSIGNED_BYTE,null)
   gl.bindRenderbuffer(G.RENDERBUFFER,adz)
-  gl.renderbufferStorage(G.RENDERBUFFER,G.DEPTH_COMPONENT24,w,h)
+  gl.renderbufferStorage(G.RENDERBUFFER,G.DEPTH_COMPONENT24,w+2*mx,h+2*my)
   for(let k=0;k<2;k++){
    gl.bindFramebuffer(G.FRAMEBUFFER,ab[k]);gl.activeTexture(G.TEXTURE3+k)
-   gl.texImage2D(G.TEXTURE_2D,0,G.RGBA8,w,h,0,G.RGBA,G.UNSIGNED_BYTE,null)
+   gl.texImage2D(G.TEXTURE_2D,0,G.RGBA8,w+2*mx,h+2*my,0,G.RGBA,G.UNSIGNED_BYTE,null)
    gl.framebufferTexture2D(G.FRAMEBUFFER,G.COLOR_ATTACHMENT0,G.TEXTURE_2D,anchors[k],0)
    gl.framebufferRenderbuffer(G.FRAMEBUFFER,G.DEPTH_ATTACHMENT,G.RENDERBUFFER,adz)
    if(gl.checkFramebufferStatus(G.FRAMEBUFFER)!==G.FRAMEBUFFER_COMPLETE)throw new Error('Motion target unsupported')
   }
-  gl.viewport(0,0,w,h)
+  aw=w;ah=h
  }
  const VAO=gl.createVertexArray(),vbuf=gl.createBuffer(),ibuf=gl.createBuffer()
  gl.bindVertexArray(VAO)
@@ -272,8 +408,11 @@ function init(canvas){
  gl.bindBuffer(G.ELEMENT_ARRAY_BUFFER,ibuf)
  gl.bindVertexArray(null)
  let data,frame,water=false
+ const poseCache=new Map()
  function bind(d,sea=false){
-  data=d;water=sea
+  if(!d||d.S>255||d.S<1||d.S>gl.getParameter(G.MAX_TEXTURE_SIZE))throw new Error('Unsupported pose count')
+  // Eight-bit attachment reserves zero for an empty sample.
+  data=d;water=sea;poseCache.clear()
   gl.bindVertexArray(VAO)
   gl.bindBuffer(G.ARRAY_BUFFER,vbuf)
   gl.bufferData(G.ARRAY_BUFFER,d.vertices,G.STATIC_DRAW)
@@ -285,29 +424,39 @@ function init(canvas){
  }
  const matrices=Array.from({length:3},()=>new Float32Array(16)),eye=new Float32Array(3)
  function show(v,j,style='color',seed=1){
-  resize()
+  if(style!=='color')draw(v,j,style,seed+1800000,true)
+  draw(v,j,style,seed,false)
+ }
+ function draw(v,j,style,seed,local){
+  resize();gl.viewport(0,0,w,h)
   const {S,n,F,pos,index,cam}=data
-  j=Math.max(0,Math.min(n-1,Math.round(j)))
-  const grain=style!=='color',period=31
-  const left=Math.floor(j/period)*period,right=Math.min(n-1,left+period)
+  if(!Number.isFinite(j)||!Number.isInteger(v)||v<0||v>3||!['color','noise','fine'].includes(style))throw Error('Invalid frame, version or mode')
+  j=Math.max(0,Math.min(n-1,j))
+  const grain=style!=='color'
+  if(grain)allocateAnchors()
+  const [left,right]=anchorWindow(j,n,local?7:31)
   const times=[j,left,right]
   for(let l=0;l<(grain?3:1);l++){
+   const base=Math.floor(times[l]),u=times[l]-base
    for(let k=0;k<S;++k){
-    const src=(index[v*S+k]*n+times[l])*12
-    for(let c=0;c<12;c++)frame[36*k+12*l+c]=pos[src+c]
+    const src=(index[v*S+k]*n+base)*12
+    betweenPoses(frame,36*k+12*l,pos,src,u,poseCache)
    }
-   const q=(v*n+times[l])*16
-   for(let i=0;i<4;i++)for(let k=0;k<4;k++)matrices[l][i*4+k]=cam[q+4*k+i]
+   cameraAt(matrices[l],cam,(v*n+base)*16,u)
   }
   gl.activeTexture(G.TEXTURE2);gl.texSubImage2D(G.TEXTURE_2D,0,0,0,9,S,G.RGBA,G.FLOAT,frame)
   gl.bindVertexArray(VAO);gl.enable(G.DEPTH_TEST)
   if(grain){
    const u=flow.u
    gl.useProgram(flow.p)
+   gl.uniform1i(u.recent,local?0:5)
+   gl.uniform1i(u.recover,!local)
    gl.uniform1i(u.poses,2)
-   gl.uniform2i(u.grid,w,h)
+   gl.uniform2i(u.grid,w,h);gl.uniform2i(u.pad,mx,my)
+   gl.uniform2f(u.anchorScale,w/(w+2*mx),h/(h+2*my))
+   gl.viewport(0,0,w+2*mx,h+2*my)
    for(let k=0;k<3;k++)gl.uniformMatrix4fv(u['view'+k],false,matrices[k])
-   gl.uniform3ui(u.seeds,seed+left,seed+right,seed+100000+2*j)
+   gl.uniform3ui(u.seeds,seed+left,seed+right,seed+100000+Math.round(5*j))
    const f=(j-left)/Math.max(right-left,1)*Math.PI*.5
    gl.uniform2f(u.mixAB,Math.cos(f),Math.sin(f))
    gl.clearColor(0,0,0,0)
@@ -319,15 +468,17 @@ function init(canvas){
     gl.drawElements(G.TRIANGLES,F*3,G.UNSIGNED_INT,0)
    }
    gl.bindFramebuffer(G.FRAMEBUFFER,fb)
+   gl.framebufferTexture2D(G.FRAMEBUFFER,G.COLOR_ATTACHMENT0,G.TEXTURE_2D,local?recent:color,0)
+   gl.viewport(0,0,w,h)
    gl.uniform1i(u.aback,3);gl.uniform1i(u.bback,4)
    gl.clear(G.COLOR_BUFFER_BIT|G.DEPTH_BUFFER_BIT)
    gl.uniform1i(u.shift,0)
   }else{
-   const a=(v*n+j)*16
+   const m=matrices[0]
    eye.fill(0)
-   for(let i of [0,4,12]){
-    const c=a+i,sc=-cam[c+3]/(cam[c]**2+cam[c+1]**2+cam[c+2]**2)
-    for(let k=0;k<3;k++)eye[k]+=cam[c+k]*sc
+   for(let i of [0,1,3]){
+    const sc=-m[12+i]/(m[i]**2+m[4+i]**2+m[8+i]**2)
+    for(let k=0;k<3;k++)eye[k]+=m[4*k+i]*sc
    }
    gl.bindFramebuffer(G.FRAMEBUFFER,fb)
    gl.useProgram(main.p);gl.uniform1i(main.u.poses,2);gl.uniform1i(main.u.water,water)
@@ -337,9 +488,11 @@ function init(canvas){
   }
   gl.drawElements(G.TRIANGLES,F*3,G.UNSIGNED_INT,0)
   gl.bindVertexArray(null)
+  if(local)return
   gl.bindFramebuffer(G.FRAMEBUFFER,null);gl.disable(G.DEPTH_TEST)
+  gl.viewport(0,0,canvas.width,canvas.height)
   gl.useProgram(post.p)
-  gl.uniform1ui(post.u.fresh,seed+840000+j)
+  gl.uniform1ui(post.u.fresh,seed+840000)
   gl.uniform1f(post.u.fine,style==='fine'?1:0)
   gl.uniform1i(post.u.tex,0);gl.uniform1i(post.u.depth,1)
   gl.uniform2f(post.u.grid,w,h);gl.uniform1i(post.u.grain,grain)

@@ -7,5 +7,4 @@ I05,自助洗衣房,Laundromat,铰链约束与机门开合,Washer-door hinge and
 N03,雪岭缆车,Alpine gondola,缆车交会与深度遮挡,Crossing cabins and depth order,2,8,https://dangxingyu.github.io/noisybench/?lang=zh#rebuild-N03
 N06,荒漠风泵,Desert windmill,叶轮与泵杆的周期联动,Wind rotor and piston coupling,2,8,https://dangxingyu.github.io/noisybench/?lang=zh#rebuild-N06
 H04,花市交接,Flower handoff,花束从一双手转到另一双手,Bouquet handoff between people,2,8,https://dangxingyu.github.io/noisybench/?lang=zh#rebuild-H04
-H07,室内攀岩,Indoor climbing,攀岩者的支撑点变化,Climbing support transitions,2,8,https://dangxingyu.github.io/noisybench/?lang=zh#rebuild-H07
 H08,划船训练,Rowing practice,滑座与握把的相位差,Rowing seat and handle phase,2,8,https://dangxingyu.github.io/noisybench/?lang=zh#rebuild-H08

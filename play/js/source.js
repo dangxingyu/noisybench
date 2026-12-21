@@ -6,7 +6,7 @@ function renderTexture(q,signal){
    function abort(){worker?.terminate();reject(new DOMException('Selection changed','AbortError'))}
    if(signal.aborted)return abort()
    signal.addEventListener('abort',abort,{once:true})
-   worker=new Worker('js/geometry.js')
+   worker=new Worker('js/geometry.js?v=4a16668f069e')
    worker.onmessage=e=>{
     worker.terminate();signal.removeEventListener('abort',abort)
     if(e.data.failed)return reject(Error(e.data.failed))
@@ -21,7 +21,7 @@ async function fetchPixels(q,signal){
  const base=q.clip.slice(0,-4)
  if(!/^[a-f0-9]{20}$/.test(base))throw Error('Unknown clip')
  if(NBViews.contains(base))return {pixels:await NBViews.read(base,signal),palette:[0,255]}
- const addr='atlas/bits/'+base+'.bin?v=0a6b39696665'
+ const addr='atlas/bits/'+base+'.bin?v=bb13e0b9843b'
  const r=await fetch(addr,{signal})
  if(!r.ok)throw Error('Missing source')
  const gz=new Uint8Array(await r.arrayBuffer())

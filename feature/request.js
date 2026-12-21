@@ -30,7 +30,7 @@
   if(key.url)URL.revokeObjectURL(key.url)
  }
  window.NBClip=(el,path)=>{
-  if(!path.includes('?'))path+='?v=0a6b39696665'
+  if(!path.includes('?'))path+='?v=bb13e0b9843b'
   let key=active.get(el)
   if(key?.path===path)return key.ready
   dispose(el)

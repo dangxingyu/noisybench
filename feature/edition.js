@@ -33,7 +33,7 @@ function localize(){
  $$('[data-two-views]').forEach(el=>el.href='paths/index.html?lang='+lang+'&scene='+el.dataset.twoViews)
  $$('[data-protocol]').forEach(a=>a.href='metrics/?lang='+lang+'#'+a.dataset.protocol)
  $$('[data-reconstruction]').forEach(el=>el.href='reconstruct/index.html?lang='+lang)
- $$('[data-review]').forEach(a=>a.href='metrics/NoisyBench-Review-'+lang+'.pdf')
+ $$('[data-review]').forEach(a=>a.href='metrics/NoisyBench-Review-'+lang+'.pdf?v='+{"zh":"5b4e4d839bec","en":"e6e7fe5be726"}[lang])
  $$('[data-score-methods]').forEach(el=>el.href='metrics/index.html?lang='+lang)
 
  $('#challengeLink').href='challenge.html?lang='+lang
@@ -219,6 +219,7 @@ function screenWorld(r,motion=null){
    </div>
   </div>
   <div class="nb-worldAside">
+   <p class="nb-source-note">${L('Scene preview. A question can use another camera or excerpt. Open it to see its exact input.','这里展示场景全貌。各题可能更换机位或截取片段，打开题目可查看实际评测输入。')}</p>
    <h3>${L('Five questions','本场景的 5 道题')}</h3>
    ${itemsFor(r.id).map(q=>`<button class="nb-prompt" data-open="${q.no}"><b style="color:${NBMap.colors[q.group][1]}">${num(q.no)}　${esc(skill(q))}</b><span>${esc(T(q.questions))}</span></button>`).join('')}
    ${itemsFor(r.id).some(q=>q.skill==='surface_path')?`<a class="nb-text nb-point" href="paths/index.html?scene=${r.id}&amp;lang=${lang}">${L('Triangulate a point in two views','在两个机位中标出同一个点')} →</a>`:''}

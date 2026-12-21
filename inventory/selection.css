@@ -1,0 +1,62 @@
+.nb-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  flex: none;
+  border-radius: 8px;
+  background: #eff3f8;
+  font: 550 14px/1.4 DM, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  letter-spacing: normal;
+}
+.nb-switch a, #inventory .nb-switch a {
+  padding: 5px 12px;
+  color: #495b75;
+  border-radius: 5px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.nb-switch a[aria-current], #inventory .nb-switch a[aria-current] {
+  color: #144eac;
+  background: white;
+  box-shadow: 0 1px 3px #192e4c22;
+}
+.nb-switch a:hover, #inventory .nb-switch a:hover { color: #0645a8 }
+.nb-switch small { color: #854518; padding: 0 3px }
+.nb-status {
+  font: 550 13px/1.4 DM, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  color: #26604f;
+  white-space: nowrap;
+  letter-spacing: normal;
+}
+.nb-status.nb-withheld { color: #975006 }
+.nb-set-nav, .nb-sk-title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px 22px;
+}
+.nb-set-nav { justify-content: space-between; border-bottom: 1px solid var(--rule); margin-top: 16px }
+.nb-set-nav #nav { border-bottom: 0; margin: 0 }
+.question .nb-status { display: block; margin-top: 3px }
+.question:target, .question.nb-target { background: #f2f7fe }
+.nb-recall { display: block; margin: 12px 0 20px; font-size: 15px }
+.nb-recall a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px }
+#progress.nb-filtered a:nth-child(10n) { margin-right: 0 }
+#progress.nb-filtered a.nb-break { margin-right: 5px }
+#progress a.nb-excluded { background: #8e653d; opacity: .28 }
+#progress a.nb-excluded.here { opacity: 1; --a: #975006 !important }
+#index .nb-status { font-size: 12px }
+#tag .nb-status { display: inline-block }
+@media (max-width: 735px) {
+  .nb-switch { font-size: 13px }
+  .nb-switch a, #inventory .nb-switch a { padding: 5px 9px }
+  .nb-set-nav { flex-wrap: wrap; gap: 5px; margin-top: 13px }
+  .nb-set-nav #nav { flex: 1 0 100%; order: 2 }
+  .nb-sk-title { gap: 6px; justify-content: space-between }
+  #title > div:first-child { width: 100% }
+  .nb-sk-title h1 { font-size: clamp(23px, 6.8vw, 29px) }
+  html:lang(en) #title #deck, #title #deck { margin-top: 9px; font-size: 13px; padding-right: 95px }
+  html:lang(en) .filters #skills, .filters #skills { top: -36px }
+  .question .nb-status { display: inline-block; margin: 0 0 0 6px; font-size: 12px }
+}

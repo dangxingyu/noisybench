@@ -16,12 +16,14 @@ const query=new URLSearchParams(location.search);
 let lang=Number(query.get('lang')==='en'),index=0,mode='noise',pos=0,speed=1,running=false,last=performance.now(),seen=-1;
 let field=null,colors=null,imgs=new Map(),loadingId=0,split=.5,revealing=0,pausedByDialog=false,operational=false;
 const loading=new Map();
-const state=()=>DECK.map(()=>({draft:['',''],done:false,skipped:false,correct:[false,false]}));
+const {archive,high,state:clipState}=NBClipSet;
+const state=()=>DECK.map(c=>({draft:c.questions.map(()=>''),done:false,skipped:false,correct:c.questions.map(()=>false)}));
 let answers=state();
 const active=()=>answers[index],card=()=>DECK[index],t=(z,e)=>lang?e:z;
 const finished=()=>answers.filter(r=>r.done).length;
-const corrects=()=>answers.reduce((n,r)=>n+Number(r.correct[0])+Number(r.correct[1]),0);
-const scorePair=r=>r.correct[0]&&r.correct[1];
+const corrects=()=>answers.reduce((n,r)=>n+r.correct.filter(Boolean).length,0);
+const answered=()=>answers.reduce((n,r)=>n+(r.done?r.correct.length:0),0);
+const perfect=r=>r.done&&r.correct.every(Boolean);
 const labelName=q=>({carrier:t('承重关系','Carrier'),heading:t('奔跑朝向','Heading'),digits:t('辨认数字','Read digits'),rises:t('起始升降方向','Initial direction'),front:t('前后关系','Nearer digit'),phase:t('升降节奏','Timing')}[q.skill]);
 const table=x=>x.trim().normalize('NFKC').toUpperCase().replace(/\s+/g,' ');
 
@@ -180,7 +182,12 @@ async function go(i){
 function updateText(){
   document.documentElement.lang=t('zh-Hans','en');
   put('#title',t('看动作，猜梗','Catch the meme'));
-  put('#sub',t('梗图加试','Meme trials'));
+  put('#sub',archive?t('历史题号 · 含已退出','History · includes removed IDs'):t('主卷短片','Core clips'));
+  if(!query.has('scene')&&!query.has('duel')){
+    const u=new URL(location.href);
+    u.searchParams.set('lang',t('zh','en'));u.searchParams.set('clip',card().ref);
+    history.replaceState(history.state,'',u);
+  }
   document.title='NoisyBench · '+$('#title').textContent;
   put('#lang span',t('English','中文'));
   put('#help span',t('玩法','How to play'));
@@ -195,28 +202,37 @@ function updateText(){
   caption('#play',running?t('暂停','Pause'):t('播放','Play'));
   $('#screen').setAttribute('aria-label',t('四秒片段。点画面暂停或播放。','Four-second clip. Click to pause or play.'));
   $('#prev').disabled=index===0;$('#next').disabled=index===DECK.length-1;
-  put('#num',code(index+1));put('#category',card().category[lang]);
+  const question=card().questions[0];
+  const tier=high.has(question.label)?t('完整场景','Full scenes'):t('基础实验','Basic stimuli');
+  put('#num',card().ref.slice(2));
+  put('#category',archive?t('历史题号','Historical IDs'):tier+' · '+labelName(question));
   const count=finished();
-  put('#results span',t('成绩 ','Score ')+corrects()+' / '+2*count);
+  $('#results').hidden=archive;
+  put('#results span',t('成绩 ','Score ')+corrects()+' / '+answered());
   if(!count)put('#results span',t('成绩','Score'));
   put('#progress',t('已完成 ','Done ')+count+' / '+DECK.length);
   $('.pbar i').style.width=(100*count/DECK.length)+'%';
   const tabs=$('#navigator');tabs.replaceChildren();
   DECK.forEach((c,i)=>{
-    const a=answers[i],b=el('button','film'+(a.done?' finished':'')+(scorePair(a)?' perfect':''),code(i+1));
+    const a=answers[i],b=el('button','film'+(a.done?' finished':'')+(perfect(a)?' perfect':''),c.ref.slice(2));
     b.dataset.clip=i;b.setAttribute('aria-current',String(i===index));
     const num=a.correct.filter(Boolean).length;
-    const hint=t('第 '+(i+1)+' 段','Clip '+(i+1))+' · '+c.category[lang]+(a.done?' · '+num+'/2':'');
+    const hint=c.questions.map(q=>q.label).join(' · ')+' · '+(archive?c.category[lang]:labelName(c.questions[0]))+(a.done&&!archive?' · '+num+'/'+c.questions.length:'');
     b.title=hint;b.setAttribute('aria-label',hint);
-    if(scorePair(a))b.insertAdjacentHTML('beforeend',icon('check'));
+    if(perfect(a)&&!archive)b.insertAdjacentHTML('beforeend',icon('check'));
     else if(a.done)b.insertAdjacentHTML('beforeend',icon(a.skipped?'right':'score'));
     b.onclick=()=>navigate(i);
     tabs.append(b)
   });
   const legend=$('#legend');legend.replaceChildren();
-  const info=el('span','',t('12 段短片，每段 2 问','12 clips, 2 questions each'));
+  const total=DECK.reduce((n,c)=>n+c.questions.length,0);
+  const info=el('span','',t(DECK.length+' 段短片，'+total+' 问',DECK.length+' clips, '+total+' questions'));
   info.append(el('small','','　·　24 fps'));
   const done=el('button','',t('查看成绩','See results'));done.insertAdjacentHTML('beforeend',icon('next'));done.onclick=results;
+  if(archive){
+    done.textContent=t('返回当前题库','Back to current set');
+    done.onclick=()=>location.assign('./?lang='+t('zh','en'));
+  }
   legend.append(info,done);
 }
 function navigate(i){
@@ -232,10 +248,10 @@ function filled(q,a){
 function updateButtons(){
   const r=active(),next=$('#commit');
   next.disabled=!field||(!r.done&&!card().questions.every((q,j)=>filled(q,r.draft[j])));
-  next.innerHTML=(r.done?(finished()===DECK.length?t('看成绩','See results'):t('下一段','Next clip')):t('揭晓原片','Reveal'))+icon('next');
+  next.innerHTML=(r.done?(finished()===DECK.length?(archive?t('返回当前题库','Back to current set'):t('看成绩','See results')):t('下一段','Next clip')):t('揭晓原片','Reveal'))+icon('next');
   const skip=$('#skip');skip.disabled=!field;
   skip.textContent=r.done?t('再看一遍','Replay'):t('跳过看答案','Skip & reveal');
-  skip.title=r.done?t('从头播放','Play from the start'):t('跳过本段，两问均记 0 分','Skip both questions for zero points');
+  skip.title=r.done?t('从头播放','Play from the start'):archive?t('查看参考答案','View reference'):t('跳过本段记 0 分','Skip this clip for zero points');
 }
 function note(c){
   const [a,b]=c.questions.map(q=>q.key);
@@ -257,7 +273,10 @@ function renderQuestions(){
   const c=card(),r=active(),host=$('#fields');host.replaceChildren();
   c.questions.forEach((q,j)=>{
     const group=el('fieldset');
-    const header=el('legend','',q.text[lang]);header.id='heading-'+j;group.append(header);
+    const header=el('legend','',q.text[lang]);header.id='heading-'+j;
+    const code=el('small','',q.label+(archive?' · '+clipState(q.label):''));
+    code.style.color=archive&&!NBClipSet.kept(q.label)?'#975006':'#445779';
+    header.prepend(code,'　');group.append(header);
     if(q.options.length){
       const choices=el('div','choices');
       for(const [value,zh,en]of q.options){
@@ -287,8 +306,9 @@ function renderQuestions(){
   });
   const fb=$('#feedback');fb.hidden=!r.done;fb.replaceChildren();
   if(r.done){
-    const grade=r.skipped?t('本段已跳过','Skipped'):t('答对 '+r.correct.filter(Boolean).length+' / 2','Score '+r.correct.filter(Boolean).length+' / 2');
-    fb.append(el('strong','',grade),el('span','',note(c)))
+    const grade=archive?t('参考答案','Reference'):r.skipped?t('本段已跳过','Skipped'):t('答对 ','Score ')+r.correct.filter(Boolean).length+' / '+c.questions.length;
+    fb.append(el('strong','',grade));
+    if(c.questions.length===2)fb.append(el('span','',note(c)));
   }
   updateButtons();
 }
@@ -300,12 +320,13 @@ function submit(skip=false){
       let i=(d+index)%DECK.length;
       if(!answers[i].done){navigate(i);return}
     }
-    results();return
+    if(archive)location.assign('./?lang='+t('zh','en'));else results();
+    return
   }
   if(!skip&&$('#commit').disabled)return;
   r.done=true;r.skipped=skip;
   r.correct=card().questions.map((q,j)=>!skip&&table(q.key)===table(r.draft[j]));
-  if(skip)r.draft=['',''];
+  if(skip)r.draft=card().questions.map(()=>'');
   updateText();renderQuestions();modeBar();
   change('color',true);
   if($('#screen').getBoundingClientRect().top< -100)$('#player').scrollIntoView({block:'start',behavior:reduced.matches?'instant':'smooth'});
@@ -322,9 +343,9 @@ function help(){
   const d=dialog(t('怎么玩？','How to play'));
   for(const text of [
     t('每段 4 秒，循环播放。按空格或点画面暂停，拖动进度条逐帧看。','Each four-second clip loops. Tap the picture or press Space to pause. Scrub the bar to inspect a frame.'),
-    t('看清以后答两问，各得 1 分。想直接揭晓也可以，跳过的两问记 0 分。','Each question is worth one point. Showing the answer without submitting skips both questions for zero points.'),
+    archive?t('历史题号仅供查询。','Historical questions are shown for reference.'):t('每段一问，答对得 1 分。跳过该段记 0 分。','Each clip has one question worth one point. Skipping a clip scores zero.'),
     t('揭晓后，试试「帧差」或拖动「对照」里的白线。帧差只显示相邻两帧发生变化的位置。','After revealing the scene, try Change or drag the divider in Split. Change shows which pixels differ between adjacent frames.'),
-    t('这是一组独立加试。成绩只在本页保留，刷新前可以导出作答。','These trials are scored separately. Answers stay in this page. Download them before refreshing.')
+    archive?t('可从题单下方返回当前题库。','Use the link below the clips to return to the current set.'):t('这些短片题计入主卷。作答只在本页保留，刷新前可以导出。','These questions count toward the core set. Answers stay on this page. Download them before refreshing.')
   ])d.append(el('p','',text));
   const ok=el('button','primary',t('继续','Continue'));ok.onclick=()=>$('#modal').close();d.append(ok);
 }
@@ -339,13 +360,12 @@ function download(){
 function results(){
   const body=dialog(t('我的成绩','My score'));
   const cnt=finished(),grade=corrects();
-  body.append(el('p','',t('完成 '+cnt+' / 12 段，答对 '+grade+' / '+2*cnt+' 问。','Completed '+cnt+' of 12 clips. '+grade+' of '+2*cnt+' answers correct.')));
+  body.append(el('p','',t('完成 '+cnt+' / '+DECK.length+' 段，答对 '+grade+' / '+answered()+' 问。','Completed '+cnt+' of '+DECK.length+' clips. Correct answers '+grade+' / '+answered()+'.')));
   const stats={};
   DECK.forEach((c,i)=>c.questions.forEach((q,j)=>{
     const k=labelName(q);stats[k]??=[0,0];
     if(answers[i].done){stats[k][1]++;stats[k][0]+=Number(answers[i].correct[j])}
   }));
-  stats[t('两问全对的片段','Both answers correct')]=[answers.filter(scorePair).length,cnt];
   for(const [k,[a,b]]of Object.entries(stats)){
     const row=el('div','resultrow');row.append(el('span','label',k),el('strong','',b?a+' / '+b:'—'));body.append(row)
   }
@@ -401,4 +421,10 @@ document.addEventListener('keydown',e=>{
     e.preventDefault();seek(Math.floor(pos)+(e.key==='ArrowLeft'?-1:1))
   }
 });
-go(Math.max(0,DECK.findIndex(c=>c.ref===(query.get('clip')||'').toUpperCase())));requestAnimationFrame(tick);
+if(DECK.length){
+  const narrow=matchMedia('(max-width: 740px)');
+  const columns=()=>$('#navigator').style.gridTemplateColumns=archive?'':'repeat('+Math.min(DECK.length,narrow.matches?4:8)+', minmax(0,1fr))';
+  narrow.addEventListener('change',columns);columns();
+  go(Math.max(0,DECK.findIndex(c=>c.ref===NBClipSet.ref)));
+  requestAnimationFrame(tick);
+}else location.replace('../inventory/?lang='+t('zh','en')+'#main');

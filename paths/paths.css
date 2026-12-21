@@ -59,7 +59,7 @@ figcaption strong,.topline strong,.bar strong {font-weight:580}
 .sensor {display:block;position:relative;isolation:isolate;aspect-ratio:3 / 2;width:100%;touch-action:manipulation;background:#15161a;border-radius:5px}
 .sensor.edit {cursor:crosshair;touch-action:none}
 .noise,.overlay {position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none;border-radius:inherit}
-.noise {image-rendering:pixelated}
+.noise {image-rendering:auto}
 .loading {position:absolute;inset:0;background:#101116ec;display:flex;align-items:center;justify-content:center;gap:16px;text-align:center;padding:12px;z-index:3;font-size:14px}
 .loading button {color:var(--gold);text-decoration:underline}
 .studio {grid-area:studio;position:relative;isolation:isolate}
