@@ -1589,7 +1589,7 @@ function samePage(index){
  const buffer={k}
  let ended=false,ready=false,forced=false,marked=false,wants=!reduce.matches,hz=1
  let cursor=0,shown=-1,position=0,tick=null,pending=null,raf=0,rvfc=0
- let loading=false,inNoise=false,deadline,playAttempt=0,warm=0
+ let loading=false,inNoise=false,deadline,playAttempt=0,warm=0,nativeOnly=false
  const visible=()=>!ended&&!document.hidden&&!host.hidden&&!root.hidden&&seen&&!document.querySelector('dialog[open]')
  const frame=t=>Math.min(last,Math.max(0,Math.floor(t*fps+.0001)))
  const wrap=i=>((i%n)+n)%n
@@ -1680,19 +1680,29 @@ function samePage(index){
     const begin=()=>m.play().then(arm).catch(()=>{
        if(!ended&&!inNoise&&attempt===playAttempt){wants=false;controls()}
     })
-    // These panels draw a hidden video directly. Hand off its selected
-    // exposure to the same read-ahead queue used by the gallery player.
+    // The three panels share a display clock. Read the indexed RGB
+    // exposure while the hidden native video stays paused. A native loop
+    // seek can stall or return an earlier texture after crossing zero.
     const frames=window.NBFrames
-    if(!frames)return begin()
-    const first=cursor,start=performance.now()
-    function prime(t){
+    if(!frames||nativeOnly)return begin()
+    let lastReady=performance.now()
+    function sample(t){
        warm=0
-       const snap=frames.sample(m,first,t)
-       if(snap===undefined&&t-start<165){warm=requestAnimationFrame(prime);return}
-       frames.endSample(m,snap?first:undefined)
-       begin()
+       if(ended||!wants||!visible()||inNoise||loading){frames.endSample(m);return}
+       const next=tick?wrap(tick.base+tick.now(t)*fps*hz/120):cursor
+       const i=pointFrame(next)%n
+       const snap=frames.sample(m,i,t)
+       if(snap){
+          if(!tick){tick={now:phaseClock48(),base:cursor};tick.now(t)}
+          lastReady=t
+          if(i!==shown)publish(i,snap)
+       }else if(snap===null||t-lastReady>=165){
+          // Keep the native fallback on the last frame actually drawn.
+          frames.endSample(m);nativeOnly=true;tick=null;seek(cursor);return
+       }
+       warm=requestAnimationFrame(sample)
     }
-    prime(start)
+    sample(lastReady)
  }
  function seek(i){
     cursor=wrap(i);position=cursor;tick=null
@@ -1702,7 +1712,7 @@ function samePage(index){
     if(!ready)return
     // The target is safely inside the selected frame, including the final exposure.
     m.currentTime=(cursor+.25)/fps
-    window.NBFrames?.prepare?.(m)
+    if(!nativeOnly)window.NBFrames?.prepare?.(m)
     if(!m.seeking)settle()
  }
  function settle(){

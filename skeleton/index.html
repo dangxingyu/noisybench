@@ -162,7 +162,22 @@ h2{font-size:clamp(18px,1.6vw,21px);line-height:1.45;font-weight:590;letter-spac
 @media(max-width:385px){nav.bound{gap:9px;font-size:12px}#lang{padding-left:9px}#home{gap:3px}}
 @media(max-width:352px){#matrix{display:none}}
 </style>
-</head>
+<style>
+#m-tools{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:8px;flex-wrap:wrap}
+#m-modes{padding:3px;border-radius:10px;background:#eff3f9;display:flex;align-items:stretch}
+#m-modes button{display:flex;align-items:center;gap:6px;position:relative;color:#52627a;font-weight:570;font-size:14px;padding:8px 14px;border-radius:7px;line-height:1.2}
+#m-modes button:hover{color:#162e54}
+#m-modes button[aria-pressed=true]{background:#fff;color:#164ec1;box-shadow:0 1px 4px #23385421}
+#m-version{color:#315790;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#a3b6d6;font-size:13px}
+#m-version:hover{color:#164ec1}
+#m-rgb{display:block;width:100%;height:auto;position:static;inset:auto;aspect-ratio:3/2}
+#m-pixels[hidden],#m-rgb[hidden]{display:none}
+#m-scrim{background:transparent;z-index:1}
+#m-info{margin:10px 0 0;color:#52617a;line-height:1.5;font-size:13px}
+#mesh31 .m-title b{line-height:1.45}
+@media(max-width:860px){#m-modes button{font-size:13px;padding:8px 10px}#m-version{font-size:12px}}
+@media(max-width:395px){#m-modes button{font-size:12px;padding:8px}#m-tools{gap:5px}#m-phase{font-size:12px}#m-version{font-size:11.5px}}
+</style></head>
 <body>
 <header><nav class="bound"><a id="home"><svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M16 10H3m6-6-6 6 6 6"/></svg><span></span></a><a id="results49"></a><a id="matrix"></a><button id="lang"></button></nav></header>
 <main class="bound">
@@ -267,9 +282,12 @@ function frameElapsed(start){
 /* Reconstruction shares the QA display clock, but reads its own lossless frames. */
 const isMesh = url.searchParams.get('task')==='3d'||directID==='3D-N03';
 $('results49').href='../leaderboard/?lang='+lang+'&build=f4df9f99ab31'+(isMesh?'#mesh':'');
-$('results49').textContent=isMesh?L('重建结果','3D results'):L('排行榜','Leaderboard');
+const originalMesh=url.searchParams.get('edition')==='v49';
+$('results49').textContent=isMesh?L('原版成绩','v49 results'):L('排行榜','Leaderboard');
 const chooseQA=new URL(location.href);
 chooseQA.searchParams.delete('task');
+chooseQA.searchParams.delete('edition');
+if(isMesh)chooseQA.searchParams.delete('view');
 if(directID==='3D-N03')chooseQA.hash='';
 const chooseMesh=new URL(location.href);
 chooseMesh.hash='';chooseMesh.searchParams.set('task','3d');
@@ -289,11 +307,25 @@ if(isMesh){
  document.querySelector('h1 span').textContent=L('小卷','');
  $('progress').hidden=true;$('title').classList.add('meshTitle31');
  $('deck').textContent=L('单独计分 · 1 个场景 · 8 个时刻 · 2 个隐藏机位','Scored separately · 1 scene · 8 instants · 2 held-out views');
- document.title=L('雪岭缆车','Alpine gondolas')+' · Skeleton · NoisyBench';
+ const sceneTitle=originalMesh?L('雪岭缆车','Snow ridge gondolas'):L('山地缆车','Alpine gondolas');
+ const revision=originalMesh?L('原版 v49 · 已计分','Original v49 · Scored'):L('简化版 · 暂未计分','Simplified · Not scored');
+ const otherEdition=new URL(chooseMesh.href);
+ if(originalMesh)otherEdition.searchParams.delete('edition');else otherEdition.searchParams.set('edition','v49');
+ const signalURL=originalMesh?'../reconstruct/signal.bin?v=8b6f8eee52d8':'./alpine/signal.bin?v=3301b03b41c2';
+ const downloadURL=originalMesh?'../reconstruct/N03-request.zip?v=ecf55e762d07':'./alpine/N03-open-request.zip?v=6c7e3ced9c51';
+ document.title=sceneTitle+' · Skeleton · NoisyBench';
  const mesh=document.createElement('section');mesh.id='mesh31';mesh.setAttribute('aria-labelledby','m-task');
  mesh.innerHTML=`
  <div id="m-box">
+   <div id="m-tools">
+     <div id="m-modes" role="group" aria-label="${L('视频内容','Display')}">
+       <button id="m-noise-mode" aria-pressed="true" disabled>${L('噪声输入','Noise')}</button>
+       <button id="m-color-mode" aria-pressed="false" disabled>${L('彩色参考','Colour')}</button>
+     </div>
+     <a id="m-version" href="${safe(otherEdition.href)}">${originalMesh?L('查看简化版','Simplified scene'):L('查看计分原版','Scored original')}</a>
+   </div>
    <div id="m-screen">
+     <canvas hidden id="m-rgb" width="864" height="576" role="img" aria-label="${L('同一时刻的彩色参考','Colour reference from the same instant')}"></canvas>
      <canvas id="m-pixels" width="288" height="192" role="img" aria-label="${L('相机 A 的噪声视频','Noise sequence from camera A')}"></canvas>
      <button id="m-scrim" disabled><span>${L('正在加载视频','Loading clip')}</span></button>
    </div>
@@ -303,12 +335,13 @@ if(isMesh){
      <output id="m-meter" for="m-seek">000 / 359</output>
      <select id="m-speed" aria-label="${L('播放速度','Playback speed')}"><option value="0.25">¼×</option><option value="0.5">½×</option><option value="1" selected>1×</option></select>
    </div>
-   <div id="m-phase"><span>${L('跳至评分帧','Inspect a scored frame')}</span><span>288 × 192 · 60 fps · 6 s</span></div>
+   <div id="m-phase"><span>${L('跳至评分帧','Inspect a scored frame')}</span><span id="m-resolution">288 × 192 · 60 fps · 6 s</span></div>
    <div id="m-slots" role="group" aria-label="${L('评分帧','Scored frames')}"></div>
+   <p id="m-info">${L('切换画面可对照同一帧。评测时只提供噪声视频和相机标定。','Switch views at the same frame. Models receive only the noisy video and camera calibration.')}</p>
  </div>
  <div>
-   <div class="m-title">3D-N03 <b>${L('动态三维重建','Dynamic 3D reconstruction')}</b></div>
-   <h2 id="m-task">${L('雪岭缆车','Alpine gondolas')}</h2>
+   <div class="m-title">3D-N03 <b>${revision}</b></div>
+   <h2 id="m-task">${sceneTitle}</h2>
    <p class="m-body">${L('从相机 A 的噪声视频中恢复一套三角网格。场景换个角度看时，哪些表面还在原处，哪些部件随时间移动？','Recover one triangle mesh from camera A’s noise sequence. Which surfaces stay fixed and which parts move when the scene is viewed from a new angle?')}</p>
    <dl class="m-def">
      <dt>${L('输入','Input')}</dt><dd>${L('连续 360 帧和相机 A 的逐帧标定。','All 360 frames and per-frame calibration for camera A.')}</dd>
@@ -316,7 +349,7 @@ if(isMesh){
      <dt>${L('权限','Tools')}</dt><dd>${L('可用 Python、几何计算和着色器。禁止自行计算光流或调用任何光流工具。','Python, geometry code and shaders are allowed. No optical flow, including custom implementations.')}</dd>
      <dt>${L('评分','Scoring')}</dt><dd>${L('两个隐藏机位等权，分别报告深度 F1、运动区域深度 F1、三维运动召回率和静止区域召回率。','Average the two hidden views equally. Report depth F1, moving depth F1, 3D motion recall and static recall separately.')}</dd>
    </dl>
-   <a id="m-file" href="../reconstruct/N03-request.zip?v=ecf55e762d07" download="N03-request.zip"><span>${L('下载重建题','Download task')}</span><small>ZIP · 7.3 MiB</small></a>
+   <a id="m-file" href="${downloadURL}" download="${originalMesh?'N03-request.zip':'N03-open-request.zip'}"><span>${L('下载重建题','Download task')}</span><small>ZIP · ${originalMesh?'7.3':'7.0'} MiB</small></a>
    <p id="m-contents">input.mp4 · calibration.npz · question.json</p>
    <details id="m-schema"><summary>${L('坐标系与提交格式','Coordinates and submission format')}</summary>
    <p>${L('以首帧相机为原点，x 向右，y 向下，z 向前。首帧正深度的中位数为 1。共用同一套顶点和三角面。部件 0 固定。','The camera at frame zero is the origin. Axes point right, down and forward. Unit depth is the median positive depth of the first frame. Part 0 stays fixed.')}</p>
@@ -329,6 +362,148 @@ if(isMesh){
  const sampleTimes=[0,45,98,147,200,249,302,359];
  const frameTicks=clockHz/60;
  let current=0,bits=null,playing=false,timeline=null,raf=0,missing=false;
+ // The colour clip is for inspection only. Fetch on demand, and keep it
+ // on the same source-frame clock as the binary stimulus when supported.
+ const colour=$('m-rgb'), canvas=$('m-pixels'), ctx=colour.getContext('2d',{alpha:false});
+ const movie=document.createElement('video'),frames=window.NBFrames;
+ movie.playsInline=true; movie.muted=true; movie.preload='auto';
+ let reference=false, ready=false, fetching=null, requested=0;
+ let native=!frames||!window.VideoDecoder||!window.EncodedVideoChunk;
+ let turn=0, boot=0;
+ const colourURL=originalMesh?'../play/atlas/reference/N03.mp4?v=7ce28438722d':'./alpine/color.mp4?v=f0eef337f4fe';
+ const colourButton=$('m-color-mode'), inputButton=$('m-noise-mode');
+ function selectMode(active){
+   reference=active;
+   for(const b of [inputButton,colourButton])b.setAttribute('aria-pressed',String((b===colourButton)===active));
+   const link=new URL(location.href);
+   if(active)link.searchParams.set('view','color');else link.searchParams.delete('view');
+   history.replaceState(null,'',link);
+   const other=new URL($('m-version').href);
+   if(active)other.searchParams.set('view','color');else other.searchParams.delete('view');
+   $('m-version').href=other.href
+ }
+ function reveal(on){
+   canvas.hidden=on;colour.hidden=!on;
+   $('m-resolution').textContent=(on?'864 × 576':'288 × 192')+' · 60 fps · 6 s'
+ }
+ function prepareMovie(){
+   if(fetching)return fetching;
+   fetching=(async()=>{
+     if(native)return preparePortable();
+     const r=await fetch(colourURL);if(!r.ok)throw Error('colour');
+     const blob=await r.blob();
+     if(!native)frames.stage(movie,blob);
+     const src=URL.createObjectURL(blob);
+     try{
+       await new Promise((resolve,reject)=>{
+         movie.onloadeddata=resolve;movie.onerror=reject;
+         movie.src=src;movie.load()
+       });
+       if(Math.round(movie.duration*60)!==360||movie.videoWidth!==864||movie.videoHeight!==576)throw Error('duration');
+       ready=true
+     }finally{URL.revokeObjectURL(src)}
+   })().catch(e=>{fetching=null;throw e});
+   return fetching
+ }
+ function drawColour(pic,i){
+   if(!reference)return;
+   ctx.drawImage(pic,0,0,864,576);
+   reveal(true);
+   if(screen.firstChild)screen.textContent='';
+   report(i)
+ }
+ // With no WebCodecs, use indexed pictures rather than a second,
+ // free-running video clock. Decode a small window around the playhead.
+ const portableURL=originalMesh?'./alpine/ridge.webpseq?v=2e8755ba7f18':'./alpine/slope.webpseq?v=dc5c5e17dc20';
+ let slices=null,thumbs=new Map(),error=null;
+ async function preparePortable(){
+   native=true;frames?.forget(movie);
+   const response=await fetch(portableURL);
+   if(!response.ok)throw Error('frames');
+   const bytes=await response.blob();
+   const ix=new DataView(await bytes.slice(0,1444).arrayBuffer());
+   const off=Array.from({length:361},(_,k)=>ix.getUint32(k*4,true));
+   if(off[0]!==1444||off[360]!==bytes.size||off.some((o,i)=>i&&o<=off[i-1]))throw Error('index');
+   slices=k=>bytes.slice(off[k],off[k+1],'image/webp');
+   ready=true
+ }
+ function discardPictures(){
+   for(const v of thumbs.values())v?.close?.();
+   thumbs.clear()
+ }
+ async function readFrame(data){
+   if(typeof createImageBitmap==='function')try{return await createImageBitmap(data)}catch{}
+   const img=new Image(),src=URL.createObjectURL(data);
+   try{img.src=src;await img.decode();return img}
+   finally{URL.revokeObjectURL(src)}
+ }
+ function photographicFrame(i,t){
+   if(!native)return frames.sample(movie,i,t);
+   if(!ready)return;
+   const queue=thumbs;
+   for(const [k,pic]of queue){
+     const d=(k+360-i)%360;
+     if(d>=10&&d!==359){pic?.close?.();queue.delete(k)}
+   }
+   for(let j=0;j<(playing?10:1);j++){
+     const k=(i+j)%360;
+     if(queue.has(k))continue;
+     queue.set(k,null);
+     readFrame(slices(k)).then(pic=>{
+       if(queue.get(k)===null)queue.set(k,pic);
+       else pic.close?.()
+     },e=>{if(queue.has(k))error=e})
+   }
+   if(error)throw error;
+   return queue.get(i)||undefined
+ }
+ function failedColour(){
+   if(!reference)return;
+   stop();selectMode(false);reveal(false);present(current,true);
+   ready=false;fetching=null;error=null;discardPictures();
+   const note=document.createElement('span');note.textContent=L('彩色参考加载失败，可重试','Reference unavailable. Try again.');
+   screen.replaceChildren(note)
+ }
+ function usePortable(){
+   if(native){failedColour();return}
+   ready=false;fetching=preparePortable();
+   fetching.then(()=>{if(reference)seekColour(requested)},failedColour)
+ }
+
+ function cancelColour(){turn++;frames?.endSample(movie)}
+ // A seek or a cold decoder must not charge its load time to playback.
+ function seekColour(i){
+   requested=i; cancelAnimationFrame(raf);cancelColour();
+   const token=turn;
+   timeline=null;
+   const arrive=t=>{
+     if(token!==turn||!reference)return;
+     let picture;
+     try{picture=photographicFrame(i,t)}catch{failedColour();return}
+     if(picture===null||t-boot>2500){usePortable();return}
+     if(!picture){raf=requestAnimationFrame(arrive);return}
+     drawColour(picture,i);
+     if(playing){timeline={elapsed:frameElapsed(t),previous:0,ticks:i*frameTicks,index:i};raf=requestAnimationFrame(paint)}
+     else frames?.endSample(movie)
+   };
+   if(!ready)return;
+   boot=performance.now();raf=requestAnimationFrame(arrive)
+ }
+ async function changeMode(want){
+   if(!bits||want===reference)return;
+   cancelAnimationFrame(raf);cancelColour();timeline=null;
+   selectMode(want);requested=current;screen.textContent='';
+   if(!want){discardPictures();reveal(false);present(current,true);if(playing)raf=requestAnimationFrame(paint);return}
+   const label=document.createElement('span');
+   if(!ready){label.textContent=L('正在加载彩色参考','Loading reference');screen.append(label)}
+   try{await prepareMovie();if(reference)seekColour(requested)}
+   catch{
+     if(reference)usePortable()
+   }
+ }
+ colourButton.onclick=()=>changeMode(true);
+ inputButton.onclick=()=>changeMode(false);
+
  const pauseLabel=()=>playing?L('暂停','Pause'):L('播放','Play');
  function mark(){
    const name=pauseLabel();p.title=name;p.setAttribute('aria-label',name);
@@ -340,7 +515,10 @@ if(isMesh){
    current=v;
    let base=6912*v;
    for(let k=0;k<data.length;k++)data[k]=(bits[base+(k>>3)]>>(k&7))&1?0xffffffff:0xff000000;
-   output.putImageData(panel,0,0);scr.value=v;meter.value=('00'+v).slice(-3)+' / 359';
+   output.putImageData(panel,0,0);report(v)
+ }
+ function report(v){
+   current=v;requested=v;scr.value=v;meter.value=('00'+v).slice(-3)+' / 359';
    for(const b of slots.children)b.setAttribute('aria-pressed',String(+b.value===v))
  }
  function paint(t){
@@ -355,15 +533,36 @@ if(isMesh){
    timeline.previous=now;
    const due=Math.floor(timeline.ticks/frameTicks)-(timeline.delayed||0);
    timeline.index=due-refreshCost48(timeline,t,due-timeline.index,rate===1);
-   present(timeline.index%360);raf=requestAnimationFrame(paint)
+   const n=timeline.index%360;
+   if(reference){
+     if(n!==current){
+       let picture;
+       try{picture=photographicFrame(n,t)}catch{failedColour();return}
+       if(!picture){
+         if(picture===null){requested=n;usePortable();return}
+         seekColour(n);return
+       }
+       drawColour(picture,n)
+     }
+   }else present(n);
+   raf=requestAnimationFrame(paint)
  }
- function stop(){cancelAnimationFrame(raf);playing=false;mark()}
+ function stop(){
+   cancelAnimationFrame(raf);
+   if(reference)cancelColour();
+   playing=false;mark()
+ }
  function toggle(){
    if(!bits)return;
    if(playing){stop();return}
-   timeline=null;playing=true;mark();raf=requestAnimationFrame(paint)
+   timeline=null;playing=true;screen.textContent='';mark();
+   if(reference)seekColour(requested===359?0:requested);
+   else raf=requestAnimationFrame(paint)
  }
- function jump(k){stop();present(Math.min(359,Math.max(0,k)))}
+ function jump(k){
+   stop();const v=Math.min(359,Math.max(0,k));
+   if(reference)seekColour(v);else present(v)
+ }
  for(const f of sampleTimes){
    const b=document.createElement('button');b.disabled=true;b.value=f;b.textContent=f;
    b.setAttribute('aria-label',L('第 '+f+' 帧','Frame '+f));b.title=(f/60).toFixed(3)+' s';b.onclick=()=>jump(f);slots.append(b)
@@ -374,18 +573,19 @@ if(isMesh){
  document.addEventListener('keydown',e=>{
    if(!bits||e.metaKey||e.ctrlKey||e.altKey||e.target.closest('input,select,button,a,summary'))return;
    if(e.code==='Space'){e.preventDefault();toggle()}
-   if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();jump(current+(e.key==='ArrowLeft'?-1:1))}
+   if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();jump((reference?requested:current)+(e.key==='ArrowLeft'?-1:1))}
  });
  async function start(){
    missing=false;screen.disabled=true;mark();
    try{
-     const req=await fetch('../reconstruct/signal.bin?v=8b6f8eee52d8');
+     const req=await fetch(signalURL);
      if(!req.ok)throw Error('signal');
      const view=new Uint8Array(await req.arrayBuffer());
      if(view.byteLength!==2488320)throw Error('length');
      bits=view;screen.textContent='';present(0,true);
      for(const b of slots.children)b.disabled=false;
-     p.disabled=scr.disabled=false;
+     inputButton.disabled=colourButton.disabled=p.disabled=scr.disabled=false;
+     if(url.searchParams.get('view')==='color')changeMode(true);
      if(!document.hidden && !matchMedia('(prefers-reduced-motion: reduce)').matches)toggle()
    }catch(e){missing=true;screen.innerHTML='<span>'+L('视频加载失败，点击重试','Clip unavailable. Retry')+'</span>';mark()}
    finally{screen.disabled=false}
