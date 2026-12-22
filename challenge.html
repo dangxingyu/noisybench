@@ -15,20 +15,20 @@
 <style>@font-face{font-family:DM;src:url(assets/dm-sans.woff2)}@font-face{font-family:Instrument;src:url(assets/instrument-regular.woff2)}@font-face{font-family:Instrument;src:url(assets/instrument-italic.woff2);font-style:italic}</style><link rel="stylesheet" href="feature/challenge.css?v=d3152fc74553">
 </head>
 <body class="nb-challenge">
-<header><a id="backHome" href="./?build=9e39c426d348">NoisyBench</a><button id="switchChallenge">中文</button></header>
+<header><a id="backHome" href="./?build=b7312f89eb9d">NoisyBench</a><button id="switchChallenge">中文</button></header>
 <main id="challenge" class="gc" aria-label="Motion challenge"></main>
-<script src="feature/challenge.js?v=d519d645c2cf"></script>
+<script src="feature/challenge.js?v=63d7e68fce5e"></script>
 <script>
 const lang=new URLSearchParams(location.search).get("lang")||navigator.language.toLowerCase().slice(0,2)
 const zh=lang==="zh"
 document.documentElement.lang=zh?"zh":"en"
 if(zh)document.title="NoisyBench · 你认得这个动作吗？"
 const home=document.getElementById("backHome")
-home.search="?lang="+(zh?"zh":"en")+'&build=9e39c426d348'
+home.search="?lang="+(zh?"zh":"en")+'&build=b7312f89eb9d'
 home.textContent=zh?"回到 NoisyBench":"Back to NoisyBench"
 const btn=document.getElementById("switchChallenge")
 btn.textContent=zh?"English":"中文"
-btn.onclick=()=>{const x=new URL(location.href);x.searchParams.set('build','9e39c426d348');x.searchParams.set("lang",zh?"en":"zh");location.href=x}
+btn.onclick=()=>{const x=new URL(location.href);x.searchParams.set('build','b7312f89eb9d');x.searchParams.set("lang",zh?"en":"zh");location.href=x}
 window.NBChallenge(document.getElementById("challenge"),zh,true)
 </script>
 </body></html>
