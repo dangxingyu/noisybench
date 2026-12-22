@@ -281,9 +281,9 @@ function frameElapsed(start){
 }
 /* Reconstruction shares the QA display clock, but reads its own lossless frames. */
 const isMesh = url.searchParams.get('task')==='3d'||directID==='3D-N03';
-$('results49').href='../leaderboard/?lang='+lang+'&build=f4df9f99ab31'+(isMesh?'#mesh':'');
+$('results49').href='../leaderboard/?lang='+lang+'&build=abaa42b595f0'+(isMesh?'&edition='+(url.searchParams.get('edition')==='v49'?'v49':'open')+'#mesh':'');
 const originalMesh=url.searchParams.get('edition')==='v49';
-$('results49').textContent=isMesh?L('原版成绩','v49 results'):L('排行榜','Leaderboard');
+$('results49').textContent=isMesh?L('重建成绩','3D results'):L('排行榜','Leaderboard');
 const chooseQA=new URL(location.href);
 chooseQA.searchParams.delete('task');
 chooseQA.searchParams.delete('edition');
@@ -308,7 +308,7 @@ if(isMesh){
  $('progress').hidden=true;$('title').classList.add('meshTitle31');
  $('deck').textContent=L('单独计分 · 1 个场景 · 8 个时刻 · 2 个隐藏机位','Scored separately · 1 scene · 8 instants · 2 held-out views');
  const sceneTitle=originalMesh?L('雪岭缆车','Snow ridge gondolas'):L('山地缆车','Alpine gondolas');
- const revision=originalMesh?L('原版 v49 · 已计分','Original v49 · Scored'):L('简化版 · 暂未计分','Simplified · Not scored');
+ const revision=originalMesh?L('原版 v49 · 已计分','Original v49 · Scored'):L('简化版 · 已计分','Simplified · Scored');
  const otherEdition=new URL(chooseMesh.href);
  if(originalMesh)otherEdition.searchParams.delete('edition');else otherEdition.searchParams.set('edition','v49');
  const signalURL=originalMesh?'../reconstruct/signal.bin?v=8b6f8eee52d8':'./alpine/signal.bin?v=3301b03b41c2';
@@ -322,7 +322,7 @@ if(isMesh){
        <button id="m-noise-mode" aria-pressed="true" disabled>${L('噪声输入','Noise')}</button>
        <button id="m-color-mode" aria-pressed="false" disabled>${L('彩色参考','Colour')}</button>
      </div>
-     <a id="m-version" href="${safe(otherEdition.href)}">${originalMesh?L('查看简化版','Simplified scene'):L('查看计分原版','Scored original')}</a>
+     <a id="m-version" href="${safe(otherEdition.href)}">${originalMesh?L('查看简化版','Simplified scene'):L('查看原版','Original scene')}</a>
    </div>
    <div id="m-screen">
      <canvas hidden id="m-rgb" width="864" height="576" role="img" aria-label="${L('同一时刻的彩色参考','Colour reference from the same instant')}"></canvas>
