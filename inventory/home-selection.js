@@ -25,7 +25,7 @@
   }
   const clips=$('[data-core-clips]');
   if(clips){
-    clips.href='memes/?lang='+document.documentElement.lang+'&build=b7312f89eb9d';
+    clips.href='memes/?lang='+document.documentElement.lang+'&build=73bcf0ae0deb';
     text('small',questionN(scope.clips().length),clips);
   }
   text('.nm-end a[href^="inventory/"]',L('查看全部 '+groupN+' 组 →','All '+groupN+' groups →'));
