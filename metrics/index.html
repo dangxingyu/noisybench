@@ -450,7 +450,7 @@ th{font-weight:560}
 </style>
 </head>
 <body>
-<header><div class="wrap mast"><a class="brand" id="brand" href="../?build=e04f19f7f531">NoisyBench</a><span class="sep">/</span><span id="sectionName"></span>
+<header><div class="wrap mast"><a class="brand" id="brand" href="../?build=3592cfe818ea">NoisyBench</a><span class="sep">/</span><span id="sectionName"></span>
 <nav><a id="reader" download></a><a id="back"></a><a id="lang"></a></nav></div></header>
 <main class="wrap" id="main"></main>
 <noscript>请启用 JavaScript 查看评分示例。 Please enable JavaScript to view the scoring examples.</noscript>
@@ -463,7 +463,7 @@ const L=(cn,en)=>zh?cn:en
 const $=id=>document.getElementById(id)
 const htmlLang=zh?'zh':'en'
 const home=offline?'https://dangxingyu.github.io/noisybench/':'../'
-const link=(hash='',route='')=>home+route+'?lang='+htmlLang+'&build=e04f19f7f531'+(hash?'#'+hash:'')
+const link=(hash='',route='')=>home+route+'?lang='+htmlLang+'&build=3592cfe818ea'+(hash?'#'+hash:'')
 const fix=x=>String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')
 const val=x=>x===null?'—':x===1?'100%':x===0?'0%':x<.00005?'<0.005%':(100*x).toFixed(2)+'%'
 const A=(href,label)=>`<a href="${href}">${label}</a>`
@@ -474,7 +474,7 @@ const coreCount=DATA.groups.reduce((total,g)=>total+g.n,0)
 
 const readable=n=>n.toLocaleString('en-US')
 const links=location.pathname.split('/').pop()
-const chapter=(hash,tokens='')=>(links||'index.html')+'?lang='+htmlLang+'&build=e04f19f7f531'+tokens+'#'+hash
+const chapter=(hash,tokens='')=>(links||'index.html')+'?lang='+htmlLang+'&build=3592cfe818ea'+tokens+'#'+hash
 const title=L('评测指标与协议 · v48','Evaluation metrics · v48')
 $('reader').href='NoisyBench-Review-'+htmlLang+'.pdf?v='+{"zh":"a6d273c492ad","en":"f0e934b0dcf5"}[htmlLang]
 $('reader').innerHTML=L('<span>研究简报 </span>PDF','<span>Review </span>PDF')
@@ -493,7 +493,7 @@ let budget=Number(url.searchParams.get('frames'))||12
 budget=Math.max(2,Math.round(budget))
 function share(){
  const u=new URL(location.href)
- u.searchParams.set('build','e04f19f7f531');u.searchParams.set('lang',htmlLang)
+ u.searchParams.set('build','3592cfe818ea');u.searchParams.set('lang',htmlLang)
  if(scene)u.searchParams.set('scene',scenario[scene].code)
  else u.searchParams.delete('scene')
  if(mode!==1)u.searchParams.set('trial',DATA.control.modes[mode])
@@ -507,7 +507,7 @@ function share(){
    if(document.activeElement?.id==='budget')share.timer=setTimeout(commit,140)
    else commit()
  }
- u.searchParams.set('build','e04f19f7f531');u.searchParams.set('lang',zh?'en':'zh')
+ u.searchParams.set('build','3592cfe818ea');u.searchParams.set('lang',zh?'en':'zh')
  $('lang').href=u.href
 }
 const formats=[
@@ -606,7 +606,7 @@ $('main').innerHTML=`
  <details open id="compare"><summary>${L('三种条件的分项得分','Scores by control condition')}</summary>
  <table><caption id="row-title"></caption><thead><tr><th scope="col">${L('对照','Condition')}</th>${names.map(s=>'<th scope="col">'+s+'</th>').join('')}</tr></thead><tbody id="rows"></tbody></table>
  </details>
- <div class="links">${L("<a href=\"NoisyBench-Compare-Metrics.html?lang=zh&amp;build=e04f19f7f531\">比较冻结与延迟</a>","<a href=\"NoisyBench-Compare-Metrics.html?lang=en&amp;build=e04f19f7f531\">Compare frozen and delayed poses</a>")}</div>
+ <div class="links">${L("<a href=\"NoisyBench-Compare-Metrics.html?lang=zh&amp;build=3592cfe818ea\">比较冻结与延迟</a>","<a href=\"NoisyBench-Compare-Metrics.html?lang=en&amp;build=3592cfe818ea\">Compare frozen and delayed poses</a>")}</div>
  <div class="links">${A(link('','reconstruct/index.html'),L('转动缆车网格','Inspect the cable-car mesh'))}</div>
 </section>
 <section id="diagnostics">
@@ -620,7 +620,7 @@ $('main').innerHTML=`
 <p class="xr-strip">${L("<b>评测边界</b>　重建允许写代码和使用获准的工具，禁止计算或调用光流。评分在每景指定的 8 个时刻进行。三维位移由网格顶点的位置变化计算。","<b>Scope</b>　Reconstruction permits code and approved tools. Do not compute or call optical flow. The scorer uses eight instants per scene and measures 3D displacement from changes in mesh vertex positions.")}</p>
  <h2>${L('阈值召回与平均误差的排序差异','Sensitivity to the choice of metric')}</h2>
 <p class="expl">${L("在 9 个参考网格对照中，8 个场景的运动召回与 EPE3D 都偏向延迟版本。R04 的两种版本运动召回均为零，运动区平均误差仍能区分二者。","For eight of nine reference meshes, both motion recall and EPE3D favour delayed poses. On R04, both variants have zero motion recall and the mean moving-region error still distinguishes them.")}</p>
-<div class="links"><a href="NoisyBench-Compare-Metrics.html?lang=${htmlLang}&amp;build=e04f19f7f531">${L("比较 9 个场景的指标","Compare measures across nine scenes")}</a></div>
+<div class="links"><a href="NoisyBench-Compare-Metrics.html?lang=${htmlLang}&amp;build=3592cfe818ea">${L("比较 9 个场景的指标","Compare measures across nine scenes")}</a></div>
 </section>
 <section id="order">
  <h2 class="big">${L('抽取多少帧能覆盖事件时刻？','How many frames cover the event window?')}</h2>
@@ -666,7 +666,7 @@ $('main').innerHTML=`
  <p>${L('原生视频与有序抽帧分开报告。记录片长、送入的帧数、源帧编号、采样策略和分辨率。文件含有全部帧，也无法据此推断服务实际编码了多少帧。','Report native video and ordered frame samples separately. Record duration, delivered frame count, source indices, sampling policy and resolution. A full input file does not establish how many frames a service encodes.')}</p>
  <p>${L('保持题面和预算相同，分别比较有序帧、打乱顺序和重复单帧等对照。双机位片段在各自的时间段内做对照。彩色对照单独运行，主卷题数不变。','Compare ordered frames, shuffled frames and repeated single frames with the same prompt and budget. Apply temporal controls within each view of a two-view clip. Run colour controls separately and keep the core denominator fixed.')}</p>
  </details>
- <div class="links">${A('NoisyBench-Sampling.html?lang='+htmlLang+'&build=e04f19f7f531',L('查看重建时刻与运动覆盖','Explore motion coverage at reconstruction times'))}</div>
+ <div class="links">${A('NoisyBench-Sampling.html?lang='+htmlLang+'&build=3592cfe818ea',L('查看重建时刻与运动覆盖','Explore motion coverage at reconstruction times'))}</div>
 </section>
 
 <section id="rubric">

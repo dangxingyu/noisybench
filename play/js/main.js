@@ -65,13 +65,13 @@ function url(extra={}){
  }
 }
 const viewer=createViewer({L,T,esc,groupName,icon,round,num,skill,sceneName,scene,button,segment,url,onClose:()=>{
- if(envelope)notify('close');else location.replace('../?lang='+L('en','zh')+'&build=e04f19f7f531'+'#tasks')
+ if(envelope)notify('close');else location.replace('../?lang='+L('en','zh')+'&build=3592cfe818ea'+'#tasks')
 }})
 const currentQuestions=D.items.filter(x=>NBActive.question(x.no))
 function openNo(no,box,review,at){
  const q=currentQuestions.find(x=>x.no===Number(no))
  if(!q){
-   if(!envelope)location.replace('../inventory/?lang='+L('en','zh')+'&build=e04f19f7f531'+'#main')
+   if(!envelope)location.replace('../inventory/?lang='+L('en','zh')+'&build=3592cfe818ea'+'#main')
    return
  }
  const choices=currentQuestions.filter(x=>x===q||NBActive.kept(NBActive.qid(x.no)))
@@ -92,6 +92,6 @@ addEventListener('message',e=>{
 })
 let q=Number(query.get('n'))
 if(q>=1&&q<=200)openNo(q,query.get('box'),query.get('review')==='1',query.get('at'))
-else if(!envelope)location.replace('../?lang='+L('en','zh')+'&build=e04f19f7f531'+'#tasks')
+else if(!envelope)location.replace('../?lang='+L('en','zh')+'&build=3592cfe818ea'+'#tasks')
 notify('ready')
 })();
