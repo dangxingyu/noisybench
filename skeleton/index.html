@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Skeleton · NoisyBench</title><meta property="og:title" content="NoisyBench · Skeleton QA"><meta property="og:description" content="Explore the selected Skeleton questions and answers."><meta property="og:image" content="https://dangxingyu.github.io/noisybench/feature/cover.jpg"><meta property="og:url" content="https://dangxingyu.github.io/noisybench/skeleton/"><meta name="twitter:card" content="summary_large_image"><meta name="description" content="Explore selected NoisyBench questions and answers. Watch a clip or step through its 64 sampled frames.">
+<title>Skeleton · NoisyBench</title><meta property="og:title" content="NoisyBench · Skeleton"><meta property="og:description" content="Explore 30 QA groups and one dynamic reconstruction from noise."><meta property="og:image" content="https://dangxingyu.github.io/noisybench/feature/cover.jpg"><meta property="og:url" content="https://dangxingyu.github.io/noisybench/skeleton/"><meta name="twitter:card" content="summary_large_image"><meta name="description" content="Explore selected NoisyBench questions and answers. Watch a clip or step through its 64 sampled frames.">
 <link rel="icon" href="../feature/icon.svg"><style>@font-face{font-family:DM;src:url(../assets/dm-sans.woff2) format('woff2');font-display:swap}
 :root{--accent:#1959c9;--fg:#171c24;--muted:#586472;--line:#dee3e9;--wash:#f3f6fa;--shade:#edf4ff}
 *{box-sizing:border-box}
@@ -94,6 +94,67 @@ h2{font-size:clamp(18px,1.6vw,21px);line-height:1.45;font-weight:590;letter-spac
 @media(max-width:374px){#meta,#sample span{text-wrap:balance}}
 #meta{flex:1;min-width:0;text-wrap:balance;font-variant-numeric:tabular-nums}#sample,#fixed{flex:none}@media(max-width:374px){.meta{min-height:3.1em}#sample span{max-width:6em}}
 </style>
+<style>
+/* One mesh problem is a separate submission, leaving the QA filter counts untouched. */
+#switch31{display:inline-flex;align-items:center;gap:4px;padding:3px;background:#eef2f7;border-radius:9px;font-size:14px;line-height:1.15;white-space:nowrap;letter-spacing:-.01em}
+#switch31 a{display:inline-flex;align-items:center;gap:7px;padding:8px 13px;font-weight:590;color:#425671;text-decoration:none;border-radius:6px}
+#switch31 a:hover{color:#174ba4;background:#f5f8fe}
+#switch31 a[aria-current]{color:#114cb3;background:#fff;box-shadow:0 1px 3px #0b20351a}
+#switch31 b{font-weight:650;font-size:.94em}
+#switch31 svg{width:16px;height:16px;flex:none}
+#title{margin-bottom:15px}.nb-sk-title{gap:22px;align-items:center}
+#mesh31{border-top:1px solid #dce3ee;display:grid;grid-template-columns:minmax(0,1.38fr) minmax(315px,1fr);column-gap:clamp(28px,4vw,54px);row-gap:24px;padding:28px 0 65px;align-items:start}
+#mesh31 .m-title{color:#244581;font-size:13px;letter-spacing:.03em;font-weight:660;display:flex;align-items:center;gap:11px}
+#mesh31 .m-title b{color:#475a77;font-weight:530;border-left:1px solid #c2cdda;padding-left:11px;letter-spacing:normal}
+#m-task{font-size:clamp(27px,2.8vw,36px);letter-spacing:-.04em;line-height:1.12;margin:13px 0 14px}
+#mesh31 .m-body{font-size:16px;color:#465164;line-height:1.65}
+#mesh31 .m-def{display:grid;grid-template-columns:auto 1fr;font-size:14px;gap:10px 22px;line-height:1.62;padding:18px 0;margin:20px 0;border-block:1px solid #dee5ee}
+#mesh31 dt{font-weight:660;color:#1d273b}#mesh31 dd{color:#3e4b60;margin:0}
+#m-box{align-self:start;min-width:0}
+#m-screen{width:100%;aspect-ratio:3/2;background:#17243a;display:grid;position:relative;isolation:isolate;overflow:hidden;border-radius:12px}
+#m-pixels{position:static;inset:auto;width:100%;height:auto;display:block;aspect-ratio:3/2}
+#m-scrim{outline-offset:-4px;width:100%;height:100%;display:grid;place-items:center;position:absolute;inset:0;color:white;text-align:center}
+#m-scrim span{background:#0e213cd9;padding:10px;border-radius:8px}
+#m-row{display:flex;align-items:center;gap:13px;margin-top:15px;font-variant-numeric:tabular-nums}
+#m-play{width:34px;height:34px;display:grid;place-items:center;background:#172236;color:#fff;border-radius:50%;flex:none}
+#m-play:hover{background:#215cc0}#m-play svg{width:16px;height:16px}#m-row input{width:100%;min-width:32px;flex:1;accent-color:#1656c4;cursor:pointer}
+#m-meter{font-size:13px;font-family:ui-monospace,Menlo,Consolas,monospace;white-space:nowrap;letter-spacing:-.03em;color:#42526b}
+#m-phase{font-size:13px;font-weight:640;display:flex;align-items:center;justify-content:space-between;margin:16px 0 8px}
+#m-phase span+span{font-weight:460;color:#536378}
+#m-slots{display:grid;gap:6px;grid-template-columns:repeat(8,minmax(0,1fr))}
+#m-slots button{background:#f2f5f9;color:#243954;font-variant-numeric:tabular-nums;min-height:35px;font-size:14px;font-weight:580;border-radius:6px}
+#m-slots button:hover{background:#e5efff}
+#m-slots button[aria-pressed=true]{background:#1656c4;color:white}
+#m-speed{padding:4px;font-weight:560;font-size:14px}
+#m-file{display:flex;align-items:center;justify-content:space-between;gap:14px;background:#1959c9;color:white;font-size:15px;line-height:1.25;padding:15px 18px;border-radius:9px;font-weight:630}
+#m-file:hover{background:#104bb7;text-decoration:none}
+#m-file small{font-size:13px;font-weight:490}
+#m-contents{margin-top:9px;color:#54647d;font-size:12px;word-spacing:1px;overflow-wrap:anywhere}
+#m-schema{border:0;margin-top:20px;font-size:14px;color:#314560}
+#m-schema summary{font-weight:600;cursor:pointer}
+#m-schema code{font-size:12.5px}#m-schema p{line-height:1.62;margin:7px 0}
+@media(max-width:860px){#mesh31{grid-template-columns:minmax(0,1.13fr) minmax(260px,1fr);gap:24px}#m-row{gap:7px}#m-slots{gap:4px}#m-slots button{font-size:13px}#mesh31 .m-def{gap:8px 12px}#m-task{font-size:25px}}
+@media(max-width:735px){
+ #mesh31{grid-template-columns:minmax(0,1fr);row-gap:22px;padding-top:16px}
+ #mesh31 .m-title{font-size:12px}#mesh31 .m-body{font-size:15px}
+ #title .nb-sk-title{gap:9px;flex-wrap:wrap;justify-content:space-between}
+ #title .nb-sk-title h1{font-size:clamp(22px,6.1vw,27px)}
+ #switch31{font-size:12px;gap:2px}
+ #switch31 a{padding:7px 10px;gap:5px}
+ #switch31 svg{width:14px;height:14px}
+ #title{margin-bottom:12px}html:lang(en) #title.meshTitle31 #deck,#title.meshTitle31 #deck{padding-right:0}
+ #m-row{margin-top:10px;gap:8px}#m-phase{margin-top:9px}#m-meter{font-size:12px}
+ #m-task{margin-top:10px;margin-bottom:8px}
+ #mesh31 .m-def{margin:14px 0;padding:14px 0}
+ #m-slots button{min-height:37px}
+}
+@media(max-width:385px){#switch31 a{padding:7px 8px}#switch31 svg{display:none}#title .nb-sk-title h1{font-size:21px}#title .nb-sk-title{gap:6px}#m-row{gap:5px}#m-meter{font-size:11px}#m-contents{font-size:11.5px}}
+@media(max-width:342px){#title .nb-sk-title h1 span{display:none}#switch31 a{font-size:11.5px;padding:7px 6px}}
+
+#title #set.nb-switch{display:none}
+#title #set:empty{display:none}
+
+</style>
 </head>
 <body>
 <header><nav class="bound"><a id="home"><svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M16 10H3m6-6-6 6 6 6"/></svg><span></span></a><a id="matrix"></a><button id="lang"></button></nav></header>
@@ -163,8 +224,129 @@ $('home').href='../?lang='+lang+'&build=9f8e69e9ac65'+scope.suffix+'#inventory';
 $('home').querySelector('span').textContent=L('回到主页','Benchmark home');
 $('matrix').textContent=L('按能力浏览','All skills');$('matrix').href='../inventory/?lang='+lang+'&build=9f8e69e9ac65'+scope.suffix+'#skills';
 $('lang').textContent=L('English','中文');$('lang').onclick=()=>{let u=new URL(location.href);u.searchParams.set('build','9f8e69e9ac65');u.searchParams.set('lang',L('en','zh'));location.href=u.href};
-document.querySelector('h1 span').textContent=L('小卷','QA');
-$('deck').textContent=rows.length===30?L('30 道题 · 60 段输入 · '+skillN+' 种能力','30 questions · 60 clips · '+skillN+' skills'):L(rows.length+' 题 · '+skillN+' 种能力',rows.length+(rows.length===1?' question':' questions')+' · '+skillN+(skillN===1?' skill':' skills'));
+document.querySelector('h1 span').textContent=L('小卷','');
+/* The imported QA table has 60 inputs. This path never calls its playback or grading code. */
+const isMesh = url.searchParams.get('task')==='3d'||directID==='3D-N03';
+const chooseQA=new URL(location.href);
+chooseQA.searchParams.delete('task');
+if(directID==='3D-N03')chooseQA.hash='';
+const chooseMesh=new URL(location.href);
+chooseMesh.hash='';chooseMesh.searchParams.set('task','3d');
+for(const key of ['take','view'])chooseMesh.searchParams.delete(key);
+const tracks=document.createElement('div');
+tracks.id='switch31';tracks.setAttribute('role','group');
+tracks.setAttribute('aria-label',L('小卷任务','Skeleton tasks'));
+$('set').before(tracks);
+for(const [mesh,href,word,num] of [[false,chooseQA,L('问答','QA'),rows.length],[true,chooseMesh,L('三维重建','3D rebuild'),1]]){
+ const a=document.createElement('a');a.href=href.href;
+ if(isMesh===mesh)a.setAttribute('aria-current','page');
+ if(mesh)a.innerHTML='<svg viewBox="0 0 20 20" stroke="currentColor" fill="none" stroke-width="1.35" stroke-linejoin="round" aria-hidden="true"><path d="M2 5.7 10 1.6 18 5.7v8.6L10 18.4 2 14.3z M2 5.7 10 10l8-4.3M10 10v8.4M6 3.65l8 4.2v8.4"/></svg>';
+ a.append(word);const total=document.createElement('b'); total.textContent=num;a.append(total);tracks.append(a)
+}
+if(isMesh){
+ document.querySelector('.grid').hidden=document.querySelector('.filters').hidden=document.querySelector('.notes').hidden=true;
+ document.querySelector('h1 span').textContent=L('小卷','');
+ $('progress').hidden=true;$('title').classList.add('meshTitle31');
+ $('deck').textContent=L('单独计分 · 1 个场景 · 8 个时刻 · 2 个隐藏机位','Scored separately · 1 scene · 8 instants · 2 held-out views');
+ document.title=L('雪岭缆车','Alpine gondolas')+' · Skeleton · NoisyBench';
+ const mesh=document.createElement('section');mesh.id='mesh31';mesh.setAttribute('aria-labelledby','m-task');
+ mesh.innerHTML=`
+ <div id="m-box">
+   <div id="m-screen">
+     <canvas id="m-pixels" width="288" height="192" role="img" aria-label="${L('相机 A 的噪声视频','Noise sequence from camera A')}"></canvas>
+     <button id="m-scrim" disabled><span>${L('正在加载视频','Loading clip')}</span></button>
+   </div>
+   <div id="m-row">
+     <button id="m-play" disabled></button>
+     <input type="range" min="0" max="359" step="1" id="m-seek" value="0" disabled aria-label="${L('源帧','Source frame')}">
+     <output id="m-meter" for="m-seek">000 / 359</output>
+     <select id="m-speed" aria-label="${L('播放速度','Playback speed')}"><option value="0.25">¼×</option><option value="0.5">½×</option><option value="1" selected>1×</option></select>
+   </div>
+   <div id="m-phase"><span>${L('跳至评分帧','Inspect a scored frame')}</span><span>288 × 192 · 60 fps · 6 s</span></div>
+   <div id="m-slots" role="group" aria-label="${L('评分帧','Scored frames')}"></div>
+ </div>
+ <div>
+   <div class="m-title">3D-N03 <b>${L('动态三维重建','Dynamic 3D reconstruction')}</b></div>
+   <h2 id="m-task">${L('雪岭缆车','Alpine gondolas')}</h2>
+   <p class="m-body">${L('从相机 A 的噪声视频中恢复一套三角网格。场景换个角度看时，哪些表面还在原处，哪些部件随时间移动？','Recover one triangle mesh from camera A’s noise sequence. Which surfaces stay fixed and which parts move when the scene is viewed from a new angle?')}</p>
+   <dl class="m-def">
+     <dt>${L('输入','Input')}</dt><dd>${L('连续 360 帧和相机 A 的逐帧标定。','All 360 frames and per-frame calibration for camera A.')}</dd>
+     <dt>${L('提交','Output')}</dt><dd>${L('一份 answer.npz，包含共享网格和各部件在八个时刻的位姿。','One answer.npz with a shared mesh and eight poses per part.')}</dd>
+     <dt>${L('权限','Tools')}</dt><dd>${L('可用 Python、几何计算和着色器。禁止自行计算光流或调用任何光流工具。','Python, geometry code and shaders are allowed. No optical flow, including custom implementations.')}</dd>
+     <dt>${L('评分','Scoring')}</dt><dd>${L('两个隐藏机位等权，分别报告深度 F1、运动区域深度 F1、三维运动召回率和静止区域召回率。','Average the two hidden views equally. Report depth F1, moving depth F1, 3D motion recall and static recall separately.')}</dd>
+   </dl>
+   <a id="m-file" href="../reconstruct/N03-request.zip?v=ecf55e762d07" download="N03-request.zip"><span>${L('下载重建题','Download task')}</span><small>ZIP · 7.3 MiB</small></a>
+   <p id="m-contents">input.mp4 · calibration.npz · question.json</p>
+   <details id="m-schema"><summary>${L('坐标系与提交格式','Coordinates and submission format')}</summary>
+   <p>${L('以首帧相机为原点，x 向右，y 向下，z 向前。首帧正深度的中位数为 1。共用同一套顶点和三角面。部件 0 固定。','The camera at frame zero is the origin. Axes point right, down and forward. Unit depth is the median positive depth of the first frame. Part 0 stays fixed.')}</p>
+   <p><code>vertices [V,3] · faces [F,3]<br>part [V] · poses [8,P,3,4]</code></p>
+   <p>${L('深度命中需满足相对误差不超过 5%。三维运动由评分端根据提交的几何和位姿计算。','A depth match requires at most 5% relative error. Only the evaluator derives 3D motion from submitted geometry and poses.')}</p></details>
+ </div>`;
+ $('title').after(mesh);
+ const output=$('m-pixels').getContext('2d',{alpha:false}),panel=output.createImageData(288,192),data=new Uint32Array(panel.data.buffer);
+ const p=$('m-play'),scr=$('m-seek'),screen=$('m-scrim'),meter=$('m-meter'),speed=$('m-speed'),slots=$('m-slots');
+ const sampleTimes=[0,45,98,147,200,249,302,359];
+ let current=0,bits=null,playing=false,anchor=0,prior=0,raf=0,missing=false;
+ const pauseLabel=()=>playing?L('暂停','Pause'):L('播放','Play');
+ function mark(){
+   const name=pauseLabel();p.title=name;p.setAttribute('aria-label',name);
+   p.innerHTML=svg(playing?'<path stroke-width="4" d="M8 5v14M16 5v14"/>':'<path fill="currentColor" d="M7 4l13 8-13 8z"/>');
+   screen.setAttribute('aria-label',missing?L('重试','Retry'):name)
+ }
+ function present(v,force=false){
+   if(!bits||(!force&&v===current))return;
+   current=v;
+   let base=6912*v;
+   for(let k=0;k<data.length;k++)data[k]=(bits[base+(k>>3)]>>(k&7))&1?0xffffffff:0xff000000;
+   output.putImageData(panel,0,0);scr.value=v;meter.value=('00'+v).slice(-3)+' / 359';
+   for(const b of slots.children)b.setAttribute('aria-pressed',String(+b.value===v))
+ }
+ function paint(t){
+   if(!playing)return;
+   if(!anchor)anchor=t;
+   const at=(prior+Math.floor(Math.max(0,t-anchor)*.06*Number(speed.value)))%360;
+   present(at);raf=requestAnimationFrame(paint)
+ }
+ function stop(){cancelAnimationFrame(raf);playing=false;mark()}
+ function toggle(){
+   if(!bits)return;
+   if(playing){stop();return}
+   prior=current===359?0:current;anchor=0;playing=true;mark();raf=requestAnimationFrame(paint)
+ }
+ function jump(k){stop();present(Math.min(359,Math.max(0,k)))}
+ for(const f of sampleTimes){
+   const b=document.createElement('button');b.disabled=true;b.value=f;b.textContent=f;
+   b.setAttribute('aria-label',L('第 '+f+' 帧','Frame '+f));b.title=(f/60).toFixed(3)+' s';b.onclick=()=>jump(f);slots.append(b)
+ }
+ p.onclick=toggle;scr.oninput=()=>jump(+scr.value);screen.onclick=()=>{if(missing)start();else toggle()};
+ speed.onchange=()=>{prior=current;anchor=0};
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+ window.addEventListener('pagehide',stop);
+ document.addEventListener('keydown',e=>{
+   if(!bits||e.metaKey||e.ctrlKey||e.altKey||e.target.closest('input,select,button,a,summary'))return;
+   if(e.code==='Space'){e.preventDefault();toggle()}
+   if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();jump(current+(e.key==='ArrowLeft'?-1:1))}
+ });
+ async function start(){
+   missing=false;screen.disabled=true;mark();
+   try{
+     const req=await fetch('../reconstruct/signal.bin?v=8b6f8eee52d8');
+     if(!req.ok)throw Error('signal');
+     const view=new Uint8Array(await req.arrayBuffer());
+     if(view.byteLength!==2488320)throw Error('length');
+     bits=view;screen.textContent='';present(0,true);
+     for(const b of slots.children)b.disabled=false;
+     p.disabled=scr.disabled=false;
+     if(!document.hidden && !matchMedia('(prefers-reduced-motion: reduce)').matches)toggle()
+   }catch(e){missing=true;screen.innerHTML='<span>'+L('视频加载失败，点击重试','Clip unavailable. Retry')+'</span>';mark()}
+   finally{screen.disabled=false}
+ }
+ start();
+ return
+}
+
+
+$('deck').textContent=rows.length===30?L('30 组问答 · 60 段输入 · '+skillN+' 种能力','30 questions · 60 clips · '+skillN+' skills'):L(rows.length+' 题 · '+skillN+' 种能力',rows.length+(rows.length===1?' question':' questions')+' · '+skillN+(skillN===1?' skill':' skills'));
 $('skills').setAttribute('aria-label',L('按能力筛选','Filter by skill'));
 $('seek').setAttribute('aria-label',L('视频进度','Clip position'));
 $('rate').setAttribute('aria-label',L('播放速度','Playback speed'));
