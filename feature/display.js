@@ -98,6 +98,7 @@ function forget(el){
  if(!s)return
  states.delete(el)
  clearTimeout(s.expire)
+ clearTimeout(s.prepare)
  el.removeEventListener('pause',s.pause)
  release(s)
 }
@@ -154,6 +155,28 @@ function picture(s,desired){
  for(const [i,frame]of s.frames)if(i<desired-1){frame.close();s.frames.delete(i)}
  feed(s)
  return s.frames.get(desired)
+}
+// On a long seek, let the existing read-ahead queue catch up while the
+// native decoder is busy. Only a settled seek can start work. This does
+// not draw a picture, move the clock or delay the normal Play fallback.
+function prepare(el){
+ const s=states.get(el)
+ if(!s)return
+ clearTimeout(s.prepare)
+ const target=el.currentTime
+ const valid=()=>states.get(el)===s&&!s.disabled&&!s.manual&&el.paused&&el.currentTime===target
+ if(target<4||!valid())return
+ s.prepare=setTimeout(async()=>{
+   if(!valid())return
+   if(!s.load)retain(s)
+   try{
+     const track=await s.load.plan
+     if(!valid()||s.track!==track||!sameLength(el,track.n))return
+     const j=Math.min(track.n-1,Math.floor(target*60+.0001))
+     s.pause()
+     picture(s,j)
+   }catch{if(valid()){s.disabled=true;release(s)}}
+ },24)
 }
 // A 64-image review can be much faster than 64 independent random seeks.
 // Stream to the selected sample. Leave the last painted image in place while
@@ -278,7 +301,7 @@ function shown(el,t,pts){
  const j=index+Math.round((s.target-index)/n)*n
  if(j>=0&&Math.abs(j-s.target)<=3)s.start={time:t,frame:j,rate}
 }
-window.NBFrames=Object.freeze({stage,forget,wrapping,at,sample,endSample,shown})
+window.NBFrames=Object.freeze({stage,forget,wrapping,at,sample,endSample,shown,prepare})
 })()
 
 
@@ -358,7 +381,10 @@ function reduceColour(host,video,cover,d,mini,aspect) {
      ((video.videoWidth>w&&video.videoHeight>h)||mini||!!window.NBFrames)&&
      Math.abs(video.videoWidth*h-video.videoHeight*w)<=Math.max(video.videoWidth,video.videoHeight)+1
  function hide(event){
-   if(event?.type==='seeking'&&(atLoop()||visible()&&video.paused))return
+   if(event?.type==='seeking'&&(atLoop()||visible()&&video.paused)){
+     if(video.paused&&!holding.has(video))window.NBFrames?.prepare(video)
+     return
+   }
    lastTime=null
    if(top)top.style.display='none'
    if(id!==null)cancelAnimationFrame(id)

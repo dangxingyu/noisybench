@@ -1589,7 +1589,7 @@ function samePage(index){
  const buffer={k}
  let ended=false,ready=false,forced=false,marked=false,wants=!reduce.matches,hz=1
  let cursor=0,shown=-1,position=0,tick=null,pending=null,raf=0,rvfc=0
- let loading=false,inNoise=false,deadline,playAttempt=0
+ let loading=false,inNoise=false,deadline,playAttempt=0,warm=0
  const visible=()=>!ended&&!document.hidden&&!host.hidden&&!root.hidden&&seen&&!document.querySelector('dialog[open]')
  const frame=t=>Math.min(last,Math.max(0,Math.floor(t*fps+.0001)))
  const wrap=i=>((i%n)+n)%n
@@ -1626,6 +1626,7 @@ function samePage(index){
  }
  function stopClock(){
     ++playAttempt
+    if(warm){cancelAnimationFrame(warm);warm=0;window.NBFrames.endSample(m)}
     if(rvfc)m.cancelVideoFrameCallback(rvfc)
     if(raf)cancelAnimationFrame(raf)
     rvfc=raf=0;tick=null
@@ -1672,13 +1673,26 @@ function samePage(index){
     if(ended)return
     if(!wants||!visible()||loading){stopClock();return}
     if(inNoise){arm();return}
-    if(!ready||m.seeking||pending!==null)return
+    if(warm||!ready||m.seeking||pending!==null)return
     if(!m.paused){arm();return}
     const attempt=++playAttempt
     m.playbackRate=hz
-    m.play().then(arm).catch(()=>{
+    const begin=()=>m.play().then(arm).catch(()=>{
        if(!ended&&!inNoise&&attempt===playAttempt){wants=false;controls()}
     })
+    // These panels draw a hidden video directly. Hand off its selected
+    // exposure to the same read-ahead queue used by the gallery player.
+    const frames=window.NBFrames
+    if(!frames)return begin()
+    const first=cursor,start=performance.now()
+    function prime(t){
+       warm=0
+       const snap=frames.sample(m,first,t)
+       if(snap===undefined&&t-start<165){warm=requestAnimationFrame(prime);return}
+       frames.endSample(m,snap?first:undefined)
+       begin()
+    }
+    prime(start)
  }
  function seek(i){
     cursor=wrap(i);position=cursor;tick=null
@@ -1688,6 +1702,7 @@ function samePage(index){
     if(!ready)return
     // The target is safely inside the selected frame, including the final exposure.
     m.currentTime=(cursor+.25)/fps
+    window.NBFrames?.prepare?.(m)
     if(!m.seeking)settle()
  }
  function settle(){
@@ -1746,6 +1761,7 @@ function samePage(index){
     else {wants=true;controls();sync()}
  }
  many('[data-action]:not([data-action="play"])').forEach(b=>b.onclick=()=>stopAt(cursor+Number(b.dataset.action)))
+ scrub.onpointerdown=()=>{if(wants)stopAt(cursor)}
  scrub.oninput=()=>stopAt(+scrub.value)
  slow.onclick=()=>{
     hz=hz===1 ? .25 : 1;m.playbackRate=hz;tick=null;controls()
@@ -1872,20 +1888,20 @@ function paint(ctx,q,f,flat,preview=false){
  ctx.canvas.dataset.frame=f
 }
 /* nb-viewport-48 */
-// nb-phase-48. RAF timestamps can round a 16.666 ms interval down
-// and back up. Keep a phase in 120 Hz units referenced to elapsed time,
-// not a delta sum. The 2 ms deadband cannot accumulate with playback.
-// Outside ordinary 60/120 Hz intervals follow actual wall time.
-function phaseClock48(){
+// One unit is a 120 Hz slot. Consecutive callbacks can differ by up to
+// 4 ms when each stamp has 2 ms jitter. Quantize the interval, then bound
+// total drift to just under half a slot using elapsed time. This also
+// handles fractional refresh rates, missed frames and 240 Hz half-slots.
+function phaseClock48(band=.49){
  let first=null,prev=0,phase=0
  return now=>{
    if(first===null){first=prev=now;return 0}
    now=Math.max(now,prev)
-   const exact=(now-first)*.12,delta=(now-prev)*.12,q=Math.round(delta)
+   const exact=(now-first)*.12,delta=(now-prev)*.12
    prev=now
-   if(q&&Math.abs(delta-q)<=.126){
-     phase=Math.min(exact+.24,Math.max(exact-.24,phase+q))
-   }else if(delta>0)phase=exact
+   const step=Math.abs(delta-.5)<.015 ? .5 : Math.round(delta)
+   const next=Math.min(exact+band,Math.max(exact-band,phase+step))
+   phase=Math.max(phase,next)
    return phase
  }
 }
@@ -2262,7 +2278,7 @@ function controls(q){
  pick=null
  let playing=start===null&&!reduce.matches,timer=null,fromFrame=0,last=-1,t=start??0,h=0,flat=false,speed=1
  const render=()=>{
-   const f=pointFrame(t)%q.n
+   const f=pointFrame(t+(speed>1 ? .5 : 0))%q.n
    if(f===last)return
    paint(ctx,q,f,flat)
    last=f;slider.value=f
@@ -2276,7 +2292,9 @@ function controls(q){
  }
  const update=()=>{
    cancelAnimationFrame(h);h=0
-   timer=phaseClock48();fromFrame=t
+   // At 1.5x, use the closest exposure on the 90 fps timeline.
+   // Keep the selection offset separate from the stored playback time.
+   timer=phaseClock48(speed>1 ? .24 : .49);fromFrame=t
    const txt=playing?L('Hold a frame','停一帧'):L('Play','播放')
    button.innerHTML=icon(playing?'pause':'play')
    button.setAttribute('aria-label',txt);button.title=txt;dialog.dataset.playing=playing

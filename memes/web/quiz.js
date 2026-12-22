@@ -57,34 +57,36 @@ function unpackMX(b64,n){
   for(let k=stride;k<a.length;k++)a[k]^=a[k-stride];
   return a;
 }
-// mx-raf-origin-48. Use the first visible RAF as the epoch. On displays
-// close to 60/120 Hz, retain the actual difference from the nearest refresh
-// slots and settle up to half a frame at a time. Quantized timestamps then
-// cannot toggle back and forth across a cut. Other rates use elapsed time.
+// One unit is a 120 Hz slot. Consecutive callbacks can differ by up to
+// 4 ms when each stamp has 2 ms jitter. Quantize the interval, then bound
+// total drift to just under half a slot using elapsed time. This also
+// handles fractional refresh rates, missed frames and 240 Hz half-slots.
+function phaseClock48(){
+ let first=null,prev=0,phase=0
+ return (now,band)=>{
+   if(first===null){first=prev=now;return 0}
+   now=Math.max(now,prev)
+   const exact=(now-first)*.12,delta=(now-prev)*.12
+   prev=now
+   const step=Math.abs(delta-.5)<.015 ? .5 : Math.round(delta)
+   const next=Math.min(exact+band,Math.max(exact-band,phase+step))
+   phase=Math.max(phase,next)
+   return phase
+ }
+}
+
+// Preserve fractional source frames across speed changes. The quiz and
+// the paired view share this timer but maintain independent playheads.
 function mxClock(){
-  let last=null,carry=0,drift=0;
-  function reset(){last=null;carry=drift=0}
+  let last=null,elapsed=0,previous=0,carry=0,timer=phaseClock48();
+  function reset(){last=null;elapsed=previous=carry=0;timer=phaseClock48()}
   function step(now,fps,limit){
-    if(last===null){last=now;return 0}
-    const dt=Math.max(0,Math.min(limit,now-last));
-    last=Math.max(last,now);
-    const raw=dt*fps/1000, slots=Math.round(dt*.12);
-    if(slots&&Math.abs(dt-slots/.12)<=1.05){
-      const advance=slots*fps/120;
-      carry+=advance;
-      drift+=raw-advance;
-      if(Math.abs(drift)>=.5){
-        // At e.g. 90 fps on a 120 Hz screen, settle at most 0.25 so
-        // one refresh never advances two frames just to repay the debt.
-        const payment=Math.sign(drift)*Math.min(.5,advance,Math.ceil(advance)-advance||.5);
-        carry+=payment;
-        drift-=payment
-      }
-    }else{
-      carry+=raw+drift;
-      drift=0
-    }
-    const n=Math.max(0,Math.floor(carry+1e-8));
+    if(last!==null)elapsed+=Math.max(0,Math.min(limit,now-last));
+    last=Math.max(last??now,now);
+    const slots=timer(elapsed,fps>60 ? .24 : .49);
+    carry+=(slots-previous)*fps/120;
+    previous=slots;
+    const n=Math.max(0,Math.floor(carry+(fps>60 ? .5 : 1e-8)));
     carry-=n;
     return n
   }
@@ -439,6 +441,7 @@ function results(){
 $('#play').onclick=()=>playing(!running);
 $('#replay').onclick=replay;
 $('#loop').onclick=()=>{loopClip=!loopClip;showLoop()};
+$('#seek').onpointerdown=()=>{if(running)playing(false)};
 $('#seek').oninput=e=>seek(+e.target.value);
 $('#speed').onclick=()=>{speed=({1:.5,.5:.25,.25:1.5,1.5:1})[speed];put('#speed',speed+'×')};
 $('#expand').onclick=()=>{

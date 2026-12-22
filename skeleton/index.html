@@ -155,9 +155,16 @@ h2{font-size:clamp(18px,1.6vw,21px);line-height:1.45;font-weight:590;letter-spac
 #title #set:empty{display:none}
 
 </style>
+<style>
+#results49{color:var(--accent);font-weight:620;text-decoration:none}
+#results49:hover{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:530px){nav.bound{gap:12px}#home span{font-size:0}#home span::after{content:"NoisyBench";font-size:13px}}
+@media(max-width:385px){nav.bound{gap:9px;font-size:12px}#lang{padding-left:9px}#home{gap:3px}}
+@media(max-width:352px){#matrix{display:none}}
+</style>
 </head>
 <body>
-<header><nav class="bound"><a id="home"><svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M16 10H3m6-6-6 6 6 6"/></svg><span></span></a><a id="matrix"></a><button id="lang"></button></nav></header>
+<header><nav class="bound"><a id="home"><svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M16 10H3m6-6-6 6 6 6"/></svg><span></span></a><a id="results49"></a><a id="matrix"></a><button id="lang"></button></nav></header>
 <main class="bound">
  <div id="title"><div><div class="nb-sk-title"><h1>Skeleton <span></span></h1><div id="set"></div></div><p id="deck"></p></div><div id="progress"></div></div>
  <div class="filters"><div id="tiers"></div><label class="sel"><select id="skills"></select></label></div>
@@ -188,7 +195,7 @@ h2{font-size:clamp(18px,1.6vw,21px);line-height:1.45;font-weight:590;letter-spac
 </main>
 <script src="../play/js/raster48.js?v=314ad5ee91c8"></script>
 <script src="../feature/request.js?v=1d43fd16a289"></script>
-<script src="../feature/display.js?v=b84d2550540f"></script>
+<script src="../feature/display.js?v=a2f3f51e0bf9"></script>
 <script src="../feature/soft-display.js?v=018988ed5e99"></script>
 <script src="../feature/basic-display.js?v=d6d16668ff03"></script>
 <script src="../feature/point-playback.js?v=abe9966b184a"></script>
@@ -223,7 +230,7 @@ function icon(k,s,what){let e=$(k);e.innerHTML=s;e.title=what;e.setAttribute('ar
 $('home').href='../?lang='+lang+'&build=9f8e69e9ac65'+scope.suffix+'#inventory';
 $('home').querySelector('span').textContent=L('回到主页','Benchmark home');
 $('matrix').textContent=L('按能力浏览','All skills');$('matrix').href='../inventory/?lang='+lang+'&build=9f8e69e9ac65'+scope.suffix+'#skills';
-$('lang').textContent=L('English','中文');$('lang').onclick=()=>{let u=new URL(location.href);u.searchParams.set('build','9f8e69e9ac65');u.searchParams.set('lang',L('en','zh'));location.href=u.href};
+$('lang').textContent=L('English','中文');$('lang').onclick=()=>{let u=new URL(location.href);u.searchParams.set('lang',L('en','zh'));location.href=u.href};
 document.querySelector('h1 span').textContent=L('小卷','');
 /* nb-cadence48 */
 // 12,000 units per millisecond. Both 60 Hz frames and 1/64 of
@@ -259,6 +266,8 @@ function frameElapsed(start){
 }
 /* Reconstruction shares the QA display clock, but reads its own lossless frames. */
 const isMesh = url.searchParams.get('task')==='3d'||directID==='3D-N03';
+$('results49').href='../leaderboard/?lang='+lang+'&build=f4df9f99ab31'+(isMesh?'#mesh':'');
+$('results49').textContent=isMesh?L('重建结果','3D results'):L('排行榜','Leaderboard');
 const chooseQA=new URL(location.href);
 chooseQA.searchParams.delete('task');
 if(directID==='3D-N03')chooseQA.hash='';
@@ -411,7 +420,7 @@ icon('back',svg('<path d="M5 5v14M18 5L8 12l10 7z"/>'),L('上一帧','Previous f
 icon('forw',svg('<path d="M19 5v14M6 5l10 7-10 7z"/>'),L('下一帧','Next frame'));
 const byId=Object.fromEntries(rows.map(r=>[r.id,r]));
 const video=document.querySelector('video'),c=document.querySelector('canvas'),ctx=c.getContext('2d',{alpha:false});
-let tier='X',skill='',visible=rows,item=null,bits=null,raster,ready=false,playing=false,n=0,tick=0,epoch=0,last=0,fetcher=null,sequence=0,failed=false;
+let tier='X',skill='',visible=rows,item=null,bits=null,raster,ready=false,playing=false,n=0,tick=0,fetcher=null,sequence=0,failed=false;
 const sel=$('fixed'),rate=$('rate'),seek=$('seek');
 video.addEventListener('nbprogress',e=>{
  if(!ready&&!failed&&e.detail>=0&&e.detail<100)$('wait').textContent=L('正在载入 ','Loading ')+e.detail+'%'
@@ -453,19 +462,17 @@ function status(){
  $('toggle').disabled=$('play').disabled=!failed&&!ready;seek.disabled=sel.disabled=!ready;
 }
 /* nb-viewport-48 */
-let presented=null,generation=0,resumeLoad=false,elapsed,clockRate,guard;
+let presented=null,generation=0,resumeLoad=false;
 const stepUnits=()=>clockHz*item.n/(item.fps*steps());
-function resetClock(start){
- epoch=start;elapsed=frameElapsed(start);guard={};
- clockRate=Number(rate.value)
-}
 function halt(pin=false){
  ++generation;resumeLoad=false;
  window.NBFrames?.endSample(video);window.NBDisplay?.release(video);
  const snap=pin&&ready&&playing&&!item.bin;
  if(tick)cancelAnimationFrame(tick);tick=0;
  if(presented!==null)video.cancelVideoFrameCallback(presented);presented=null;
- playing=false;video.pause();
+ // Loop only during continuous playback. A second seek to the last frame
+ // can otherwise wrap the paused decoder back to zero.
+ playing=false;video.pause();video.loop=false;
  // A decoder may have submitted the next picture just before pause.
  // Reuse the same exact seek as the frame stepper to pin the displayed label.
  if(snap)draw();
@@ -478,7 +485,9 @@ function play(restore=false){
  if(restore!==true&&n>=steps()-1){n=0;draw()}
  playing=true;status();const seq=sequence,pass=++generation;
  if(item.bin||(sel.checked&&item.n!==64)){
-   resetClock(performance.now());last=n*stepUnits();
+   // Start on the first paint. A click can fall on either side of its RAF stamp.
+   let elapsed,previous=0,cursor=n*stepUnits()
+   const guard={}
    // nb-sampled-48
    let seqDecoder=!item.bin&&!!window.NBFrames&&item.fps===60&&(!item.colorFps||item.colorFps===item.fps)
    let painted=-1,pendingSample=null
@@ -507,7 +516,7 @@ function play(restore=false){
      pendingSample=null
      return true
    }
-   function selected(t,due,cursor,span){
+   function selected(t,due,span){
      const next=due>n||pendingSample?n+1:n
      if(next===n&&(!seqDecoder||painted===n))return
      const pos=next%steps()
@@ -523,14 +532,18 @@ function play(restore=false){
      const moved=next!==n
      n=painted=pos
      if(due>next||moved&&!n){
-       last=n*span+(due>next?0:cursor%span)
-       resetClock(t)
+       cursor=n*span+(due>next?0:cursor%span)
      }
      position()
    }
    function advance(t){
     if(!playing||seq!==sequence||pass!==generation)return;
-    const span=stepUnits(),cursor=last+elapsed(t)*clockRate,due=Math.floor(cursor/span);
+    if(!elapsed)elapsed=frameElapsed(t)
+    // Integrate between paints so a rate change preserves partial frames.
+    const span=stepUnits(),clockRate=Number(rate.value),now=elapsed(t)
+    cursor+=(now-previous)*clockRate
+    previous=now
+    const due=Math.floor(cursor/span)
     if(!sel.checked){
       const idx=due-(guard.delayed||0)
       const shown=idx-refreshCost48(guard,t,idx-guard.index,clockRate===1&&item.fps===60)
@@ -538,13 +551,12 @@ function play(restore=false){
       const pos=shown%steps();
       if(pos!==n){n=pos;draw()}
     }else if(!item.bin){
-      selected(t,due,cursor,span)
+      selected(t,due,span)
     }else if(due>n){
       const next=n+1
       n=next%steps()
       if(due>next||!n){
-        last=n*span+(due>next?0:cursor%span)
-        resetClock(t)
+        cursor=n*span+(due>next?0:cursor%span)
       }
       draw()
     }
@@ -600,13 +612,7 @@ $('back').onclick=()=>jump(n-1);$('forw').onclick=()=>jump(n+1);
 seek.onpointerdown=()=>{if(ready&&playing)halt(true)};
 seek.oninput=()=>jump(Number(seek.value));
 rate.onchange=()=>{
- if(!playing)return;
- if(!item.bin&&!(sel.checked&&item.n!==64)){video.playbackRate=Number(rate.value);return}
- const now=performance.now();
- if(!sel.checked&&guard?.delayed)last=n*stepUnits()
- else last+=Math.round(Math.max(0,now-epoch)*12000)*clockRate;
- if(!sel.checked)last%=steps()*stepUnits();
- resetClock(now)
+ if(playing&&!item.bin&&!(sel.checked&&item.n!==64))video.playbackRate=Number(rate.value)
 };
 sel.onchange=()=>{
  halt();

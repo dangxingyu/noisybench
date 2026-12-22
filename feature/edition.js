@@ -303,20 +303,20 @@ function screenWorld(r,motion=null,start=motion){
    cv.dataset.frame=idx
  }
  const toFrame=t=>Math.min(n-1,Math.max(0,Math.floor(t*fps+.0001)))
-// nb-phase-48. RAF timestamps can round a 16.666 ms interval down
-// and back up. Keep a phase in 120 Hz units referenced to elapsed time,
-// not a delta sum. The 2 ms deadband cannot accumulate with playback.
-// Outside ordinary 60/120 Hz intervals follow actual wall time.
+// One unit is a 120 Hz slot. Consecutive callbacks can differ by up to
+// 4 ms when each stamp has 2 ms jitter. Quantize the interval, then bound
+// total drift to just under half a slot using elapsed time. This also
+// handles fractional refresh rates, missed frames and 240 Hz half-slots.
 function phaseClock48(){
  let first=null,prev=0,phase=0
  return now=>{
    if(first===null){first=prev=now;return 0}
    now=Math.max(now,prev)
-   const exact=(now-first)*.12,delta=(now-prev)*.12,q=Math.round(delta)
+   const exact=(now-first)*.12,delta=(now-prev)*.12
    prev=now
-   if(q&&Math.abs(delta-q)<=.126){
-     phase=Math.min(exact+.24,Math.max(exact-.24,phase+q))
-   }else if(delta>0)phase=exact
+   const step=Math.abs(delta-.5)<.015 ? .5 : Math.round(delta)
+   const next=Math.min(exact+.49,Math.max(exact-.49,phase+step))
+   phase=Math.max(phase,next)
    return phase
  }
 }

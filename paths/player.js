@@ -115,41 +115,34 @@
     cancelAnimationFrame(request);playing=false;buttonLabels();
   }
   function seek(n){pause();frame=clamp(n,0,frames-1);paint(true)}
-  // Display cadence. One slot is half a 60 Hz source frame. RAF may round
-  // timestamps to whole milliseconds, so first check adjacent differences.
-  // Keep the presentation time within 5 ms of the monotonic elapsed time.
-  let lastStamp=0, slots=0, displayMs=0, aligned=true;
+  // One unit is a 120 Hz slot. Consecutive callbacks can differ by up to
+  // 4 ms when each stamp has 2 ms jitter. Quantize the interval, then bound
+  // total drift to just under half a slot using elapsed time. This also
+  // handles fractional refresh rates, missed frames and 240 Hz half-slots.
+  function phaseClock48(){
+   let first=null,prev=0,phase=0
+   return now=>{
+     if(first===null){first=prev=now;return 0}
+     now=Math.max(now,prev)
+     const exact=(now-first)*.12,delta=(now-prev)*.12
+     prev=now
+     const step=Math.abs(delta-.5)<.015 ? .5 : Math.round(delta)
+     const next=Math.min(exact+.49,Math.max(exact-.49,phase+step))
+     phase=Math.max(phase,next)
+     return phase
+   }
+  }
+
+  let timer;
   function displayElapsed(now){
-    if(epoch===null){
-      epoch=lastStamp=now;
-      slots=displayMs=0;
-      aligned=true;
-      return 0;
-    }
-    const delta=now-lastStamp, actual=Math.max(0,now-epoch);
-    lastStamp=now;
-    const step=Math.round(delta*120/1000);
-    // Only bridge missed refreshes if the preceding interval was also regular.
-    if(step>0&&(step<=4||aligned)&&Math.abs(delta-step*1000/120)<=1.05){
-      aligned=true;
-      slots+=step;
-      const drift=actual-slots*1000/120;
-      // Rephase once beyond half a slot, with hysteresis against rounding.
-      if(Math.abs(drift)>5)slots=Math.round(actual*120/1000);
-      displayMs=Math.max(displayMs,slots*1000/120);
-    }else if(delta!==0){
-      // A nonstandard refresh interval or a stall follows elapsed time.
-      slots=Math.round(actual*120/1000);
-      aligned=false;
-      displayMs=Math.max(displayMs,actual);
-    }
-    return displayMs;
+    if(epoch===null){epoch=now;timer=phaseClock48()}
+    return fps===0 ? now-epoch : timer(now)/.12;
   }
 
   function play(now){
     if(!playing)return;
     if(epoch===null)origin=fps===0?held:frame;
-    const elapsed=displayElapsed(now)+0.25;
+    const elapsed=displayElapsed(now)+1e-8;
     const steps=fps===0?Math.floor(elapsed/950):Math.floor(elapsed*fps/1000);
     const next=fps===0?scene.times[(origin+steps)%scene.times.length]:(origin+steps)%frames;
     if(next!==frame){frame=next;paint()}
@@ -368,6 +361,7 @@
   $('before').onclick=()=>moveSample(-1);
   $('after').onclick=()=>moveSample(1);
   $('power').onclick=toggle;
+  $('seek').onpointerdown=()=>{if(playing){pause();paint(true)}};
   $('seek').oninput=e=>seek(+e.target.value);
   $('fps').onchange=e=>{
     fps=+e.target.value;epoch=null;

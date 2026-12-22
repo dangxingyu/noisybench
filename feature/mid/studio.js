@@ -118,20 +118,20 @@ function updateText(){
 }
 /* nb-viewport-48 */
 /* nb-mid-clock-48 */
-// t is elapsed source time in frames. sample selects the last displayed
-// pose independently of later speed changes. Only regular refreshes use
-// phase continuity. Allow millisecond timer quantization and use a narrow
-// hysteresis around the half-step correction. No elapsed time is discarded.
+// t records the whole elapsed interval, including missed refreshes. Keep the
+// sample on the same half-frame grid across small variations in RAF spacing.
+// Add 1/8 frame (2.08 ms at 60 fps) to the quarter-frame rounding threshold
+// to absorb timestamp jitter. Resync after irregular gaps beyond 30 Hz.
 function frameIndex(){return Math.floor(sample+1.e-7)%g.n}
 function advance(ms){
+ if(!ms)return
  const delta=ms*.001*g.fps
  t+=delta*rate
- const step=Math.round(2*delta)*.5
- if(Math.abs(step-delta)>.08){sample=Math.max(sample,t);return}
+ const step=Math.max(.5,Math.round(2*delta)*.5)
+ if(delta>2.25&&Math.abs(step-delta)>.08){sample=Math.max(sample,t);return}
  const predicted=sample+step*rate
  const drift=(t-predicted)/rate
- const quantum=step===.5 ? .5 : 1
- const correction=Math.abs(drift)>.5*quantum+.08?Math.round(drift/quantum)*quantum:0
+ const correction=Math.abs(drift)>.25+.125?Math.round(2*drift)*.5:0
  sample=Math.max(sample,predicted+correction*rate)
 }
 function progress(){

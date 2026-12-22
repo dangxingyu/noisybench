@@ -22,7 +22,7 @@
   const guide = $('#explain'), camera = $('#sensor'), trail = $('#trail-toggle'), dots = $('#points');
   let mesh, frames, operating = false, wantsPlay = !reduced.matches, onScreen = true;
   let picked = null, raf = null, defaults;
-  let speed = 1, epoch = null, frameOrigin = state.frame;
+  let speed = 1, epoch = null;
   const metrics = [
     ['depth_f05_heldout', 'Depth F-score', '深度 F 分数',
      'Twice the number of depth hits divided by the sum of the reference and predicted positive-depth counts. A hit allows up to 5% relative error.',
@@ -310,42 +310,24 @@
     }
   }
 
-  // Display cadence. One slot is half a 60 Hz source frame. RAF may round
-  // timestamps to whole milliseconds, so first check adjacent differences.
-  // Keep the presentation time within 5 ms of the monotonic elapsed time.
-  let lastStamp=0, slots=0, displayMs=0, aligned=true;
-  function displayElapsed(now){
-    if(epoch===null){
-      epoch=lastStamp=now;
-      slots=displayMs=0;
-      aligned=true;
-      return 0;
-    }
-    const delta=now-lastStamp, actual=Math.max(0,now-epoch);
-    lastStamp=now;
-    const step=Math.round(delta*120/1000);
-    // Only bridge missed refreshes if the preceding interval was also regular.
-    if(step>0&&(step<=4||aligned)&&Math.abs(delta-step*1000/120)<=1.05){
-      aligned=true;
-      slots+=step;
-      const drift=actual-slots*1000/120;
-      // Rephase once beyond half a slot, with hysteresis against rounding.
-      if(Math.abs(drift)>5)slots=Math.round(actual*120/1000);
-      displayMs=Math.max(displayMs,slots*1000/120);
-    }else if(delta!==0){
-      // A nonstandard refresh interval or a stall follows elapsed time.
-      slots=Math.round(actual*120/1000);
-      aligned=false;
-      displayMs=Math.max(displayMs,actual);
-    }
-    return displayMs;
-  }
-
+  // Measure display time in half frames. Bound jitter in both directions
+  // without letting dropped refreshes or fractional rates change the duration.
+  let lastStamp=0, phase=0, position=0;
   function tick(now) {
     if (!operating) return;
-    if (epoch === null) frameOrigin = state.frame;
-    const elapsed = displayElapsed(now) + 0.25;
-    const i = (frameOrigin + Math.floor(elapsed * N03.fps * speed / 1000)) % count;
+    if (epoch === null) {
+      epoch=lastStamp=now;
+      position=state.frame;
+      phase=0;
+    }
+    now=Math.max(now,lastStamp);
+    const delta=(now-lastStamp)*.12, actual=(now-epoch)*.12;
+    lastStamp=now;
+    const step=Math.abs(delta-.5)<.015 ? .5 : Math.round(delta);
+    const next=Math.max(phase,Math.min(actual+.49, Math.max(actual-.49,phase+step)));
+    position+=(next-phase)*speed*N03.fps/120;
+    phase=next;
+    const i=Math.floor(position+1e-7)%count;
     if (state.frame !== i) { state.frame = i; redraw(true); }
     raf = requestAnimationFrame(tick);
   }
@@ -427,12 +409,12 @@
     });
   }
   for (const button of [play, playback]) button.addEventListener('click', playPause);
+  seek.addEventListener('pointerdown', () => { if (wantsPlay) playPause(); });
   seek.addEventListener('input', () => goto(+seek.value));
   jump.addEventListener('click', () => goto([...samples].reverse().find(i => i < state.frame) ?? lastFrame));
   skip.addEventListener('click', () => goto(samples.find(i => i > state.frame) ?? 0));
   $('#rate').addEventListener('click', () => {
     speed = speed === 1 ? .5 : speed === .5 ? .25 : 1;
-    epoch = null;
     updateControls();
   });
   $('#language').addEventListener('click', () => {
