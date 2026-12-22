@@ -20,10 +20,10 @@
   const inFrame=()=>k>0&&!!bits&&!playing;
   function saveURL(){
     params.set('scene',id);
-    params.set('build','73bcf0ae0deb');params.set('lang',zh?'zh':'en');
+    params.set('build','d8f4e506ae83');params.set('lang',zh?'zh':'en');
     if(review)params.set('review','1');else params.delete('review');
     history.replaceState(null,'',url);
-    $('backlink').href='../?lang='+(zh?'zh':'en')+'&build=73bcf0ae0deb'+'#tasks';
+    $('backlink').href='../?lang='+(zh?'zh':'en')+'&build=d8f4e506ae83'+'#tasks';
   }
   function language(){
     document.documentElement.lang=zh?'zh':'en';
