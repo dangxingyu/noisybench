@@ -111,8 +111,8 @@ h2{font-size:clamp(18px,1.6vw,21px);line-height:1.45;font-weight:590;letter-spac
 #mesh31 .m-def{display:grid;grid-template-columns:auto 1fr;font-size:14px;gap:10px 22px;line-height:1.62;padding:18px 0;margin:20px 0;border-block:1px solid #dee5ee}
 #mesh31 dt{font-weight:660;color:#1d273b}#mesh31 dd{color:#3e4b60;margin:0}
 #m-box{align-self:start;min-width:0}
-#m-screen{width:100%;aspect-ratio:3/2;background:#17243a;display:grid;position:relative;isolation:isolate;overflow:hidden;border-radius:12px}
-#m-pixels{position:static;inset:auto;width:100%;height:auto;display:block;aspect-ratio:3/2}
+#m-screen{width:100%;aspect-ratio:16/9;background:#17243a;display:grid;position:relative;isolation:isolate;overflow:hidden;border-radius:12px}
+#m-pixels{position:static;inset:auto;width:100%;height:auto;display:block;aspect-ratio:16/9}
 #m-scrim{outline-offset:-4px;width:100%;height:100%;display:grid;place-items:center;position:absolute;inset:0;color:white;text-align:center}
 #m-scrim span{background:#0e213cd9;padding:10px;border-radius:8px}
 #m-row{display:flex;align-items:center;gap:13px;margin-top:15px;font-variant-numeric:tabular-nums}
@@ -170,7 +170,7 @@ h2{font-size:clamp(18px,1.6vw,21px);line-height:1.45;font-weight:590;letter-spac
 #m-modes button[aria-pressed=true]{background:#fff;color:#164ec1;box-shadow:0 1px 4px #23385421}
 #m-version{color:#315790;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#a3b6d6;font-size:13px}
 #m-version:hover{color:#164ec1}
-#m-rgb{display:block;width:100%;height:auto;position:static;inset:auto;aspect-ratio:3/2}
+#m-rgb{display:block;width:100%;height:auto;position:static;inset:auto;aspect-ratio:16/9}
 #m-pixels[hidden],#m-rgb[hidden]{display:none}
 #m-scrim{background:transparent;z-index:1}
 #m-info{margin:10px 0 0;color:#52617a;line-height:1.5;font-size:13px}
@@ -280,17 +280,17 @@ function frameElapsed(start){
  }
 }
 /* Reconstruction shares the QA display clock, but reads its own lossless frames. */
-const isMesh = url.searchParams.get('task')==='3d'||directID==='3D-N03';
-$('results49').href='../leaderboard/?lang='+lang+'&build=e1ee8bca5fa9'+(isMesh?'&edition='+(url.searchParams.get('edition')==='v49'?'v49':'open')+'#mesh':'');
-const originalMesh=url.searchParams.get('edition')==='v49';
+const isMesh=url.searchParams.get('task')==='3d'||directID==='3D-M18'||directID==='3D-N03';
+$('results49').href='../leaderboard/?lang='+lang+'&build=27890e4fc6b0'+(isMesh?'&edition=chase#mesh':'');
+
 $('results49').textContent=isMesh?L('重建成绩','3D results'):L('排行榜','Leaderboard');
 const chooseQA=new URL(location.href);
 chooseQA.searchParams.delete('task');
 chooseQA.searchParams.delete('edition');
 if(isMesh)chooseQA.searchParams.delete('view');
-if(directID==='3D-N03')chooseQA.hash='';
+if(isMesh)chooseQA.hash='';
 const chooseMesh=new URL(location.href);
-chooseMesh.hash='';chooseMesh.searchParams.set('task','3d');
+chooseMesh.hash='';chooseMesh.searchParams.set('task','3d');chooseMesh.searchParams.set('edition','chase');
 for(const key of ['take','view'])chooseMesh.searchParams.delete(key);
 const tracks=document.createElement('div');
 tracks.id='switch31';tracks.setAttribute('role','group');
@@ -307,12 +307,12 @@ if(isMesh){
  document.querySelector('h1 span').textContent=L('小卷','');
  $('progress').hidden=true;$('title').classList.add('meshTitle31');
  $('deck').textContent=L('单独计分 · 1 个场景 · 8 个时刻 · 2 个隐藏机位','Scored separately · 1 scene · 8 instants · 2 held-out views');
- const sceneTitle=originalMesh?L('雪岭缆车','Snow ridge gondolas'):L('山地缆车','Alpine gondolas');
- const revision=originalMesh?L('原版 v49 · 已计分','Original v49 · Scored'):L('简化版 · 已计分','Simplified · Scored');
- const otherEdition=new URL(chooseMesh.href);
- if(originalMesh)otherEdition.searchParams.delete('edition');else otherEdition.searchParams.set('edition','v49');
- const signalURL=originalMesh?'../reconstruct/signal.bin?v=8b6f8eee52d8':'./alpine/signal.bin?v=3301b03b41c2';
- const downloadURL=originalMesh?'../reconstruct/N03-request.zip?v=ecf55e762d07':'./alpine/N03-open-request.zip?v=6c7e3ced9c51';
+ const sceneTitle=L('林间追逐','Woodland chase');
+ const revision=L('卡通 · 新版提示词','Cartoon · Revised prompt');
+ const otherEdition=new URL($('results49').href);
+
+ const signalURL='./chase/signal.bin?v=684fcda1b13b';
+ const downloadURL='./chase/M18-request.zip?v=6443de5b46a5';
  document.title=sceneTitle+' · Skeleton · NoisyBench';
  const mesh=document.createElement('section');mesh.id='mesh31';mesh.setAttribute('aria-labelledby','m-task');
  mesh.innerHTML=`
@@ -322,11 +322,11 @@ if(isMesh){
        <button id="m-noise-mode" aria-pressed="true" disabled>${L('噪声输入','Noise')}</button>
        <button id="m-color-mode" aria-pressed="false" disabled>${L('彩色参考','Colour')}</button>
      </div>
-     <a id="m-version" href="${safe(otherEdition.href)}">${originalMesh?L('查看简化版','Simplified scene'):L('查看原版','Original scene')}</a>
+     <a id="m-version" href="${safe(otherEdition.href)}">${L('对比模型提交','Compare models')}</a>
    </div>
    <div id="m-screen">
-     <canvas hidden id="m-rgb" width="864" height="576" role="img" aria-label="${L('同一时刻的彩色参考','Colour reference from the same instant')}"></canvas>
-     <canvas id="m-pixels" width="288" height="192" role="img" aria-label="${L('相机 A 的噪声视频','Noise sequence from camera A')}"></canvas>
+     <canvas hidden id="m-rgb" width="640" height="360" role="img" aria-label="${L('同一时刻的彩色参考','Colour reference from the same instant')}"></canvas>
+     <canvas id="m-pixels" width="320" height="180" role="img" aria-label="${L('相机 A 的噪声视频','Noise sequence from camera A')}"></canvas>
      <button id="m-scrim" disabled><span>${L('正在加载视频','Loading clip')}</span></button>
    </div>
    <div id="m-row">
@@ -335,42 +335,42 @@ if(isMesh){
      <output id="m-meter" for="m-seek">000 / 359</output>
      <select id="m-speed" aria-label="${L('播放速度','Playback speed')}"><option value="0.25">¼×</option><option value="0.5">½×</option><option value="1" selected>1×</option></select>
    </div>
-   <div id="m-phase"><span>${L('跳至评分帧','Inspect a scored frame')}</span><span id="m-resolution">288 × 192 · 60 fps · 6 s</span></div>
+   <div id="m-phase"><span>${L('跳至评分帧','Inspect a scored frame')}</span><span id="m-resolution">320 × 180 · 60 fps · 6 s</span></div>
    <div id="m-slots" role="group" aria-label="${L('评分帧','Scored frames')}"></div>
    <p id="m-info">${L('切换画面可对照同一帧。评测时只提供噪声视频和相机标定。','Switch views at the same frame. Models receive only the noisy video and camera calibration.')}</p>
  </div>
  <div>
-   <div class="m-title">3D-N03 <b>${revision}</b></div>
+   <div class="m-title">3D-M18 <b>${revision}</b></div>
    <h2 id="m-task">${sceneTitle}</h2>
-   <p class="m-body">${L('从相机 A 的噪声视频中恢复一套三角网格。场景换个角度看时，哪些表面还在原处，哪些部件随时间移动？','Recover one triangle mesh from camera A’s noise sequence. Which surfaces stay fixed and which parts move when the scene is viewed from a new angle?')}</p>
+   <p class="m-body">${L('根据运动恢复静止背景和运动物体。如何用一套三角网格，在两个新机位下重现遮挡前后的空间位置？','Infer the background and moving objects from motion. Can one animated mesh recover their positions across occlusions from two new cameras?')}</p>
    <dl class="m-def">
-     <dt>${L('输入','Input')}</dt><dd>${L('连续 360 帧和相机 A 的逐帧标定。','All 360 frames and per-frame calibration for camera A.')}</dd>
+     <dt>${L('输入','Input')}</dt><dd>${L('M18 原始噪声的全部 360 帧和相机标定。每帧从 640 × 360 缩为 320 × 180，保留灰度和时间顺序。','All 360 original noise frames from M18, resized from 640 × 360 to 320 × 180 in order, with grayscale values and camera calibration.')}</dd>
      <dt>${L('提交','Output')}</dt><dd>${L('一份 answer.npz，包含共享网格和各部件在八个时刻的位姿。','One answer.npz with a shared mesh and eight poses per part.')}</dd>
-     <dt>${L('权限','Tools')}</dt><dd>${L('可用 Python、几何计算和着色器。禁止自行计算光流或调用任何光流工具。','Python, geometry code and shaders are allowed. No optical flow, including custom implementations.')}</dd>
+     <dt>${L('权限','Tools')}</dt><dd>${L('最多四轮。可用受限 Python 做数值计算和建模，用 GLSL 预览自己的网格。代码不能读输入像素，禁用光流。','Up to four rounds. Use the numerical Python subset and GLSL previews of your own mesh. No input pixel access in code or optical flow.')}</dd>
      <dt>${L('评分','Scoring')}</dt><dd>${L('两个隐藏机位等权，分别报告深度 F1、运动区域深度 F1、三维运动召回率和静止区域召回率。','Average the two hidden views equally. Report depth F1, moving depth F1, 3D motion recall and static recall separately.')}</dd>
    </dl>
-   <a id="m-file" href="${downloadURL}" download="${originalMesh?'N03-request.zip':'N03-open-request.zip'}"><span>${L('下载重建题','Download task')}</span><small>ZIP · ${originalMesh?'7.3':'7.0'} MiB</small></a>
-   <p id="m-contents">input.mp4 · calibration.npz · question.json</p>
+   <a id="m-file" href="${downloadURL}" download="M18-request.zip"><span>${L('下载重建题','Download task')}</span><small>ZIP · 14.9 MiB</small></a>
+   <p id="m-contents">input.mp4 · calibration.npz · question.json · prompt.txt</p>
    <details id="m-schema"><summary>${L('坐标系与提交格式','Coordinates and submission format')}</summary>
    <p>${L('以首帧相机为原点，x 向右，y 向下，z 向前。首帧正深度的中位数为 1。共用同一套顶点和三角面。部件 0 固定。','The camera at frame zero is the origin. Axes point right, down and forward. Unit depth is the median positive depth of the first frame. Part 0 stays fixed.')}</p>
    <p><code>vertices [V,3] · faces [F,3]<br>part [V] · poses [8,P,3,4]</code></p>
    <p>${L('深度命中需满足相对误差不超过 5%。三维运动由评分端根据提交的几何和位姿计算。','A depth match requires at most 5% relative error. Only the evaluator derives 3D motion from submitted geometry and poses.')}</p></details>
  </div>`;
  $('title').after(mesh);
- const output=$('m-pixels').getContext('2d',{alpha:false}),panel=output.createImageData(288,192),data=new Uint32Array(panel.data.buffer);
+ const output=$('m-pixels').getContext('2d',{alpha:false}),panel=output.createImageData(320,180),data=new Uint32Array(panel.data.buffer);
  const p=$('m-play'),scr=$('m-seek'),screen=$('m-scrim'),meter=$('m-meter'),speed=$('m-speed'),slots=$('m-slots');
  const sampleTimes=[0,45,98,147,200,249,302,359];
  const frameTicks=clockHz/60;
  let current=0,bits=null,playing=false,timeline=null,raf=0,missing=false;
  // The colour clip is for inspection only. Fetch on demand, and keep it
- // on the same source-frame clock as the binary stimulus when supported.
+ // on the same source-frame clock as the lossless grayscale stimulus.
  const colour=$('m-rgb'), canvas=$('m-pixels'), ctx=colour.getContext('2d',{alpha:false});
  const movie=document.createElement('video'),frames=window.NBFrames;
  movie.playsInline=true; movie.muted=true; movie.preload='auto';
  let reference=false, ready=false, fetching=null, requested=0;
  let native=!frames||!window.VideoDecoder||!window.EncodedVideoChunk;
  let turn=0, boot=0;
- const colourURL=originalMesh?'../play/atlas/reference/N03.mp4?v=7ce28438722d':'./alpine/color.mp4?v=f0eef337f4fe';
+ const colourURL='./chase/color.mp4?v=4901b1dd60c4';
  const colourButton=$('m-color-mode'), inputButton=$('m-noise-mode');
  function selectMode(active){
    reference=active;
@@ -378,13 +378,13 @@ if(isMesh){
    const link=new URL(location.href);
    if(active)link.searchParams.set('view','color');else link.searchParams.delete('view');
    history.replaceState(null,'',link);
-   const other=new URL($('m-version').href);
-   if(active)other.searchParams.set('view','color');else other.searchParams.delete('view');
-   $('m-version').href=other.href
+
+
+
  }
  function reveal(on){
    canvas.hidden=on;colour.hidden=!on;
-   $('m-resolution').textContent=(on?'864 × 576':'288 × 192')+' · 60 fps · 6 s'
+   $('m-resolution').textContent=(on?'640 × 360':'320 × 180')+' · 60 fps · 6 s'
  }
  function prepareMovie(){
    if(fetching)return fetching;
@@ -399,7 +399,7 @@ if(isMesh){
          movie.onloadeddata=resolve;movie.onerror=reject;
          movie.src=src;movie.load()
        });
-       if(Math.round(movie.duration*60)!==360||movie.videoWidth!==864||movie.videoHeight!==576)throw Error('duration');
+       if(Math.round(movie.duration*60)!==360||movie.videoWidth!==640||movie.videoHeight!==360)throw Error('duration');
        ready=true
      }finally{URL.revokeObjectURL(src)}
    })().catch(e=>{fetching=null;throw e});
@@ -407,14 +407,14 @@ if(isMesh){
  }
  function drawColour(pic,i){
    if(!reference)return;
-   ctx.drawImage(pic,0,0,864,576);
+   ctx.drawImage(pic,0,0,640,360);
    reveal(true);
    if(screen.firstChild)screen.textContent='';
    report(i)
  }
  // With no WebCodecs, use indexed pictures rather than a second,
  // free-running video clock. Decode a small window around the playhead.
- const portableURL=originalMesh?'./alpine/ridge.webpseq?v=2e8755ba7f18':'./alpine/slope.webpseq?v=dc5c5e17dc20';
+ const portableURL='./chase/color.webpseq?v=270413332069';
  let slices=null,thumbs=new Map(),error=null;
  async function preparePortable(){
    native=true;frames?.forget(movie);
@@ -513,8 +513,8 @@ if(isMesh){
  function present(v,force=false){
    if(!bits||(!force&&v===current))return;
    current=v;
-   let base=6912*v;
-   for(let k=0;k<data.length;k++)data[k]=(bits[base+(k>>3)]>>(k&7))&1?0xffffffff:0xff000000;
+   let base=320*180*v;
+   for(let k=0;k<data.length;k++)data[k]=0xff000000|(bits[base+k]*0x010101);
    output.putImageData(panel,0,0);report(v)
  }
  function report(v){
@@ -581,7 +581,7 @@ if(isMesh){
      const req=await fetch(signalURL);
      if(!req.ok)throw Error('signal');
      const view=new Uint8Array(await req.arrayBuffer());
-     if(view.byteLength!==2488320)throw Error('length');
+     if(view.byteLength!==320*180*360)throw Error('length');
      bits=view;screen.textContent='';present(0,true);
      for(const b of slots.children)b.disabled=false;
      inputButton.disabled=colourButton.disabled=p.disabled=scr.disabled=false;
