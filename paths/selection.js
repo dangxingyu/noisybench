@@ -13,7 +13,7 @@
   window.addEventListener('DOMContentLoaded',()=>{
     const $=id=>document.getElementById(id);
     if(!active.length&&!Object.hasOwn(scenes,requested)){
-      location.replace('../inventory/?lang='+document.documentElement.lang+'&build=3592cfe818ea'+'#skill-C3');
+      location.replace('../inventory/?lang='+document.documentElement.lang+'&build=9f8e69e9ac65'+'#skill-C3');
       return;
     }
     const choice=$('scene');

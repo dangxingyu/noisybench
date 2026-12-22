@@ -127,7 +127,7 @@ h2{font-size:clamp(18px,1.6vw,21px);line-height:1.45;font-weight:590;letter-spac
 </main>
 <script src="../play/js/raster48.js?v=314ad5ee91c8"></script>
 <script src="../feature/request.js?v=1d43fd16a289"></script>
-<script src="../feature/display.js?v=a48e030c732a"></script>
+<script src="../feature/display.js?v=b84d2550540f"></script>
 <script src="../feature/soft-display.js?v=018988ed5e99"></script>
 <script src="../feature/basic-display.js?v=d6d16668ff03"></script>
 <script src="../feature/point-playback.js?v=abe9966b184a"></script>
@@ -146,7 +146,7 @@ const scope=NBSelection(L,originalRows.find(r=>r.id===directID)?.id);
 // A historical Skeleton link can point to an ID no longer sampled here.
 const indexOnly=id=>{
  if(!/^(Q\d{3}|[MB]\d{2}|MX\d{2}[AB])$/.test(id)||originalRows.some(q=>q.id===id))return false;
- location.replace('../inventory/?lang='+lang+'&build=3592cfe818ea'+'#'+(scope.kept(id)?id:'main'));
+ location.replace('../inventory/?lang='+lang+'&build=9f8e69e9ac65'+'#'+(scope.kept(id)?id:'main'));
  return true;
 };
 if(indexOnly(directID))return;
@@ -159,10 +159,10 @@ const labels={X:L('全部','All'),L:L('基础实验','Basic'),M:L('卡通动画'
 const svg=d=>'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" aria-hidden="true">'+d+'</svg>';
 const tri=svg('<path fill="currentColor" d="M7 4l13 8-13 8z"/>'),pause=svg('<path stroke-width="4" d="M8 5v14M16 5v14"/>');
 function icon(k,s,what){let e=$(k);e.innerHTML=s;e.title=what;e.setAttribute('aria-label',what)}
-$('home').href='../?lang='+lang+'&build=3592cfe818ea'+scope.suffix+'#inventory';
+$('home').href='../?lang='+lang+'&build=9f8e69e9ac65'+scope.suffix+'#inventory';
 $('home').querySelector('span').textContent=L('回到主页','Benchmark home');
-$('matrix').textContent=L('按能力浏览','All skills');$('matrix').href='../inventory/?lang='+lang+'&build=3592cfe818ea'+scope.suffix+'#skills';
-$('lang').textContent=L('English','中文');$('lang').onclick=()=>{let u=new URL(location.href);u.searchParams.set('build','3592cfe818ea');u.searchParams.set('lang',L('en','zh'));location.href=u.href};
+$('matrix').textContent=L('按能力浏览','All skills');$('matrix').href='../inventory/?lang='+lang+'&build=9f8e69e9ac65'+scope.suffix+'#skills';
+$('lang').textContent=L('English','中文');$('lang').onclick=()=>{let u=new URL(location.href);u.searchParams.set('build','9f8e69e9ac65');u.searchParams.set('lang',L('en','zh'));location.href=u.href};
 document.querySelector('h1 span').textContent=L('小卷','QA');
 $('deck').textContent=rows.length===30?L('30 道题 · 60 段输入 · '+skillN+' 种能力','30 questions · 60 clips · '+skillN+' skills'):L(rows.length+' 题 · '+skillN+' 种能力',rows.length+(rows.length===1?' question':' questions')+' · '+skillN+(skillN===1?' skill':' skills'));
 $('skills').setAttribute('aria-label',L('按能力筛选','Filter by skill'));
@@ -516,7 +516,7 @@ async function load(at=0,resume=false,retain=false){
    }
  }
 }
-function homePath(id){return id.startsWith('MX')?'../memes/?lang='+lang+'&build=3592cfe818ea'+scope.suffix+'&clip='+id.slice(0,4):'../?lang='+lang+'&build=3592cfe818ea'+scope.suffix+'#'+({B:'basic-',M:'mid-',Q:'q-'})[id[0]]+id.slice(1)}
+function homePath(id){return id.startsWith('MX')?'../memes/?lang='+lang+'&build=9f8e69e9ac65'+scope.suffix+'&clip='+id.slice(0,4):'../?lang='+lang+'&build=9f8e69e9ac65'+scope.suffix+'#'+({B:'basic-',M:'mid-',Q:'q-'})[id[0]]+id.slice(1)}
 function menu(open){document.querySelector('main').classList.toggle('open',open);$('listtoggle').setAttribute('aria-expanded',String(open));$('listtoggle').innerHTML=svg('<path d="M4 6h16M4 12h16M4 18h16"/>')+L('题单','List')}
 function showActiveRow(){
   const box=$('index'),row=box.querySelector('[aria-current="true"]');
@@ -616,7 +616,7 @@ viewSwitch.onclick=e=>{const b=e.target.closest('[data-rendition]');if(b&&(b.dat
 function select(id){
  id=questionID(id);
  if(indexOnly(id))return;
- if(!scope.included(id)&&originalRows.some(x=>x.id===id)){location.replace('../inventory/?lang='+lang+'&build=3592cfe818ea'+'#main');return}
+ if(!scope.included(id)&&originalRows.some(x=>x.id===id)){location.replace('../inventory/?lang='+lang+'&build=9f8e69e9ac65'+'#main');return}
  const q=Object.hasOwn(byId,id)?byId[id]:visible[0];menu(false);
  scope.mount($('set'),scope.kept(q.id)?q.id:'');
  if(!visible.includes(q)){tier='X';skill='';rebuild()}

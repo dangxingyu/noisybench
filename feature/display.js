@@ -146,7 +146,10 @@ function start(s,target){
 
 // desired is in display order and spans loops. order is in decode order.
 function picture(s,desired){
- if(!s.decoder||desired<s.target-1||desired>s.target+20)start(s,desired)
+ // nb-rewind-49. A second one-frame step back can need an evicted frame.
+ // Restart from a sync sample on a backwards cache miss. An already
+ // available previous frame never waits for the forward-only queue.
+ if(!s.decoder||(desired<s.target&&!s.frames.has(desired))||desired>s.target+20)start(s,desired)
  s.target=desired
  for(const [i,frame]of s.frames)if(i<desired-1){frame.close();s.frames.delete(i)}
  feed(s)
