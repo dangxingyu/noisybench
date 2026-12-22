@@ -225,7 +225,39 @@ $('home').querySelector('span').textContent=L('回到主页','Benchmark home');
 $('matrix').textContent=L('按能力浏览','All skills');$('matrix').href='../inventory/?lang='+lang+'&build=9f8e69e9ac65'+scope.suffix+'#skills';
 $('lang').textContent=L('English','中文');$('lang').onclick=()=>{let u=new URL(location.href);u.searchParams.set('build','9f8e69e9ac65');u.searchParams.set('lang',L('en','zh'));location.href=u.href};
 document.querySelector('h1 span').textContent=L('小卷','');
-/* The imported QA table has 60 inputs. This path never calls its playback or grading code. */
+/* nb-cadence48 */
+// 12,000 units per millisecond. Both 60 Hz frames and 1/64 of
+// their full clip duration have integral boundaries in this timebase.
+// nb-paint-gap-48. At normal speed, preserve up to three pictures
+// after an isolated 33, 50 or 67 ms refresh. Never slow a steady 24/30 Hz
+// display to half speed, or build up clock debt on a suspended tab.
+function refreshCost48(state,stamp,jump,eligible){
+ const dt=stamp-state.refreshTime
+ state.refreshTime=stamp
+ // A single observed short interval also covers a dropped refresh
+ // between the second and third frames. A steady 30 Hz clock has none.
+ const prior=state.normalPaints||0,paid=state.delayed||0
+ state.normalPaints=(dt>0&&dt<22)?Math.min(prior+1,3):0
+ if(!eligible||prior<1||!(dt>=24&&dt<=70)||jump<2||jump>4||paid+jump-1>3)return 0
+ state.delayed=paid+jump-1
+ return jump-1
+}
+const clockHz=12000000;
+function frameElapsed(start){
+ // Use the first refresh as origin, independent of when Play was clicked.
+ // Keep quantization noise inside a 2 ms band. Admit only excess drift
+ // so fractional refresh rates still track wall time without snapping back.
+ let anchor,phase=0;
+ return stamp=>{
+   if(anchor===undefined)anchor=stamp;
+   const dt=stamp-anchor,cycles=Math.round((dt-phase)*.12);
+   const error=dt-(cycles/.12+phase);
+   if(error>2)phase+=error-2;
+   else if(error< -2)phase+=error+2;
+   return Math.max(0,Math.round((anchor-start+phase)*12000)+cycles*100000)
+ }
+}
+/* Reconstruction shares the QA display clock, but reads its own lossless frames. */
 const isMesh = url.searchParams.get('task')==='3d'||directID==='3D-N03';
 const chooseQA=new URL(location.href);
 chooseQA.searchParams.delete('task');
@@ -286,7 +318,8 @@ if(isMesh){
  const output=$('m-pixels').getContext('2d',{alpha:false}),panel=output.createImageData(288,192),data=new Uint32Array(panel.data.buffer);
  const p=$('m-play'),scr=$('m-seek'),screen=$('m-scrim'),meter=$('m-meter'),speed=$('m-speed'),slots=$('m-slots');
  const sampleTimes=[0,45,98,147,200,249,302,359];
- let current=0,bits=null,playing=false,anchor=0,prior=0,raf=0,missing=false;
+ const frameTicks=clockHz/60;
+ let current=0,bits=null,playing=false,timeline=null,raf=0,missing=false;
  const pauseLabel=()=>playing?L('暂停','Pause'):L('播放','Play');
  function mark(){
    const name=pauseLabel();p.title=name;p.setAttribute('aria-label',name);
@@ -303,15 +336,23 @@ if(isMesh){
  }
  function paint(t){
    if(!playing)return;
-   if(!anchor)anchor=t;
-   const at=(prior+Math.floor(Math.max(0,t-anchor)*.06*Number(speed.value)))%360;
-   present(at);raf=requestAnimationFrame(paint)
+   if(!timeline){
+     const index=current===359?0:current;
+     timeline={elapsed:frameElapsed(t),previous:0,ticks:index*frameTicks,index};
+   }
+   // Keep the fractional position when the speed changes, even on a 120 Hz display.
+   const rate=Number(speed.value),now=timeline.elapsed(t);
+   timeline.ticks+=(now-timeline.previous)*rate;
+   timeline.previous=now;
+   const due=Math.floor(timeline.ticks/frameTicks)-(timeline.delayed||0);
+   timeline.index=due-refreshCost48(timeline,t,due-timeline.index,rate===1);
+   present(timeline.index%360);raf=requestAnimationFrame(paint)
  }
  function stop(){cancelAnimationFrame(raf);playing=false;mark()}
  function toggle(){
    if(!bits)return;
    if(playing){stop();return}
-   prior=current===359?0:current;anchor=0;playing=true;mark();raf=requestAnimationFrame(paint)
+   timeline=null;playing=true;mark();raf=requestAnimationFrame(paint)
  }
  function jump(k){stop();present(Math.min(359,Math.max(0,k)))}
  for(const f of sampleTimes){
@@ -319,7 +360,6 @@ if(isMesh){
    b.setAttribute('aria-label',L('第 '+f+' 帧','Frame '+f));b.title=(f/60).toFixed(3)+' s';b.onclick=()=>jump(f);slots.append(b)
  }
  p.onclick=toggle;scr.oninput=()=>jump(+scr.value);screen.onclick=()=>{if(missing)start();else toggle()};
- speed.onchange=()=>{prior=current;anchor=0};
  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
  window.addEventListener('pagehide',stop);
  document.addEventListener('keydown',e=>{
@@ -413,38 +453,6 @@ function status(){
  $('toggle').disabled=$('play').disabled=!failed&&!ready;seek.disabled=sel.disabled=!ready;
 }
 /* nb-viewport-48 */
-/* nb-cadence48 */
-// 12,000 units per millisecond. Both 60 Hz frames and 1/64 of
-// their full clip duration have integral boundaries in this timebase.
-// nb-paint-gap-48. At normal speed, preserve up to three pictures
-// after an isolated 33, 50 or 67 ms refresh. Never slow a steady 24/30 Hz
-// display to half speed, or build up clock debt on a suspended tab.
-function refreshCost48(state,stamp,jump,eligible){
- const dt=stamp-state.refreshTime
- state.refreshTime=stamp
- // A single observed short interval also covers a dropped refresh
- // between the second and third frames. A steady 30 Hz clock has none.
- const prior=state.normalPaints||0,paid=state.delayed||0
- state.normalPaints=(dt>0&&dt<22)?Math.min(prior+1,3):0
- if(!eligible||prior<1||!(dt>=24&&dt<=70)||jump<2||jump>4||paid+jump-1>3)return 0
- state.delayed=paid+jump-1
- return jump-1
-}
-const clockHz=12000000;
-function frameElapsed(start){
- // Use the first refresh as origin, independent of when Play was clicked.
- // Keep quantization noise inside a 2 ms band. Admit only excess drift
- // so fractional refresh rates still track wall time without snapping back.
- let anchor,phase=0;
- return stamp=>{
-   if(anchor===undefined)anchor=stamp;
-   const dt=stamp-anchor,cycles=Math.round((dt-phase)*.12);
-   const error=dt-(cycles/.12+phase);
-   if(error>2)phase+=error-2;
-   else if(error< -2)phase+=error+2;
-   return Math.max(0,Math.round((anchor-start+phase)*12000)+cycles*100000)
- }
-}
 let presented=null,generation=0,resumeLoad=false,elapsed,clockRate,guard;
 const stepUnits=()=>clockHz*item.n/(item.fps*steps());
 function resetClock(start){
