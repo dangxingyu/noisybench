@@ -743,7 +743,7 @@ for (const g of studies3d)for(const v of g.versions)shorts[v.id]=g.title.slice()
 const nbClips={"MX01B":["The camera follows the person and the bear. Which way do they face as they run, screen left or screen right?","镜头跟着人和熊移动。他们奔跑时面朝画面的哪一边？"],"MX02A":["What are the two digits, from left to right?","画面中从左到右依次是哪两个数字？"],"MX04A":["When the digits overlap, which digit passes in front of the other?","两个数字交叉重叠时，哪个数字挡住了另一个？"],"MX06A":["When the digits overlap, which digit passes in front of the other?","两个数字交叉重叠时，哪个数字挡住了另一个？"],"MX08A":["What are the two digits, from left to right?","画面中从左到右依次是哪两个数字？"],"MX09B":["In the last second, after the digits switch sides, do they rise and fall together or does one rise as the other falls?","换边后的最后一秒，两个数字是一起升降，还是一个上升、另一个下降？"],"MX10B":["The camera follows the person and the bear. Which way do they face as they run, screen left or screen right?","镜头跟着人和熊移动。他们奔跑时面朝画面的哪一边？"],"MX11B":["In the last second, after the digits switch sides, do they rise and fall together or does one rise as the other falls?","换边后的最后一秒，两个数字是一起升降，还是一个上升、另一个下降？"]}
 const lowShorts=new Set(["MX02A","MX04A","MX06A","MX08A","MX09B","MX11B"])
 function destinations(k){
- if(nbClips[k])return ['memes/?lang='+(cn?'zh':'en')+'&build=d8f4e506ae83'+'&clip='+k.slice(0,4),nbClips[k][slot],'']
+ if(nbClips[k])return ['memes/?lang='+(cn?'zh':'en')+'&build=e04f19f7f531'+'&clip='+k.slice(0,4),nbClips[k][slot],'']
  if(k[0]==='M')return ['#mid-'+k.slice(1),forM(k).q[1-slot],'']
  if(all[k])return [href(k),all[k].prompt,'']
  if(/^Q\d{3}$/.test(k)){
@@ -986,7 +986,7 @@ function html(m){
    <button class="nf-label" type="button" aria-controls="ns-${m.id}" data-show-cue="${m.id}" data-hint="${esc(m.why)}" aria-label="${esc(desc(m))}"><span>${esc(m.name)}</span><b>${m.n}</b></button>
    ${body}</div>`
 }
-const linkRoot='https://dangxingyu.github.io/noisybench/?lang='+lang+'&build=d8f4e506ae83'
+const linkRoot='https://dangxingyu.github.io/noisybench/?lang='+lang+'&build=e04f19f7f531'
 const title=L('NoisyBench · Motion perception','NoisyBench · 运动感知任务图')
 const blurb=L('255 questions across 10 skills. Four takes on each of 10 questions give 285 trials. The 9 reconstructions are scored separately.','10 项运动感知能力，255 道题。其中 10 道场景题各有四段，共 285 次作答。另有 9 项动态重建。')
 function exportGraphic(){
@@ -1195,7 +1195,7 @@ function mountPair(index){
    <input type="range" aria-label="${L('Frame in the first clip','第一段的帧号')}" min="0" max="${n-1}" step="1">
    <button type="button" data-align aria-pressed="false"></button>
   </div>
-  <div class="no-result"><div><p>${subtitle}</p><span class="no-note"></span> <a class="ns-sampling" href="metrics/index.html?lang=${lang}&amp;build=d8f4e506ae83#order">${L('What if we sample fewer frames?','只抽几帧会怎样？')}</a></div>
+  <div class="no-result"><div><p>${subtitle}</p><span class="no-note"></span> <a class="ns-sampling" href="metrics/index.html?lang=${lang}&amp;build=e04f19f7f531#order">${L('What if we sample fewer frames?','只抽几帧会怎样？')}</a></div>
    <button type="button" data-show-pair>${L('Show both answers','查看两个答案')}</button></div>
   <div class="no-answers" hidden></div>`
  const find=s=>$(s,view),many=s=>$$(s,view)
@@ -1553,7 +1553,7 @@ function samePage(index){
  const labels=L(['Points','Side view','3D scene'],['光点','侧视示意','三维场景'])
  const anchor=(key,i)=>{
     const [url,title,attr]=key==='Q136'||key==='Q161'
-        ? ['skeleton/?lang='+lang+'&build=d8f4e506ae83'+'#'+key,event.name[i],''] : destinations(key)
+        ? ['skeleton/?lang='+lang+'&build=e04f19f7f531'+'#'+key,event.name[i],''] : destinations(key)
     return `<a href="${url}" ${attr} title="${esc(title)}"><small>${key}</small>${event.name[i]}</a>`
  }
  host.innerHTML=`<div class="no-head">
@@ -1811,7 +1811,7 @@ function band(row,i){
  </section>`
 }
 root.innerHTML=`<div class="nm-lead">
- <div><div class="ns-title-pair"><h2 id="nm-title">${L('Motion perception','运动感知')}</h2><a href="metrics/index.html?lang=${lang}&amp;build=d8f4e506ae83">${L('Scoring','评分方法')}</a></div>
+ <div><div class="ns-title-pair"><h2 id="nm-title">${L('Motion perception','运动感知')}</h2><a href="metrics/index.html?lang=${lang}&amp;build=e04f19f7f531">${L('Scoring','评分方法')}</a></div>
  <p id="nm-question">${L('Hold a frame. What changes when you press play?','随时停一帧。有哪些信息，只有动起来才看得见？')}</p></div>
  <div class="nm-mode">${pathMenu}<div id="nm-live" class="nm-controls">
   <button type="button" id="nm-pause"></button>
@@ -1823,9 +1823,9 @@ root.innerHTML=`<div class="nm-lead">
 <div id="nm-order" hidden></div>
 <div id="nm-levels">${sample.map(band).join('')}</div>
 <div class="nm-end">
- <a href="?lang=${lang}&amp;build=d8f4e506ae83&amp;demo=1" class="nm-gesture">${L('Eight-dot demo','八点演示')}</a>
+ <a href="?lang=${lang}&amp;build=e04f19f7f531&amp;demo=1" class="nm-gesture">${L('Eight-dot demo','八点演示')}</a>
  <div><span>${L('Try the original questions on letters, motion and camera pose.','继续挑战噪声里的文字、轨迹和相机位姿。')}</span>
- <a href="inventory/?lang=${lang}&amp;build=d8f4e506ae83#main">${L('All 68 groups','查看全部 68 组')} ${icon('arr')}</a></div>
+ <a href="inventory/?lang=${lang}&amp;build=e04f19f7f531#main">${L('All 68 groups','查看全部 68 组')} ${icon('arr')}</a></div>
 </div>`
 
 mountMap()

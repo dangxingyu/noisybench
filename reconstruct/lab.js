@@ -68,7 +68,7 @@
       else node.setAttribute('aria-label', msg);
     }
     $('.photo img').alt = t(alt, $('.photo img').dataset.alt);
-    for (const node of $$('[data-return]')) node.href = '../?lang=' + lang+'&build=d8f4e506ae83' + '#' + node.dataset.return;
+    for (const node of $$('[data-return]')) node.href = '../?lang=' + lang+'&build=e04f19f7f531' + '#' + node.dataset.return;
     for (const button of markerGroup.children) setHint(button, t('Scored frame ', '评分帧 ') + button.dataset.frame);
     const open = $$('#plot details').map(node => node.open);
     $('#plot').replaceChildren();
@@ -438,7 +438,7 @@
   $('#language').addEventListener('click', () => {
     zh = !zh;
     const url = new URL(location.href);
-    url.searchParams.set('build','d8f4e506ae83');url.searchParams.set('lang', t('en','zh'));
+    url.searchParams.set('build','e04f19f7f531');url.searchParams.set('lang', t('en','zh'));
     history.replaceState({},'',url);
     setCopy(); frameUI(); redraw();
   });
