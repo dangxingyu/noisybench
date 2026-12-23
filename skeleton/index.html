@@ -281,7 +281,7 @@ function frameElapsed(start){
 }
 /* Reconstruction shares the QA display clock, but reads its own lossless frames. */
 const isMesh=url.searchParams.get('task')==='3d'||directID==='3D-M18'||directID==='3D-N03';
-$('results49').href='../leaderboard/?lang='+lang+'&build=74b9481dede0'+(isMesh?'&edition=chase#mesh':'');
+$('results49').href='../leaderboard/?lang='+lang+'&build=4d6c81d2ecfa'+(isMesh?'&edition=chase#mesh':'');
 
 $('results49').textContent=isMesh?L('重建成绩','3D results'):L('排行榜','Leaderboard');
 const chooseQA=new URL(location.href);
