@@ -51,3 +51,25 @@ To run Skeleton, fetch it first and set `--subset skeleton --max-calls 60` in th
 The report checks the assigned labels, packet hashes and frame counts against the release. It rejects missing submissions, duplicate cells and mismatched bank, series, adapter, mode or subset. An explicit abstention remains a submission with zero credit. Use `--complete` to require all twelve runs. For a partial comparison, omit it and supply completed directories. The ordered minus shuffled gap is computed only for identical repetition sets and uses exact question macro in percentage points. The two grading modes share the same model responses.
 
 The series label and logs are host declarations. They cannot authenticate a model or show what a remote provider did internally. Keep separate provider usage records for a one-pass claim.
+
+## Optional CLI clients
+
+The [fixed-frame example](../examples/onepass/cli.py) expects Codex CLI `0.179.0` with `CODEX_ACCESS_TOKEN`, or Claude Code `2.1.356` with `CLAUDE_CODE_OAUTH_TOKEN`. Supply only the appropriate credential through a protected process environment. Keep payment limits on the account. An invocation can cost credits even if its result is rejected. Use a trusted CLI installation and a private host with working loopback networking. No subscription or token is required for the ordinary offline commands.
+
+Set `NOISYBENCH_CLIENT` to `codex` or `claude` and `NOISYBENCH_MODEL` to the exact model ID in your account. The following command opts into a live one-trial run.
+
+```bash
+NOISYBENCH_RUN_CLI=yes python study.py run --subset demo --arm ordered --rep 1 \
+  --adapter examples.onepass.cli:predict --max-calls 1 --series cli-demo --out runs/cli-demo
+```
+
+Each trial starts a new process with an empty home, no previous conversation and the high effort setting. Codex gets numbered images in a temporary working directory. Claude Code gets the same PNGs over stdin. The adapters restrict tools and reject unexpected actions. A private loopback receiver checks the client's request telemetry, including retries. These checks cover observed client events. They do not prove provider internals, guarantee zero billable retries, or isolate arbitrary third-party code. Use an OS sandbox for untrusted clients.
+
+For a resumable experiment, the [batch example](../examples/onepass/batch.py) checks two 64-image controls before the first scored trial. With the opt-in and credential set, run the following from the repository root.
+
+```bash
+NOISYBENCH_RUN_CLI=yes python -m examples.onepass.batch --client "$NOISYBENCH_CLIENT" \
+  --model "$NOISYBENCH_MODEL" --subset demo --max-calls 2 --out runs/calibration
+```
+
+This first command runs just the two unscored controls. Reusing the same directory resumes the assignment. The cap is on **new** invocations per launch. The demo has 14 invocations including controls. Skeleton has 722 and the full bank has 3,422. Pending or excluded requests stop the run for inspection. Create `STOP` in the output directory to stop scheduling new work. Keep the directory private. It contains the final replies, input fingerprints and normalized request receipts. Never mount it inside a model's workspace.

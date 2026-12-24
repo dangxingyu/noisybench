@@ -1,0 +1,97 @@
+"""No tokens, external network or installed CLI required."""
+
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from types import SimpleNamespace
+from unittest import TestCase, mock
+
+from examples.onepass import batch, cli, metrics
+
+
+class OnePassTests(TestCase):
+    def test_retry_rejected(self):
+        s = SimpleNamespace(
+            fault=False,
+            logs=[
+                {"event.name": "codex.conversation_starts", "model": "example", "reasoning_effort": "high"},
+                {"event.name": "codex.user_prompt"},
+                {
+                    "event.name": "codex.api_request",
+                    "attempt": 0,
+                    "endpoint": "/responses",
+                    "http.response.status_code": 200,
+                    "auth.retry_after_unauthorized": False,
+                },
+                {"event.name": "codex.sse_event", "event.kind": "response.completed"},
+            ],
+        )
+        self.assertEqual(metrics.check_codex(s, "example")["requests"], 1)
+        s.logs.insert(2, dict(s.logs[2]))
+        with self.assertRaises(RuntimeError):
+            metrics.check_codex(s, "example")
+
+    def test_tool_rejected(self):
+        events = [
+            {"type": "thread.started", "thread_id": "x"},
+            {"type": "turn.started"},
+            {"type": "item.completed", "item": {"type": "command_execution"}},
+        ]
+        with self.assertRaisesRegex(RuntimeError, "tool"):
+            cli.parse_cx(events, None)
+
+    def test_child_environment(self):
+        with TemporaryDirectory() as t:
+            env = cli.clean(Path(t))
+            self.assertFalse(
+                {
+                    "ANTHROPIC_API_KEY",
+                    "CODEX_KEY",
+                    "OPENAI_API_KEY",
+                    "CODEX_ACCESS_TOKEN",
+                    "CLAUDE_CODE_OAUTH_TOKEN",
+                    "ANTHROPIC_BASE_URL",
+                    "OPENAI_BASE_URL",
+                }
+                & set(env)
+            )
+
+    def test_schedule(self):
+        jobs = list(batch.cells([f"item_{i}" for i in range(285)]))
+        self.assertEqual(len(jobs), 3422)
+        self.assertEqual(len(set(jobs)), len(jobs))
+
+    def test_resume_demo(self):
+        with TemporaryDirectory() as tmp:
+            c = SimpleNamespace(
+                client="codex",
+                model="model",
+                subset="demo",
+                max_calls=2,
+                out=Path(tmp),
+                jobs=2,
+                unit_cap=None,
+                token_rates=None,
+                reserve=0,
+            )
+            called = []
+
+            def stub(*args):
+                called.append(len(args[-1]))
+                a = {1: "84-59-16", 2: "16-59-84"}.get(len(called), "A")
+                return dict(
+                    answer=a,
+                    answer_hash=metrics.digest(a),
+                    proof={"requests": 1},
+                    tools_called=0,
+                    session_hash=str(len(called)),
+                    usage={},
+                )
+
+            with mock.patch.object(batch, "measure", side_effect=stub), mock.patch("builtins.print"):
+                self.assertEqual(batch.run(c), 0)
+                self.assertEqual(called, [64, 64])
+                c.max_calls = 14
+                self.assertEqual(batch.run(c), 0)
+                self.assertEqual(len(called), 14)
+                self.assertEqual(batch.run(c), 0)
+                self.assertEqual(len(called), 14)
