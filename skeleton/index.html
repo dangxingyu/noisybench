@@ -206,7 +206,7 @@ h2{font-size:clamp(18px,1.6vw,21px);line-height:1.45;font-weight:590;letter-spac
    <div class="move"><a id="source"></a><button id="advance"></button></div>
   </article>
  </div>
- <details class="notes"><summary id="method"></summary><p id="protocol"></p></details>
+ <details class="notes"><summary id="method"></summary><p id="protocol"></p><p><a style="color:var(--accent)" id="retest49" href="https://github.com/dangxingyu/noisybench" rel="noreferrer" target="_blank">GitHub</a></p></details>
 </main>
 <script src="../play/js/raster48.js?v=314ad5ee91c8"></script>
 <script src="../feature/request.js?v=1d43fd16a289"></script>
@@ -244,6 +244,8 @@ const tri=svg('<path fill="currentColor" d="M7 4l13 8-13 8z"/>'),pause=svg('<pat
 function icon(k,s,what){let e=$(k);e.innerHTML=s;e.title=what;e.setAttribute('aria-label',what)}
 $('home').href='../?lang='+lang+'&build=9f8e69e9ac65'+scope.suffix+'#inventory';
 $('home').querySelector('span').textContent=L('回到主页','Benchmark home');
+$('retest49').textContent=L('在 GitHub 上复测小卷','Reproduce Skeleton on GitHub');
+$('retest49').href=L('https://github.com/dangxingyu/noisybench/blob/main/README.zh-CN.md','https://github.com/dangxingyu/noisybench/blob/main/README.md');
 $('matrix').textContent=L('按能力浏览','All skills');$('matrix').href='../inventory/?lang='+lang+'&build=9f8e69e9ac65'+scope.suffix+'#skills';
 $('lang').textContent=L('English','中文');$('lang').onclick=()=>{let u=new URL(location.href);u.searchParams.set('lang',L('en','zh'));location.href=u.href};
 document.querySelector('h1 span').textContent=L('小卷','');
@@ -281,7 +283,7 @@ function frameElapsed(start){
 }
 /* Reconstruction shares the QA display clock, but reads its own lossless frames. */
 const isMesh=url.searchParams.get('task')==='3d'||directID==='3D-M18'||directID==='3D-N03';
-$('results49').href='../leaderboard/?lang='+lang+'&build=511dee795085'+(isMesh?'&edition=chase#mesh':'');
+$('results49').href='../leaderboard/?lang='+lang+'&build=0ade1645388b'+(isMesh?'&edition=chase#mesh':'');
 
 $('results49').textContent=isMesh?L('重建成绩','3D results'):L('排行榜','Leaderboard');
 const chooseQA=new URL(location.href);

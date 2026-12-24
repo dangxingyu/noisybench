@@ -1385,7 +1385,7 @@ html[lang=en] .s-intro h2{letter-spacing:-.051em}
   <section id="mesh" aria-labelledby="meshname"></section>
   <section class="study61" id="fusion" aria-labelledby="fusion-title"></section>
  </main>
- <footer><div id="stamp"></div><a id="tasklink" rel="noreferrer" target="_blank"></a></footer>
+ <footer><div id="stamp"></div><span style="display:flex;gap:16px;flex-wrap:wrap"><a id="tasklink" rel="noreferrer" target="_blank"></a><a id="retest49" href="https://github.com/dangxingyu/noisybench" rel="noreferrer" target="_blank">GitHub</a></span></footer>
 </div>
 <dialog id="method"><div id="doc"></div></dialog>
 <div id="notify" role="status" aria-live="polite"></div>
@@ -2431,6 +2431,8 @@ function renderHead(){
  $('to-mesh').textContent=t('三维重建','3D');
  document.querySelector('a.brand').href='../?lang='+t('zh','en');
  $('tasklink').href=Home();
+ $('retest49').href=t('https://github.com/dangxingyu/noisybench/blob/main/README.zh-CN.md','https://github.com/dangxingyu/noisybench/blob/main/README.md');
+ $('retest49').textContent=t('复测指南','Reproduce results');
  $('tasklink').textContent=t('浏览小卷题目','Browse Skeleton questions');
  $('info').innerHTML=svg('<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.4"/>')+'<span>'+t('评分方法','Methods')+'</span>';
  $('info').setAttribute('aria-label',t('评分方法','Methods'));
