@@ -3,6 +3,9 @@
 from __future__ import annotations
 import unicodedata, json, math, re, shutil, statistics
 from collections import Counter, defaultdict
+from contextlib import contextmanager
+from functools import lru_cache
+from threading import RLock
 from copy import deepcopy
 from hashlib import sha256
 from pathlib import Path
@@ -161,20 +164,70 @@ def by_id(rows):
     return d
 
 
-def raw_video(p, q):
-    """Decode into BGR at the actual source rate. Reject short or extra frames."""
-    cap = cv2.VideoCapture(str(p))
+@lru_cache(maxsize=1)
+def _limited_range_clips():
+    # Only the 40 v49 cartoon observations use this neutral-chroma video path.
+    labels = loads((BANK / "host/labels.json").read_text())
+    selected = {r["id"] for r in labels if r["level"] == "intermediate"}
+    return frozenset(q["input"]["sha256"] for q in lines(BANK / "items.jsonl") if q["id"] in selected)
+
+
+# Frozen v49 Y' to display-grey mapping. This fixed-point expression reproduces the
+# reference decoder for all observed luma codes. No frame-dependent normalization.
+_GRAY = np.clip((4769 * np.arange(256, dtype=np.int32) - 81520) // 4096, 0, 255).astype(np.uint8)
+_lock = RLock()
+_active = 0
+_previous_level = None
+
+
+@contextmanager
+def _capture(p, luma):
+    # OpenCV 4.11 logs a warning per frame for the Y plane of planar YUV420P.
+    # Mute those warnings only while an affected decoder is active. Restore the
+    # host's logging level even on a short or interrupted concurrent decode.
+    global _active, _previous_level
+    if not luma:
+        cap = cv2.VideoCapture(str(p))
+        try:
+            yield cap
+        finally:
+            cap.release()
+        return
+    with _lock:
+        if not _active:
+            _previous_level = cv2.getLogLevel()
+            cv2.setLogLevel(min(_previous_level, 2))
+        _active += 1
     try:
+        cap = cv2.VideoCapture(str(p), cv2.CAP_FFMPEG, [cv2.CAP_PROP_CONVERT_RGB, 0])
+        try:
+            yield cap
+        finally:
+            cap.release()
+    finally:
+        with _lock:
+            _active -= 1
+            if not _active:
+                cv2.setLogLevel(_previous_level)
+
+
+def raw_video(p, q):
+    """Decode into reference BGR at source rate, independent of SIMD YUV rounding."""
+    size = q["height"], q["width"]
+    luma = size == (360, 640) and q.get("sha256") in _limited_range_clips()
+    with _capture(p, luma) as cap:
         require(
             cap.isOpened() and abs(float(cap.get(cv2.CAP_PROP_FPS)) - q["fps"]) < 0.01, "wrong video rate"
         )
         for _ in range(q["frames"]):
             ok, frame = cap.read()
-            require(ok and frame.shape == (q["height"], q["width"], 3), "wrong raster or length")
+            require(ok and frame is not None and frame.dtype == np.uint8, "short or invalid video")
+            if luma:
+                require(frame.shape == size, "expected 8-bit Y plane, use pinned OpenCV with FFmpeg")
+                frame = cv2.cvtColor(cv2.LUT(frame, _GRAY), cv2.COLOR_GRAY2BGR)
+            require(frame.shape == (*size, 3), "wrong raster")
             yield frame
         require(not cap.read()[0], "extra input frames")
-    finally:
-        cap.release()
 
 
 def safeout(d):

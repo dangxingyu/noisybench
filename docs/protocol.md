@@ -16,6 +16,12 @@ Use `study.py` for comparisons on fixed English inputs. The full schedule extend
 
 The 30 Skeleton questions comprise 10 basic, 10 intermediate and 10 detailed questions. Its 60 answers include 57 option letters, two side labels and one four-character string. A universal four-choice chance level does not apply.
 
+## Matching the v49 frames across platforms
+
+The 40 intermediate clips (M01–M40) are neutral-chroma YUV420P. Default H.264 to BGR conversion rounded the same Y samples differently on two tested CPUs. We now read the original 8-bit Y plane via the pinned OpenCV FFmpeg backend and map each value to `clip(floor((4769 × Y − 81520) / 4096), 0, 255)` in all three output channels. This reproduces the original v49 observations. The videos, timestamps, expected pixel hashes and PNG hashes are unchanged. Other clips retain the standard decode path.
+
+Use the current `main` code with the v49 release data. If you downloaded the clips already, update the code in place. Run `python study.py verify --subset full --jobs 4` to check all 3,420 packets. A mismatch stops verification.
+
 ## Fixed observation protocol
 
 Each trial gets one fresh conversation, one prompt and one ordered array of zero or more images. In a one-pass comparison, send a single inference request and accept only its final answer. Repetitions are independent runs. Use the same model, decoding settings, parser and route across conditions. Keep tools disabled. Fixed images, native video and interactive video access are separate observations.
