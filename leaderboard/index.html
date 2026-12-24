@@ -1298,6 +1298,60 @@ html[lang=en] .s-intro h2{letter-spacing:-.051em}
 #native .s-rate .s-bar{flex-direction:column;align-items:flex-start;gap:1px;line-height:1.25;justify-content:center;padding:4px 0}
 #native .s-rate .s-bar small{font-size:11px}
 }
+
+.verify63{font-variant-numeric:tabular-nums}
+.verify63 .route62{font-size:13px}
+.verify63 .subgrid62>div{grid-template-columns:1.52fr repeat(5,1fr);font-size:14px}
+.verify63 .subgrid62 .base63 strong{color:var(--ink)}
+.verify63 .subgrid62 .api63 span,.verify63 .effect63:nth-child(2){--dot63:#ae4a13;color:#9b4615}
+.verify63 .subgrid62 .same63 span,.verify63 .effect63:nth-child(3){--dot63:var(--blue);color:var(--blue)}
+.verify63 .subgrid62 strong:nth-child(5){font-weight:750}
+.cap63,.effect63{display:grid;align-items:center;column-gap:12px;grid-template-columns:1.5fr 3.1fr .68fr 1.38fr}
+.range63{font-size:13px;color:var(--dim);margin:3px 0 14px}
+.cap63{min-height:25px;font-weight:600;margin-bottom:4px}
+.cap63 span:first-child{grid-column:1/3}
+.cap63 span+span{grid-column:3/5;text-align:right}
+.effect63{min-height:30px;--dot63:var(--ink);color:var(--ink)}
+.effect63 span+span,.effect63 strong,.effect63 span:last-child{white-space:nowrap;text-align:right}
+.effect63 span:last-child{color:var(--dim);font-size:12px}
+.effect63 span:first-child{font-weight:600}
+.effect63 i{position:relative;display:block;height:100%;color:var(--dot63);background:linear-gradient(var(--rule),var(--rule)) left center/100% 1px no-repeat}
+.effect63 i:before{content:'';position:absolute;left:50%;height:100%;border-left:1px dashed #7f8fa8}
+.effect63 b,.effect63 em{position:absolute;top:50%;height:3px;background:currentColor;border-radius:1.5px;transform:translateY(-50%)}
+.effect63 em{width:10px;height:10px;transform:translate(-50%,-50%);border-radius:50%;border:1px solid #fff}
+.effect63:nth-child(2) em{border-radius:1px}
+.effect63:nth-child(4) em{border-radius:1px;transform:translate(-50%,-50%) rotate(45deg)}
+.verify63 .setting63{border-block:1px solid var(--rule);padding:0;margin:0;color:var(--dim);font-size:13px;background:transparent}
+.verify63 .setting63 summary{padding:10px 0;font-size:inherit;font-weight:620;color:var(--ink);cursor:pointer}
+.verify63 .setting63 p{margin:8px 0 12px;font-size:12px;line-height:1.55}
+.grid63{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}
+.grid63>div{border-left:2px solid var(--rule);padding-left:10px}
+.grid63>div:first-child{border-color:var(--blue)}
+.grid63 strong{display:block;color:var(--ink);font-size:17px;margin-top:5px}
+.verify63 .open62{display:flex;gap:8px 18px;flex-wrap:wrap}
+.verify63 .open62 button:last-child{margin-left:auto}
+@media(max-width:680px){
+ .verify63 .subgrid62>div{grid-template-columns:1.38fr .9fr .9fr .9fr .9fr 1fr;font-size:12px}
+ .verify63 .subgrid62>div span:first-child{padding:5px 0;line-height:1.3}
+ .verify63 .route62,.range63,.verify63 .setting63{font-size:12px}
+ .cap63,.effect63{grid-template-columns:107px 1fr 40px 91px;column-gap:5px}
+ .effect63 span:last-child{font-size:11px}
+ .verify63 .open62{font-size:12px;gap:8px 12px}
+ .grid63{display:block}
+ .grid63>div{display:flex;align-items:center;justify-content:space-between;margin:6px 0;padding-left:8px}
+ .grid63 strong{font-size:14px;margin:0}
+}
+@media(max-width:408px){
+ .verify63 .subgrid62>div{font-size:11px}
+ .cap63,.effect63{grid-template-columns:94px 1fr 36px 84px;column-gap:4px;font-size:11px}
+ .effect63 span:last-child{font-size:10.4px}
+ .verify63 .open62{gap:6px 9px;font-size:11px}
+}
+
+.verify63 .open62 a{color:var(--blue);font-weight:650;text-decoration:none;white-space:nowrap}
+.verify63 .open62 a:hover{text-decoration:underline}
+@media(max-width:600px){.verify63 .open62{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px}.verify63 .open62>*{justify-self:start}.verify63 .open62 button:last-child{margin-left:0}}
+
 </style>
 </head>
 <body>
@@ -2101,7 +2155,62 @@ function oneRow62({m,a,b,change}){
  const opened=m.key===openId;
  return '<div class="entry62"><button class="row62" data-pair="'+m.key+'" aria-expanded="'+opened+'" aria-controls="p62-'+m.key+'"><span class="label62"><img src="'+badge(m)+'" alt=""><span>'+esc(m.name)+source62(m)+'</span>'+switcher(opened)+'</span>'+value62(a,'one62')+value62(b,'org62')+'<span class="delta62 '+sgn(change)+'">'+signed(change)+'</span></button>'+(m.key==='Astra'?native63():'')+'<div id="p62-'+m.key+'"'+(opened?'':' hidden')+'>'+(opened?inspector62(m,a,b):'')+'</div></div>'
 }
+const run63={"items":["B09","B12","B18","B22","B24","B28","B45","Q003","Q037","Q043","M04","M08","M12","M16","M18","M21","M28","M29","M35","M40","Q071","Q071-2","Q071-3","Q071-4","Q161","Q161-2","Q161-3","Q161-4","Q111","Q111-2","Q111-3","Q111-4","Q126","Q126-2","Q126-3","Q126-4","Q136","Q136-2","Q136-3","Q136-4","Q061","Q061-2","Q061-3","Q061-4","Q168","Q168-2","Q168-3","Q168-4","Q176","Q176-2","Q176-3","Q176-4","Q188","Q188-2","Q188-3","Q188-4","Q193","Q193-2","Q193-3","Q193-4"],"strict":{"primary":"000001000100001010001000010001000001000000100010010001000010000000000100000010000010010001000001110000100010010001000000010111110101000100001111010001000110001011000010000001000110111111110001000010101111011111110110001111100110000001011111000011000100001010010010010001000001110000100010010001000010011000000100001010001000010001000001000000100010010001000010010100110100000010001101010001000110000000001001110000111110111111110101000011101111111111010111011000111110010001111111000001000100000010000000010000000001100000100010010001000010000110000100000010010000010001000001100000100010010001000010010100110111000000001000010001010010001010001110010000011111111111110101100111001111011111010111011010101010000000010111","extra":["111111110101100000001111111111111111001001111110110000001111111111110100100100001111011111111110011110111010010001010111111111110101100010001111111111111110001010110110010001010111","111111110001100000101111001011111111000011001110010001011111111111110101000001001111010111111111011001111011000001011011111111110101100000001111111111111111001000111010100001011110"],"t":[{"m":{"num":[80,76,135,230],"den":360,"invalid":0,"n":180},"extra":[220,211],"bounds":[[-15.83333,2.5],[-4.72222,12.77778],[3.33333,18.61111]]},{"m":{"num":[28,28,68,104],"den":120,"invalid":0,"n":30},"extra":[108,104],"bounds":[[0.0,20.0],[0.0,10.0],[-10.0,0.0]]},{"m":{"num":[24,20,20,48],"den":120,"invalid":0,"n":30},"extra":[28,28],"bounds":[[-33.33333,3.33333],[-13.33333,33.33333],[6.66667,43.33333]]},{"m":{"num":[28,28,47,78],"den":120,"invalid":0,"n":120},"extra":[84,79],"bounds":[[-28.33333,2.5],[-9.16667,6.66667],[-0.0,24.16667]]}]}};
+function pick63(){
+ const r=run63[rule62()]||run63.strict;
+ return [r,r.t[tier]];
+}
+function inspector63(a,b){
+ const [all,c]=pick63(),v=c.m,orig=b.v,api=a.v;
+ const head=t('正确率 %','Accuracy %');
+ const old=t('原榜','Original');
+ const labels=cols().slice(0,4).concat(t('顺序差 pp','Gap pp'));
+ const row=(name,w,cls="")=>'<div class="'+cls+'"><span>'+name+'</span>'+labels.map((k,i)=>w?'<strong title="'+esc(k)+'">'+val(w,i)+'</strong>':'<span>'+k+'</span>').join('')+'</div>';
+ const gap=(x,y,ij)=>100*(x.num[ij]-y.num[ij])/v.den;
+ const pairs=[['API − '+old,gap(api,orig,3)],['Codex − '+old,gap(v,orig,3)],['Codex − API',gap(v,api,3)]];
+ const limit=Math.max(5,Math.ceil(Math.max(...c.bounds.flat().map(Math.abs))/5)*5);
+ const lines=pairs.map(([label,diff],i)=>{
+   const [lo,hi]=c.bounds[i];
+   const point=x=>50+x*47.5/limit;
+   return '<div class="effect63"><span>'+label+'</span><i aria-hidden="true"><b style="left:'+point(lo)+'%;width:'+(point(hi)-point(lo))+'%"></b><em style="left:'+point(diff)+'%"></em></i><strong>'+signed(diff)+'</strong><span>['+signed(lo)+', '+signed(hi)+']</span></div>'
+ }).join('');
+ const extra=[t('保留原输入','Original input'),t('去掉工具声明','No tool definitions'),t('再去掉帧编号','Also remove frame labels')];
+ const conditions=[v.num[3],...c.extra].map((n,i)=>'<div><span>'+extra[i]+'</span><strong>'+fmt(n*100/v.den)+'%</strong></div>').join('');
+ const note=v.invalid?'<small>'+t('Codex 单次无效回答 ','Invalid Codex replies ')+v.invalid+' / '+4*v.n+'</small>':'';
+ return '<div class="details62 verify63"><div class="route62"><strong>gpt-6.3-astra</strong><span>'+t('原榜使用 Codex，单次复测分别使用 Responses API 和 Codex。','Original via Codex. One-shot via Responses API and Codex.')+'</span></div>'+
+   '<div class="subgrid62">'+row(head)+row(old+' · Codex',orig,'base63')+row(t('单次 · API','One-shot · API'),api,'api63')+row(t('单次 · Codex','One-shot · Codex'),v,'same63')+'</div>'+
+   '<div class="range63"><div class="cap63"><span>'+t('正序分差（百分点）','Ordered difference (pp)')+'</span><span>'+t('95% 配对区间','95% paired CI')+'</span></div>'+lines+'</div>'+note+
+   '<details class="setting63"><summary>'+t('输入对照 · Codex 正序','Input controls · Ordered Codex')+'</summary><div class="grid63">'+conditions+'</div><p>'+t('同一组 64 帧，三次独立作答。所有复测均禁用工具调用。','Same 64 frames, three independent answers. Tool calls disabled throughout.')+'</p></details>'+
+   '<div class="open62">'+['one-shot','original'].map(id=>'<button data-detail="'+id+'">'+(id==='one-shot'?'API':old)+t('逐题详情',' breakdown')+'</button>').join('')+
+   '<a href="#native">'+t('原生视频','Native video')+'</a>'+
+   '<button data-astra63="csv" type="button">'+t('对照 CSV','Compare CSV')+'</button></div></div>'
+}
+function csv63(){
+ const [all]=pick63();
+ const conf=rule62();
+ const old=PRE62[conf].models.find(m=>m.key==='Astra');
+ const api=SINGLE62[conf].models.find(m=>m.key==='Astra');
+ const values=['original_codex','one_shot_api','one_shot_codex','codex_no_tool_defs','codex_no_tool_defs_no_frame_labels'];
+ const rows=[['item','group','tier','repeat','condition','scoring','weight',...values]];
+ const outcome=n=>n===1?'correct':n===0?'wrong':'invalid';
+ const decode=(s,k)=>outcome('01'.indexOf(s[k]));
+ for(let g=0;g<30;g++){
+   const tierID=Math.floor(g/10)+1;
+   if(tier&&tier!==tierID)continue;
+   for(const i of spanOf(g))for(let r=0;r<3;r++)for(let j=0;j<4;j++){
+      const k=60*r+i;
+      rows.push([run63.items[i],run63.items[spanOf(g)[0]],['','basic','cartoon','scenes'][tierID],r+1,HITS[j],conf,tierID===3?1:4,
+         outcome(old.all[r][j][i]),outcome(api.all[r][j][i]),decode(all.primary,240*r+60*j+i),...all.extra.map(s=>j===3?decode(s,k):'')])
+   }
+ }
+ const csv='\ufeff'+rows.map(r=>r.map(t=>'"'+t+'"').join(',')).join('\r\n')+'\r\n';
+ const a=document.createElement('a'),url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+ a.href=url;a.download='NoisyBench-Astra-'+['all','basic','cartoon','scenes'][tier]+'-'+conf+'.csv';
+ document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),20000);
+}
+
 function inspector62(m,a,b){
+ if(m.key==="Astra")return inspector63(a,b);
  const scoreCols=v=>[0,1,2,3,4].map(i=>'<strong>'+val(v,i)+'</strong>').join('');
  const [,,lo,hi]=m.pair[tier],n=a.v.n;
  const left=v=>v.invalid.reduce((s,x)=>s+x,0);
@@ -2151,6 +2260,7 @@ function mount62(){
    update62();if(id==='fresh62')renderHead();renderRows();$(id).focus({preventScroll:true})
  };
  $('compare62').onclick=e=>{
+   if(e.target.closest('[data-astra63]')){csv63();return}
    const sort=e.target.closest('[data-pair-sort]'),row=e.target.closest('[data-pair]'),detail=e.target.closest('[data-detail]');
    if(sort){
      const k=sort.dataset.pairSort;reverse62=k===sort62?!reverse62:false;sort62=k;
@@ -2888,7 +2998,7 @@ const show61=(()=>{
  const get=id=>rows.find(z=>z.id===id), ask=key=>INITIAL.searchParams.get(key);
  for(const z of rows)if(!z.prompt){const source=get(z.id.split('-')[0]);z.opts=source.opts;z.prompt=source.prompt;z.title??=source.title}
  let id=get(ask('item'))?.id||'B28',basic=study.basic.find(b=>b.id===ask('probe'))?.id||'B28',model=Object.hasOwn(study.models,ask('agent'))?ask('agent'):'Astra';
- let scene=O.items.find(x=>x.id===ask('scene'))?.id||'Q168',part='macro',mode=1,dispose=()=>{};
+ let scene=O.items.find(x=>x.id===(ask('scene')||ask('item')))?.id||'Q168',part='macro',mode=1,dispose=()=>{};
  const tr=x=>x[en?1:0],b=(s,c='')=>`<b class="${c}">${esc(s)}</b>`;
  const fraction=(a,d)=>`${a}<small> / ${d}</small>`;
  const label=x=>x=='left'?t('左','L'):x=='right'?t('右','R'):x||'–';
@@ -2953,7 +3063,7 @@ const show61=(()=>{
    const x=get(id);
    const opt=a=>{const s=x.opts.find(z=>z[0]===a);return s?s[en?2:1]:a};
    $('inspect61').innerHTML=`<div><div class="s-line"><h3><span class="s-key">${id}</span>${esc(tr(x.title))}</h3>${link(id)}</div>
-   <p class="s-body">${esc(tr(x.prompt))}</p><p class="s-note">${t('读取','Read')} 0–${x.last.toFixed(3)} s · ${x.n} ${t('帧','frames')} · ${x.fps} fps · ${t('原片','Source')} ${x.dur.toFixed(2)} s</p></div>
+   <p class="s-body">${esc(tr(x.prompt))}</p><p class="s-note">${t('读取','Read')} 0–${x.last.toFixed(3)} s · ${x.n} ${t('帧','frames')} · ${x.fps} fps · ${t('原片','Source')} ${x.dur.toFixed(2)} s${O.items.some(z=>z.id===id)?` · <button class="s-link" type="button" data-showdesc="${id}">${t('对比自由描述','Compare free descriptions')}</button>`:''}</p></div>
    <div class="s-answers">
    <div><span>${t('原生视频','Native video')}</span>${ans(x.answer,x)}<strong>${esc(opt(x.answer))}</strong></div>
    <div><span>${t('标准答案','Reference')}</span>${b(label(x.truth))}<strong>${esc(opt(x.truth))}</strong></div>
@@ -3366,6 +3476,7 @@ function splitResults(){
     const k=e.target.closest('button');if(!k)return;
     const d=k.dataset;
     if(d.csv)save(d.csv);
+    if(d.showdesc){scene=d.showdesc;context();url('scene',scene,'describe');$('describe').scrollIntoView({block:'start'})}
     if(d.case){id=d.case;url('item',id,'native');$('native').querySelectorAll('[data-case]').forEach(n=>n.setAttribute('aria-pressed',n.dataset.case===id));inspect();paircase(id.split('-')[0]);showDetail($('inspect61'))}
     if(d.go){paircase(d.go);id=d.go;url('item',id,'paired');inspect();$('native').querySelectorAll('[data-case]').forEach(n=>n.setAttribute('aria-pressed',n.dataset.case===id))}
     if(d.which){basic=d.which;url('probe',basic,'behavior');$('behavior').querySelectorAll('[data-which]').forEach(n=>n.setAttribute('aria-pressed',n.dataset.which===basic));probe();showDetail($('probe61'))}
