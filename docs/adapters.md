@@ -90,3 +90,9 @@ python -m examples.onepass.score runs/calibration --credits runs/cli.csv
 Each row identifies an input, condition, repetition, scoring rule and metric. Only bounded metrics appear. Invalid responses and abstentions earn zero. The file contains no model text, session IDs, paths or credentials.
 
 To reproduce the main accuracy, select one rule, filter to `metric=exact`, then average credits by condition, repetition and `question`. This gives each four-take question the same weight as any other question. Average those question scores within each condition. Pair `ordered` and `shuffle` on the same repetitions. For structured outputs, group by both `format` and `metric`. For example, the camera and object pose tasks share a metric name but measure different estimates.
+
+### Accounting for rejected trials
+
+The default CLI scorer stops at the first excluded trial. If some settled requests fail the one-pass checks, use `--account-exclusions` to report the fixed-denominator result separately. Only answer-free exclusion records with the expected packet, label, model and image count qualify. Each such record contributes zero, remains in the assigned denominator and is marked `excluded` in the CSV. The report counts verified trials and excluded trials separately. No rejected answer is recovered or replaced.
+
+With exclusions, `complete_design` stays false even if `all_assigned` is true. A missing, unfinished or malformed receipt still fails validation. Neither flag can waive a calibration failure.

@@ -53,10 +53,10 @@ def aggr(blocks):
         "assigned": sum(v["n"] for v in blocks.values()),
         "valid": sum(v["status"].get("ok", 0) for v in blocks.values()),
     }
-    out["status"] = {
-        k: sum(v["status"].get(k, 0) for v in blocks.values())
-        for k in ("ok", "invalid", "abstained", "missing")
-    }
+    states = ("ok", "invalid", "abstained", "missing")
+    if any(v["status"].get("excluded") for v in blocks.values()):
+        states += ("excluded",)
+    out["status"] = {k: sum(v["status"].get(k, 0) for v in blocks.values()) for k in states}
     if "exact_subset" in next(iter(blocks.values())):
         out["exact_questions"] = next(iter(blocks.values()))["exact_subset"]["questions"]
         out["exact_assigned"] = sum(v["exact_subset"]["n"] for v in blocks.values())
@@ -100,7 +100,7 @@ def credit_rows(groups, bank):
                         )
 
 
-def combine(folders, require_complete=False, *, credits=None):
+def combine(folders, require_complete=False, *, credits=None, excluded=frozenset()):
     bank = Bank()
     groups = {"strict": defaultdict(dict), "matched": defaultdict(dict)}
     signature = None
@@ -122,6 +122,14 @@ def combine(folders, require_complete=False, *, credits=None):
                 result["status"].get("missing", 0) == 0,
                 "Incomplete submissions. Use study.py score for a partial run.",
             )
+            if excluded:
+                for row in result["results"]:
+                    if (rep, arm, row["label"]) in excluded:
+                        require(row["status"] == "abstained", "cannot exclude a submitted answer")
+                        row["status"] = "excluded"
+                        status = result["status"]
+                        status["abstained"] -= 1
+                        status["excluded"] = status.get("excluded", 0) + 1
             groups[grading][arm][rep] = result
     require(signature is not None, "No runs supplied")
     complete = all(set(groups["strict"].get(arm, {})) == set(REPEATS) for arm in ARMS)
@@ -129,6 +137,10 @@ def combine(folders, require_complete=False, *, credits=None):
         complete or not require_complete, "Need each of the twelve conditions and repetitions exactly once"
     )
     result = {**signature, "complete_design": complete, "runs": len(folders)}
+    if excluded:
+        actual = sum(b["status"].get("excluded", 0) for g in groups["strict"].values() for b in g.values())
+        require(actual == len(excluded), "unknown exclusion")
+        result.update(complete_design=False, mode="one-pass-with-exclusions", all_assigned=complete)
     for grading, arms in groups.items():
         result[grading] = {a: aggr(arms[a]) for a in ARMS if a in arms}
         if (

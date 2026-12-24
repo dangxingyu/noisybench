@@ -133,7 +133,29 @@ class OnePassTests(TestCase):
                 b.write_text(json.dumps({**old, field: value}))
                 with self.assertRaises(ValueError):
                     score.summarize(c.out)
+            rejected = {
+                k: old[k] for k in ("rep", "arm", "id", "model", "started", "seconds", "images", "packet")
+            }
+            rejected.update(status="excluded", reason="request_count")
+            b.write_text(json.dumps(rejected))
+            with self.assertRaises(ValueError):
+                score.summarize(c.out)
+            table = c.out / "excluded.csv"
+            audit = score.summarize(c.out, account_exclusions=True, credits=table)
+            self.assertFalse(audit["complete_design"])
+            self.assertTrue(audit["all_assigned"])
+            self.assertEqual(audit["scored_trials"], 11)
+            self.assertEqual(audit["exclusions"], {"request_count": 1})
+            self.assertEqual(audit["matched"]["ordered"]["status"]["excluded"], 1)
+            self.assertEqual(audit["matched"]["ordered"]["assigned"], 3)
+            self.assertEqual(table.read_text().count("excluded,exact,0"), 2)
+            for change in ({"packet": "1" * 64}, {"answer": "A"}, {"model": "different"}):
+                b.write_text(json.dumps({**rejected, **change}))
+                with self.assertRaises(ValueError):
+                    score.summarize(c.out, account_exclusions=True)
             b.unlink()
+            with self.assertRaises(ValueError):
+                score.summarize(c.out, account_exclusions=True)
             with self.assertRaises(ValueError):
                 score.summarize(c.out)
             partial = score.summarize(c.out, partial=True)

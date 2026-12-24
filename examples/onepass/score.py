@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+from collections import Counter
 import json
 import re
 import tempfile
@@ -72,7 +73,7 @@ def validate(record, cell, config, sessions, requests):
         )
 
 
-def summarize(folder, *, partial=False, credits=None):
+def summarize(folder, *, partial=False, credits=None, account_exclusions=False):
     config = loads((folder / "assignment.json").read_text())
     bank = Bank()
     require(
@@ -83,14 +84,31 @@ def summarize(folder, *, partial=False, credits=None):
     require(labels == config["labels"] and config["effort"] == "high", "assignment mismatch")
     sessions = set()
     requests = set()
+    excluded = {}
 
     def load(cell):
         path = receipt(folder, cell)
         require(
-            path.is_file() and not path.is_symlink() and not path.with_suffix(".pending").exists(),
+            path.is_file()
+            and not path.is_symlink()
+            and not path.with_suffix(".pending").exists()
+            and not path.with_suffix(".part").exists(),
             "missing or pending observation",
         )
         v = loads(path.read_text())
+        if account_exclusions and cell[0] and v["status"] == "excluded":
+            # Only a settled, answer-free receipt from this assignment qualifies.
+            # report.combine will also validate its packet and frame count.
+            require(
+                set(v)
+                == {"rep", "arm", "id", "model", "status", "reason", "started", "seconds", "images", "packet"}
+                and (v["rep"], v["arm"], v["id"]) == cell
+                and v["model"] == config["model"]
+                and re.fullmatch("[a-zA-Z_0-9]{1,48}", v["reason"]),
+                "invalid exclusion",
+            )
+            excluded[cell] = v["reason"]
+            return v
         validate(v, cell, config, sessions, requests)
         return v
 
@@ -120,7 +138,10 @@ def summarize(folder, *, partial=False, credits=None):
                     out / "packets.jsonl",
                     (dict(id=v["id"], packet_sha256=v["packet"], images=v["images"]) for v in records),
                 )
-                scored = [grades(bank.get(v["id"]), v["answer"]) for v in records]
+                scored = [
+                    (None, None) if v["status"] == "excluded" else grades(bank.get(v["id"]), v["answer"])
+                    for v in records
+                ]
                 for j, name in enumerate(("predictions", "matched")):
                     lines(
                         out / (name + ".jsonl"),
@@ -128,7 +149,10 @@ def summarize(folder, *, partial=False, credits=None):
                     )
                 blocks.append(out)
         require(bool(blocks), "no complete condition yet")
-        summary = report.combine(blocks, require_complete=not partial, credits=credits)
+        summary = report.combine(blocks, require_complete=not partial, credits=credits, excluded=excluded)
+    if excluded:
+        summary["exclusions"] = dict(Counter(excluded.values()))
+        summary["excluded_trials"] = len(excluded)
     summary["checked_controls"] = 2
     summary["scored_trials"] = len(sessions) - 2
     return summary
@@ -138,10 +162,22 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("folder", type=Path)
     parser.add_argument("--partial", action="store_true", help="Score only finished arm × repetition groups")
+    parser.add_argument(
+        "--account-exclusions",
+        action="store_true",
+        help="Show settled exclusions separately with zero credit. Does not certify a complete one-pass run.",
+    )
     parser.add_argument("--credits", type=Path, help="Write per-trial bounded credits to a new CSV")
     args = parser.parse_args()
     print(
         json.dumps(
-            summarize(args.folder, partial=args.partial, credits=args.credits), indent=2, allow_nan=False
+            summarize(
+                args.folder,
+                partial=args.partial,
+                credits=args.credits,
+                account_exclusions=args.account_exclusions,
+            ),
+            indent=2,
+            allow_nan=False,
         )
     )
