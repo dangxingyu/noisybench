@@ -1,0 +1,227 @@
+[
+  {
+    "id": "c86a0d841c748040dcff",
+    "scene": "H04",
+    "renderer": "native",
+    "input": {
+      "clip": "b9aa5b8787bfcca7ac28500a62c6b75325b271b71b7ae2aa1996e734d94ae9fc.mp4",
+      "sha256": "b9aa5b8787bfcca7ac28500a62c6b75325b271b71b7ae2aa1996e734d94ae9fc",
+      "frames": 264,
+      "fps": 60,
+      "width": 288,
+      "height": 192
+    },
+    "frames": [
+      0,
+      33,
+      72,
+      108,
+      147,
+      183,
+      221,
+      263
+    ],
+    "calibration_sha256": "21e637a696166d3d462694a050d269b04038031bd0f64e8223f6948242bb6612",
+    "target_sha256": "54c6002938c1413276daf62a877c284ae186c85f23c6670967ccd34fff5c8409"
+  },
+  {
+    "id": "3f7efed0572511c7098f",
+    "scene": "H08",
+    "renderer": "native",
+    "input": {
+      "clip": "7aa518dc39511f8e782af48c1a745f419f3d61d3491fc1a20bfa269a48f942eb.mp4",
+      "sha256": "7aa518dc39511f8e782af48c1a745f419f3d61d3491fc1a20bfa269a48f942eb",
+      "frames": 252,
+      "fps": 60,
+      "width": 288,
+      "height": 192
+    },
+    "frames": [
+      0,
+      32,
+      69,
+      103,
+      140,
+      174,
+      211,
+      251
+    ],
+    "calibration_sha256": "9a01210ae1c7f83413e7f69f57044ada8ba18868194df37d1000451f08d5a671",
+    "target_sha256": "df243b442ec91f179915b234e4a486c14768ecc4e6042f13e2086d8bf9800aed"
+  },
+  {
+    "id": "f2d53a1c007606870718",
+    "scene": "I05",
+    "renderer": "native",
+    "input": {
+      "clip": "4f9eb979e5e9b2d13091194148c1f05b0640281abfcf5a4afcf95b5c69c36f63.mp4",
+      "sha256": "4f9eb979e5e9b2d13091194148c1f05b0640281abfcf5a4afcf95b5c69c36f63",
+      "frames": 318,
+      "fps": 60,
+      "width": 288,
+      "height": 192
+    },
+    "frames": [
+      0,
+      40,
+      87,
+      130,
+      177,
+      220,
+      267,
+      317
+    ],
+    "calibration_sha256": "ad3da951f67fbfa4f9c9017a65efe2a213c3e5b3869e69b9a830c8ee93f5b22c",
+    "target_sha256": "e54c7a481dd811fc5ec34d62e8144fad0adca5bde1a3fded6860e025c4fa3b40"
+  },
+  {
+    "id": "828bb071a278b0ac8200",
+    "scene": "N03",
+    "renderer": "native",
+    "input": {
+      "clip": "4ecf6834c54ac9846b36dc7437a3bf8d53617a30fb92ee8950fe1f7b36c643b6.mp4",
+      "sha256": "4ecf6834c54ac9846b36dc7437a3bf8d53617a30fb92ee8950fe1f7b36c643b6",
+      "frames": 360,
+      "fps": 60,
+      "width": 288,
+      "height": 192
+    },
+    "frames": [
+      0,
+      45,
+      98,
+      147,
+      200,
+      249,
+      302,
+      359
+    ],
+    "calibration_sha256": "74f9b6a59b9653b52f59e06d0ed72ae3638dfe0a293e9e273b569a4ba207b278",
+    "target_sha256": "7b076607c78d8170f179cbc75114cdcdf2ff51fbf1e8f51c4ec3347ab34d5528"
+  },
+  {
+    "id": "0c1d0ed78bcc5fc393fc",
+    "scene": "N06",
+    "renderer": "native",
+    "input": {
+      "clip": "150730b67468cf6549de6b1b6c455941a68a1fa3013df6a59346abe84bb5f67d.mp4",
+      "sha256": "150730b67468cf6549de6b1b6c455941a68a1fa3013df6a59346abe84bb5f67d",
+      "frames": 306,
+      "fps": 60,
+      "width": 288,
+      "height": 192
+    },
+    "frames": [
+      0,
+      39,
+      83,
+      125,
+      170,
+      212,
+      257,
+      305
+    ],
+    "calibration_sha256": "9e2e1369b41953643eaaa50372a06c425e941983532a661e2b85df44ce6e9fad",
+    "target_sha256": "274b30fa503a63b3a523a055dd023d3384b42172d356177efee15aa7cb09a12a"
+  },
+  {
+    "id": "86714e39dc68fdc60429",
+    "scene": "R04",
+    "renderer": "native",
+    "input": {
+      "clip": "083a1f1f7239f6e635f19ad6a67b30063893000b61c37341cc0e73a5cf38d4bc.mp4",
+      "sha256": "083a1f1f7239f6e635f19ad6a67b30063893000b61c37341cc0e73a5cf38d4bc",
+      "frames": 288,
+      "fps": 60,
+      "width": 288,
+      "height": 192
+    },
+    "frames": [
+      0,
+      36,
+      79,
+      118,
+      160,
+      199,
+      242,
+      287
+    ],
+    "calibration_sha256": "49d23fcc9619c2723f40efcf1dbef3053fc804e77a5beb6ae4192a867bb22a5f",
+    "target_sha256": "6ca41776a4bae655d5571a6b7a56e2ab5a6bf7e04b99fea68e26ae25d0ffe333"
+  },
+  {
+    "id": "b2e358a9215c122e2f65",
+    "scene": "R08",
+    "renderer": "native",
+    "input": {
+      "clip": "bcc4373856f523a17c908e56be19153dc1288c0ccb3fe7634199adc997a81667.mp4",
+      "sha256": "bcc4373856f523a17c908e56be19153dc1288c0ccb3fe7634199adc997a81667",
+      "frames": 396,
+      "fps": 60,
+      "width": 288,
+      "height": 192
+    },
+    "frames": [
+      0,
+      50,
+      108,
+      162,
+      220,
+      274,
+      333,
+      395
+    ],
+    "calibration_sha256": "a104186bfba152e8834bf808cb24051b15bdbe2b18bd5e6b0ca16b1475439922",
+    "target_sha256": "07ca4cb80d8a64b269e334258eeb3cf483f528b0bd8b64c17b2c72911067be25"
+  },
+  {
+    "id": "542906be93e220df2d11",
+    "scene": "U02",
+    "renderer": "native",
+    "input": {
+      "clip": "a331adc49efeff66256a8146b1fbdb3b503d38c5bf48b1f01eb88e1f7108a0b8.mp4",
+      "sha256": "a331adc49efeff66256a8146b1fbdb3b503d38c5bf48b1f01eb88e1f7108a0b8",
+      "frames": 315,
+      "fps": 60,
+      "width": 288,
+      "height": 192
+    },
+    "frames": [
+      0,
+      40,
+      86,
+      129,
+      175,
+      218,
+      264,
+      314
+    ],
+    "calibration_sha256": "651060623778a7d6a52e67181469a47dfd608318641a2c870f9e5a0865c949fb",
+    "target_sha256": "388d62d9b34b1ce5e41d1d88fec46a6a8a4dbfc19bd61c8325e0ac20d9afae9e"
+  },
+  {
+    "id": "149d1763dd6cb7542e46",
+    "scene": "U06",
+    "renderer": "native",
+    "input": {
+      "clip": "e7bef03bb01994d103ef63329848c23a8388ba1ea7305c5f52b883cde1af841d.mp4",
+      "sha256": "e7bef03bb01994d103ef63329848c23a8388ba1ea7305c5f52b883cde1af841d",
+      "frames": 432,
+      "fps": 60,
+      "width": 288,
+      "height": 192
+    },
+    "frames": [
+      0,
+      54,
+      118,
+      177,
+      240,
+      299,
+      363,
+      431
+    ],
+    "calibration_sha256": "a8b42b2b2132bf45221b1ea8da638881ff6d58dfc9a7a79a425a89abf8703e27",
+    "target_sha256": "0b9590f9b70f2f39bcf4e1d65e82da97a5d53cc6d1ca0da5a1794c3414388e4b"
+  }
+]

@@ -1,0 +1,2647 @@
+[
+  {
+    "label": "B07",
+    "id": "0f7017f1e06d9940beb9",
+    "level": "basic",
+    "scene": "points-flow",
+    "cue": "Motion detection & grouping",
+    "group": "",
+    "type": "D1"
+  },
+  {
+    "label": "B08",
+    "id": "8fc97c4445a8a06cbc50",
+    "level": "basic",
+    "scene": "points-flow",
+    "cue": "Motion detection & grouping",
+    "group": "",
+    "type": "D1"
+  },
+  {
+    "label": "B09",
+    "id": "7822cf73c13547e1389f",
+    "level": "basic",
+    "scene": "points-flow",
+    "cue": "Motion detection & grouping",
+    "group": "",
+    "type": "D1"
+  },
+  {
+    "label": "B10",
+    "id": "57d3a148534e9aa638fc",
+    "level": "basic",
+    "scene": "points-flow",
+    "cue": "Motion detection & grouping",
+    "group": "",
+    "type": "D1"
+  },
+  {
+    "label": "B11",
+    "id": "b746d6cf9b49a37b678b",
+    "level": "basic",
+    "scene": "points-pair",
+    "cue": "Motion detection & grouping",
+    "group": "",
+    "type": "A1"
+  },
+  {
+    "label": "B12",
+    "id": "6181fb7e28fd0bd680a4",
+    "level": "basic",
+    "scene": "points-pair",
+    "cue": "Motion detection & grouping",
+    "group": "",
+    "type": "A1"
+  },
+  {
+    "label": "B13",
+    "id": "ddb18363d9b9932946a0",
+    "level": "basic",
+    "scene": "points-pair",
+    "cue": "Motion detection & grouping",
+    "group": "",
+    "type": "A1"
+  },
+  {
+    "label": "B14",
+    "id": "7d40d84156013ca5eff5",
+    "level": "basic",
+    "scene": "points-pair",
+    "cue": "Motion detection & grouping",
+    "group": "",
+    "type": "A1"
+  },
+  {
+    "label": "B15",
+    "id": "c2797bf1766252f5048f",
+    "level": "basic",
+    "scene": "points-wheel",
+    "cue": "Relative motion",
+    "group": "",
+    "type": "D2"
+  },
+  {
+    "label": "B16",
+    "id": "05a5697dc1b520719bd0",
+    "level": "basic",
+    "scene": "points-wheel",
+    "cue": "Relative motion",
+    "group": "",
+    "type": "D2"
+  },
+  {
+    "label": "B17",
+    "id": "21962007a678e9a115a7",
+    "level": "basic",
+    "scene": "points-wheel",
+    "cue": "Relative motion",
+    "group": "",
+    "type": "D2"
+  },
+  {
+    "label": "B18",
+    "id": "75b5d41f759f408058e7",
+    "level": "basic",
+    "scene": "points-wheel",
+    "cue": "Relative motion",
+    "group": "",
+    "type": "D2"
+  },
+  {
+    "label": "B19",
+    "id": "9393566f6dfaa41d4a15",
+    "level": "basic",
+    "scene": "points-action",
+    "cue": "Body motion",
+    "group": "",
+    "type": "B2"
+  },
+  {
+    "label": "B20",
+    "id": "b00908ecb29da3b01bfb",
+    "level": "basic",
+    "scene": "points-action",
+    "cue": "Body motion",
+    "group": "",
+    "type": "B2"
+  },
+  {
+    "label": "B21",
+    "id": "929c9336886e0a1d9ca4",
+    "level": "basic",
+    "scene": "points-action",
+    "cue": "Body motion",
+    "group": "",
+    "type": "B2"
+  },
+  {
+    "label": "B22",
+    "id": "1a829657c5bf7bdafd30",
+    "level": "basic",
+    "scene": "points-action",
+    "cue": "Body motion",
+    "group": "",
+    "type": "B2"
+  },
+  {
+    "label": "B23",
+    "id": "8d25eb2e7ccb8a13a5a5",
+    "level": "basic",
+    "scene": "points-cross",
+    "cue": "Tracking & occlusion",
+    "group": "",
+    "type": "C1"
+  },
+  {
+    "label": "B24",
+    "id": "d525a2f670c4b1c367b7",
+    "level": "basic",
+    "scene": "points-cross",
+    "cue": "Tracking & occlusion",
+    "group": "",
+    "type": "C1"
+  },
+  {
+    "label": "B25",
+    "id": "ba6b7d23092016a60472",
+    "level": "basic",
+    "scene": "points-cross",
+    "cue": "Tracking & occlusion",
+    "group": "",
+    "type": "C1"
+  },
+  {
+    "label": "B26",
+    "id": "448b7b85aad7901d1184",
+    "level": "basic",
+    "scene": "points-cross",
+    "cue": "Tracking & occlusion",
+    "group": "",
+    "type": "C1"
+  },
+  {
+    "label": "B27",
+    "id": "bd70aaaa39366cbff086",
+    "level": "basic",
+    "scene": "points-scramble",
+    "cue": "Body motion",
+    "group": "",
+    "type": "B2"
+  },
+  {
+    "label": "B28",
+    "id": "0937166fc4b99bcae2ef",
+    "level": "basic",
+    "scene": "points-scramble",
+    "cue": "Body motion",
+    "group": "",
+    "type": "B2"
+  },
+  {
+    "label": "B29",
+    "id": "500e5cc9ddec1f2c91e5",
+    "level": "basic",
+    "scene": "points-scramble",
+    "cue": "Body motion",
+    "group": "",
+    "type": "B2"
+  },
+  {
+    "label": "B30",
+    "id": "11f976af5fc9812adcfb",
+    "level": "basic",
+    "scene": "points-scramble",
+    "cue": "Body motion",
+    "group": "",
+    "type": "B2"
+  },
+  {
+    "label": "B31",
+    "id": "879b68b305d630bb8c76",
+    "level": "basic",
+    "scene": "points-solid",
+    "cue": "Shape from motion",
+    "group": "",
+    "type": "B1"
+  },
+  {
+    "label": "B32",
+    "id": "b4fdb1112d91f3e6a170",
+    "level": "basic",
+    "scene": "points-solid",
+    "cue": "Shape from motion",
+    "group": "",
+    "type": "B1"
+  },
+  {
+    "label": "B33",
+    "id": "ffedf8742b0e07d74828",
+    "level": "basic",
+    "scene": "points-solid",
+    "cue": "Shape from motion",
+    "group": "",
+    "type": "B1"
+  },
+  {
+    "label": "B34",
+    "id": "c51b39d95edd5bf433c4",
+    "level": "basic",
+    "scene": "points-solid",
+    "cue": "Shape from motion",
+    "group": "",
+    "type": "B1"
+  },
+  {
+    "label": "B35",
+    "id": "2cf16691e42100fcbb3a",
+    "level": "basic",
+    "scene": "points-solid",
+    "cue": "Shape from motion",
+    "group": "",
+    "type": "B1"
+  },
+  {
+    "label": "B36",
+    "id": "cc2ff1e7c51df9f54126",
+    "level": "basic",
+    "scene": "points-solid",
+    "cue": "Shape from motion",
+    "group": "",
+    "type": "B1"
+  },
+  {
+    "label": "B37",
+    "id": "4c47df31c4b84db216a4",
+    "level": "basic",
+    "scene": "points-solid",
+    "cue": "Shape from motion",
+    "group": "",
+    "type": "B1"
+  },
+  {
+    "label": "B38",
+    "id": "cca8c8715dcb4cf6dc02",
+    "level": "basic",
+    "scene": "points-solid",
+    "cue": "Shape from motion",
+    "group": "",
+    "type": "B1"
+  },
+  {
+    "label": "B39",
+    "id": "bd88d715b6b5ff94f269",
+    "level": "basic",
+    "scene": "points-solid",
+    "cue": "Shape from motion",
+    "group": "",
+    "type": "B1"
+  },
+  {
+    "label": "B40",
+    "id": "0a8517fa70a8d2008498",
+    "level": "basic",
+    "scene": "points-solid",
+    "cue": "Shape from motion",
+    "group": "",
+    "type": "B1"
+  },
+  {
+    "label": "B41",
+    "id": "3cb2e1c0642fb771b623",
+    "level": "basic",
+    "scene": "points-solid",
+    "cue": "Shape from motion",
+    "group": "",
+    "type": "B1"
+  },
+  {
+    "label": "B42",
+    "id": "a1ef3999ca61995e2e80",
+    "level": "basic",
+    "scene": "points-solid",
+    "cue": "Shape from motion",
+    "group": "",
+    "type": "B1"
+  },
+  {
+    "label": "B43",
+    "id": "748778de28eedbb17133",
+    "level": "basic",
+    "scene": "points-solid",
+    "cue": "Shape from motion",
+    "group": "",
+    "type": "B1"
+  },
+  {
+    "label": "B44",
+    "id": "466c66bc4e00f369b671",
+    "level": "basic",
+    "scene": "points-solid",
+    "cue": "Shape from motion",
+    "group": "",
+    "type": "B1"
+  },
+  {
+    "label": "B45",
+    "id": "a63ee441bfb38584048f",
+    "level": "basic",
+    "scene": "points-solid",
+    "cue": "Shape from motion",
+    "group": "",
+    "type": "B1"
+  },
+  {
+    "label": "B46",
+    "id": "5125600b782edba1e1aa",
+    "level": "basic",
+    "scene": "points-solid",
+    "cue": "Shape from motion",
+    "group": "",
+    "type": "B1"
+  },
+  {
+    "label": "B47",
+    "id": "1de33859b64fb827f264",
+    "level": "basic",
+    "scene": "points-solid",
+    "cue": "Shape from motion",
+    "group": "",
+    "type": "B1"
+  },
+  {
+    "label": "B48",
+    "id": "37a740a10a86097d5921",
+    "level": "basic",
+    "scene": "points-solid",
+    "cue": "Shape from motion",
+    "group": "",
+    "type": "B1"
+  },
+  {
+    "label": "B49",
+    "id": "7bf4e039f2ce4e595265",
+    "level": "basic",
+    "scene": "points-solid",
+    "cue": "Shape from motion",
+    "group": "",
+    "type": "B1"
+  },
+  {
+    "label": "B50",
+    "id": "522aff3a383f19af9677",
+    "level": "basic",
+    "scene": "points-solid",
+    "cue": "Shape from motion",
+    "group": "",
+    "type": "B1"
+  },
+  {
+    "label": "Q001",
+    "id": "5150d27e7a2e3dd52bff",
+    "level": "basic",
+    "scene": "D01",
+    "cue": "Shape from motion",
+    "group": "",
+    "type": "B1"
+  },
+  {
+    "label": "Q002",
+    "id": "9e375716c47ef694aca4",
+    "level": "basic",
+    "scene": "D01",
+    "cue": "Shape from motion",
+    "group": "",
+    "type": "B1"
+  },
+  {
+    "label": "Q003",
+    "id": "daba83c13e77ffa30619",
+    "level": "basic",
+    "scene": "P01",
+    "cue": "Shape from motion",
+    "group": "",
+    "type": "B1"
+  },
+  {
+    "label": "Q004",
+    "id": "a2bb09b3371815650a90",
+    "level": "basic",
+    "scene": "P01",
+    "cue": "Shape from motion",
+    "group": "",
+    "type": "B1"
+  },
+  {
+    "label": "Q005",
+    "id": "089160e31ba13a8ebff5",
+    "level": "basic",
+    "scene": "P04",
+    "cue": "Shape from motion",
+    "group": "",
+    "type": "B1"
+  },
+  {
+    "label": "Q006",
+    "id": "4bb15cfcb2a270d798fb",
+    "level": "basic",
+    "scene": "P04",
+    "cue": "Shape from motion",
+    "group": "",
+    "type": "B1"
+  },
+  {
+    "label": "Q007",
+    "id": "4344342bead340994979",
+    "level": "basic",
+    "scene": "P06",
+    "cue": "Rotation & pose",
+    "group": "",
+    "type": "D2"
+  },
+  {
+    "label": "Q008",
+    "id": "8e4ee564a6374beedb2e",
+    "level": "basic",
+    "scene": "P06",
+    "cue": "Rotation & pose",
+    "group": "",
+    "type": "D2"
+  },
+  {
+    "label": "Q009",
+    "id": "5ec29af3d97731446c6a",
+    "level": "basic",
+    "scene": "P02",
+    "cue": "Shape from motion",
+    "group": "",
+    "type": "B1"
+  },
+  {
+    "label": "Q010",
+    "id": "267849199115ee1bf289",
+    "level": "basic",
+    "scene": "P02",
+    "cue": "Shape from motion",
+    "group": "",
+    "type": "B1"
+  },
+  {
+    "label": "Q011",
+    "id": "575f727b41e3e2a18226",
+    "level": "basic",
+    "scene": "P05",
+    "cue": "Rotation & pose",
+    "group": "",
+    "type": "D2"
+  },
+  {
+    "label": "Q012",
+    "id": "89bbc3b201f04212459b",
+    "level": "basic",
+    "scene": "P05",
+    "cue": "Rotation & pose",
+    "group": "",
+    "type": "D2"
+  },
+  {
+    "label": "Q013",
+    "id": "9087fe03cae869edf9b0",
+    "level": "basic",
+    "scene": "P07",
+    "cue": "Direction & displacement",
+    "group": "",
+    "type": "D1"
+  },
+  {
+    "label": "Q014",
+    "id": "df31271ee81b3ecd2224",
+    "level": "basic",
+    "scene": "P07",
+    "cue": "Direction & displacement",
+    "group": "",
+    "type": "D1"
+  },
+  {
+    "label": "Q015",
+    "id": "2f877ea9517d46c9c3b6",
+    "level": "basic",
+    "scene": "D03",
+    "cue": "Direction & displacement",
+    "group": "",
+    "type": "D2"
+  },
+  {
+    "label": "Q016",
+    "id": "c354e188165e77fa1b61",
+    "level": "basic",
+    "scene": "D03",
+    "cue": "Direction & displacement",
+    "group": "",
+    "type": "D2"
+  },
+  {
+    "label": "Q017",
+    "id": "cbd056786020a6b317d9",
+    "level": "basic",
+    "scene": "P08",
+    "cue": "Rotation & pose",
+    "group": "",
+    "type": "D3"
+  },
+  {
+    "label": "Q018",
+    "id": "6ef883073fecff6caf0c",
+    "level": "basic",
+    "scene": "P08",
+    "cue": "Rotation & pose",
+    "group": "",
+    "type": "D3"
+  },
+  {
+    "label": "Q019",
+    "id": "99c1c9ab73b4040bea4f",
+    "level": "basic",
+    "scene": "P09",
+    "cue": "Rotation & pose",
+    "group": "",
+    "type": "D3"
+  },
+  {
+    "label": "Q020",
+    "id": "039d871a1555d3439ee3",
+    "level": "basic",
+    "scene": "P09",
+    "cue": "Rotation & pose",
+    "group": "",
+    "type": "D3"
+  },
+  {
+    "label": "Q021",
+    "id": "a9531b6ac1b6f020ca03",
+    "level": "basic",
+    "scene": "P10",
+    "cue": "Rotation & pose",
+    "group": "",
+    "type": "D3"
+  },
+  {
+    "label": "Q022",
+    "id": "bd21027d3281c3db58a1",
+    "level": "basic",
+    "scene": "P10",
+    "cue": "Rotation & pose",
+    "group": "",
+    "type": "D3"
+  },
+  {
+    "label": "Q027",
+    "id": "c1b94436302c8b30d963",
+    "level": "basic",
+    "scene": "D04",
+    "cue": "Speed & repetition",
+    "group": "",
+    "type": "E4"
+  },
+  {
+    "label": "Q028",
+    "id": "26ba14796b7f8462eb91",
+    "level": "basic",
+    "scene": "D04",
+    "cue": "Speed & repetition",
+    "group": "",
+    "type": "E4"
+  },
+  {
+    "label": "Q029",
+    "id": "9113b0c2c76494b6550a",
+    "level": "basic",
+    "scene": "P13",
+    "cue": "Relative motion",
+    "group": "",
+    "type": "D4"
+  },
+  {
+    "label": "Q030",
+    "id": "dfeb61370dc6c540bd02",
+    "level": "basic",
+    "scene": "P13",
+    "cue": "Relative motion",
+    "group": "",
+    "type": "D4"
+  },
+  {
+    "label": "Q031",
+    "id": "b75af4b59289d9195bbe",
+    "level": "basic",
+    "scene": "P14",
+    "cue": "Motion detection & grouping",
+    "group": "",
+    "type": "A1"
+  },
+  {
+    "label": "Q032",
+    "id": "c147ab3371e6f435bb26",
+    "level": "basic",
+    "scene": "P14",
+    "cue": "Motion detection & grouping",
+    "group": "",
+    "type": "A1"
+  },
+  {
+    "label": "Q033",
+    "id": "c6142526f306c84037de",
+    "level": "basic",
+    "scene": "D02",
+    "cue": "Reading in motion",
+    "group": "",
+    "type": "B3"
+  },
+  {
+    "label": "Q034",
+    "id": "6ad393de089c5541fc4c",
+    "level": "basic",
+    "scene": "D02",
+    "cue": "Reading in motion",
+    "group": "",
+    "type": "B3"
+  },
+  {
+    "label": "Q035",
+    "id": "540b3b3caa8c831a6088",
+    "level": "basic",
+    "scene": "P03",
+    "cue": "Reading in motion",
+    "group": "",
+    "type": "B3"
+  },
+  {
+    "label": "Q036",
+    "id": "068a87ee932d2c3fe279",
+    "level": "basic",
+    "scene": "P03",
+    "cue": "Reading in motion",
+    "group": "",
+    "type": "B3"
+  },
+  {
+    "label": "Q037",
+    "id": "0425206586c56c69449a",
+    "level": "basic",
+    "scene": "V01",
+    "cue": "Reading in motion",
+    "group": "",
+    "type": "B3"
+  },
+  {
+    "label": "Q038",
+    "id": "d9681a4d63afbfdef796",
+    "level": "basic",
+    "scene": "V01",
+    "cue": "Reading in motion",
+    "group": "",
+    "type": "B3"
+  },
+  {
+    "label": "Q039",
+    "id": "f088a03096d295343887",
+    "level": "basic",
+    "scene": "V02",
+    "cue": "Reading in motion",
+    "group": "",
+    "type": "B3"
+  },
+  {
+    "label": "Q040",
+    "id": "04c6a2eeb3a62d49242e",
+    "level": "basic",
+    "scene": "V02",
+    "cue": "Reading in motion",
+    "group": "",
+    "type": "B3"
+  },
+  {
+    "label": "Q041",
+    "id": "23fc796528d82d132174",
+    "level": "basic",
+    "scene": "V03",
+    "cue": "Reading in motion",
+    "group": "",
+    "type": "B3"
+  },
+  {
+    "label": "Q042",
+    "id": "4c76c26b014660215b35",
+    "level": "basic",
+    "scene": "V03",
+    "cue": "Reading in motion",
+    "group": "",
+    "type": "B3"
+  },
+  {
+    "label": "Q043",
+    "id": "708037f9625370adea30",
+    "level": "basic",
+    "scene": "P12",
+    "cue": "Tracking & occlusion",
+    "group": "",
+    "type": "C1"
+  },
+  {
+    "label": "Q044",
+    "id": "0784e96702c33e28b927",
+    "level": "basic",
+    "scene": "P12",
+    "cue": "Tracking & occlusion",
+    "group": "",
+    "type": "C1"
+  },
+  {
+    "label": "Q045",
+    "id": "97b467fca57c8d484d73",
+    "level": "basic",
+    "scene": "P11",
+    "cue": "Tracking & occlusion",
+    "group": "",
+    "type": "C2"
+  },
+  {
+    "label": "Q046",
+    "id": "ebe6270ac9eacbdf798f",
+    "level": "basic",
+    "scene": "P11",
+    "cue": "Tracking & occlusion",
+    "group": "",
+    "type": "C2"
+  },
+  {
+    "label": "M01",
+    "id": "8f3ef23c8ab96c85aed4",
+    "level": "intermediate",
+    "scene": "HF03",
+    "cue": "Direction & displacement",
+    "group": "G01",
+    "type": "D1"
+  },
+  {
+    "label": "M02",
+    "id": "19bfbb0902d9adf4d16e",
+    "level": "intermediate",
+    "scene": "HF03",
+    "cue": "Direction & displacement",
+    "group": "G01",
+    "type": "D1"
+  },
+  {
+    "label": "M03",
+    "id": "7f3c56c4e4cce3b11839",
+    "level": "intermediate",
+    "scene": "HF03",
+    "cue": "Direction & displacement",
+    "group": "G01",
+    "type": "D1"
+  },
+  {
+    "label": "M04",
+    "id": "7c771943cb217e081c62",
+    "level": "intermediate",
+    "scene": "HF03",
+    "cue": "Direction & displacement",
+    "group": "G01",
+    "type": "D1"
+  },
+  {
+    "label": "M05",
+    "id": "767037e39ef7cc0c7826",
+    "level": "intermediate",
+    "scene": "HF01",
+    "cue": "Speed & repetition",
+    "group": "G02",
+    "type": "E4"
+  },
+  {
+    "label": "M06",
+    "id": "0493ffaa2e48829ea858",
+    "level": "intermediate",
+    "scene": "HF01",
+    "cue": "Speed & repetition",
+    "group": "G02",
+    "type": "E4"
+  },
+  {
+    "label": "M07",
+    "id": "88b06c7ca76a7bc81519",
+    "level": "intermediate",
+    "scene": "HF01",
+    "cue": "Speed & repetition",
+    "group": "G02",
+    "type": "E4"
+  },
+  {
+    "label": "M08",
+    "id": "d3700f12c3afe060550a",
+    "level": "intermediate",
+    "scene": "HF01",
+    "cue": "Speed & repetition",
+    "group": "G02",
+    "type": "E4"
+  },
+  {
+    "label": "M09",
+    "id": "5820e89dcf4dbcbe2c02",
+    "level": "intermediate",
+    "scene": "HF05",
+    "cue": "Timing & synchrony",
+    "group": "G03",
+    "type": "E3"
+  },
+  {
+    "label": "M10",
+    "id": "8eb8cb0ef67055be880a",
+    "level": "intermediate",
+    "scene": "HF05",
+    "cue": "Timing & synchrony",
+    "group": "G03",
+    "type": "E3"
+  },
+  {
+    "label": "M11",
+    "id": "da5e3dbc9924f287e777",
+    "level": "intermediate",
+    "scene": "HF05",
+    "cue": "Timing & synchrony",
+    "group": "G03",
+    "type": "E3"
+  },
+  {
+    "label": "M12",
+    "id": "f639a5694231988c61f9",
+    "level": "intermediate",
+    "scene": "HF05",
+    "cue": "Timing & synchrony",
+    "group": "G03",
+    "type": "E3"
+  },
+  {
+    "label": "M13",
+    "id": "1fd46ac40c4167b76ea7",
+    "level": "intermediate",
+    "scene": "HF07",
+    "cue": "Motion detection & grouping",
+    "group": "G04",
+    "type": "E3"
+  },
+  {
+    "label": "M14",
+    "id": "e972bb9d299d863f50a9",
+    "level": "intermediate",
+    "scene": "HF07",
+    "cue": "Motion detection & grouping",
+    "group": "G04",
+    "type": "E3"
+  },
+  {
+    "label": "M15",
+    "id": "46069436dcf7f1510a91",
+    "level": "intermediate",
+    "scene": "HF07",
+    "cue": "Motion detection & grouping",
+    "group": "G04",
+    "type": "E3"
+  },
+  {
+    "label": "M16",
+    "id": "6c7273cda1f0288b8db6",
+    "level": "intermediate",
+    "scene": "HF07",
+    "cue": "Motion detection & grouping",
+    "group": "G04",
+    "type": "E3"
+  },
+  {
+    "label": "M17",
+    "id": "c9229a5077bb8cf9d552",
+    "level": "intermediate",
+    "scene": "HF06",
+    "cue": "Tracking & occlusion",
+    "group": "G05",
+    "type": "E3"
+  },
+  {
+    "label": "M18",
+    "id": "7bf23f2da23febfc5a7c",
+    "level": "intermediate",
+    "scene": "HF06",
+    "cue": "Tracking & occlusion",
+    "group": "G05",
+    "type": "E3"
+  },
+  {
+    "label": "M19",
+    "id": "b6da6b34e481a5dcd9ed",
+    "level": "intermediate",
+    "scene": "HF06",
+    "cue": "Tracking & occlusion",
+    "group": "G05",
+    "type": "E3"
+  },
+  {
+    "label": "M20",
+    "id": "4e90f9a6a572df9e1461",
+    "level": "intermediate",
+    "scene": "HF06",
+    "cue": "Tracking & occlusion",
+    "group": "G05",
+    "type": "E3"
+  },
+  {
+    "label": "M21",
+    "id": "281feb4f394ce0a976b1",
+    "level": "intermediate",
+    "scene": "HF04",
+    "cue": "Body motion",
+    "group": "G06",
+    "type": "E3"
+  },
+  {
+    "label": "M22",
+    "id": "059c4932bf8f9a95b409",
+    "level": "intermediate",
+    "scene": "HF04",
+    "cue": "Body motion",
+    "group": "G06",
+    "type": "E3"
+  },
+  {
+    "label": "M23",
+    "id": "44cb844675d97873eecd",
+    "level": "intermediate",
+    "scene": "HF04",
+    "cue": "Body motion",
+    "group": "G06",
+    "type": "E3"
+  },
+  {
+    "label": "M24",
+    "id": "0651cba31b5ba1e948e1",
+    "level": "intermediate",
+    "scene": "HF04",
+    "cue": "Body motion",
+    "group": "G06",
+    "type": "E3"
+  },
+  {
+    "label": "M25",
+    "id": "859492447b3919c02968",
+    "level": "intermediate",
+    "scene": "HF03",
+    "cue": "Relative motion",
+    "group": "G07",
+    "type": "D4"
+  },
+  {
+    "label": "M26",
+    "id": "2878614722cb2161940e",
+    "level": "intermediate",
+    "scene": "HF03",
+    "cue": "Relative motion",
+    "group": "G07",
+    "type": "D4"
+  },
+  {
+    "label": "M27",
+    "id": "5e86d357fc78a9e07624",
+    "level": "intermediate",
+    "scene": "HF03",
+    "cue": "Relative motion",
+    "group": "G07",
+    "type": "D4"
+  },
+  {
+    "label": "M28",
+    "id": "d0c7337173c0e776f868",
+    "level": "intermediate",
+    "scene": "HF03",
+    "cue": "Relative motion",
+    "group": "G07",
+    "type": "D4"
+  },
+  {
+    "label": "M29",
+    "id": "0157e50f0775e8c4e34c",
+    "level": "intermediate",
+    "scene": "HF05",
+    "cue": "Rotation & pose",
+    "group": "G08",
+    "type": "E4"
+  },
+  {
+    "label": "M30",
+    "id": "95ad5b764640be3c38d5",
+    "level": "intermediate",
+    "scene": "HF05",
+    "cue": "Rotation & pose",
+    "group": "G08",
+    "type": "E4"
+  },
+  {
+    "label": "M31",
+    "id": "5f4f6d58378043817d02",
+    "level": "intermediate",
+    "scene": "HF05",
+    "cue": "Rotation & pose",
+    "group": "G08",
+    "type": "E4"
+  },
+  {
+    "label": "M32",
+    "id": "f1a5302951298d1eb51c",
+    "level": "intermediate",
+    "scene": "HF05",
+    "cue": "Rotation & pose",
+    "group": "G08",
+    "type": "E4"
+  },
+  {
+    "label": "M33",
+    "id": "be724f771eedf4d38328",
+    "level": "intermediate",
+    "scene": "HF02",
+    "cue": "Shape from motion",
+    "group": "G09",
+    "type": "B1"
+  },
+  {
+    "label": "M34",
+    "id": "af406c3a544636a00c25",
+    "level": "intermediate",
+    "scene": "HF02",
+    "cue": "Shape from motion",
+    "group": "G09",
+    "type": "B1"
+  },
+  {
+    "label": "M35",
+    "id": "4dd8806d409cd89e1711",
+    "level": "intermediate",
+    "scene": "HF02",
+    "cue": "Shape from motion",
+    "group": "G09",
+    "type": "B1"
+  },
+  {
+    "label": "M36",
+    "id": "26239e8aeaf9460362ee",
+    "level": "intermediate",
+    "scene": "HF02",
+    "cue": "Shape from motion",
+    "group": "G09",
+    "type": "B1"
+  },
+  {
+    "label": "M37",
+    "id": "57c22ef91db00447ec41",
+    "level": "intermediate",
+    "scene": "HF01",
+    "cue": "Reading in motion",
+    "group": "G10",
+    "type": "B3"
+  },
+  {
+    "label": "M38",
+    "id": "baa6253df1480225636d",
+    "level": "intermediate",
+    "scene": "HF01",
+    "cue": "Reading in motion",
+    "group": "G10",
+    "type": "B3"
+  },
+  {
+    "label": "M39",
+    "id": "22e76848769c19a24843",
+    "level": "intermediate",
+    "scene": "HF01",
+    "cue": "Reading in motion",
+    "group": "G10",
+    "type": "B3"
+  },
+  {
+    "label": "M40",
+    "id": "cb1cfe35601004ec8d87",
+    "level": "intermediate",
+    "scene": "HF01",
+    "cue": "Reading in motion",
+    "group": "G10",
+    "type": "B3"
+  },
+  {
+    "label": "Q051",
+    "id": "3368bfa1dc2713cf9fb9",
+    "level": "detailed",
+    "scene": "U01",
+    "cue": "Relative motion",
+    "group": "",
+    "type": "F1"
+  },
+  {
+    "label": "Q052",
+    "id": "84aafefaa8bb0118ebaa",
+    "level": "detailed",
+    "scene": "U01",
+    "cue": "Reading in motion",
+    "group": "",
+    "type": "B3"
+  },
+  {
+    "label": "Q053",
+    "id": "dce99f31c2ec56a0d638",
+    "level": "detailed",
+    "scene": "U01",
+    "cue": "Direction & displacement",
+    "group": "",
+    "type": "D1"
+  },
+  {
+    "label": "Q054",
+    "id": "1d973862a9c24ad73856",
+    "level": "detailed",
+    "scene": "U01",
+    "cue": "Tracking & occlusion",
+    "group": "",
+    "type": "C2"
+  },
+  {
+    "label": "Q055",
+    "id": "4dcc8806d2ec4b646f5d",
+    "level": "detailed",
+    "scene": "U01",
+    "cue": "Rotation & pose",
+    "group": "",
+    "type": "D5"
+  },
+  {
+    "label": "Q056",
+    "id": "812610c2d68eeb1a4ac5",
+    "level": "detailed",
+    "scene": "U02",
+    "cue": "Rotation & pose",
+    "group": "",
+    "type": "D2"
+  },
+  {
+    "label": "Q057",
+    "id": "51fc42ee0995423e9ad9",
+    "level": "detailed",
+    "scene": "U02",
+    "cue": "Reading in motion",
+    "group": "",
+    "type": "B3"
+  },
+  {
+    "label": "Q058",
+    "id": "c3990eb1ca0523fd6915",
+    "level": "detailed",
+    "scene": "U02",
+    "cue": "Rotation & pose",
+    "group": "",
+    "type": "D2"
+  },
+  {
+    "label": "Q059",
+    "id": "b6181503cbef42bc24f1",
+    "level": "detailed",
+    "scene": "U02",
+    "cue": "Tracking & occlusion",
+    "group": "",
+    "type": "C2"
+  },
+  {
+    "label": "Q060",
+    "id": "771d9a286baf5ba11a16",
+    "level": "detailed",
+    "scene": "U02",
+    "cue": "Rotation & pose",
+    "group": "",
+    "type": "D5"
+  },
+  {
+    "label": "Q061",
+    "id": "982b9b31434be9bb024e",
+    "level": "detailed",
+    "scene": "U03",
+    "cue": "Timing & synchrony",
+    "group": "take-Q061",
+    "type": "E2"
+  },
+  {
+    "label": "Q061-2",
+    "id": "3acdacec480d67a5cefc",
+    "level": "detailed",
+    "scene": "U03",
+    "cue": "Timing & synchrony",
+    "group": "take-Q061",
+    "type": "E2"
+  },
+  {
+    "label": "Q061-3",
+    "id": "382f8e2d70be9a25e62a",
+    "level": "detailed",
+    "scene": "U03",
+    "cue": "Timing & synchrony",
+    "group": "take-Q061",
+    "type": "E2"
+  },
+  {
+    "label": "Q061-4",
+    "id": "c881a0361f2eb13999ea",
+    "level": "detailed",
+    "scene": "U03",
+    "cue": "Timing & synchrony",
+    "group": "take-Q061",
+    "type": "E2"
+  },
+  {
+    "label": "Q062",
+    "id": "1a103e85be1023197aae",
+    "level": "detailed",
+    "scene": "U03",
+    "cue": "Timing & synchrony",
+    "group": "",
+    "type": "E2"
+  },
+  {
+    "label": "Q064",
+    "id": "8d203b6d91c64e83a5f4",
+    "level": "detailed",
+    "scene": "U03",
+    "cue": "Tracking & occlusion",
+    "group": "",
+    "type": "C2"
+  },
+  {
+    "label": "Q065",
+    "id": "4914c8a94d74a4f3f9a3",
+    "level": "detailed",
+    "scene": "U03",
+    "cue": "Rotation & pose",
+    "group": "",
+    "type": "D5"
+  },
+  {
+    "label": "Q066",
+    "id": "b65d6cc10b08012905f4",
+    "level": "detailed",
+    "scene": "U05",
+    "cue": "Timing & synchrony",
+    "group": "",
+    "type": "E2"
+  },
+  {
+    "label": "Q067",
+    "id": "14810855fffb443ae3db",
+    "level": "detailed",
+    "scene": "U05",
+    "cue": "Tracking & occlusion",
+    "group": "",
+    "type": "C3"
+  },
+  {
+    "label": "Q068",
+    "id": "93c0262a4db1d68dccc2",
+    "level": "detailed",
+    "scene": "U05",
+    "cue": "Relative motion",
+    "group": "",
+    "type": "F1"
+  },
+  {
+    "label": "Q069",
+    "id": "337600384d1fa5227dfe",
+    "level": "detailed",
+    "scene": "U05",
+    "cue": "Tracking & occlusion",
+    "group": "",
+    "type": "C2"
+  },
+  {
+    "label": "Q070",
+    "id": "7f7d4190185835caa2e5",
+    "level": "detailed",
+    "scene": "U05",
+    "cue": "Rotation & pose",
+    "group": "",
+    "type": "D5"
+  },
+  {
+    "label": "Q071",
+    "id": "71aec0237f007063f301",
+    "level": "detailed",
+    "scene": "U06",
+    "cue": "Direction & displacement",
+    "group": "take-Q071",
+    "type": "D1"
+  },
+  {
+    "label": "Q071-2",
+    "id": "96c135402905542d365d",
+    "level": "detailed",
+    "scene": "U06",
+    "cue": "Direction & displacement",
+    "group": "take-Q071",
+    "type": "D1"
+  },
+  {
+    "label": "Q071-3",
+    "id": "c53cdd1c8b1572784f69",
+    "level": "detailed",
+    "scene": "U06",
+    "cue": "Direction & displacement",
+    "group": "take-Q071",
+    "type": "D1"
+  },
+  {
+    "label": "Q071-4",
+    "id": "c6846ea875f2e33e462c",
+    "level": "detailed",
+    "scene": "U06",
+    "cue": "Direction & displacement",
+    "group": "take-Q071",
+    "type": "D1"
+  },
+  {
+    "label": "Q072",
+    "id": "9a39921feced519df915",
+    "level": "detailed",
+    "scene": "U06",
+    "cue": "Timing & synchrony",
+    "group": "",
+    "type": "E2"
+  },
+  {
+    "label": "Q074",
+    "id": "1e7b126aed0ca13d522c",
+    "level": "detailed",
+    "scene": "U06",
+    "cue": "Tracking & occlusion",
+    "group": "",
+    "type": "C2"
+  },
+  {
+    "label": "Q075",
+    "id": "2c34ab095c434cff7ef2",
+    "level": "detailed",
+    "scene": "U06",
+    "cue": "Rotation & pose",
+    "group": "",
+    "type": "D5"
+  },
+  {
+    "label": "Q076",
+    "id": "85a8dee4f18339416fbf",
+    "level": "detailed",
+    "scene": "U07",
+    "cue": "Relative motion",
+    "group": "",
+    "type": "F1"
+  },
+  {
+    "label": "Q077",
+    "id": "5d9b122352df55565bfd",
+    "level": "detailed",
+    "scene": "U07",
+    "cue": "Tracking & occlusion",
+    "group": "",
+    "type": "C3"
+  },
+  {
+    "label": "Q078",
+    "id": "c1afbe09be5fd42cb2c4",
+    "level": "detailed",
+    "scene": "U07",
+    "cue": "Timing & synchrony",
+    "group": "",
+    "type": "E2"
+  },
+  {
+    "label": "Q079",
+    "id": "58605145ebf01be15da2",
+    "level": "detailed",
+    "scene": "U07",
+    "cue": "Tracking & occlusion",
+    "group": "",
+    "type": "C2"
+  },
+  {
+    "label": "Q080",
+    "id": "0bada17bdf7fa2291c83",
+    "level": "detailed",
+    "scene": "U07",
+    "cue": "Rotation & pose",
+    "group": "",
+    "type": "D5"
+  },
+  {
+    "label": "Q083",
+    "id": "fa3b76cd0c0bd5c32bd2",
+    "level": "detailed",
+    "scene": "R02",
+    "cue": "Relative motion",
+    "group": "",
+    "type": "F1"
+  },
+  {
+    "label": "Q084",
+    "id": "51e9c55a3a82350cad97",
+    "level": "detailed",
+    "scene": "R02",
+    "cue": "Tracking & occlusion",
+    "group": "",
+    "type": "C2"
+  },
+  {
+    "label": "Q085",
+    "id": "c2cf0db26b0e33a23571",
+    "level": "detailed",
+    "scene": "R02",
+    "cue": "Rotation & pose",
+    "group": "",
+    "type": "D5"
+  },
+  {
+    "label": "Q086",
+    "id": "4f3180ef4dd7ee036981",
+    "level": "detailed",
+    "scene": "R04",
+    "cue": "Rotation & pose",
+    "group": "",
+    "type": "D2"
+  },
+  {
+    "label": "Q087",
+    "id": "41d692e79a2283c588e4",
+    "level": "detailed",
+    "scene": "R04",
+    "cue": "Timing & synchrony",
+    "group": "",
+    "type": "E2"
+  },
+  {
+    "label": "Q089",
+    "id": "bd6954c179cb1bc48bf3",
+    "level": "detailed",
+    "scene": "R04",
+    "cue": "Tracking & occlusion",
+    "group": "",
+    "type": "C2"
+  },
+  {
+    "label": "Q090",
+    "id": "74e4e2153e6551a7a978",
+    "level": "detailed",
+    "scene": "R04",
+    "cue": "Rotation & pose",
+    "group": "",
+    "type": "D5"
+  },
+  {
+    "label": "Q096",
+    "id": "b2e96ac44925f2244843",
+    "level": "detailed",
+    "scene": "R08",
+    "cue": "Direction & displacement",
+    "group": "",
+    "type": "D1"
+  },
+  {
+    "label": "Q097",
+    "id": "ccbc11db6b28f6ae9ff4",
+    "level": "detailed",
+    "scene": "R08",
+    "cue": "Tracking & occlusion",
+    "group": "",
+    "type": "C3"
+  },
+  {
+    "label": "Q098",
+    "id": "bc55ac79c0f2d044651a",
+    "level": "detailed",
+    "scene": "R08",
+    "cue": "Direction & displacement",
+    "group": "",
+    "type": "D1"
+  },
+  {
+    "label": "Q099",
+    "id": "e1d69d2460326492a90d",
+    "level": "detailed",
+    "scene": "R08",
+    "cue": "Tracking & occlusion",
+    "group": "",
+    "type": "C2"
+  },
+  {
+    "label": "Q100",
+    "id": "1563d05d595cbe873df5",
+    "level": "detailed",
+    "scene": "R08",
+    "cue": "Rotation & pose",
+    "group": "",
+    "type": "D5"
+  },
+  {
+    "label": "Q101",
+    "id": "360496717a02ad765079",
+    "level": "detailed",
+    "scene": "I02",
+    "cue": "Direction & displacement",
+    "group": "",
+    "type": "D1"
+  },
+  {
+    "label": "Q103",
+    "id": "152669a32bae50492e3e",
+    "level": "detailed",
+    "scene": "I02",
+    "cue": "Direction & displacement",
+    "group": "",
+    "type": "D1"
+  },
+  {
+    "label": "Q104",
+    "id": "1e7e097e32a6ba1c5555",
+    "level": "detailed",
+    "scene": "I02",
+    "cue": "Tracking & occlusion",
+    "group": "",
+    "type": "C2"
+  },
+  {
+    "label": "Q105",
+    "id": "07ec996978b7338aca7f",
+    "level": "detailed",
+    "scene": "I02",
+    "cue": "Rotation & pose",
+    "group": "",
+    "type": "D5"
+  },
+  {
+    "label": "Q107",
+    "id": "4e0a7734b8f7239274bc",
+    "level": "detailed",
+    "scene": "I05",
+    "cue": "Reading in motion",
+    "group": "",
+    "type": "B3"
+  },
+  {
+    "label": "Q108",
+    "id": "ac782f62f37f5f809068",
+    "level": "detailed",
+    "scene": "I05",
+    "cue": "Relative motion",
+    "group": "",
+    "type": "F1"
+  },
+  {
+    "label": "Q109",
+    "id": "1c9aed15847cfd9b48f6",
+    "level": "detailed",
+    "scene": "I05",
+    "cue": "Tracking & occlusion",
+    "group": "",
+    "type": "C2"
+  },
+  {
+    "label": "Q110",
+    "id": "b63156449b58931b872d",
+    "level": "detailed",
+    "scene": "I05",
+    "cue": "Rotation & pose",
+    "group": "",
+    "type": "D5"
+  },
+  {
+    "label": "Q111",
+    "id": "49f18f71c86162179708",
+    "level": "detailed",
+    "scene": "I06",
+    "cue": "Relative motion",
+    "group": "take-Q111",
+    "type": "F2"
+  },
+  {
+    "label": "Q111-2",
+    "id": "360d37aae2fd3c65becb",
+    "level": "detailed",
+    "scene": "I06",
+    "cue": "Relative motion",
+    "group": "take-Q111",
+    "type": "F2"
+  },
+  {
+    "label": "Q111-3",
+    "id": "466d1768ae74cbd03395",
+    "level": "detailed",
+    "scene": "I06",
+    "cue": "Relative motion",
+    "group": "take-Q111",
+    "type": "F2"
+  },
+  {
+    "label": "Q111-4",
+    "id": "7b97562ed0139dc283b3",
+    "level": "detailed",
+    "scene": "I06",
+    "cue": "Relative motion",
+    "group": "take-Q111",
+    "type": "F2"
+  },
+  {
+    "label": "Q113",
+    "id": "e2315c80275b2bdce413",
+    "level": "detailed",
+    "scene": "I06",
+    "cue": "Direction & displacement",
+    "group": "",
+    "type": "D1"
+  },
+  {
+    "label": "Q114",
+    "id": "e9a4ce103a14d74bfe57",
+    "level": "detailed",
+    "scene": "I06",
+    "cue": "Tracking & occlusion",
+    "group": "",
+    "type": "C2"
+  },
+  {
+    "label": "Q115",
+    "id": "04dde28f2fb7d51b3a18",
+    "level": "detailed",
+    "scene": "I06",
+    "cue": "Rotation & pose",
+    "group": "",
+    "type": "D5"
+  },
+  {
+    "label": "Q116",
+    "id": "2fc1df32c8a79886c54f",
+    "level": "detailed",
+    "scene": "I07",
+    "cue": "Shape from motion",
+    "group": "",
+    "type": "D1"
+  },
+  {
+    "label": "Q117",
+    "id": "1a13a3b300feb89336c2",
+    "level": "detailed",
+    "scene": "I07",
+    "cue": "Tracking & occlusion",
+    "group": "",
+    "type": "C3"
+  },
+  {
+    "label": "Q118",
+    "id": "0ae8e39bd649bb828a5c",
+    "level": "detailed",
+    "scene": "I07",
+    "cue": "Relative motion",
+    "group": "",
+    "type": "F1"
+  },
+  {
+    "label": "Q119",
+    "id": "3f11077fa0e78a9dff29",
+    "level": "detailed",
+    "scene": "I07",
+    "cue": "Tracking & occlusion",
+    "group": "",
+    "type": "C2"
+  },
+  {
+    "label": "Q120",
+    "id": "1f3a3b304ab138b6741d",
+    "level": "detailed",
+    "scene": "I07",
+    "cue": "Rotation & pose",
+    "group": "",
+    "type": "D5"
+  },
+  {
+    "label": "Q122",
+    "id": "5413c9df02566cfee8f2",
+    "level": "detailed",
+    "scene": "N02",
+    "cue": "Timing & synchrony",
+    "group": "",
+    "type": "E2"
+  },
+  {
+    "label": "Q123",
+    "id": "ccef47fb063d324a6707",
+    "level": "detailed",
+    "scene": "N02",
+    "cue": "Direction & displacement",
+    "group": "",
+    "type": "D1"
+  },
+  {
+    "label": "Q124",
+    "id": "80b18a67ef73baec4a3b",
+    "level": "detailed",
+    "scene": "N02",
+    "cue": "Tracking & occlusion",
+    "group": "",
+    "type": "C2"
+  },
+  {
+    "label": "Q125",
+    "id": "efe48df565be4789fe0d",
+    "level": "detailed",
+    "scene": "N02",
+    "cue": "Rotation & pose",
+    "group": "",
+    "type": "D5"
+  },
+  {
+    "label": "Q126",
+    "id": "178368e21030c5d3d44f",
+    "level": "detailed",
+    "scene": "N03",
+    "cue": "Timing & synchrony",
+    "group": "take-Q126",
+    "type": "E2"
+  },
+  {
+    "label": "Q126-2",
+    "id": "1f1058b10f5ec0943a86",
+    "level": "detailed",
+    "scene": "N03",
+    "cue": "Timing & synchrony",
+    "group": "take-Q126",
+    "type": "E2"
+  },
+  {
+    "label": "Q126-3",
+    "id": "899800d4e8eaa3d16540",
+    "level": "detailed",
+    "scene": "N03",
+    "cue": "Timing & synchrony",
+    "group": "take-Q126",
+    "type": "E2"
+  },
+  {
+    "label": "Q126-4",
+    "id": "2c86ba8ee984395e1704",
+    "level": "detailed",
+    "scene": "N03",
+    "cue": "Timing & synchrony",
+    "group": "take-Q126",
+    "type": "E2"
+  },
+  {
+    "label": "Q127",
+    "id": "2620d26ade85c09964f0",
+    "level": "detailed",
+    "scene": "N03",
+    "cue": "Tracking & occlusion",
+    "group": "",
+    "type": "C3"
+  },
+  {
+    "label": "Q128",
+    "id": "184ca97a34b654f3ff91",
+    "level": "detailed",
+    "scene": "N03",
+    "cue": "Direction & displacement",
+    "group": "",
+    "type": "D1"
+  },
+  {
+    "label": "Q129",
+    "id": "52dc5d488ddc52e4cdde",
+    "level": "detailed",
+    "scene": "N03",
+    "cue": "Tracking & occlusion",
+    "group": "",
+    "type": "C2"
+  },
+  {
+    "label": "Q133",
+    "id": "37152de8c2494c604923",
+    "level": "detailed",
+    "scene": "N05",
+    "cue": "Direction & displacement",
+    "group": "",
+    "type": "D1"
+  },
+  {
+    "label": "Q134",
+    "id": "ccffbf52a3e21d221175",
+    "level": "detailed",
+    "scene": "N05",
+    "cue": "Tracking & occlusion",
+    "group": "",
+    "type": "C2"
+  },
+  {
+    "label": "Q135",
+    "id": "ced3c76606cb1b9401f7",
+    "level": "detailed",
+    "scene": "N05",
+    "cue": "Rotation & pose",
+    "group": "",
+    "type": "D5"
+  },
+  {
+    "label": "Q136",
+    "id": "cd452400562a136b22d1",
+    "level": "detailed",
+    "scene": "N06",
+    "cue": "Rotation & pose",
+    "group": "take-Q136",
+    "type": "D2"
+  },
+  {
+    "label": "Q136-2",
+    "id": "da84831d43bf7afa44aa",
+    "level": "detailed",
+    "scene": "N06",
+    "cue": "Rotation & pose",
+    "group": "take-Q136",
+    "type": "D2"
+  },
+  {
+    "label": "Q136-3",
+    "id": "10299d03e73ff0b2bcd2",
+    "level": "detailed",
+    "scene": "N06",
+    "cue": "Rotation & pose",
+    "group": "take-Q136",
+    "type": "D2"
+  },
+  {
+    "label": "Q136-4",
+    "id": "275095f1097411265889",
+    "level": "detailed",
+    "scene": "N06",
+    "cue": "Rotation & pose",
+    "group": "take-Q136",
+    "type": "D2"
+  },
+  {
+    "label": "Q138",
+    "id": "90c989377896020d66bd",
+    "level": "detailed",
+    "scene": "N06",
+    "cue": "Rotation & pose",
+    "group": "",
+    "type": "D2"
+  },
+  {
+    "label": "Q139",
+    "id": "a9c725330c44cd0e2914",
+    "level": "detailed",
+    "scene": "N06",
+    "cue": "Tracking & occlusion",
+    "group": "",
+    "type": "C2"
+  },
+  {
+    "label": "Q141",
+    "id": "7e5ca91ce0df8bdc719e",
+    "level": "detailed",
+    "scene": "H01",
+    "cue": "Direction & displacement",
+    "group": "",
+    "type": "D1"
+  },
+  {
+    "label": "Q144",
+    "id": "ee7c840c410b8ca1c92d",
+    "level": "detailed",
+    "scene": "H01",
+    "cue": "Tracking & occlusion",
+    "group": "",
+    "type": "C2"
+  },
+  {
+    "label": "Q145",
+    "id": "93de101eb71e9a25ad7b",
+    "level": "detailed",
+    "scene": "H01",
+    "cue": "Rotation & pose",
+    "group": "",
+    "type": "D5"
+  },
+  {
+    "label": "Q149",
+    "id": "7585d8ee6d04d2a31995",
+    "level": "detailed",
+    "scene": "H03",
+    "cue": "Tracking & occlusion",
+    "group": "",
+    "type": "C2"
+  },
+  {
+    "label": "Q150",
+    "id": "ca3f7ee5031c2aa34914",
+    "level": "detailed",
+    "scene": "H03",
+    "cue": "Rotation & pose",
+    "group": "",
+    "type": "D5"
+  },
+  {
+    "label": "Q152",
+    "id": "73bb3b5f3d7658ce130c",
+    "level": "detailed",
+    "scene": "H04",
+    "cue": "Timing & synchrony",
+    "group": "",
+    "type": "E2"
+  },
+  {
+    "label": "Q153",
+    "id": "8b869ea14a8e13956105",
+    "level": "detailed",
+    "scene": "H04",
+    "cue": "Relative motion",
+    "group": "",
+    "type": "F1"
+  },
+  {
+    "label": "Q154",
+    "id": "a3f5b097579f32e4b33a",
+    "level": "detailed",
+    "scene": "H04",
+    "cue": "Tracking & occlusion",
+    "group": "",
+    "type": "C2"
+  },
+  {
+    "label": "Q155",
+    "id": "fedb5be3b2f1724922c0",
+    "level": "detailed",
+    "scene": "H04",
+    "cue": "Rotation & pose",
+    "group": "",
+    "type": "D5"
+  },
+  {
+    "label": "Q157",
+    "id": "6b450fddd74cb77b6e5d",
+    "level": "detailed",
+    "scene": "H07",
+    "cue": "Tracking & occlusion",
+    "group": "",
+    "type": "C3"
+  },
+  {
+    "label": "Q158",
+    "id": "44dc69ff92f3deecd627",
+    "level": "detailed",
+    "scene": "H07",
+    "cue": "Relative motion",
+    "group": "",
+    "type": "F1"
+  },
+  {
+    "label": "Q159",
+    "id": "87dddf94b41dfe405a60",
+    "level": "detailed",
+    "scene": "H07",
+    "cue": "Tracking & occlusion",
+    "group": "",
+    "type": "C2"
+  },
+  {
+    "label": "Q161",
+    "id": "da2a83bbf314b9f1cdf2",
+    "level": "detailed",
+    "scene": "H08",
+    "cue": "Timing & synchrony",
+    "group": "take-Q161",
+    "type": "E3"
+  },
+  {
+    "label": "Q161-2",
+    "id": "2f9afd287d6a96b0d5a6",
+    "level": "detailed",
+    "scene": "H08",
+    "cue": "Timing & synchrony",
+    "group": "take-Q161",
+    "type": "E3"
+  },
+  {
+    "label": "Q161-3",
+    "id": "c947a685cf262f292d70",
+    "level": "detailed",
+    "scene": "H08",
+    "cue": "Timing & synchrony",
+    "group": "take-Q161",
+    "type": "E3"
+  },
+  {
+    "label": "Q161-4",
+    "id": "b7f096f48be16b172539",
+    "level": "detailed",
+    "scene": "H08",
+    "cue": "Timing & synchrony",
+    "group": "take-Q161",
+    "type": "E3"
+  },
+  {
+    "label": "Q162",
+    "id": "349606c1a5c91730022d",
+    "level": "detailed",
+    "scene": "H08",
+    "cue": "Timing & synchrony",
+    "group": "",
+    "type": "E2"
+  },
+  {
+    "label": "Q164",
+    "id": "709264ad589286cf0fbb",
+    "level": "detailed",
+    "scene": "H08",
+    "cue": "Tracking & occlusion",
+    "group": "",
+    "type": "C2"
+  },
+  {
+    "label": "Q165",
+    "id": "40a40c2769f71783c9d0",
+    "level": "detailed",
+    "scene": "H08",
+    "cue": "Rotation & pose",
+    "group": "",
+    "type": "D5"
+  },
+  {
+    "label": "Q166",
+    "id": "57a37008b773e3f8da11",
+    "level": "detailed",
+    "scene": "HF01",
+    "cue": "Reading in motion",
+    "group": "",
+    "type": "B3"
+  },
+  {
+    "label": "Q167",
+    "id": "46b95359cfcf71f12367",
+    "level": "detailed",
+    "scene": "HF01",
+    "cue": "Timing & synchrony",
+    "group": "",
+    "type": "E2"
+  },
+  {
+    "label": "Q168",
+    "id": "a3844097f249d9957d09",
+    "level": "detailed",
+    "scene": "HF01",
+    "cue": "Relative motion",
+    "group": "take-Q168",
+    "type": "E1"
+  },
+  {
+    "label": "Q168-2",
+    "id": "e3db26c02a7382f172e3",
+    "level": "detailed",
+    "scene": "HF01",
+    "cue": "Relative motion",
+    "group": "take-Q168",
+    "type": "E1"
+  },
+  {
+    "label": "Q168-3",
+    "id": "03af2a5c45f7ec2b0904",
+    "level": "detailed",
+    "scene": "HF01",
+    "cue": "Relative motion",
+    "group": "take-Q168",
+    "type": "E1"
+  },
+  {
+    "label": "Q168-4",
+    "id": "3315265395fa3e0838cf",
+    "level": "detailed",
+    "scene": "HF01",
+    "cue": "Relative motion",
+    "group": "take-Q168",
+    "type": "E1"
+  },
+  {
+    "label": "Q169",
+    "id": "b861367ca534e60edccc",
+    "level": "detailed",
+    "scene": "HF01",
+    "cue": "Tracking & occlusion",
+    "group": "",
+    "type": "C2"
+  },
+  {
+    "label": "Q170",
+    "id": "d820692829dac49fe779",
+    "level": "detailed",
+    "scene": "HF01",
+    "cue": "Rotation & pose",
+    "group": "",
+    "type": "D5"
+  },
+  {
+    "label": "Q171",
+    "id": "a12dd6107764e931b256",
+    "level": "detailed",
+    "scene": "HF02",
+    "cue": "Speed & repetition",
+    "group": "",
+    "type": "E4"
+  },
+  {
+    "label": "Q172",
+    "id": "8486dc36066c3293d802",
+    "level": "detailed",
+    "scene": "HF02",
+    "cue": "Timing & synchrony",
+    "group": "",
+    "type": "E2"
+  },
+  {
+    "label": "Q173",
+    "id": "c9cb0bbb672a06960b45",
+    "level": "detailed",
+    "scene": "HF02",
+    "cue": "Timing & synchrony",
+    "group": "",
+    "type": "E1"
+  },
+  {
+    "label": "Q174",
+    "id": "e6ddaaf5eea459d3469a",
+    "level": "detailed",
+    "scene": "HF02",
+    "cue": "Tracking & occlusion",
+    "group": "",
+    "type": "C2"
+  },
+  {
+    "label": "Q175",
+    "id": "19132f8f029d8a7b3bf7",
+    "level": "detailed",
+    "scene": "HF02",
+    "cue": "Rotation & pose",
+    "group": "",
+    "type": "D5"
+  },
+  {
+    "label": "Q176",
+    "id": "6e4a81e90f63d4369335",
+    "level": "detailed",
+    "scene": "HF03",
+    "cue": "Reading in motion",
+    "group": "take-Q176",
+    "type": "B3"
+  },
+  {
+    "label": "Q176-2",
+    "id": "c60a4ed7492330d5ea35",
+    "level": "detailed",
+    "scene": "HF03",
+    "cue": "Reading in motion",
+    "group": "take-Q176",
+    "type": "B3"
+  },
+  {
+    "label": "Q176-3",
+    "id": "b0a1ade82a134e54a4f7",
+    "level": "detailed",
+    "scene": "HF03",
+    "cue": "Reading in motion",
+    "group": "take-Q176",
+    "type": "B3"
+  },
+  {
+    "label": "Q176-4",
+    "id": "5e4fe2a3efd5978530a2",
+    "level": "detailed",
+    "scene": "HF03",
+    "cue": "Reading in motion",
+    "group": "take-Q176",
+    "type": "B3"
+  },
+  {
+    "label": "Q177",
+    "id": "f7dd791be984571c5cdf",
+    "level": "detailed",
+    "scene": "HF03",
+    "cue": "Timing & synchrony",
+    "group": "",
+    "type": "E2"
+  },
+  {
+    "label": "Q178",
+    "id": "9baa572c86ea5b008cb3",
+    "level": "detailed",
+    "scene": "HF03",
+    "cue": "Direction & displacement",
+    "group": "",
+    "type": "E1"
+  },
+  {
+    "label": "Q179",
+    "id": "c17bba6a61b833c5ef6a",
+    "level": "detailed",
+    "scene": "HF03",
+    "cue": "Tracking & occlusion",
+    "group": "",
+    "type": "C2"
+  },
+  {
+    "label": "Q180",
+    "id": "82b591506e7078932eab",
+    "level": "detailed",
+    "scene": "HF03",
+    "cue": "Rotation & pose",
+    "group": "",
+    "type": "D5"
+  },
+  {
+    "label": "Q181",
+    "id": "0757beec9db8db27b74d",
+    "level": "detailed",
+    "scene": "HF04",
+    "cue": "Reading in motion",
+    "group": "",
+    "type": "B3"
+  },
+  {
+    "label": "Q182",
+    "id": "1366ac024c40a0c01355",
+    "level": "detailed",
+    "scene": "HF04",
+    "cue": "Timing & synchrony",
+    "group": "",
+    "type": "E2"
+  },
+  {
+    "label": "Q183",
+    "id": "c6a7fab0e3c108d68b3f",
+    "level": "detailed",
+    "scene": "HF04",
+    "cue": "Body motion",
+    "group": "",
+    "type": "E1"
+  },
+  {
+    "label": "Q184",
+    "id": "2518501e1aa64bc9e449",
+    "level": "detailed",
+    "scene": "HF04",
+    "cue": "Tracking & occlusion",
+    "group": "",
+    "type": "C2"
+  },
+  {
+    "label": "Q185",
+    "id": "b8de487da63fd3e5a4be",
+    "level": "detailed",
+    "scene": "HF04",
+    "cue": "Rotation & pose",
+    "group": "",
+    "type": "D5"
+  },
+  {
+    "label": "Q186",
+    "id": "2260c1126f59a948bc28",
+    "level": "detailed",
+    "scene": "HF05",
+    "cue": "Relative motion",
+    "group": "",
+    "type": "F1"
+  },
+  {
+    "label": "Q187",
+    "id": "0a3c4a448f10f98e8533",
+    "level": "detailed",
+    "scene": "HF05",
+    "cue": "Timing & synchrony",
+    "group": "",
+    "type": "E2"
+  },
+  {
+    "label": "Q188",
+    "id": "411167276f420399744c",
+    "level": "detailed",
+    "scene": "HF05",
+    "cue": "Tracking & occlusion",
+    "group": "take-Q188",
+    "type": "E1"
+  },
+  {
+    "label": "Q188-2",
+    "id": "2e8a92184604c01a44df",
+    "level": "detailed",
+    "scene": "HF05",
+    "cue": "Tracking & occlusion",
+    "group": "take-Q188",
+    "type": "E1"
+  },
+  {
+    "label": "Q188-3",
+    "id": "c2e0e93fd8e456be5852",
+    "level": "detailed",
+    "scene": "HF05",
+    "cue": "Tracking & occlusion",
+    "group": "take-Q188",
+    "type": "E1"
+  },
+  {
+    "label": "Q188-4",
+    "id": "02667e0f230949d697f0",
+    "level": "detailed",
+    "scene": "HF05",
+    "cue": "Tracking & occlusion",
+    "group": "take-Q188",
+    "type": "E1"
+  },
+  {
+    "label": "Q189",
+    "id": "43953b1f0c3e2b60d68f",
+    "level": "detailed",
+    "scene": "HF05",
+    "cue": "Tracking & occlusion",
+    "group": "",
+    "type": "C2"
+  },
+  {
+    "label": "Q190",
+    "id": "5eec312e8ec75eb07da2",
+    "level": "detailed",
+    "scene": "HF05",
+    "cue": "Rotation & pose",
+    "group": "",
+    "type": "D5"
+  },
+  {
+    "label": "Q191",
+    "id": "62828aa8ab31f81a5cd0",
+    "level": "detailed",
+    "scene": "HF06",
+    "cue": "Reading in motion",
+    "group": "",
+    "type": "B3"
+  },
+  {
+    "label": "Q192",
+    "id": "48895826d96ef2556b64",
+    "level": "detailed",
+    "scene": "HF06",
+    "cue": "Timing & synchrony",
+    "group": "",
+    "type": "E2"
+  },
+  {
+    "label": "Q193",
+    "id": "398f896e9b95b6ca850d",
+    "level": "detailed",
+    "scene": "HF06",
+    "cue": "Timing & synchrony",
+    "group": "take-Q193",
+    "type": "E3"
+  },
+  {
+    "label": "Q193-2",
+    "id": "27fe6223875f2697b249",
+    "level": "detailed",
+    "scene": "HF06",
+    "cue": "Timing & synchrony",
+    "group": "take-Q193",
+    "type": "E3"
+  },
+  {
+    "label": "Q193-3",
+    "id": "0d9336d19f5947a11080",
+    "level": "detailed",
+    "scene": "HF06",
+    "cue": "Timing & synchrony",
+    "group": "take-Q193",
+    "type": "E3"
+  },
+  {
+    "label": "Q193-4",
+    "id": "cf4055a72ded334b1b22",
+    "level": "detailed",
+    "scene": "HF06",
+    "cue": "Timing & synchrony",
+    "group": "take-Q193",
+    "type": "E3"
+  },
+  {
+    "label": "Q195",
+    "id": "cebcfcb074b637067a97",
+    "level": "detailed",
+    "scene": "HF06",
+    "cue": "Rotation & pose",
+    "group": "",
+    "type": "D5"
+  },
+  {
+    "label": "Q196",
+    "id": "83e2efece14408651a16",
+    "level": "detailed",
+    "scene": "HF07",
+    "cue": "Direction & displacement",
+    "group": "",
+    "type": "D1"
+  },
+  {
+    "label": "Q197",
+    "id": "b1a1c538210b9dc0f919",
+    "level": "detailed",
+    "scene": "HF07",
+    "cue": "Timing & synchrony",
+    "group": "",
+    "type": "E2"
+  },
+  {
+    "label": "Q198",
+    "id": "8859b472ba709c11225f",
+    "level": "detailed",
+    "scene": "HF07",
+    "cue": "Direction & displacement",
+    "group": "",
+    "type": "D1"
+  },
+  {
+    "label": "Q199",
+    "id": "0c6bad6bfc2c6cd2d8fe",
+    "level": "detailed",
+    "scene": "HF07",
+    "cue": "Tracking & occlusion",
+    "group": "",
+    "type": "C2"
+  },
+  {
+    "label": "Q200",
+    "id": "506ae3212f71ca52b1cd",
+    "level": "detailed",
+    "scene": "HF07",
+    "cue": "Rotation & pose",
+    "group": "",
+    "type": "D5"
+  },
+  {
+    "label": "3D-H04",
+    "id": "c86a0d841c748040dcff",
+    "level": "reconstruction",
+    "scene": "H04",
+    "type": "G1",
+    "cue": "Scene reconstruction"
+  },
+  {
+    "label": "3D-H08",
+    "id": "3f7efed0572511c7098f",
+    "level": "reconstruction",
+    "scene": "H08",
+    "type": "G1",
+    "cue": "Scene reconstruction"
+  },
+  {
+    "label": "3D-I05",
+    "id": "f2d53a1c007606870718",
+    "level": "reconstruction",
+    "scene": "I05",
+    "type": "G1",
+    "cue": "Scene reconstruction"
+  },
+  {
+    "label": "3D-N03",
+    "id": "828bb071a278b0ac8200",
+    "level": "reconstruction",
+    "scene": "N03",
+    "type": "G1",
+    "cue": "Scene reconstruction"
+  },
+  {
+    "label": "3D-N06",
+    "id": "0c1d0ed78bcc5fc393fc",
+    "level": "reconstruction",
+    "scene": "N06",
+    "type": "G1",
+    "cue": "Scene reconstruction"
+  },
+  {
+    "label": "3D-R04",
+    "id": "86714e39dc68fdc60429",
+    "level": "reconstruction",
+    "scene": "R04",
+    "type": "G1",
+    "cue": "Scene reconstruction"
+  },
+  {
+    "label": "3D-R08",
+    "id": "b2e358a9215c122e2f65",
+    "level": "reconstruction",
+    "scene": "R08",
+    "type": "G1",
+    "cue": "Scene reconstruction"
+  },
+  {
+    "label": "3D-U02",
+    "id": "542906be93e220df2d11",
+    "level": "reconstruction",
+    "scene": "U02",
+    "type": "G1",
+    "cue": "Scene reconstruction"
+  },
+  {
+    "label": "3D-U06",
+    "id": "149d1763dd6cb7542e46",
+    "level": "reconstruction",
+    "scene": "U06",
+    "type": "G1",
+    "cue": "Scene reconstruction"
+  },
+  {
+    "label": "MX01B",
+    "id": "a2eb5617987da05898ca",
+    "level": "detailed",
+    "group": "",
+    "scene": "d1",
+    "skill": "heading",
+    "type": "D2",
+    "cue": "Rotation & pose"
+  },
+  {
+    "label": "MX02A",
+    "id": "d3ea81c10f80e8b617bf",
+    "level": "basic",
+    "group": "",
+    "scene": "n1",
+    "skill": "digits",
+    "type": "B3",
+    "cue": "Reading in motion"
+  },
+  {
+    "label": "MX04A",
+    "id": "b84400cee6299001f478",
+    "level": "basic",
+    "group": "",
+    "scene": "x1",
+    "skill": "front",
+    "type": "F1",
+    "cue": "Relative motion"
+  },
+  {
+    "label": "MX06A",
+    "id": "2232c7f7d1f410cc4e9d",
+    "level": "basic",
+    "group": "",
+    "scene": "x4",
+    "skill": "front",
+    "type": "F1",
+    "cue": "Relative motion"
+  },
+  {
+    "label": "MX08A",
+    "id": "864e8723f97072576db9",
+    "level": "basic",
+    "group": "",
+    "scene": "n4",
+    "skill": "digits",
+    "type": "B3",
+    "cue": "Reading in motion"
+  },
+  {
+    "label": "MX09B",
+    "id": "c71a6ad904e75c2a92fe",
+    "level": "basic",
+    "group": "",
+    "scene": "x2",
+    "skill": "phase",
+    "type": "E3",
+    "cue": "Timing & synchrony"
+  },
+  {
+    "label": "MX10B",
+    "id": "bb833941fea1a6e85398",
+    "level": "detailed",
+    "group": "",
+    "scene": "d4",
+    "skill": "heading",
+    "type": "D2",
+    "cue": "Rotation & pose"
+  },
+  {
+    "label": "MX11B",
+    "id": "aa9e13f863569de1a70f",
+    "level": "basic",
+    "group": "",
+    "scene": "x3",
+    "skill": "phase",
+    "type": "E3",
+    "cue": "Timing & synchrony"
+  }
+]

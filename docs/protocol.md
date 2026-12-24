@@ -1,0 +1,77 @@
+# Evaluation protocol · v49
+
+## Assignment
+
+[INDEX.csv](../INDEX.csv) lists one row per trial. The QA bank has 285 rows. Nine further rows describe the independent detailed reconstruction track. The [M18 reconstruction](reconstruction.md) uses the chase scene from the cartoon tier and is a separate demonstration.
+
+Use `study.py` for comparisons on fixed English inputs. The full schedule extends the existing Skeleton schedule. All 720 Skeleton presentations retain their original input fingerprints.
+
+| `--subset` | Assigned trials | Scoring unit |
+|---|---:|---|
+| `demo` | 1 | B28 |
+| `skeleton` | 60 | 30 questions, including 10 four-take questions |
+| `exact` | 202 | 172 questions with exact targets |
+| `structured` | 83 | Numeric, pose, tracking and trajectory metrics by output type |
+| `full` | 285 | Exact subset plus separate structured metrics |
+
+The 30 Skeleton questions comprise 10 basic, 10 intermediate and 10 detailed questions. Its 60 answers include 57 option letters, two side labels and one four-character string. A universal four-choice chance level does not apply.
+
+## Fixed observation protocol
+
+Each trial gets one fresh conversation, one prompt and one ordered array of zero or more images. In a one-pass comparison, send a single inference request and accept only its final answer. Repetitions are independent runs. Use the same model, decoding settings, parser and route across conditions. Keep tools disabled. Fixed images, native video and interactive video access are separate observations.
+
+| `--arm` | Images | Presentation |
+|---|---:|---|
+| `ordered` | 64 | Ascending sample times |
+| `shuffle` | 64 | Same images, permuted within each explicitly paired clip |
+| `still` | 1 or 2 | One per explicitly paired clip, otherwise one total |
+| `text` | 0 | Identical question and public parameters |
+
+The source clock is 60 Hz. A 64-image packet samples a variable duration. It is not a 64-frame 60 Hz movie. [Observer code](../observer.py) selects uniform samples or preserves explicitly requested times. Synchronized trajectories use the same 32 positions in each half. Still images sample different thirds over the three repetitions. Corresponding inputs across models are identical. The sorted reference grid is fixed across conditions on structured tasks. No per-image timestamps, permutation keys, raw filenames or hidden cut metadata go to the model.
+
+```bash
+python study.py export Q061 runs/one --arm shuffle --rep 2
+python study.py export Q054 runs/two --arm ordered --rep 1
+python study.py verify --subset full --jobs 4
+```
+
+A complete validation covers **3,420 packets and 110,394 presented images**, counting repeats. It does not send model requests. The locked decoder fails on a changed byte stream. Use the pinned environment to compare fingerprints.
+
+For original MP4 files, full-rate frames or bilingual inspection, use the independent raw export path. This changes the input protocol. A raw export includes public input metadata. Keep packaging and scoring metadata on the host.
+
+```bash
+python bench.py list --scope tracking
+python bench.py export Q061 runs/video --mode video
+python bench.py export Q054 runs/frames --mode frames --frames 64 --policy query
+python bench.py export Q045 runs/zh --lang zh --mode text
+```
+
+## Submitting predictions
+
+Use a separate UTF-8 JSONL file for each model, condition and repetition. Each line contains exactly `id` and `answer`. The host adds the trial label or opaque ID. A string stays quoted, including numeric text with leading zeros. Numeric coordinates, lists and objects use JSON values. Use `null` to abstain. The following example is illustrative.
+
+```json
+{"id":"Q061","answer":"A"}
+{"id":"Q061-2","answer":"B"}
+{"id":"Q061-3","answer":"C"}
+{"id":"Q061-4","answer":"D"}
+```
+
+```bash
+python study.py score --subset skeleton predictions.jsonl
+python study.py score --subset full predictions.jsonl
+python bench.py score quartet.jsonl --ids Q061 Q061-2 Q061-3 Q061-4
+```
+
+Use the command matching the assignment. The scorer rejects duplicate and unassigned IDs. Missing, invalid and abstained answers stay in the assigned denominator for bounded metrics. `mean_valid_only` covers only defined numeric errors. Report coverage alongside it. An incomplete transport run should be identified as incomplete.
+
+## Reading a result
+
+- `exact_question_macro` averages the four takes of a scene question before averaging questions. `exact_trial_micro` gives each input one vote. `scene_quartets.all_four` checks all four takes of a complete quartet. For mixed banks see `exact_subset`. Average independent repetition scores after scoring each repetition.
+- `by_format`, `by_level`, `by_motion_cue` and `by_task_id` expose question-level breakdowns. `by_trial` retains input-level statistics. The full bank has no single percentage combining pixel errors, pose, strings and mesh quality.
+- **Event time** uses a 125 ms tolerance, at most seven whole frames at 60 Hz. **Planar motion** uses a quarter cell and, for SE(2), 5°. **Pose** uses 5° and 0.10 translation units. Camera transforms map j to i using a unit baseline.
+- **Point tracking** requires all 286 rows on Q045 and Q046, even with 64 sampled inputs. Visibility covers every frame. On reference-visible centres the six-pixel threshold is measured on a 288 × 192 evaluation grid as specified in the question.
+- **Box tracking** queries eight frames in each of 28 trials. Return a zero box during total occlusion. Right and bottom coordinates are exclusive. Report mIoU on visible instances, visibility and occlusion F1, and recovery on reappearance.
+- **3D trajectory** requires seven points after the seed. `PCK_2pct` uses 2% of initial depth. Also report average and final displacement error.
+
+[Scoring implementation](../benchmark/harness/suite.py) · [Aggregation](../benchmark/bench.py) · [Visual guide](https://dangxingyu.github.io/noisybench/metrics/?lang=en)
