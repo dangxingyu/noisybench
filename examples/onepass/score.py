@@ -8,11 +8,11 @@ import re
 import tempfile
 from pathlib import Path
 
-from harness.suite import loads, require
-
+# The root entry points register the bundled benchmark before importing harness.
 import report
 from observer import ARMS, INSTRUCTIONS, REPEATS, assignment
 from study import Bank, grades
+from harness.suite import loads, require
 
 from .batch import control, receipt
 from .metrics import digest

@@ -1,6 +1,9 @@
 """No tokens, external network or installed CLI required."""
 
 import json
+import os
+import subprocess
+import sys
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
@@ -10,6 +13,20 @@ from examples.onepass import batch, cli, metrics, score
 
 
 class OnePassTests(TestCase):
+    def test_cli_entrypoints_in_fresh_interpreters(self):
+        # In-process discovery can mask an import that only works after importing bench.
+        for module in ("examples.onepass.score", "examples.onepass.batch"):
+            with self.subTest(module=module):
+                proc = subprocess.run(
+                    [sys.executable, "-B", "-m", module, "--help"],
+                    cwd=Path(__file__).resolve().parents[1],
+                    env={"PATH": os.defpath, "OPENBLAS_NUM_THREADS": "1", "PYTHONNOUSERSITE": "1"},
+                    capture_output=True,
+                    timeout=30,
+                )
+                self.assertEqual(proc.returncode, 0, proc.stderr.decode("utf8", "replace"))
+                self.assertIn(b"usage:", proc.stdout)
+
     def test_retry_rejected(self):
         s = SimpleNamespace(
             fault=False,
