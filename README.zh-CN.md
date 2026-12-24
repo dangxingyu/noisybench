@@ -41,6 +41,18 @@ python report.py runs/sanity
 
 汇总文件同时列出网站上的「严格格式」和「按答案」两种分数。同一模型、版本、调用方式和推理设置用一个 `--series` 标识。把四种条件各三轮的 12 个输出目录放在 `runs/model-a/` 下，执行 `python report.py --complete runs/model-a/*` 即可核对题目和输入指纹，并计算正序与乱序的分差。[分批运行说明](docs/adapters.md#comparing-conditions)
 
+## 核对全卷结果
+
+先运行 `python fetch.py full`。全卷每种条件有 285 份输入，四种条件各跑三轮，共 3,420 次问答。用 [Codex 或 Claude Code](docs/adapters.md#optional-cli-clients) 时，还会先做两次不计分的图片校准。调用模型可能消耗额度。离线评分不需要密钥。
+
+有 12 个标准输出目录时，运行下面的命令。若用 CLI 批量程序，改用 `python -m examples.onepass.score runs/cli --credits runs/cli.csv`。
+
+```bash
+python report.py --complete --credits runs/model-a.csv runs/model-a/*
+```
+
+逐题表不含模型回答原文。选定判分口径后，筛选 `metric=exact`，先按条件、轮次和 `question` 对同题的不同视频取平均，再对 172 道题取平均。可按 `label` 对照正序和乱序的得分。其余 83 道题按题型和指标分别报告。[逐题表说明](docs/adapters.md#compare-individual-trials)
+
 ## 在本机计算 3D 重建分数
 
 安装支持 C++17 的编译器后，下面的命令会下载 9 道题的噪声输入、相机标定和评分端用的两个视角的深度与三维位移。可以先用一个三角形检查整个流程。

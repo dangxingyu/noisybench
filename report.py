@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import csv
 import json
 import statistics
 import sys
@@ -12,7 +13,7 @@ from pathlib import Path
 
 from study import Bank, score
 from observer import ARMS, REPEATS, SKELETON, additional, assignment
-from harness.suite import lines, loads, require
+from harness.suite import CREDIT, lines, loads, require
 
 
 def verify_dir(bank, folder):
@@ -40,9 +41,7 @@ def verify_dir(bank, folder):
             "text": 0,
             "still": 2 if bank.get(key).get("context", {}).get("split_at_frame") else 1,
         }[arm]
-        require(
-            entry["images"] == count and entry["packet_sha256"] == sha, f"Observation mismatch for {key}"
-        )
+        require(entry["images"] == count and entry["packet_sha256"] == sha, f"Observation mismatch for {key}")
     return info, labels
 
 
@@ -76,7 +75,32 @@ def aggr(blocks):
     return out
 
 
-def combine(folders, require_complete=False):
+def credit_rows(groups, bank):
+    """Keep bounded credits, never model replies, session identifiers or user-supplied tags."""
+    for rule, arms in groups.items():
+        for arm, reps in arms.items():
+            for rep, block in reps.items():
+                for row in block["results"]:
+                    label = row["label"]
+                    group = bank.index[label].get("group", "")
+                    question = group[5:] if group.startswith("take-") else label
+                    kind = row["format"]
+                    for metric in CREDIT[kind]:
+                        value = row.get("metrics", {}).get(metric)
+                        yield (
+                            arm,
+                            rep,
+                            label,
+                            question,
+                            kind,
+                            rule,
+                            row["status"],
+                            metric,
+                            0 if value is None else value,
+                        )
+
+
+def combine(folders, require_complete=False, *, credits=None):
     bank = Bank()
     groups = {"strict": defaultdict(dict), "matched": defaultdict(dict)}
     signature = None
@@ -117,6 +141,13 @@ def combine(folders, require_complete=False):
             out["ordered_minus_shuffle_pp"] = 100 * (
                 out["ordered"]["exact_question_macro"] - out["shuffle"]["exact_question_macro"]
             )
+    if credits is not None:
+        with credits.open("x", encoding="utf-8", newline="") as handle:
+            writer = csv.writer(handle, lineterminator="\n")
+            writer.writerow(
+                ["arm", "repetition", "label", "question", "format", "rule", "status", "metric", "credit"]
+            )
+            writer.writerows(credit_rows(groups, bank))
     return result
 
 
@@ -126,10 +157,16 @@ if __name__ == "__main__":
         "folders", type=Path, nargs="+", help="Separate study.py run directories for one series"
     )
     parser.add_argument("--complete", action="store_true", help="Require 4 conditions × 3 repetitions")
+    parser.add_argument("--credits", type=Path, help="Write per-trial bounded credits to a new CSV")
     args = parser.parse_args()
     try:
         print(
-            json.dumps(combine(args.folders, args.complete), indent=2, ensure_ascii=False, allow_nan=False)
+            json.dumps(
+                combine(args.folders, args.complete, credits=args.credits),
+                indent=2,
+                ensure_ascii=False,
+                allow_nan=False,
+            )
         )
     except (KeyError, OSError, ValueError) as err:
         sys.exit(str(err))

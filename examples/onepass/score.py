@@ -27,7 +27,7 @@ def lines(file, items):
 
 
 def validate(record, cell, config, sessions, requests):
-    rep, arm, label = cell
+    rep, _, label = cell
     require(
         record["status"] == "ok" and (record["rep"], record["arm"], record["id"]) == cell,
         "wrong or excluded receipt",
@@ -72,7 +72,7 @@ def validate(record, cell, config, sessions, requests):
         )
 
 
-def summarize(folder, *, partial=False):
+def summarize(folder, *, partial=False, credits=None):
     config = loads((folder / "assignment.json").read_text())
     bank = Bank()
     require(
@@ -128,7 +128,7 @@ def summarize(folder, *, partial=False):
                     )
                 blocks.append(out)
         require(bool(blocks), "no complete condition yet")
-        summary = report.combine(blocks, require_complete=not partial)
+        summary = report.combine(blocks, require_complete=not partial, credits=credits)
     summary["checked_controls"] = 2
     summary["scored_trials"] = len(sessions) - 2
     return summary
@@ -138,5 +138,10 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("folder", type=Path)
     parser.add_argument("--partial", action="store_true", help="Score only finished arm × repetition groups")
+    parser.add_argument("--credits", type=Path, help="Write per-trial bounded credits to a new CSV")
     args = parser.parse_args()
-    print(json.dumps(summarize(args.folder, partial=args.partial), indent=2, allow_nan=False))
+    print(
+        json.dumps(
+            summarize(args.folder, partial=args.partial, credits=args.credits), indent=2, allow_nan=False
+        )
+    )

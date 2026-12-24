@@ -99,7 +99,10 @@ class OnePassTests(TestCase):
                 self.assertEqual(batch.run(c), 0)
                 self.assertEqual(len(called), 14)
 
-            result = score.summarize(c.out)
+            sheet = c.out / "credits.csv"
+            result = score.summarize(c.out, credits=sheet)
+            self.assertEqual(len(sheet.read_text().splitlines()), 1 + 12 * 2)
+            self.assertNotIn("control", sheet.read_text())
             self.assertTrue(result["complete_design"])
             self.assertEqual(result["scored_trials"], 12)
             a = c.out / "1/ordered/B28.json"

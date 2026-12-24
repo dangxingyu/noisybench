@@ -77,3 +77,16 @@ This first command runs just the two unscored controls. Reusing the same directo
 ### Scoring CLI batches offline
 
 Run `python -m examples.onepass.score runs/calibration` after all twelve conditions and repetitions are complete. The scorer checks both controls, observation fingerprints, session uniqueness and final-answer hashes. It uses the same `strict` and `matched` grading functions as `study.py`. It reads only local files and uses no provider credentials. With `--partial` it includes only complete condition/repetition groups. A partial report is marked `complete_design: false` and should be kept separate from final results.
+
+### Compare individual trials
+
+Add `--credits runs/credits.csv` to either scoring command. The CSV is created only after the input checks pass. Choose a new path for each run.
+
+```bash
+python report.py --complete --credits runs/b28.csv runs/constant-A/*
+python -m examples.onepass.score runs/calibration --credits runs/cli.csv
+```
+
+Each row identifies an input, condition, repetition, scoring rule and metric. Only bounded metrics appear. Invalid responses and abstentions earn zero. The file contains no model text, session IDs, paths or credentials.
+
+To reproduce the main accuracy, select one rule, filter to `metric=exact`, then average credits by condition, repetition and `question`. This gives each four-take question the same weight as any other question. Average those question scores within each condition. Pair `ordered` and `shuffle` on the same repetitions. For structured outputs, group by both `format` and `metric`. For example, the camera and object pose tasks share a metric name but measure different estimates.

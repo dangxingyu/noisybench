@@ -1,12 +1,13 @@
 """Aggregation fixtures contain host metadata and synthetic answers only."""
 
+import csv
 import json
 import tempfile
 import unittest
 from pathlib import Path
 
-from observer import ARMS, REPEATS, SKELETON
-from report import Bank, combine
+from observer import ARMS, REPEATS, SKELETON, assignment
+from report import Bank, combine, credit_rows
 from study import grades
 
 
@@ -61,6 +62,37 @@ class Reports(unittest.TestCase):
         self.assertEqual(out["matched"]["ordered"]["valid"], 3)
         self.assertEqual(out["strict"]["ordered"]["status"]["invalid"], 3)
         self.assertEqual(out["matched"]["ordered"]["exact_assigned"], 3)
+
+    def test_csv_grades_and_integrity(self):
+        block = self.block(series="private-description")
+        dest = self.base / "credits.csv"
+        with self.assertRaisesRegex(ValueError, "twelve"):
+            combine([block], require_complete=True, credits=dest)
+        self.assertFalse(dest.exists())
+        result = combine([block], credits=dest)
+        with dest.open() as f:
+            rows = list(csv.DictReader(f))
+        self.assertEqual(len(rows), 2)
+        self.assertEqual({r["rule"] for r in rows}, {"strict", "matched"})
+        self.assertEqual({r["status"] for r in rows}, {"ok", "invalid"})
+        for row in rows:
+            self.assertEqual((row["label"], row["metric"]), ("B28", "exact"))
+            self.assertEqual(float(row["credit"]), result[row["rule"]]["ordered"]["exact_question_macro"])
+        self.assertNotIn("private-description", dest.read_text())
+        self.assertNotIn("**", dest.read_text())
+        with self.assertRaises(FileExistsError):
+            combine([block], credits=dest)
+
+    def test_credit_denominators(self):
+        labels = assignment(self.bank, "full")
+        empty = self.bank.score({self.bank.index[k]["id"]: None for k in labels}, ids=labels)
+        rows = list(credit_rows({"strict": {"still": {2: empty}}}, self.bank))
+        self.assertEqual(len({x[2] for x in rows}), 285)
+        self.assertEqual(len({x[3] for x in rows}), 255)
+        self.assertEqual(len({x[3] for x in rows if x[7] == "exact"}), 172)
+        self.assertEqual(len({x[2] for x in rows if x[7] == "exact"}), 202)
+        self.assertEqual(sum(x[7] == "mIoU" for x in rows), 28)
+        self.assertTrue(all(x[6] == "abstained" and x[8] == 0 for x in rows))
 
     def test_no_delta_for_unpaired_repetitions(self):
         blocks = [self.block(), self.block("shuffle", 2)]

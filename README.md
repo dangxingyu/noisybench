@@ -43,7 +43,9 @@ python report.py runs/sanity
 
 This example runs a **constant A** baseline offline. Replace `examples.constant:predict` with your adapter. Omitting `--adapter` writes abstentions and packet fingerprints without calling any model. Already have predictions? Scoring needs only this checkout and a [JSONL file](docs/protocol.md).
 
-The comparison report shows **strict format** and **answer match** side by side. Use the same `--series` label for a model and inference configuration. To check all four conditions and three repetitions, run `python report.py --complete runs/model-a/*` on the twelve [run directories](docs/adapters.md#comparing-conditions).
+The comparison report shows **strict format** and **answer match** side by side. Use the same `--series` label for a model and inference configuration. To check all four conditions and three repetitions, run `python report.py --complete --credits runs/model-a.csv runs/model-a/*` on the twelve [run directories](docs/adapters.md#comparing-conditions).
+
+For [Codex and Claude Code](docs/adapters.md#optional-cli-clients), the batch runner starts with two unscored image controls. Use `python -m examples.onepass.score runs/cli --credits runs/cli.csv` to check a completed batch offline. The [per-trial CSV](docs/adapters.md#compare-individual-trials) lets you pair ordered and shuffled inputs by label and repetition without sharing model replies.
 
 ## Choose an evaluation
 
