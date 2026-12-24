@@ -13,7 +13,8 @@ from pathlib import Path
 
 from observer import ARMS, EXACT, INSTRUCTIONS, REPEATS, assignment, observe, timeline
 from bench import Bank
-from harness.suite import loads, require
+from harness.suite import WORDS, loads, require
+from harness.extract import extract
 from skeleton_replay import materialize
 
 SETS = ("demo", "skeleton", "full", "exact", "structured")
@@ -40,6 +41,17 @@ def parse(raw, fmt):
     except (ValueError, TypeError, RecursionError):
         pass
     return raw
+
+
+def grades(question, raw, *, truncated=False):
+    """Keep the strict result. Apply the published alternative to completed scalar replies."""
+    fmt = question["format"]
+    strict = parse(raw, fmt)
+    if type(raw) is not str or truncated or fmt not in ("choice", "side", "text4"):
+        return strict, strict
+    choices = list(question["options"]) if fmt == "choice" else WORDS.get(fmt, [])
+    matched = extract(raw, fmt, choices)
+    return strict, strict if matched is None else matched
 
 
 def verify(bank, labels, jobs):
@@ -77,6 +89,7 @@ def run(bank, labels, args):
         repetition=args.rep,
         labels=labels,
         adapter=args.adapter,
+        series=args.series,
         bank=bank.s.integrity["items.jsonl"],
         mode="adapter" if fn else "offline",
     )
@@ -84,6 +97,7 @@ def run(bank, labels, args):
     done = 0
     with (
         (out / "predictions.jsonl").open("x", encoding="utf-8") as pred,
+        (out / "matched.jsonl").open("x", encoding="utf-8") as match,
         (out / "packets.jsonl").open("x", encoding="utf-8") as log,
     ):
         for label in labels:
@@ -92,11 +106,12 @@ def run(bank, labels, args):
             log.write(json.dumps(receipt) + "\n")
             log.flush()
             answer = fn(INSTRUCTIONS, packet.text, packet.frames) if fn else None
-            value = parse(answer, bank.get(label)["format"])
-            pred.write(
-                json.dumps({"id": label, "answer": value}, ensure_ascii=False, allow_nan=False) + "\n"
-            )
-            pred.flush()
+            strict, matched = grades(bank.get(label), answer)
+            for f, value in ((pred, strict), (match, matched)):
+                f.write(
+                    json.dumps({"id": label, "answer": value}, ensure_ascii=False, allow_nan=False) + "\n"
+                )
+                f.flush()
             done += 1
             print(f"[{done}/{len(labels)}]  {label}  {len(packet.frames)} images", file=sys.stderr)
     return {"trials": done, "adapter_calls": done if fn else 0, "output": str(out)}
@@ -142,6 +157,9 @@ def main():
     subset(r)
     condition(r)
     r.add_argument("--out", type=Path, required=True)
+    r.add_argument(
+        "--series", help="Public model and transport label for grouping runs. Never pass a secret."
+    )
     r.add_argument("--adapter", help="Trusted Python module:function")
     r.add_argument("--max-calls", type=int, help="Must equal the assignment size for a live adapter")
     s = sub.add_parser("score", help="Read a JSONL with one id and answer per row")

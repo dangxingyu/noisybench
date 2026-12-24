@@ -36,11 +36,14 @@ A trusted adapter implements `predict(instructions, prompt, pngs)`. Send only th
 ```bash
 python fetch.py skeleton
 python study.py run --subset skeleton --arm ordered --rep 1 \
-  --adapter examples.constant:predict --max-calls 60 --out runs/sanity
+  --series constant-A --adapter examples.constant:predict --max-calls 60 --out runs/sanity
 python study.py score --subset skeleton runs/sanity/predictions.jsonl > runs/sanity/report.json
+python report.py runs/sanity
 ```
 
 This example runs a **constant A** baseline offline. Replace `examples.constant:predict` with your adapter. Omitting `--adapter` writes abstentions and packet fingerprints without calling any model. Already have predictions? Scoring needs only this checkout and a [JSONL file](docs/protocol.md).
+
+The comparison report shows **strict format** and **answer match** side by side. Use the same `--series` label for a model and inference configuration. To check all four conditions and three repetitions, run `python report.py --complete runs/model-a/*` on the twelve [run directories](docs/adapters.md#comparing-conditions).
 
 ## Choose an evaluation
 

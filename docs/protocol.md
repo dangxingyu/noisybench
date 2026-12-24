@@ -75,3 +75,16 @@ Use the command matching the assignment. The scorer rejects duplicate and unassi
 - **3D trajectory** requires seven points after the seed. `PCK_2pct` uses 2% of initial depth. Also report average and final displacement error.
 
 [Scoring implementation](../benchmark/harness/suite.py) · [Aggregation](../benchmark/bench.py) · [Visual guide](https://dangxingyu.github.io/noisybench/metrics/?lang=en)
+
+## Answer match
+
+`study.py run` parses each completed reply two ways before scoring. **Strict** uses the specified output format. **Answer match** additionally accepts unambiguous answers for choice, left/right and four-character text, using the [same extractor](../benchmark/harness/extract.py) as the public Skeleton comparison. For example, `**B**` can receive credit for B in answer match. Conflicting options such as `A or B` receive no credit. Both modes use the same scorer, answer key, trial weights and denominator. Structured outputs use the strict submission in both modes.
+
+Adapters should return the complete final text to let both parsers see the same input. Fail the run on a transport interruption or truncated response. When replaying historical logs with a known truncation, `study.grades(question, text, truncated=True)` disables extraction. A JSONL that contains only strict predictions cannot reconstruct the original reply if it was discarded.
+
+```bash
+python study.py score --subset skeleton runs/sanity/matched.jsonl
+python report.py runs/sanity
+```
+
+All accuracy and bounded credit values in `report.py` are fractions. Only fields with the `_pp` suffix are expressed in percentage points. The `valid` and `assigned` counts sum across repetitions. The number of questions refers to one assignment.

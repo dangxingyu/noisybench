@@ -30,13 +30,16 @@ python study.py verify
 ```bash
 python fetch.py skeleton
 python study.py run --subset skeleton --arm ordered --rep 1 \
-  --adapter examples.constant:predict --max-calls 60 --out runs/sanity
+  --series constant-A --adapter examples.constant:predict --max-calls 60 --out runs/sanity
 python study.py score --subset skeleton runs/sanity/predictions.jsonl > runs/sanity/report.json
+python report.py runs/sanity
 ```
 
 上面的例子离线跑“永远选 A”基线。接入自己的模型时，按[适配器说明](docs/adapters.md)将 `examples.constant:predict` 替换成自己的函数。每份输入一次请求，单独开新会话，只给指令、题面和图片。模型不能访问仓库、真值、其他题的答案或工具。重复轮次之间也不共享上下文。
 
 已经有结果时可直接评分。每行形如 `{"id":"Q061","answer":"A"}`，示例选项只说明格式。小卷按 30 道题算 `exact_question_macro`，同题的四段场景先取平均。按 60 段算的 `exact_trial_micro` 另列。缺答、无效答案留在分母里。
+
+汇总文件同时列出网站上的「严格格式」和「按答案」两种分数。同一模型、版本、调用方式和推理设置用一个 `--series` 标识。把四种条件各三轮的 12 个输出目录放在 `runs/model-a/` 下，执行 `python report.py --complete runs/model-a/*` 即可核对题目和输入指纹，并计算正序与乱序的分差。[分批运行说明](docs/adapters.md#comparing-conditions)
 
 ## 题量和下载
 

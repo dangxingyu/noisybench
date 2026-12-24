@@ -1,0 +1,135 @@
+#!/usr/bin/env python3
+"""Combine verified run directories for one model, one split and one transport."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import statistics
+import sys
+from collections import defaultdict
+from pathlib import Path
+
+from study import Bank, score
+from observer import ARMS, REPEATS, SKELETON, additional, assignment
+from harness.suite import lines, loads, require
+
+
+def verify_dir(bank, folder):
+    """Check the recorded host-side observation against the release, without a network request."""
+    info = loads((folder / "run.json").read_text(encoding="utf-8"))
+    labels = assignment(bank, info["subset"])
+    arm, rep = info["arm"], info["repetition"]
+    require(arm in ARMS and type(rep) is int and rep in REPEATS, "Bad condition or repetition")
+    require(info["bank"] == bank.s.integrity["items.jsonl"], "Different question bank")
+    require(
+        len(labels) == len(info["labels"]) and set(labels) == set(info["labels"]), "Unexpected assignment"
+    )
+    trace = list(lines(folder / "packets.jsonl"))
+    require([z["id"] for z in trace] == info["labels"], "Missing, reordered or duplicate receipts")
+    for entry in trace:
+        key = entry["id"]
+        if key in SKELETON["tasks"]:
+            cell = SKELETON["tasks"][key]["cells"][str(rep)][arm]
+            sha = cell["hash"]
+        else:
+            sha = additional()[key]["hashes"][str(rep)][arm]
+        count = {
+            "ordered": 64,
+            "shuffle": 64,
+            "text": 0,
+            "still": 2 if bank.get(key).get("context", {}).get("split_at_frame") else 1,
+        }[arm]
+        require(
+            entry["images"] == count and entry["packet_sha256"] == sha, f"Observation mismatch for {key}"
+        )
+    return info, labels
+
+
+def aggr(blocks):
+    mean = statistics.fmean
+    out = {
+        "repeats": sorted(blocks),
+        "questions": next(iter(blocks.values()))["questions"],
+        "assigned": sum(v["n"] for v in blocks.values()),
+        "valid": sum(v["status"].get("ok", 0) for v in blocks.values()),
+    }
+    out["status"] = {
+        k: sum(v["status"].get(k, 0) for v in blocks.values())
+        for k in ("ok", "invalid", "abstained", "missing")
+    }
+    if "exact_subset" in next(iter(blocks.values())):
+        out["exact_questions"] = next(iter(blocks.values()))["exact_subset"]["questions"]
+        out["exact_assigned"] = sum(v["exact_subset"]["n"] for v in blocks.values())
+        out["exact_valid"] = sum(v["exact_subset"]["status"].get("ok", 0) for v in blocks.values())
+        for field in ("exact_question_macro", "exact_trial_micro"):
+            out[field] = mean(v["exact_subset"][field] for v in blocks.values())
+    if all(v.get("scene_quartets", {}).get("all_four") is not None for v in blocks.values()):
+        out["scene_all_four"] = mean(v["scene_quartets"]["all_four"] for v in blocks.values())
+    by_format = {}
+    for fmt, group in next(iter(blocks.values()))["by_format"].items():
+        by_format[fmt] = {
+            k: mean(r["by_format"][fmt]["credit_all_items"][k] for r in blocks.values())
+            for k in group["credit_all_items"]
+        }
+    out["credit_by_format"] = by_format
+    return out
+
+
+def combine(folders, require_complete=False):
+    bank = Bank()
+    groups = {"strict": defaultdict(dict), "matched": defaultdict(dict)}
+    signature = None
+    for folder in folders:
+        meta, labels = verify_dir(bank, folder)
+        arm, rep = meta["arm"], meta["repetition"]
+        key = {k: meta.get(k) for k in ("bank", "subset", "adapter", "mode", "series")}
+        require(signature in (None, key), "Cannot combine different series, modes or assignments")
+        if len(folders) > 1:
+            require(
+                isinstance(key["series"], str) and key["series"].strip(),
+                "Supply the same --series tag for all runs",
+            )
+        signature = key
+        for grading, name in (("strict", "predictions.jsonl"), ("matched", "matched.jsonl")):
+            require(rep not in groups[grading][arm], "Duplicate condition and repetition")
+            result = score(bank, labels, folder / name)
+            require(
+                result["status"].get("missing", 0) == 0,
+                "Incomplete submissions. Use study.py score for a partial run.",
+            )
+            groups[grading][arm][rep] = result
+    require(signature is not None, "No runs supplied")
+    complete = all(set(groups["strict"].get(arm, {})) == set(REPEATS) for arm in ARMS)
+    require(
+        complete or not require_complete, "Need each of the twelve conditions and repetitions exactly once"
+    )
+    result = {**signature, "complete_design": complete, "runs": len(folders)}
+    for grading, arms in groups.items():
+        result[grading] = {a: aggr(arms[a]) for a in ARMS if a in arms}
+        if (
+            "ordered" in arms
+            and "shuffle" in arms
+            and arms["ordered"].keys() == arms["shuffle"].keys()
+            and "exact_question_macro" in result[grading]["ordered"]
+        ):
+            out = result[grading]
+            out["ordered_minus_shuffle_pp"] = 100 * (
+                out["ordered"]["exact_question_macro"] - out["shuffle"]["exact_question_macro"]
+            )
+    return result
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "folders", type=Path, nargs="+", help="Separate study.py run directories for one series"
+    )
+    parser.add_argument("--complete", action="store_true", help="Require 4 conditions × 3 repetitions")
+    args = parser.parse_args()
+    try:
+        print(
+            json.dumps(combine(args.folders, args.complete), indent=2, ensure_ascii=False, allow_nan=False)
+        )
+    except (KeyError, OSError, ValueError) as err:
+        sys.exit(str(err))
