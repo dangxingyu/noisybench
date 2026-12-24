@@ -1,11 +1,12 @@
 """No tokens, external network or installed CLI required."""
 
+import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 from unittest import TestCase, mock
 
-from examples.onepass import batch, cli, metrics
+from examples.onepass import batch, cli, metrics, score
 
 
 class OnePassTests(TestCase):
@@ -81,9 +82,11 @@ class OnePassTests(TestCase):
                 return dict(
                     answer=a,
                     answer_hash=metrics.digest(a),
-                    proof={"requests": 1},
+                    proof=dict(requests=1, prompts=1, transport="sse", terminal="response.completed"),
+                    client="codex-cli 0.179.0",
+                    effort="high",
                     tools_called=0,
-                    session_hash=str(len(called)),
+                    session_hash=metrics.digest(str(len(called))),
                     usage={},
                 )
 
@@ -95,3 +98,24 @@ class OnePassTests(TestCase):
                 self.assertEqual(len(called), 14)
                 self.assertEqual(batch.run(c), 0)
                 self.assertEqual(len(called), 14)
+
+            result = score.summarize(c.out)
+            self.assertTrue(result["complete_design"])
+            self.assertEqual(result["scored_trials"], 12)
+            a = c.out / "1/ordered/B28.json"
+            b = c.out / "2/ordered/B28.json"
+            old = json.loads(b.read_text())
+            for field, value in (
+                ("session_hash", json.loads(a.read_text())["session_hash"]),
+                ("packet", "0" * 64),
+                ("tools_called", 1),
+            ):
+                b.write_text(json.dumps({**old, field: value}))
+                with self.assertRaises(ValueError):
+                    score.summarize(c.out)
+            b.unlink()
+            with self.assertRaises(ValueError):
+                score.summarize(c.out)
+            partial = score.summarize(c.out, partial=True)
+            self.assertFalse(partial["complete_design"])
+            self.assertEqual(partial["runs"], 11)

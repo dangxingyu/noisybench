@@ -73,3 +73,7 @@ NOISYBENCH_RUN_CLI=yes python -m examples.onepass.batch --client "$NOISYBENCH_CL
 ```
 
 This first command runs just the two unscored controls. Reusing the same directory resumes the assignment. The cap is on **new** invocations per launch. The demo has 14 invocations including controls. Skeleton has 722 and the full bank has 3,422. Pending or excluded requests stop the run for inspection. Create `STOP` in the output directory to stop scheduling new work. Keep the directory private. It contains the final replies, input fingerprints and normalized request receipts. Never mount it inside a model's workspace.
+
+### Scoring CLI batches offline
+
+Run `python -m examples.onepass.score runs/calibration` after all twelve conditions and repetitions are complete. The scorer checks both controls, observation fingerprints, session uniqueness and final-answer hashes. It uses the same `strict` and `matched` grading functions as `study.py`. It reads only local files and uses no provider credentials. With `--partial` it includes only complete condition/repetition groups. A partial report is marked `complete_design: false` and should be kept separate from final results.
