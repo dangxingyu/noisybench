@@ -1263,6 +1263,30 @@ html[lang=en] .s-intro h2{letter-spacing:-.051em}
 #f-display button{font-size:13px;min-height:29px;background:transparent;color:#455877;padding:3px 10px;font-weight:560;border:0}
 #f-display button[aria-pressed=true]{background:white;color:var(--blue2);box-shadow:0 1px 3px #142d6418}
 
+
+.videorow63>td{padding:0!important;border-bottom:1px solid var(--rule)}
+.native63{display:grid;grid-template-columns:30% 29% 29% 12%;background:#eef7f5;color:#0c6458;align-items:center;padding:0;min-height:42px;text-decoration:none;font-size:14px;line-height:1.3;font-weight:630;font-variant-numeric:tabular-nums;box-shadow:inset 3px 0 #178878}
+.native63>span{display:flex;gap:12px;align-items:center;padding-left:14px}
+.native63 svg{width:23px;flex:none}
+.native63 strong{font-size:17px;text-align:right;padding-right:clamp(14px,2vw,32px)}
+.native63 small{color:#336c63;font-weight:500;text-align:center;font-size:13px}
+.native63 u{text-align:right;padding-right:14px;white-space:nowrap;font-size:13px;text-decoration:none}
+.native63:hover,.native63:focus-visible{background:#def1ee;color:#05574c}
+.native63:hover u,.native63:focus-visible u{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:950px){
+.native63{grid-template-columns:35% 25% 25% 15%;font-size:13px}
+.native63>span{gap:7px;padding-left:10px}.native63 u{padding-right:7px}.native63 small,.native63 u{font-size:12px}
+}
+@media(max-width:720px){
+.native63{grid-template-columns:auto 1fr auto;min-height:44px;padding:6px 9px;column-gap:10px;font-size:13px}
+.native63>span{grid-column:1;grid-row:1;padding:0}
+.native63 svg{width:16px;height:16px}
+.native63 strong{grid-column:2;grid-row:1/3;justify-self:center;padding:0;font-size:16px}
+.native63 small{grid-column:1;grid-row:2;justify-self:start;font-size:11px;padding-left:23px}
+.native63 u{grid-column:3;grid-row:1/3;padding:0}
+}
+@media(max-width:540px){tr.videorow63,tr.videorow63>td{display:block;width:100%}}
+@media(max-width:369px){.native63{column-gap:5px;font-size:12px}.native63 u{font-size:10.5px}.native63 small{font-size:10px}.native63 strong{font-size:14px}}
 </style>
 </head>
 <body>
@@ -2054,9 +2078,17 @@ function source62(m){
  const label=f?t('全量重测','Full rerun'):(t('复用 ','Reused ')+m.prior+'/720');
  return '<small class="source62">'+label+'<span> · '+route62(m)+'</span></small>'
 }
+const videoCells63=JSON.parse($('study61').textContent).rows;
+function native63(){
+ const target=['','L','M','H'][tier],rows=videoCells63.filter(r=>!target||r.tier===target);
+ const rate=k=>{const a=rows.filter(r=>r.tier===k);return a.filter(r=>r.answer===r.truth).length/a.length};
+ const score=fmt(100*(tier?rate(target):(rate('L')+rate('M')+rate('H'))/3))+'%';
+ const icon=svg('<rect x="2" y="4" width="20" height="16" rx="4"/><path d="m10 9 5 3-5 3z" fill="currentColor"/>',18);
+ return '<a class="native63" href="#native"><span>'+icon+t('Astra 原生视频','Astra native video')+'</span><strong>'+score+'</strong><small>'+t('正序 · '+rows.length+' 题 · 单轮','Ordered · '+rows.length+' inputs · 1 run')+'</small><u>'+t('逐题结果','View answers')+'</u></a>';
+}
 function oneRow62({m,a,b,change}){
  const opened=m.key===openId;
- return '<div class="entry62"><button class="row62" data-pair="'+m.key+'" aria-expanded="'+opened+'" aria-controls="p62-'+m.key+'"><span class="label62"><img src="'+badge(m)+'" alt=""><span>'+esc(m.name)+source62(m)+'</span>'+switcher(opened)+'</span>'+value62(a,'one62')+value62(b,'org62')+'<span class="delta62 '+sgn(change)+'">'+signed(change)+'</span></button><div id="p62-'+m.key+'"'+(opened?'':' hidden')+'>'+(opened?inspector62(m,a,b):'')+'</div></div>'
+ return '<div class="entry62"><button class="row62" data-pair="'+m.key+'" aria-expanded="'+opened+'" aria-controls="p62-'+m.key+'"><span class="label62"><img src="'+badge(m)+'" alt=""><span>'+esc(m.name)+source62(m)+'</span>'+switcher(opened)+'</span>'+value62(a,'one62')+value62(b,'org62')+'<span class="delta62 '+sgn(change)+'">'+signed(change)+'</span></button>'+(m.key==='Astra'?native63():'')+'<div id="p62-'+m.key+'"'+(opened?'':' hidden')+'>'+(opened?inspector62(m,a,b):'')+'</div></div>'
 }
 function inspector62(m,a,b){
  const scoreCols=v=>[0,1,2,3,4].map(i=>'<strong>'+val(v,i)+'</strong>').join('');
@@ -2320,7 +2352,7 @@ function renderRows(){
   const x=percent(v,2),y=percent(v,3),gap=percent(v,4),opened=m.key===openId;
   const rail='<td class="graphic" aria-hidden="true"><div class="rail" style="--plot:'+clr(gap)+'">'+marks.map(n=>'<i style="left:'+n+'%"></i>').join('')+'<span class="linker" style="left:'+Math.min(x,y)+'%;width:'+Math.abs(gap)+'%"></span><span class="pt open" style="left:'+x+'%"></span><span class="pt'+(Math.abs(gap)<1.4?' near':'')+'" style="left:'+y+'%"></span></div></td>';
   const cell=i=>'<td class="number '+['low','low','seq','primary','delta '+sgn(gap)][i]+(flagged(v,i)?' flag':'')+'" data-field="'+cols()[i]+'" title="'+cols()[i]+' '+(i===4?signed(gap)+' pp':percent(v,i).toFixed(2)+'%  ·  '+v.raw[i]+'/'+v.n+t(' 次答对，',' hits, ')+v.invalid[i]+t(' 次无效',' invalid'))+'">'+val(v,i)+'</td>';
-  return '<tbody data-m="'+m.key+'"><tr class="record'+(rank===1?' first':'')+(opened?' isOpen':'')+'"><td class="rank">'+String(rank).padStart(2,'0')+'</td><th scope="row" class="model"><button type="button" aria-expanded="'+opened+'" data-open="'+m.key+'" aria-controls="more-'+m.key+'"><img src="'+badge(m)+'" alt=""><span class="label">'+esc(m.name)+(view62==='one-shot'?source62(m):'')+'</span><span class="toggle">'+switcher(opened)+'</span></button></th>'+[0,1,2,3].map(cell).join('')+rail+cell(4)+'</tr><tr class="expanded" id="more-'+m.key+'"'+(opened?'':' hidden')+'><td colspan="8">'+(opened?breakdown(m,v):'')+'</td></tr></tbody>';
+  return '<tbody data-m="'+m.key+'"><tr class="record'+(rank===1?' first':'')+(opened?' isOpen':'')+'"><td class="rank">'+String(rank).padStart(2,'0')+'</td><th scope="row" class="model"><button type="button" aria-expanded="'+opened+'" data-open="'+m.key+'" aria-controls="more-'+m.key+'"><img src="'+badge(m)+'" alt=""><span class="label">'+esc(m.name)+(view62==='one-shot'?source62(m):'')+'</span><span class="toggle">'+switcher(opened)+'</span></button></th>'+[0,1,2,3].map(cell).join('')+rail+cell(4)+'</tr>'+(m.key==='Astra'?'<tr class="videorow63"><td colspan="8">'+native63()+'</td></tr>':'')+'<tr class="expanded" id="more-'+m.key+'"'+(opened?'':' hidden')+'><td colspan="8">'+(opened?breakdown(m,v):'')+'</td></tr></tbody>';
  }).join('');
  $('table').innerHTML='<table aria-label="Skeleton QA · '+tabName62()+' · '+tierNames()[tier]+' · '+status+'">'+drawHeader()+rows+'</table>';
 }
