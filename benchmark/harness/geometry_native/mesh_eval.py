@@ -9,8 +9,10 @@ from functools import lru_cache
 import ctypes as C, subprocess as sp, tempfile, os, zipfile, sys
 import numpy as np
 
-T = np.array([0, 12, 26, 39, 53, 66, 80, 95], np.int32)
-STEP = np.r_[np.arange(1, len(T)), len(T) - 2]
+# Poses are indexed by sample position. The source frame numbers vary by scene
+# and are given by calibration.npz["frames"]. The last displacement runs backward.
+SAMPLE_COUNT = 8
+STEP = np.r_[np.arange(1, SAMPLE_COUNT), SAMPLE_COUNT - 2]
 H, W = 192, 288
 Y, X = np.mgrid[:H, :W].astype(np.float64) + 0.75
 SCHEMA = {"vertices", "faces", "part", "poses"}
@@ -82,7 +84,7 @@ def check(a, edit=False, source=False):
     require(3 <= len(v) and 1 <= len(f) and s.shape == (len(v),), "Invalid group labels")
     require(len(v) <= 4000000 and len(f) <= 7000000, "Mesh size exceeds budget")
     require(
-        m.ndim == 4 and m.shape[0] == len(T) and m.shape[2:] == (3, 4) and 1 <= m.shape[1] <= 4096,
+        m.ndim == 4 and m.shape[0] == SAMPLE_COUNT and m.shape[2:] == (3, 4) and 1 <= m.shape[1] <= 4096,
         "Expected [8,P,3,4] poses",
     )
     require(f.dtype.kind in "iu" and s.dtype.kind in "iu", "Faces and part must be integer arrays")

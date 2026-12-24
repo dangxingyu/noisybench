@@ -6,6 +6,7 @@ The nine detailed scenes and the Woodland Chase demonstration are independent of
 
 ```bash
 python fetch.py reconstruction
+python bench.py check --scope reconstruction
 python bench.py list --scope reconstruction
 python bench.py export 3D-H04 runs/h04
 python examples/mesh_smoke.py runs/smoke.npz
@@ -13,6 +14,29 @@ python bench.py world 3D-H04 runs/smoke.npz
 ```
 
 Exported inputs contain `input.mp4`, `question.json` and `calibration.npz`. The triangle smoke test validates the file format and local evaluator. A low score is expected. For a real evaluation replace `runs/smoke.npz` with the submitted mesh. Python compiles the bundled numeric rasterizer locally using a C++17 compiler such as `c++`. Set `CXX` to the compiler executable if needed. No submitted program is imported.
+
+### Batch scoring
+
+For each submission, rename the model’s `answer.npz` to the scene label and place it in the same directory. Use separate directories for each model and tool policy. With the installed pack the following commands run entirely offline.
+
+```bash
+mkdir -p runs/submissions
+cp runs/smoke.npz runs/submissions/3D-H04.npz
+python bench.py worlds runs/submissions --ids 3D-H04
+python bench.py worlds runs/submissions
+```
+
+The first report assigns just one scene. The second assigns all nine. With only the sample file present it lists eight missing submissions. Add the remaining files and repeat the last command for per-scene scores, valid counts and four scene-level means. The scorer omits the means on an incomplete assignment. An undefined metric is excluded only from its own mean.
+
+| Label | Input frames | Label | Input frames | Label | Input frames |
+|---|---:|---|---:|---|---:|
+| 3D-H04 | 264 | 3D-N03 | 360 | 3D-R08 | 396 |
+| 3D-H08 | 252 | 3D-N06 | 306 | 3D-U02 | 315 |
+| 3D-I05 | 318 | 3D-R04 | 288 | 3D-U06 | 432 |
+
+### Sample timing
+
+Read the eight **zero-based** indices from `question.json` under `samples` or from `calibration.npz` under `frames`. For example, 3D-H04 uses `[0, 33, 72, 108, 147, 183, 221, 263]`. Store poses in that order. At each sample the evaluator follows a surface point to the next pose. At the final sample it follows the point back to the preceding pose.
 
 ## Woodland Chase (M18)
 

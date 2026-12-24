@@ -569,6 +569,16 @@ class Bank:
             u = q["id"]
             cf = BASE / "reconstruction" / (u + ".npz")
             require(digest(cf) == q["calibration_sha256"], "mesh calibration mismatch")
+            target = BASE / "host" / "geometry" / (u + ".npz")
+            require(digest(target) == q["target_sha256"], "mesh reference mismatch")
+            frames = q["frames"]
+            require(
+                len(frames) == 8
+                and frames == sorted(set(frames))
+                and frames[0] == 0
+                and frames[-1] == q["input"]["frames"] - 1,
+                "unexpected mesh sample times",
+            )
             with np.load(cf, allow_pickle=False) as z:
                 require(
                     set(z.files) == {"frames", "focal", "near", "camera"}
@@ -629,6 +639,7 @@ class Bank:
             items=len(chosen),
             core=len(labs),
             reconstruction=len(meshes),
+            reconstruction_targets_verified=len(meshes),
             input_clips=len(unique),
             exported_types=len(tested),
             pixel_hashes_verified=len(unique) if decode else None,
@@ -664,10 +675,10 @@ def cli():
     a = sub.add_parser("score", help="Score JSONL over an assigned set, counting missing answers")
     a.add_argument("submission", type=Path)
     select(a, SCOPES[:-2], "questions")
-    a = sub.add_parser("world")
+    a = sub.add_parser("world", help="Score one reconstruction from a numeric NPZ file")
     a.add_argument("label")
     a.add_argument("submission", type=Path)
-    a = sub.add_parser("worlds")
+    a = sub.add_parser("worlds", help="Score one NPZ per assigned scene and list missing meshes")
     a.add_argument("directory", type=Path)
     select(a, ["reconstruction"], "reconstruction")
     a = sub.add_parser("check", help="Manifest, packet, denominator and reference checks")
