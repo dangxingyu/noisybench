@@ -11,8 +11,8 @@ All 28 questions use an initial box and eight measurement times. Each condition 
 | Model | Runs | Ordered strict | Ordered | Shuffled | Still | Text | Extra valid trials across conditions |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | [gpt-6.3-astra](astra.csv) | 3 | 6.39 | 26.18 | 29.28 | 32.04 | 32.44 | 282 |
-| [claude-opus-5-5](opus55.csv) | 1 | 15.26 | 28.83 | 28.68 | 28.83 | 26.78 | 42 |
-| [claude-opus-5-6](opus56.csv) | 1 | 13.09 | 16.65 | 20.91 | 2.98 | 0.00 | 20 |
+| [claude-opus-5-5](opus55.csv) | 2 | 16.99 | 28.45 | 28.51 | 28.34 | 26.56 | 90 |
+| [claude-opus-5-6](opus56.csv) | 2 | 11.39 | 18.36 | 18.16 | 4.97 | 0.00 | 51 |
 | [gpt-6.2-sol](sol.csv) | 3 | 6.50 | 25.06 | 15.65 | 27.97 | 26.97 | 231 |
 
 A [baseline that copies the initial box](baseline.json) at every time scores **27.47% mIoU**, **0% occlusion F1** and **0% successful recovery**. In the reference data, 52 of the 224 queried times are fully occluded. Overlap on visible frames alone can reward a prediction that never moves. Read it alongside the occlusion and recovery metrics.
@@ -24,8 +24,8 @@ Only two questions use this format. Each requires 286 rows, including times betw
 | Model | Runs | Ordered strict | Ordered | Shuffled | Still | Text | Extra valid trials across conditions |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | [gpt-6.3-astra](astra.csv) | 3 | 0.00 | 61.19 | 0.00 | 0.00 | 0.00 | 14 |
-| [claude-opus-5-5](opus55.csv) | 1 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0 |
-| [claude-opus-5-6](opus56.csv) | 1 | 7.47 | 55.58 | 0.00 | 0.00 | 0.00 | 2 |
+| [claude-opus-5-5](opus55.csv) | 2 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0 |
+| [claude-opus-5-6](opus56.csv) | 2 | 17.26 | 44.62 | 0.00 | 0.00 | 0.00 | 4 |
 | [gpt-6.2-sol](sol.csv) | 3 | 0.00 | 6.18 | 2.07 | 0.00 | 0.00 | 18 |
 
 ## Reproduce
