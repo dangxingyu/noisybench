@@ -1,5 +1,7 @@
 """Verify each diagnostic row against its fixed-denominator strict score. Python 3.11+."""
+
 import csv
+import json
 from collections import Counter, defaultdict
 from pathlib import Path
 from statistics import fmean
@@ -19,13 +21,17 @@ def check(value, message):
 
 
 def audit(file):
+    doc = json.loads((HERE.parent / file.with_suffix(".json").name).read_text(encoding="utf8"))
+    check(type(doc["runs"]) is int and doc["runs"] in (4, 8, 12), "Expected complete rounds")
+    rounds = doc["runs"] // 4
     baseline = {}
     for row in table(HERE.parent / file.name):
         if row["rule"] == "strict" and row["format"] in ("boxes", "point_track"):
             key = (row["arm"], row["repetition"], row["label"], row["metric"])
+            check(row["arm"] in CONDITIONS and row["repetition"] in ("1", "2", "3")[:rounds], "Bad run")
             check(key not in baseline, "Duplicate key")
             baseline[key] = row
-    check(len(baseline) == 2736, "Missing strict credits")
+    check(len(baseline) == 912 * rounds, "Missing strict credits")
     values = defaultdict(list)
     status = {}
     for row in table(file):
@@ -42,13 +48,13 @@ def audit(file):
         task = key[:3] + (row["format"],)
         check(status.setdefault(task, kind) == kind, "Inconsistent row status")
         values[row["format"], row["arm"], row["metric"]].append((strict, score))
-    check(not baseline and len(status) == 360, "Missing tracking observations")
+    check(not baseline and len(status) == 120 * rounds, "Missing tracking observations")
     result = {}
     for fmt in ("boxes", "point_track"):
         result[fmt] = {}
         for arm in CONDITIONS:
             counts = Counter(v for (a, _, _, f), v in status.items() if a == arm and f == fmt)
-            n = 84 if fmt == "boxes" else 6
+            n = (28 if fmt == "boxes" else 2) * rounds
             check(sum(counts.values()) == n, "Wrong denominator")
             grades = {}
             for (f, a, metric), data in values.items():

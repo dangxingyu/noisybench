@@ -3,7 +3,7 @@
 import json
 from unittest import TestCase
 
-from examples.onepass.tracking import Bank, evaluate_tracking, parse_rows, seed_baseline
+from examples.onepass.tracking import Bank, evaluate_tracking, parse_rows, seed_baseline, tracking_rows
 
 
 class TestTrackingRows(TestCase):
@@ -50,6 +50,17 @@ class TestTrackingRows(TestCase):
             gold = self.bank.s.keys[self.bank.index[label]["id"]]["key"]
             for n in (len(gold), len(gold) - 1):
                 self.assertEqual(evaluate_tracking(q, gold, "\n".join([bad] * n)), ("invalid", {}))
+
+    def test_balanced_rounds(self):
+        def read(r, arm, label):
+            return {"id": label, "rep": r, "arm": arm, "status": "excluded"}
+
+        rows = list(tracking_rows(self.bank, read, rounds=2))
+        self.assertEqual(len(rows), 1824)
+        self.assertEqual({r[1] for r in rows}, {1, 2})
+        self.assertTrue(all(r[4] == "excluded" and r[-2:] == (0.0, 0.0) for r in rows))
+        with self.assertRaises(ValueError):
+            list(tracking_rows(self.bank, read, rounds=0))
 
     def test_seed_baseline(self):
         result = seed_baseline(self.bank)

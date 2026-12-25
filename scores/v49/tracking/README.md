@@ -6,23 +6,27 @@ This **post hoc** comparison uses the same completed responses. The original [fu
 
 ## Box tracking
 
-All 28 questions use an initial box and eight measurement times. Each condition has 84 trials over three runs. The first score column uses strict JSON. The next four use the additional row parser. All values are percentages.
+All 28 questions use an initial box and eight measurement times. Each condition has 28 trials per run. The first score column uses strict JSON. The next four use the additional row parser. All values are percentages.
 
-| Model | Ordered strict | Ordered | Shuffled | Still | Text | Extra valid trials across conditions |
-|---|---:|---:|---:|---:|---:|---:|
-| [gpt-6.3-astra](astra.csv) | 6.39 | 26.18 | 29.28 | 32.04 | 32.44 | 282 |
-| [gpt-6.2-sol](sol.csv) | 6.50 | 25.06 | 15.65 | 27.97 | 26.97 | 231 |
+| Model | Runs | Ordered strict | Ordered | Shuffled | Still | Text | Extra valid trials across conditions |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| [gpt-6.3-astra](astra.csv) | 3 | 6.39 | 26.18 | 29.28 | 32.04 | 32.44 | 282 |
+| [claude-opus-5-5](opus55.csv) | 1 | 15.26 | 28.83 | 28.68 | 28.83 | 26.78 | 42 |
+| [claude-opus-5-6](opus56.csv) | 1 | 13.09 | 16.65 | 20.91 | 2.98 | 0.00 | 20 |
+| [gpt-6.2-sol](sol.csv) | 3 | 6.50 | 25.06 | 15.65 | 27.97 | 26.97 | 231 |
 
 A [baseline that copies the initial box](baseline.json) at every time scores **27.47% mIoU**, **0% occlusion F1** and **0% successful recovery**. In the reference data, 52 of the 224 queried times are fully occluded. Overlap on visible frames alone can reward a prediction that never moves. Read it alongside the occlusion and recovery metrics.
 
 ## Point tracking
 
-Only two questions use this format. Each requires 286 rows, including times between sampled images. The metric below counts reference-visible points within six pixels on a 288 × 192 grid. There are six trials per condition. These results are exploratory.
+Only two questions use this format. Each requires 286 rows, including times between sampled images. The metric below counts reference-visible points within six pixels on a 288 × 192 grid. There are two trials per condition per run. These results are exploratory.
 
-| Model | Ordered strict | Ordered | Shuffled | Still | Text | Extra valid trials across conditions |
-|---|---:|---:|---:|---:|---:|---:|
-| [gpt-6.3-astra](astra.csv) | 0.00 | 61.19 | 0.00 | 0.00 | 0.00 | 14 |
-| [gpt-6.2-sol](sol.csv) | 0.00 | 6.18 | 2.07 | 0.00 | 0.00 | 18 |
+| Model | Runs | Ordered strict | Ordered | Shuffled | Still | Text | Extra valid trials across conditions |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| [gpt-6.3-astra](astra.csv) | 3 | 0.00 | 61.19 | 0.00 | 0.00 | 0.00 | 14 |
+| [claude-opus-5-5](opus55.csv) | 1 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0 |
+| [claude-opus-5-6](opus56.csv) | 1 | 7.47 | 55.58 | 0.00 | 0.00 | 0.00 | 2 |
+| [gpt-6.2-sol](sol.csv) | 3 | 0.00 | 6.18 | 2.07 | 0.00 | 0.00 | 18 |
 
 ## Reproduce
 
@@ -33,4 +37,4 @@ python scores/v49/tracking/verify_rows.py
 python -m examples.onepass.tracking
 ```
 
-The first command checks each published row against the strict table and recomputes the comparison with the standard library. The second uses the benchmark dependencies to recompute the initial-box baseline. To evaluate a private full run, use `python -m examples.onepass.tracking runs/cli --out runs/tracking.csv`. The [diagnostic](../../../examples/onepass/tracking.py) runs offline. The public credit tables contain no raw model responses.
+The first command checks each published row against the strict table and recomputes the comparison with the standard library. The second uses the benchmark dependencies to recompute the initial-box baseline. To evaluate a private full run, use `python -m examples.onepass.tracking runs/cli --out runs/tracking.csv`. For a shorter balanced comparison add `--rounds N` to select the first N complete runs. The [diagnostic](../../../examples/onepass/tracking.py) runs offline. The public credit tables contain no raw model responses.

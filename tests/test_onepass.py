@@ -145,6 +145,18 @@ class OnePassTests(TestCase):
             self.assertNotIn("control", sheet.read_text())
             self.assertTrue(result["complete_design"])
             self.assertEqual(result["scored_trials"], 12)
+            prefix = score.summarize(c.out, rounds=2)
+            self.assertFalse(prefix["complete_design"])
+            self.assertFalse(prefix["all_assigned"])
+            self.assertEqual(prefix["runs"], 8)
+            self.assertEqual(prefix["scored_trials"], 8)
+            for arm in ("ordered", "shuffle", "text", "still"):
+                self.assertEqual(prefix["matched"][arm]["repeats"], [1, 2])
+            for invalid in (0, True, -1, 4, 1.5):
+                with self.assertRaises(ValueError):
+                    score.summarize(c.out, rounds=invalid)
+            with self.assertRaises(ValueError):
+                score.summarize(c.out, partial=True, rounds=1)
             a = c.out / "1/ordered/B28.json"
             b = c.out / "2/ordered/B28.json"
             old = json.loads(b.read_text())
@@ -181,6 +193,9 @@ class OnePassTests(TestCase):
                 score.summarize(c.out, account_exclusions=True)
             with self.assertRaises(ValueError):
                 score.summarize(c.out)
+            with self.assertRaises(ValueError):
+                score.summarize(c.out, rounds=2)
+            self.assertEqual(score.summarize(c.out, rounds=1)["scored_trials"], 4)
             partial = score.summarize(c.out, partial=True)
             self.assertFalse(partial["complete_design"])
             self.assertEqual(partial["runs"], 11)

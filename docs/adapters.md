@@ -80,6 +80,8 @@ This first command runs just the two unscored controls. Reusing the same directo
 
 Run `python -m examples.onepass.score runs/calibration` after all twelve conditions and repetitions are complete. The scorer checks both controls, observation fingerprints, session uniqueness and final-answer hashes. It uses the same `strict` and `matched` grading functions as `study.py`. It reads only local files and uses no provider credentials. With `--partial` it includes only complete condition/repetition groups. A partial report is marked `complete_design: false` and should be kept separate from final results.
 
+For a balanced comparison use `python -m examples.onepass.score runs/calibration --rounds 2`. This requires all inputs and all four conditions in rounds 1 and 2, and ignores any part of round 3. An unfinished condition in either selected round fails the check. `--rounds` also works with `--credits` and `--account-exclusions`. A two-round table covers the question bank but remains a subset of the three planned runs.
+
 ### Compare individual trials
 
 Add `--credits runs/credits.csv` to either scoring command. The CSV is created only after the input checks pass. Choose a new path for each run.

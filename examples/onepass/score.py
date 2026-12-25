@@ -73,7 +73,11 @@ def validate(record, cell, config, sessions, requests):
         )
 
 
-def summarize(folder, *, partial=False, credits=None, account_exclusions=False):
+def summarize(folder, *, partial=False, credits=None, account_exclusions=False, rounds=None):
+    """Require every arm of the first N rounds when a balanced prefix is requested."""
+    if rounds is not None:
+        require(type(rounds) is int and rounds in REPEATS, "invalid number of rounds")
+        require(not partial, "choose either balanced rounds or all finished blocks")
     config = loads((folder / "assignment.json").read_text())
     bank = Bank()
     require(
@@ -116,7 +120,7 @@ def summarize(folder, *, partial=False, credits=None, account_exclusions=False):
         load((0, "control", label))
     with tempfile.TemporaryDirectory() as scratch:
         blocks = []
-        for rep in REPEATS:
+        for rep in REPEATS[:rounds]:
             for arm in ARMS:
                 if partial and not all(receipt(folder, (rep, arm, k)).is_file() for k in labels):
                     continue
@@ -149,7 +153,16 @@ def summarize(folder, *, partial=False, credits=None, account_exclusions=False):
                     )
                 blocks.append(out)
         require(bool(blocks), "no complete condition yet")
-        summary = report.combine(blocks, require_complete=not partial, credits=credits, excluded=excluded)
+        if rounds is not None:
+            require(len(blocks) == rounds * len(ARMS), "incomplete balanced rounds")
+        summary = report.combine(
+            blocks,
+            require_complete=not partial and rounds in (None, len(REPEATS)),
+            credits=credits,
+            excluded=excluded,
+        )
+    if rounds is not None:
+        summary["all_assigned"] = rounds == len(REPEATS)
     if excluded:
         summary["exclusions"] = dict(Counter(excluded.values()))
         summary["excluded_trials"] = len(excluded)
@@ -161,7 +174,11 @@ def summarize(folder, *, partial=False, credits=None, account_exclusions=False):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("folder", type=Path)
-    parser.add_argument("--partial", action="store_true", help="Score only finished arm × repetition groups")
+    scope = parser.add_mutually_exclusive_group()
+    scope.add_argument("--partial", action="store_true", help="Score only finished arm × repetition groups")
+    scope.add_argument(
+        "--rounds", type=int, choices=REPEATS, help="Require all four arms in the first N runs"
+    )
     parser.add_argument(
         "--account-exclusions",
         action="store_true",
@@ -174,6 +191,7 @@ if __name__ == "__main__":
             summarize(
                 args.folder,
                 partial=args.partial,
+                rounds=args.rounds,
                 credits=args.credits,
                 account_exclusions=args.account_exclusions,
             ),

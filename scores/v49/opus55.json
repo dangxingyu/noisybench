@@ -1,0 +1,855 @@
+{
+  "adapter": "Claude Code 2.1.356",
+  "all_assigned": false,
+  "bank": "88a2883471d2c75213129e2dffe4d6f6d6dde8f67e0983eeabdb17c2902fb4f4",
+  "checked_controls": 2,
+  "complete_design": false,
+  "excluded_trials": 1,
+  "matched": {
+    "ordered": {
+      "assigned": 285,
+      "credit_by_format": {
+        "axis": {
+          "exact": 0.5
+        },
+        "boxes": {
+          "balanced_visibility_accuracy": 0.30357142857142855,
+          "mIoU": 0.1525921078759678,
+          "occlusion_F1": 0.0,
+          "occlusion_recall": 0.0,
+          "reacquisition_mIoU": 0.1317317307050259,
+          "recovery_at_50": 0.0,
+          "visibility_F1": 0.519570905285191,
+          "visibility_macro_F1": 0.2597854526425955
+        },
+        "camera": {
+          "pose_5deg_0p10": 0.0
+        },
+        "choice": {
+          "exact": 0.4708029197080292
+        },
+        "code": {
+          "exact": 0.0
+        },
+        "count": {
+          "exact": 0.0
+        },
+        "digits": {
+          "exact": 0.0
+        },
+        "frame": {
+          "within_125ms": 0.07692307692307693
+        },
+        "front": {
+          "exact": 0.5
+        },
+        "half": {
+          "exact": 1.0
+        },
+        "heading": {
+          "exact": 0.5
+        },
+        "path3d": {
+          "PCK_2pct": 0.11904761904761903
+        },
+        "phase": {
+          "exact": 0.5
+        },
+        "point_track": {
+          "visibility_F1": 0.0,
+          "visible_point_6px": 0.0
+        },
+        "pose": {
+          "pose_5deg_0p10": 0.0
+        },
+        "se2": {
+          "within_quarter_cell_5deg": 0.0
+        },
+        "side": {
+          "exact": 0.6666666666666666
+        },
+        "slip": {
+          "exact": 0.5
+        },
+        "spin": {
+          "exact": 0.5
+        },
+        "text3": {
+          "exact": 0.0
+        },
+        "text4": {
+          "exact": 0.0
+        },
+        "translation2": {
+          "within_quarter_cell": 0.0
+        }
+      },
+      "exact_assigned": 202,
+      "exact_question_macro": 0.44476744186046513,
+      "exact_questions": 172,
+      "exact_trial_micro": 0.4158415841584158,
+      "exact_valid": 199,
+      "questions": 255,
+      "repeats": [
+        1
+      ],
+      "scene_all_four": 0.0,
+      "status": {
+        "abstained": 0,
+        "excluded": 0,
+        "invalid": 24,
+        "missing": 0,
+        "ok": 261
+      },
+      "valid": 261
+    },
+    "ordered_minus_shuffle_pp": 8.575581395348838,
+    "paired_questions": {
+      "equal": 138,
+      "gap_pp": 8.575581395348838,
+      "higher": 25,
+      "lower": 9,
+      "questions": 172,
+      "tiers": {
+        "basic": {
+          "equal": 61,
+          "gap_pp": 20.73170731707317,
+          "higher": 19,
+          "lower": 2,
+          "questions": 82
+        },
+        "detailed": {
+          "equal": 42,
+          "gap_pp": -2.5,
+          "higher": 4,
+          "lower": 4,
+          "questions": 50
+        },
+        "intermediate": {
+          "equal": 35,
+          "gap_pp": -2.5,
+          "higher": 2,
+          "lower": 3,
+          "questions": 40
+        }
+      }
+    },
+    "shuffle": {
+      "assigned": 285,
+      "credit_by_format": {
+        "axis": {
+          "exact": 0.5
+        },
+        "boxes": {
+          "balanced_visibility_accuracy": 0.35714285714285715,
+          "mIoU": 0.18044312192697412,
+          "occlusion_F1": 0.0,
+          "occlusion_recall": 0.0,
+          "reacquisition_mIoU": 0.11658471637154498,
+          "recovery_at_50": 0.0,
+          "visibility_F1": 0.6172684458398744,
+          "visibility_macro_F1": 0.3086342229199372
+        },
+        "camera": {
+          "pose_5deg_0p10": 0.0
+        },
+        "choice": {
+          "exact": 0.3704379562043796
+        },
+        "code": {
+          "exact": 0.0
+        },
+        "count": {
+          "exact": 0.0
+        },
+        "digits": {
+          "exact": 0.0
+        },
+        "frame": {
+          "within_125ms": 0.23076923076923078
+        },
+        "front": {
+          "exact": 0.5
+        },
+        "half": {
+          "exact": 1.0
+        },
+        "heading": {
+          "exact": 0.5
+        },
+        "path3d": {
+          "PCK_2pct": 0.11904761904761903
+        },
+        "phase": {
+          "exact": 0.5
+        },
+        "point_track": {
+          "visibility_F1": 0.7355642403517342,
+          "visible_point_6px": 0.0
+        },
+        "pose": {
+          "pose_5deg_0p10": 0.0
+        },
+        "se2": {
+          "within_quarter_cell_5deg": 0.0
+        },
+        "side": {
+          "exact": 0.5
+        },
+        "slip": {
+          "exact": 0.5
+        },
+        "spin": {
+          "exact": 0.5
+        },
+        "text3": {
+          "exact": 0.0
+        },
+        "text4": {
+          "exact": 0.0
+        },
+        "translation2": {
+          "within_quarter_cell": 0.0
+        }
+      },
+      "exact_assigned": 202,
+      "exact_question_macro": 0.35901162790697677,
+      "exact_questions": 172,
+      "exact_trial_micro": 0.3316831683168317,
+      "exact_valid": 199,
+      "questions": 255,
+      "repeats": [
+        1
+      ],
+      "scene_all_four": 0.0,
+      "status": {
+        "abstained": 0,
+        "excluded": 0,
+        "invalid": 16,
+        "missing": 0,
+        "ok": 269
+      },
+      "valid": 269
+    },
+    "still": {
+      "assigned": 285,
+      "credit_by_format": {
+        "axis": {
+          "exact": 0.5
+        },
+        "boxes": {
+          "balanced_visibility_accuracy": 0.26785714285714285,
+          "mIoU": 0.16438873733738696,
+          "occlusion_F1": 0.0,
+          "occlusion_recall": 0.0,
+          "reacquisition_mIoU": 0.125395416240276,
+          "recovery_at_50": 0.0,
+          "visibility_F1": 0.46420722135007847,
+          "visibility_macro_F1": 0.23210361067503923
+        },
+        "camera": {
+          "pose_5deg_0p10": 0.0
+        },
+        "choice": {
+          "exact": 0.2773722627737226
+        },
+        "code": {
+          "exact": 0.0
+        },
+        "count": {
+          "exact": 0.0
+        },
+        "digits": {
+          "exact": 0.0
+        },
+        "frame": {
+          "within_125ms": 0.15384615384615385
+        },
+        "front": {
+          "exact": 0.5
+        },
+        "half": {
+          "exact": 0.5
+        },
+        "heading": {
+          "exact": 0.0
+        },
+        "path3d": {
+          "PCK_2pct": 0.11904761904761903
+        },
+        "phase": {
+          "exact": 0.5
+        },
+        "point_track": {
+          "visibility_F1": 0.0,
+          "visible_point_6px": 0.0
+        },
+        "pose": {
+          "pose_5deg_0p10": 0.0
+        },
+        "se2": {
+          "within_quarter_cell_5deg": 0.0
+        },
+        "side": {
+          "exact": 0.5
+        },
+        "slip": {
+          "exact": 0.5
+        },
+        "spin": {
+          "exact": 1.0
+        },
+        "text3": {
+          "exact": 0.0
+        },
+        "text4": {
+          "exact": 0.0
+        },
+        "translation2": {
+          "within_quarter_cell": 0.0
+        }
+      },
+      "exact_assigned": 202,
+      "exact_question_macro": 0.27906976744186046,
+      "exact_questions": 172,
+      "exact_trial_micro": 0.26732673267326734,
+      "exact_valid": 196,
+      "questions": 255,
+      "repeats": [
+        1
+      ],
+      "scene_all_four": 0.0,
+      "status": {
+        "abstained": 0,
+        "excluded": 0,
+        "invalid": 27,
+        "missing": 0,
+        "ok": 258
+      },
+      "valid": 258
+    },
+    "text": {
+      "assigned": 285,
+      "credit_by_format": {
+        "axis": {
+          "exact": 0.5
+        },
+        "boxes": {
+          "balanced_visibility_accuracy": 0.26785714285714285,
+          "mIoU": 0.13357601489182577,
+          "occlusion_F1": 0.0,
+          "occlusion_recall": 0.0,
+          "reacquisition_mIoU": 0.09217447982000411,
+          "recovery_at_50": 0.0,
+          "visibility_F1": 0.4583464154892726,
+          "visibility_macro_F1": 0.2291732077446363
+        },
+        "camera": {
+          "pose_5deg_0p10": 0.0
+        },
+        "choice": {
+          "exact": 0.24452554744525548
+        },
+        "code": {
+          "exact": 0.0
+        },
+        "count": {
+          "exact": 0.0
+        },
+        "digits": {
+          "exact": 0.0
+        },
+        "frame": {
+          "within_125ms": 0.0
+        },
+        "front": {
+          "exact": 0.5
+        },
+        "half": {
+          "exact": 0.5
+        },
+        "heading": {
+          "exact": 0.5
+        },
+        "path3d": {
+          "PCK_2pct": 0.11904761904761903
+        },
+        "phase": {
+          "exact": 0.5
+        },
+        "point_track": {
+          "visibility_F1": 0.0,
+          "visible_point_6px": 0.0
+        },
+        "pose": {
+          "pose_5deg_0p10": 0.0
+        },
+        "se2": {
+          "within_quarter_cell_5deg": 0.0
+        },
+        "side": {
+          "exact": 0.3333333333333333
+        },
+        "slip": {
+          "exact": 0.5
+        },
+        "spin": {
+          "exact": 0.5
+        },
+        "text3": {
+          "exact": 0.0
+        },
+        "text4": {
+          "exact": 0.0
+        },
+        "translation2": {
+          "within_quarter_cell": 0.0
+        }
+      },
+      "exact_assigned": 202,
+      "exact_question_macro": 0.24709302325581395,
+      "exact_questions": 172,
+      "exact_trial_micro": 0.24752475247524752,
+      "exact_valid": 192,
+      "questions": 255,
+      "repeats": [
+        1
+      ],
+      "scene_all_four": 0.0,
+      "status": {
+        "abstained": 0,
+        "excluded": 1,
+        "invalid": 33,
+        "missing": 0,
+        "ok": 251
+      },
+      "valid": 251
+    }
+  },
+  "mode": "one-pass-with-exclusions",
+  "runs": 4,
+  "scored_trials": 1139,
+  "series": "claude-opus-5-5-high",
+  "strict": {
+    "ordered": {
+      "assigned": 285,
+      "credit_by_format": {
+        "axis": {
+          "exact": 0.5
+        },
+        "boxes": {
+          "balanced_visibility_accuracy": 0.30357142857142855,
+          "mIoU": 0.1525921078759678,
+          "occlusion_F1": 0.0,
+          "occlusion_recall": 0.0,
+          "reacquisition_mIoU": 0.1317317307050259,
+          "recovery_at_50": 0.0,
+          "visibility_F1": 0.519570905285191,
+          "visibility_macro_F1": 0.2597854526425955
+        },
+        "camera": {
+          "pose_5deg_0p10": 0.0
+        },
+        "choice": {
+          "exact": 0.3759124087591241
+        },
+        "code": {
+          "exact": 0.0
+        },
+        "count": {
+          "exact": 0.0
+        },
+        "digits": {
+          "exact": 0.0
+        },
+        "frame": {
+          "within_125ms": 0.07692307692307693
+        },
+        "front": {
+          "exact": 0.5
+        },
+        "half": {
+          "exact": 1.0
+        },
+        "heading": {
+          "exact": 0.5
+        },
+        "path3d": {
+          "PCK_2pct": 0.11904761904761903
+        },
+        "phase": {
+          "exact": 0.5
+        },
+        "point_track": {
+          "visibility_F1": 0.0,
+          "visible_point_6px": 0.0
+        },
+        "pose": {
+          "pose_5deg_0p10": 0.0
+        },
+        "se2": {
+          "within_quarter_cell_5deg": 0.0
+        },
+        "side": {
+          "exact": 0.6666666666666666
+        },
+        "slip": {
+          "exact": 0.5
+        },
+        "spin": {
+          "exact": 0.5
+        },
+        "text3": {
+          "exact": 0.0
+        },
+        "text4": {
+          "exact": 0.0
+        },
+        "translation2": {
+          "within_quarter_cell": 0.0
+        }
+      },
+      "exact_assigned": 202,
+      "exact_question_macro": 0.3691860465116279,
+      "exact_questions": 172,
+      "exact_trial_micro": 0.35148514851485146,
+      "exact_valid": 186,
+      "questions": 255,
+      "repeats": [
+        1
+      ],
+      "scene_all_four": 0.0,
+      "status": {
+        "abstained": 0,
+        "excluded": 0,
+        "invalid": 37,
+        "missing": 0,
+        "ok": 248
+      },
+      "valid": 248
+    },
+    "ordered_minus_shuffle_pp": 5.6686046511627906,
+    "paired_questions": {
+      "equal": 133,
+      "gap_pp": 5.6686046511627906,
+      "higher": 25,
+      "lower": 14,
+      "questions": 172,
+      "tiers": {
+        "basic": {
+          "equal": 58,
+          "gap_pp": 12.195121951219512,
+          "higher": 17,
+          "lower": 7,
+          "questions": 82
+        },
+        "detailed": {
+          "equal": 41,
+          "gap_pp": -0.5,
+          "higher": 5,
+          "lower": 4,
+          "questions": 50
+        },
+        "intermediate": {
+          "equal": 34,
+          "gap_pp": 0.0,
+          "higher": 3,
+          "lower": 3,
+          "questions": 40
+        }
+      }
+    },
+    "shuffle": {
+      "assigned": 285,
+      "credit_by_format": {
+        "axis": {
+          "exact": 0.5
+        },
+        "boxes": {
+          "balanced_visibility_accuracy": 0.35714285714285715,
+          "mIoU": 0.18044312192697412,
+          "occlusion_F1": 0.0,
+          "occlusion_recall": 0.0,
+          "reacquisition_mIoU": 0.11658471637154498,
+          "recovery_at_50": 0.0,
+          "visibility_F1": 0.6172684458398744,
+          "visibility_macro_F1": 0.3086342229199372
+        },
+        "camera": {
+          "pose_5deg_0p10": 0.0
+        },
+        "choice": {
+          "exact": 0.31204379562043794
+        },
+        "code": {
+          "exact": 0.0
+        },
+        "count": {
+          "exact": 0.0
+        },
+        "digits": {
+          "exact": 0.0
+        },
+        "frame": {
+          "within_125ms": 0.23076923076923078
+        },
+        "front": {
+          "exact": 0.5
+        },
+        "half": {
+          "exact": 1.0
+        },
+        "heading": {
+          "exact": 0.5
+        },
+        "path3d": {
+          "PCK_2pct": 0.11904761904761903
+        },
+        "phase": {
+          "exact": 0.5
+        },
+        "point_track": {
+          "visibility_F1": 0.7355642403517342,
+          "visible_point_6px": 0.0
+        },
+        "pose": {
+          "pose_5deg_0p10": 0.0
+        },
+        "se2": {
+          "within_quarter_cell_5deg": 0.0
+        },
+        "side": {
+          "exact": 0.5
+        },
+        "slip": {
+          "exact": 0.5
+        },
+        "spin": {
+          "exact": 0.5
+        },
+        "text3": {
+          "exact": 0.0
+        },
+        "text4": {
+          "exact": 0.0
+        },
+        "translation2": {
+          "within_quarter_cell": 0.0
+        }
+      },
+      "exact_assigned": 202,
+      "exact_question_macro": 0.3125,
+      "exact_questions": 172,
+      "exact_trial_micro": 0.29207920792079206,
+      "exact_valid": 186,
+      "questions": 255,
+      "repeats": [
+        1
+      ],
+      "scene_all_four": 0.0,
+      "status": {
+        "abstained": 0,
+        "excluded": 0,
+        "invalid": 29,
+        "missing": 0,
+        "ok": 256
+      },
+      "valid": 256
+    },
+    "still": {
+      "assigned": 285,
+      "credit_by_format": {
+        "axis": {
+          "exact": 0.5
+        },
+        "boxes": {
+          "balanced_visibility_accuracy": 0.26785714285714285,
+          "mIoU": 0.16438873733738696,
+          "occlusion_F1": 0.0,
+          "occlusion_recall": 0.0,
+          "reacquisition_mIoU": 0.125395416240276,
+          "recovery_at_50": 0.0,
+          "visibility_F1": 0.46420722135007847,
+          "visibility_macro_F1": 0.23210361067503923
+        },
+        "camera": {
+          "pose_5deg_0p10": 0.0
+        },
+        "choice": {
+          "exact": 0.22262773722627738
+        },
+        "code": {
+          "exact": 0.0
+        },
+        "count": {
+          "exact": 0.0
+        },
+        "digits": {
+          "exact": 0.0
+        },
+        "frame": {
+          "within_125ms": 0.15384615384615385
+        },
+        "front": {
+          "exact": 0.5
+        },
+        "half": {
+          "exact": 0.5
+        },
+        "heading": {
+          "exact": 0.0
+        },
+        "path3d": {
+          "PCK_2pct": 0.11904761904761903
+        },
+        "phase": {
+          "exact": 0.5
+        },
+        "point_track": {
+          "visibility_F1": 0.0,
+          "visible_point_6px": 0.0
+        },
+        "pose": {
+          "pose_5deg_0p10": 0.0
+        },
+        "se2": {
+          "within_quarter_cell_5deg": 0.0
+        },
+        "side": {
+          "exact": 0.5
+        },
+        "slip": {
+          "exact": 0.5
+        },
+        "spin": {
+          "exact": 1.0
+        },
+        "text3": {
+          "exact": 0.0
+        },
+        "text4": {
+          "exact": 0.0
+        },
+        "translation2": {
+          "within_quarter_cell": 0.0
+        }
+      },
+      "exact_assigned": 202,
+      "exact_question_macro": 0.23546511627906977,
+      "exact_questions": 172,
+      "exact_trial_micro": 0.22277227722772278,
+      "exact_valid": 169,
+      "questions": 255,
+      "repeats": [
+        1
+      ],
+      "scene_all_four": 0.0,
+      "status": {
+        "abstained": 0,
+        "excluded": 0,
+        "invalid": 54,
+        "missing": 0,
+        "ok": 231
+      },
+      "valid": 231
+    },
+    "text": {
+      "assigned": 285,
+      "credit_by_format": {
+        "axis": {
+          "exact": 0.5
+        },
+        "boxes": {
+          "balanced_visibility_accuracy": 0.26785714285714285,
+          "mIoU": 0.13357601489182577,
+          "occlusion_F1": 0.0,
+          "occlusion_recall": 0.0,
+          "reacquisition_mIoU": 0.09217447982000411,
+          "recovery_at_50": 0.0,
+          "visibility_F1": 0.4583464154892726,
+          "visibility_macro_F1": 0.2291732077446363
+        },
+        "camera": {
+          "pose_5deg_0p10": 0.0
+        },
+        "choice": {
+          "exact": 0.1989051094890511
+        },
+        "code": {
+          "exact": 0.0
+        },
+        "count": {
+          "exact": 0.0
+        },
+        "digits": {
+          "exact": 0.0
+        },
+        "frame": {
+          "within_125ms": 0.0
+        },
+        "front": {
+          "exact": 0.5
+        },
+        "half": {
+          "exact": 0.5
+        },
+        "heading": {
+          "exact": 0.5
+        },
+        "path3d": {
+          "PCK_2pct": 0.11904761904761903
+        },
+        "phase": {
+          "exact": 0.5
+        },
+        "point_track": {
+          "visibility_F1": 0.0,
+          "visible_point_6px": 0.0
+        },
+        "pose": {
+          "pose_5deg_0p10": 0.0
+        },
+        "se2": {
+          "within_quarter_cell_5deg": 0.0
+        },
+        "side": {
+          "exact": 0.3333333333333333
+        },
+        "slip": {
+          "exact": 0.5
+        },
+        "spin": {
+          "exact": 0.5
+        },
+        "text3": {
+          "exact": 0.0
+        },
+        "text4": {
+          "exact": 0.0
+        },
+        "translation2": {
+          "within_quarter_cell": 0.0
+        }
+      },
+      "exact_assigned": 202,
+      "exact_question_macro": 0.21075581395348839,
+      "exact_questions": 172,
+      "exact_trial_micro": 0.21287128712871287,
+      "exact_valid": 164,
+      "questions": 255,
+      "repeats": [
+        1
+      ],
+      "scene_all_four": 0.0,
+      "status": {
+        "abstained": 0,
+        "excluded": 1,
+        "invalid": 61,
+        "missing": 0,
+        "ok": 223
+      },
+      "valid": 223
+    }
+  },
+  "subset": "full"
+}
