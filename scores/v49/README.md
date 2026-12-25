@@ -13,6 +13,8 @@ These runs cover **255 questions**. The first table reports accuracy on the 172 
 
 Gap is ordered minus shuffled. We average four videos within each of ten scene questions, then weight all questions equally across three runs. Each condition has 202 exact-match inputs and 83 structured inputs per run. The still condition uses one sampled image per clip. See [how each input is built](../../observer.py).
 
+See the [tracking format audit](tracking/) for strict arrays, one-row-per-line responses and a static-box baseline. The 172-question exact-match table is unaffected.
+
 ## Request audit
 
 Each row links to the trial credits. The last four columns count excluded trials in the named condition, out of 855 assignments each.

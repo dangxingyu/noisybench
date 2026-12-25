@@ -1,0 +1,14 @@
+{
+  "fully_hidden_times": 52,
+  "questions": 28,
+  "scores": {
+    "balanced_visibility_accuracy": 0.5,
+    "mIoU": 0.2746902394898011,
+    "occlusion_F1": 0.0,
+    "occlusion_recall": 0.0,
+    "reacquisition_mIoU": 0.1974924394489621,
+    "recovery_at_50": 0.0,
+    "visibility_F1": 0.8671899529042386,
+    "visibility_macro_F1": 0.4335949764521193
+  }
+}
