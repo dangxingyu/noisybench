@@ -65,6 +65,8 @@ NOISYBENCH_RUN_CLI=yes python study.py run --subset demo --arm ordered --rep 1 \
 
 Each trial starts a new process with an empty home, no previous conversation and the high effort setting. Codex gets numbered images in a temporary working directory. Claude Code gets the same PNGs over stdin. The adapters restrict tools and reject unexpected actions. A private loopback receiver checks the client's request telemetry, including retries. These checks cover observed client events. They do not prove provider internals, guarantee zero billable retries, or isolate arbitrary third-party code. Use an OS sandbox for untrusted clients.
 
+Claude Code must report an allowed status and explicitly report no extra usage on every rate event. The name of the limit window alone does not determine this status. These events arrive after submission. Use provider-side controls for a hard spending limit.
+
 For a resumable experiment, the [batch example](../examples/onepass/batch.py) checks two 64-image controls before the first scored trial. With the opt-in and credential set, run the following from the repository root.
 
 ```bash

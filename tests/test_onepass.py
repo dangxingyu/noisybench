@@ -27,6 +27,29 @@ class OnePassTests(TestCase):
                 self.assertEqual(proc.returncode, 0, proc.stderr.decode("utf8", "replace"))
                 self.assertIn(b"usage:", proc.stdout)
 
+    def test_claude_window_and_usage_are_separate(self):
+        init = {"type": "system", "subtype": "init", "session_id": "test", "tools": [], "mcp_servers": []}
+        message = {"id": "one", "model": "sample", "content": [{"type": "text", "text": "A"}]}
+        reply = {"type": "assistant", "message": message}
+        result = {"type": "result", "subtype": "success", "num_turns": 1, "result": "A", "usage": {}}
+
+        def event(**info):
+            return {"type": "rate_limit_event", "rate_limit_info": info}
+
+        eligible = event(
+            status="allowed", rateLimitType="overage", overageStatus="allowed", isUsingOverage=False
+        )
+        self.assertEqual(cli.parse_cc([init, reply, eligible, result], "sample")[0], "A")
+        for rates in (
+            [],
+            [event(status="allowed", rateLimitType="five_hour")],
+            [eligible, event(status="allowed", isUsingOverage=True)],
+            [event(status="allowed_warning", isUsingOverage=False), eligible],
+            [event(status="rejected", isUsingOverage=False)],
+        ):
+            with self.subTest(rates=rates), self.assertRaisesRegex(RuntimeError, "overage_or_unconfirmed"):
+                cli.parse_cc([init, reply, *rates, result], "sample")
+
     def test_retry_rejected(self):
         s = SimpleNamespace(
             fault=False,

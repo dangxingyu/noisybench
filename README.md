@@ -2,7 +2,7 @@
 
 **Inverse Graphics from Noise**
 
-[Benchmark](https://dangxingyu.github.io/noisybench/?lang=en) · [Question browser](https://dangxingyu.github.io/noisybench/inventory/?lang=en) · [Leaderboard](https://dangxingyu.github.io/noisybench/leaderboard/?lang=en) · [Downloads](https://github.com/dangxingyu/noisybench/releases/tag/v49.0.0) · [中文复测指南](README.zh-CN.md)
+[Benchmark](https://dangxingyu.github.io/noisybench/?lang=en) · [Question browser](https://dangxingyu.github.io/noisybench/inventory/?lang=en) · [Full results](https://dangxingyu.github.io/noisybench/leaderboard/?lang=en#full) · [Trial scores and checks](scores/v49/) · [Leaderboard](https://dangxingyu.github.io/noisybench/leaderboard/?lang=en) · [Downloads](https://github.com/dangxingyu/noisybench/releases/tag/v49.0.0) · [中文复测指南](README.zh-CN.md)
 
 Four walkers face right. Each walks, pauses, then walks again. **Which one walks forward both times?**
 

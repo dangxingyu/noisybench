@@ -1,6 +1,6 @@
 # NoisyBench · 从噪声中还原运动和场景
 
-[English](README.md) · [任务地图](https://dangxingyu.github.io/noisybench/?lang=zh#taxonomy) · [看题](https://dangxingyu.github.io/noisybench/skeleton/?lang=zh) · [排行榜](https://dangxingyu.github.io/noisybench/leaderboard/?lang=zh) · [发布包](https://github.com/dangxingyu/noisybench/releases/tag/v49.0.0)
+[English](README.md) · [任务地图](https://dangxingyu.github.io/noisybench/?lang=zh#taxonomy) · [看题](https://dangxingyu.github.io/noisybench/skeleton/?lang=zh) · [全卷成绩](https://dangxingyu.github.io/noisybench/leaderboard/?lang=zh#full) · [逐题得分与复核](scores/v49/) · [排行榜](https://dangxingyu.github.io/noisybench/leaderboard/?lang=zh) · [发布包](https://github.com/dangxingyu/noisybench/releases/tag/v49.0.0)
 
 四个人都面朝右方。他们走了一会儿，停下来，又继续走。有些动作被倒放了。**哪一个人两次都正着走？**
 

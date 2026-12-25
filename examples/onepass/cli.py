@@ -279,14 +279,10 @@ def parse_cc(events, model):
     check(all(b["type"] in ("text", "thinking", "redacted_thinking") for b in blocks), "tool")
     text = "".join(b["text"] for b in blocks if b["type"] == "text").strip()
     check(text == result["result"].strip(), "answer")
+    # A limit window can be named "overage" even when this event reports no extra usage.
+    # Every event must explicitly confirm the current status. Never infer it from eligibility.
     check(
-        rates
-        and all(
-            v.get("status") == "allowed"
-            and v.get("isUsingOverage") is False
-            and v.get("rateLimitType") != "overage"
-            for v in rates
-        ),
+        rates and all(v.get("status") == "allowed" and v.get("isUsingOverage") is False for v in rates),
         "overage_or_unconfirmed",
     )
     return text, result["usage"], digest(init[0])
@@ -331,7 +327,7 @@ def collect(root, s, proc, model, iscx):
     if iscx:
         proof = check_codex(s, model)
         answer, usage, session = parse_cx(events, root / "final")
-        check(not (root / "home/.codex/auth.json").exists(), "changed_login")
+        check(not (root / "home" / ".codex" / "auth.json").exists(), "changed_login")
     else:
         proof = check_claude(s, model)
         answer, usage, session = parse_cc(events, model)
