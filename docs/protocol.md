@@ -12,7 +12,7 @@ Use `study.py` for comparisons on fixed English inputs. The full schedule extend
 | `skeleton` | 60 | 30 questions, including 10 four-take questions |
 | `exact` | 202 | 172 questions with exact targets |
 | `structured` | 83 | Numeric, pose, tracking and trajectory metrics by output type |
-| `full` | 285 | Exact subset plus separate structured metrics |
+| `full` | 285 | Overall across 255 questions with both sets of metrics |
 
 The 30 Skeleton questions comprise 10 basic, 10 intermediate and 10 detailed questions. Its 60 answers include 57 option letters, two side labels and one four-character string. A universal four-choice chance level does not apply.
 
@@ -74,13 +74,19 @@ Use the command matching the assignment. The scorer rejects duplicate and unassi
 ## Reading a result
 
 - `exact_question_macro` averages the four takes of a scene question before averaging questions. `exact_trial_micro` gives each input one vote. `scene_quartets.all_four` checks all four takes of a complete quartet. For mixed banks see `exact_subset`. Average independent repetition scores after scoring each repetition.
-- `by_format`, `by_level`, `by_motion_cue` and `by_task_id` expose question-level breakdowns. `by_trial` retains input-level statistics. The full bank has no single percentage combining pixel errors, pose, strings and mesh quality.
+- `by_format`, `by_level`, `by_motion_cue` and `by_task_id` expose question-level breakdowns. `by_trial` retains input-level statistics. For the v49 full set, `report.py` also returns `overall_255` and `structured_83` for each condition. Only bounded credits enter these scores. Raw errors and the separate mesh track stay out of the average.
 - **Event time** uses a 125 ms tolerance, at most seven whole frames at 60 Hz. **Planar motion** uses a quarter cell and, for SE(2), 5°. **Pose** uses 5° and 0.10 translation units. Camera transforms map j to i using a unit baseline.
 - **Point tracking** requires all 286 rows on Q045 and Q046, even with 64 sampled inputs. Visibility covers every frame. On reference-visible centres the six-pixel threshold is measured on a 288 × 192 evaluation grid as specified in the question.
 - **Box tracking** queries eight frames in each of 28 trials. Return a zero box during total occlusion. Right and bottom coordinates are exclusive. Report mIoU on visible instances, visibility and occlusion F1, and recovery on reappearance.
 - **3D trajectory** requires seven points after the seed. `PCK_2pct` uses 2% of initial depth. Also report average and final displacement error.
 
 [Scoring implementation](../benchmark/harness/suite.py) · [Aggregation](../benchmark/bench.py) · [Visual guide](https://dangxingyu.github.io/noisybench/metrics/?lang=en)
+
+## Overall
+
+For each full-set condition, compute the mean of the 172 question-level exact credits and the 83 question-level structured credits, with equal weight for each question. Each of the 28 box questions uses the mean of visible mIoU, occlusion F1 and reacquisition mIoU. [All eight task definitions](../scores/v49/ordered/) and [weights](../scores/v49/overall.py) are public.
+
+`overall_ordered_minus_shuffle_pp` gives the paired gap for this score. The existing `ordered_minus_shuffle_pp` remains the QA-only gap. The main ranking uses ordered inputs. The online score for archived predictions defaults to [accepting complete coordinate rows](../scores/v49/tracking/). Standard `report.py` uses the submitted structured arrays. Compare it with **Strict JSON** on the site, keeping the QA rule matched.
 
 ## Answer match
 

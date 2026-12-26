@@ -43,6 +43,8 @@ python report.py runs/sanity
 
 This example runs a **constant A** baseline offline. Replace `examples.constant:predict` with your adapter. Omitting `--adapter` writes abstentions and packet fingerprints without calling any model. Already have predictions? Scoring needs only this checkout and a [JSONL file](docs/protocol.md).
 
+The [Overall score](scores/v49/ordered/) averages the 172 QA and 83 structured questions. Each question counts once. Only ordered input determines rank. Reconstruction is a separate track.
+
 The comparison report shows **strict format** and **answer match** side by side. Use the same `--series` label for a model and inference configuration. To check all four conditions and three repetitions, run `python report.py --complete --credits runs/model-a.csv runs/model-a/*` on the twelve [run directories](docs/adapters.md#comparing-conditions).
 
 For [Codex and Claude Code](docs/adapters.md#optional-cli-clients), the batch runner starts with two unscored image controls. Use `python -m examples.onepass.score runs/cli --credits runs/cli.csv` to check a completed batch offline. The [per-trial CSV](docs/adapters.md#compare-individual-trials) lets you pair ordered and shuffled inputs by label and repetition without sharing model replies.
@@ -55,7 +57,7 @@ For [Codex and Claude Code](docs/adapters.md#optional-cli-clients), the batch ru
 | Skeleton | 30 | 60 | `python fetch.py skeleton` · 161 MB |
 | Full, exact answers | 172 | 202 | `python fetch.py full` |
 | Full, numeric and structured | 83 | 83 | `python fetch.py full` |
-| **Full QA** | **255** | **285** | `python fetch.py full` · 1.51 GB total |
+| **Full set** | **255** | **285** | `python fetch.py full` · 1.51 GB total |
 | Detailed 3D reconstruction | 9 scenes | 9 | `python fetch.py reconstruction` · 84 MB |
 | Woodland Chase 3D demo | 1 scene | 1 | `python fetch.py chase` · 17 MB |
 

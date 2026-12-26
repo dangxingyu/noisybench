@@ -4,7 +4,19 @@
 
 [Ordered results for all 255 questions](ordered/) · [Model comparison](ordered/summary.csv) · [Question-by-question scores](ordered/questions.csv)
 
-These runs cover **255 questions**. The tables below report accuracy on the 172 exact-match questions. The ordered results also show the other 83 questions by task and metric. Reconstruction has its own protocol.
+## Overall · ordered frames
+
+Each of the **255 questions** contributes once. [Overall](ordered/) combines 172 QA and 83 structured questions, with three equally weighted components per box tracking question. The scores below use all complete runs and accept complete tracking rows. Reconstruction has its own protocol.
+
+| Model | Runs | Overall % | QA % | Structured % |
+|---|---:|---:|---:|---:|
+| GPT-6.3 Astra | 3 | **41.31** | 56.98 | 8.85 |
+| Claude Opus 5.6 | 2 | 39.96 | 55.09 | 8.62 |
+| GPT-6.2 Sol | 3 | 34.19 | 47.04 | 7.56 |
+| Claude Opus 5.5 | 2 | 33.92 | 46.08 | 8.73 |
+| Gemini 4 Neon | 3 | 33.26 | 45.93 | 6.99 |
+
+The following comparisons isolate accuracy on the 172 exact-match questions.
 
 ## Answer match
 

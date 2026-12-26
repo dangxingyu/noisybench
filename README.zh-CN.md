@@ -51,7 +51,7 @@ python report.py runs/sanity
 python report.py --complete --credits runs/model-a.csv runs/model-a/*
 ```
 
-逐题表不含模型回答原文。选定判分口径后，筛选 `metric=exact`，先按条件、轮次和 `question` 对同题的不同视频取平均，再对 172 道题取平均。可按 `label` 对照正序和乱序的得分。其余 83 道题按题型和指标分别报告。[逐题表说明](docs/adapters.md#compare-individual-trials)
+逐题表不含模型回答原文。选定判分口径后，筛选 `metric=exact`，先按条件、轮次和 `question` 对同题的不同视频取平均，再对 172 道题取平均。可按 `label` 对照正序和乱序的得分。主榜的[总分](scores/v49/ordered/)按全卷 255 题等权平均。172 道问答和 83 道结构化题都计入正序总分，框追踪的三项指标先在题内平均。乱序、静帧、纯文本和三维重建单列。[逐题表说明](docs/adapters.md#compare-individual-trials)
 
 ## 在本机计算 3D 重建分数
 

@@ -12,10 +12,12 @@ from statistics import fmean
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 if __package__:
+    from ..overall import TASKS, composite
     from ..tracking.verify_rows import audit
     from ..verify import TIERS, check, read_csv, verify
 else:
     sys.path.insert(0, str(ROOT))
+    from overall import TASKS, composite
     from tracking.verify_rows import audit
     from verify import TIERS, check, read_csv, verify
 
@@ -26,20 +28,10 @@ MODELS = {
     "opus55": ("Claude Opus 5.5", "Claude Code", "high"),
     "neon": ("Gemini 4 Neon", "API", "xhigh"),
 }
-STRUCTURED = {
-    "boxes": ("mIoU", 28),
-    "camera": ("pose_5deg_0p10", 26),
-    "frame": ("within_125ms", 13),
-    "path3d": ("PCK_2pct", 6),
-    "pose": ("pose_5deg_0p10", 4),
-    "point_track": ("visible_point_6px", 2),
-    "se2": ("within_quarter_cell_5deg", 2),
-    "translation2": ("within_quarter_cell", 2),
-}
+STRUCTURED = {fmt: (keys[0], n) for fmt, (n, keys) in TASKS.items()}
 AXES = [("exact", "exact", 172)] + [(tier, "exact", size) for tier, size in TIERS.items()]
-AXES.extend([("boxes", key, 28) for key in ("mIoU", "occlusion_F1", "reacquisition_mIoU")])
-AXES.extend([(fmt, key, n) for fmt, (key, n) in list(STRUCTURED.items())[1:]])
-COLS = ["exact_172", "basic_82", "cartoon_40", "detailed_50"] + [
+AXES.extend((fmt, key, n) for fmt, (n, keys) in TASKS.items() for key in keys)
+COLS = ["overall_255", "exact_172", "structured_83", "basic_82", "cartoon_40", "detailed_50"] + [
     f"{fmt}_{metric}" for fmt, metric, n in AXES[4:]
 ]
 
@@ -127,6 +119,12 @@ def collect():
         record = {key: index[q][key] for key in fields}
         record.update(question=q, metric=m, takes=counts[q], primary=m == primary[q],
                       values={slug: s[q, m] for slug, (_, s) in data.items()})
+        if record["primary"]:
+            keys = TASKS[record["format"]][1] if m != "exact" else ("exact",)
+            record["credit"] = {
+                slug: fmean(fmean(s[q, key]["runs"]) for key in keys)
+                for slug, (_, s) in data.items()
+            }
         comparisons.append(record)
     check([x["question"] for x in comparisons if x["primary"]] == questions, "Bad primary order")
     check(len({(x["question"], x["metric"]) for x in comparisons}) == 453, "Bad detail grid")
@@ -140,15 +138,21 @@ def collect():
     summary = {}
     for slug, (n, _) in data.items():
         def calc(rule, limit, model=slug):
-            return [fmean(fmean(comparisons[i]["values"][model][rule][:limit]) for i in g) for g in groups]
+            means = [fmean(fmean(comparisons[i]["values"][model][rule][:limit]) for i in g) for g in groups]
+            by_format = defaultdict(dict)
+            for (fmt, metric, _), value in zip(AXES[4:], means[4:], strict=True):
+                by_format[fmt][metric] = value
+            scores = composite(means[0], by_format)
+            return [scores["overall_255"], means[0], scores["structured_83"], *means[1:]]
 
         summary[slug] = dict(rounds=n, model=MODELS[slug][0], client=MODELS[slug][1], effort=MODELS[slug][2],
                              all=calc("runs", n), common=calc("runs", common),
                              strict=calc("strict_runs", n), strict_common=calc("strict_runs", common))
+        equal(summary[slug]["all"][0], fmean(q["credit"][slug] for q in comparisons if q["primary"]))
         for slot, limit in (("all", n), ("common", common)):
             reference = verify(ROOT / (slug + ".csv"), rounds=limit)["matched"]
             for i, group_name in enumerate(TIERS, 1):
-                equal(summary[slug][slot][i], reference["tiers"][group_name]["scores"][0])
+                equal(summary[slug][slot][i + 2], reference["tiers"][group_name]["scores"][0])
     return dict(models=summary, groups=groups, common=common, comparisons=comparisons)
 
 
@@ -166,14 +170,16 @@ def export(out):
     with (out / "questions.csv").open("w", encoding="utf-8-sig", newline="") as f:
         w = csv.writer(f, lineterminator="\n")
         fields = ["question", "tier", "scene", "format", "metric", "takes", "skeleton"]
-        w.writerow([*fields, *[models[k]["model"] for k in ranking], "prompt_en", "prompt_zh", "url"])
+        w.writerow([*fields, *[models[k]["model"] for k in ranking], "prompt_en", "prompt_zh", "url",
+                    *[models[k]["model"] + "_overall_credit" for k in ranking]])
         for row in result["comparisons"]:
             if not row["primary"]:
                 continue
             prompt = [row["prompt_en"], row["prompt_zh"]]
             check(all(not p.lstrip().startswith(("=", "+", "-", "@")) for p in prompt), "Check CSV quoting")
             w.writerow([*[row[p] for p in fields], *[fmean(row["values"][k]["runs"]) for k in ranking],
-                        *prompt, "https://dangxingyu.github.io/noisybench/inventory/#" + row["question"]])
+                        *prompt, "https://dangxingyu.github.io/noisybench/inventory/#" + row["question"],
+                        *[row["credit"][k] for k in ranking]])
     return result
 
 

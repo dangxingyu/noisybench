@@ -12,6 +12,7 @@ from collections import defaultdict
 from pathlib import Path
 
 from study import Bank, score
+from scores.v49.overall import TASKS, composite
 from observer import ARMS, REPEATS, SKELETON, additional, assignment
 from harness.suite import CREDIT, lines, loads, require
 
@@ -72,6 +73,12 @@ def aggr(blocks):
             for k in group["credit_all_items"]
         }
     out["credit_by_format"] = by_format
+    if out["questions"] == 255 and out.get("exact_questions") == 172:
+        for block in blocks.values():
+            require(block["n"] == 285, "Incomplete full assignment")
+            for fmt, (size, _) in TASKS.items():
+                require(block["by_format"][fmt]["items"] == size, "Wrong full-set task count")
+        out.update(composite(out["exact_question_macro"], by_format))
     return out
 
 
@@ -150,6 +157,10 @@ def combine(folders, require_complete=False, *, credits=None, excluded=frozenset
             and "exact_question_macro" in result[grading]["ordered"]
         ):
             out = result[grading]
+            if "overall_255" in out["ordered"]:
+                out["overall_ordered_minus_shuffle_pp"] = 100 * (
+                    out["ordered"]["overall_255"] - out["shuffle"]["overall_255"]
+                )
             out["ordered_minus_shuffle_pp"] = 100 * (
                 out["ordered"]["exact_question_macro"] - out["shuffle"]["exact_question_macro"]
             )

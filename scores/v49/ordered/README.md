@@ -4,9 +4,22 @@
 
 The five rows in the [model table](summary.csv) use each model's complete runs. Each trial contains ordered images in one client request with tools disabled. Astra and Sol ran through Codex CLI and both Opus models through Claude Code. A collaborator submitted the Gemini API run. See [request checks and exclusions](../#request-audit) before comparing clients.
 
+## Overall
+
+The main leaderboard ranks models by mean credit across **255 ordered questions**. Each question has one vote. A 1-point improvement on any individual question changes the score by 100 / 255 percentage points.
+
+```text
+Overall = (172 × QA + 83 × Structured) / 255
+Box credit = (visible mIoU + occlusion F1 + reappearance mIoU) / 3
+```
+
+Each structured question uses the bounded metric in the table below. Box tracking averages its three bounded metrics first. The QA tiers, additional diagnostic metrics and the Skeleton subset contribute no extra weight. Reconstruction runs under a separate protocol. We compute the same score independently for shuffled, still and text-only input to measure ablations. Only the ordered condition enters the ranking.
+
+This composite was added after the runs. It measures average task credit, so it can include partial credit. It is sensitive to the mix of tasks and makes no correction for guessing.
+
 ## Reading the columns
 
-The two CSV files store scores between 0 and 1. The website and workbook display percentages. The default ranking uses exact accuracy on 172 QA questions. The other 83 questions have their own metrics. A missed request or invalid answer scores zero.
+The two CSV files store scores between 0 and 1. The website and workbook display percentages. QA measures exact accuracy on 172 questions. Structured measures mean task credit on the other 83. A missed request or invalid answer scores zero.
 
 | Questions | Columns | How to read them |
 | --- | --- | --- |
@@ -18,7 +31,7 @@ The two CSV files store scores between 0 and 1. The website and workbook display
 | 2 | Point tracking | Within 6 pixels on a 288 × 192 grid. |
 | 2 + 2 | Planar rigid motion and translation | A quarter cell, with a 5° limit for rigid motion. |
 
-The [question table](questions.csv) contains 255 distinct IDs and one main metric per question. We average takes within each run, then average the completed runs for each question. Ten questions have four takes each. All other questions have one. The workbook adds 198 secondary tracking measurements, giving 453 question–metric pairs per model.
+The [question table](questions.csv) contains 255 distinct IDs and one main metric per question. Each model column preserves that metric. Average the corresponding `_overall_credit` column over all 255 rows to reproduce Overall. Only the 28 box tasks use a different value in this column. We average takes within each run, then average the completed runs for each question. Ten questions have four takes each. All other questions have one. The workbook adds 198 secondary tracking measurements, giving 453 question–metric pairs per model.
 
 The first workbook table matches the default view. The second restricts every model to the same two runs. The last two tables repeat both comparisons using strict response formatting. By default QA accepts an unambiguous answer and tracking accepts [complete coordinate rows](../tracking/). The strict versions use the original format checks, including one JSON array for tracking. The two tracking formats use the same numeric thresholds.
 

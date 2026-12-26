@@ -7,8 +7,8 @@ import unittest
 from pathlib import Path
 
 from observer import ARMS, REPEATS, SKELETON, assignment
-from report import Bank, combine, credit_rows
-from study import grades
+from report import Bank, aggr, combine, credit_rows
+from study import grades, score
 
 
 def write(path, data):
@@ -59,6 +59,7 @@ class Reports(unittest.TestCase):
         self.assertTrue(out["complete_design"])
         self.assertEqual(out["matched"]["ordered_minus_shuffle_pp"], 100)
         self.assertEqual(out["strict"]["ordered_minus_shuffle_pp"], 0)
+        self.assertNotIn("overall_255", out["matched"]["ordered"])
         self.assertEqual(out["matched"]["ordered"]["valid"], 3)
         self.assertEqual(out["strict"]["ordered"]["status"]["invalid"], 3)
         self.assertEqual(out["matched"]["ordered"]["exact_assigned"], 3)
@@ -85,7 +86,12 @@ class Reports(unittest.TestCase):
 
     def test_credit_denominators(self):
         labels = assignment(self.bank, "full")
-        empty = self.bank.score({self.bank.index[k]["id"]: None for k in labels}, ids=labels)
+        preds = self.base / "abstain.jsonl"
+        preds.write_text("".join(json.dumps({"id": k, "answer": None}) + "\n" for k in labels))
+        empty = score(self.bank, labels, preds)
+        summary = aggr({2: empty})
+        self.assertEqual(summary["overall_255"], 0)
+        self.assertEqual(summary["structured_83"], 0)
         rows = list(credit_rows({"strict": {"still": {2: empty}}}, self.bank))
         self.assertEqual(len({x[2] for x in rows}), 285)
         self.assertEqual(len({x[3] for x in rows}), 255)
