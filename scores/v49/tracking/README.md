@@ -11,6 +11,7 @@ All 28 questions use an initial box and eight measurement times. Each condition 
 | Model | Runs | Ordered strict | Ordered | Shuffled | Still | Text | Extra valid trials across conditions |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | [gpt-6.3-astra](astra.csv) | 3 | 6.39 | 26.18 | 29.28 | 32.04 | 32.44 | 282 |
+| [gemini-4-neon-xhigh](neon.csv) | 3 | 0.00 | 19.92 | 9.40 | 21.15 | 34.36 | 335 |
 | [claude-opus-5-5](opus55.csv) | 2 | 16.99 | 28.45 | 28.51 | 28.34 | 26.56 | 90 |
 | [claude-opus-5-6](opus56.csv) | 2 | 11.39 | 18.36 | 18.16 | 4.97 | 0.00 | 51 |
 | [gpt-6.2-sol](sol.csv) | 3 | 6.50 | 25.06 | 15.65 | 27.97 | 26.97 | 231 |
@@ -24,6 +25,7 @@ Only two questions use this format. Each requires 286 rows, including times betw
 | Model | Runs | Ordered strict | Ordered | Shuffled | Still | Text | Extra valid trials across conditions |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | [gpt-6.3-astra](astra.csv) | 3 | 0.00 | 61.19 | 0.00 | 0.00 | 0.00 | 14 |
+| [gemini-4-neon-xhigh](neon.csv) | 3 | 0.00 | 3.35 | 0.00 | 0.00 | 0.00 | 21 |
 | [claude-opus-5-5](opus55.csv) | 2 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0 |
 | [claude-opus-5-6](opus56.csv) | 2 | 17.26 | 44.62 | 0.00 | 0.00 | 0.00 | 4 |
 | [gpt-6.2-sol](sol.csv) | 3 | 0.00 | 6.18 | 2.07 | 0.00 | 0.00 | 18 |

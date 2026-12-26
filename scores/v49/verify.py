@@ -113,6 +113,48 @@ def check_comparison(result, ref):
         check(result[key] == ref[key], "Mismatched paired question counts")
 
 
+def check_evidence(slug, doc):
+    """Keep the external submission distinct from both controlled CLI evaluations."""
+    if slug != "neon":
+        check(doc["checked_controls"] == 2, "Missing control checks")
+        check(doc["mode"] in ("one-pass", "one-pass-with-exclusions"), "Unexpected CLI mode")
+        return
+    check(doc["series"] == "gemini-4-neon-xhigh", "Wrong external submission")
+    check(doc["mode"] == "external-one-pass-with-exclusions", "Missing external designation")
+    audit = doc["submission"]
+    check(doc["checked_controls"] == 0 and audit["unscored_controls"] == "not_supplied", "Invalid controls")
+    check(audit["source"] == "collaborator" and audit["effort"] == "xhigh", "Wrong submission metadata")
+    check(audit["matched_packets"] == 3420 and audit["matched_images"] == 110394, "Missing packets")
+    check(audit["transport_retries"] == doc["excluded_trials"] == 8, "Wrong retry count")
+    check(doc["runs"] == 12 and doc["scored_trials"] == 3412, "Invalid external trial count")
+    check(audit["continuation_markers"] == 1501 and audit["continuation_and_retry"] == 5, "Usage counts")
+
+
+def skeleton(path, rule, rounds=None):
+    """Select the public 30-question subset from full runs using the same question weights."""
+    check(rule in RULES, "Unknown scoring rule")
+    index = {r["trial"]: r for r in read_csv(HERE.parents[1] / "INDEX.csv") if r["skeleton"] == "1"}
+    check(len(index) == 60, "Wrong Skeleton input count")
+    available = json.loads(path.with_suffix(".json").read_text(encoding="utf8"))["runs"] // 4
+    n = available if rounds is None else rounds
+    check(type(n) is int and n in REPS[:available], "Missing requested rounds")
+    cells = defaultdict(dict)
+    for row in read_csv(path):
+        label = row["label"]
+        rep = int(row["repetition"])
+        if row["rule"] != rule or label not in index or rep > n:
+            continue
+        arm = row["arm"]
+        check(arm in ARMS and rep in REPS[:n] and row["metric"] == "exact", "Bad Skeleton trial")
+        key = (arm, rep, index[label]["question"])
+        check(label not in cells[key], "Duplicate Skeleton trial")
+        cells[key][label] = float(row["credit"])
+    counts = Counter((arm, rep, len(v)) for (arm, rep, _), v in cells.items())
+    expected = {(arm, rep, k): c for arm in ARMS for rep in REPS[:n] for k, c in [(1, 20), (4, 10)]}
+    check(counts == expected, "Incomplete Skeleton selection")
+    return [fmean(fmean(v.values()) for (arm, _, _), v in cells.items() if arm == a) for a in ARMS]
+
+
 def verify(path, rounds=None):
     doc = json.loads(path.with_suffix(".json").read_text(encoding="utf8"))
     index = {x["trial"]: x for x in read_csv(HERE.parents[1] / "INDEX.csv") if x["format"] != "mesh"}
@@ -121,7 +163,7 @@ def verify(path, rounds=None):
     check(type(doc["runs"]) is int and doc["runs"] in (4, 8, 12), "Expected complete rounds")
     n = doc["runs"] // len(ARMS)
     check(doc["all_assigned"] is (n == len(REPS)), "Incorrect assignment flag")
-    check(doc["checked_controls"] == 2, "Missing control checks")
+    check_evidence(path.stem, doc)
     check(len(all_rows) == 3864 * n, "Expected two scoring rules and four conditions per run")
     output = {}
     flags = set()
@@ -203,6 +245,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--rounds", type=int, choices=REPS, help="Compare the first N runs of all models")
     parser.add_argument("--breakdown", action="store_true", help="List scores for each visual tier")
+    parser.add_argument("--skeleton", action="store_true", help="Also report the 30 groups within full runs")
     args = parser.parse_args()
     files = sorted(HERE.glob("*.csv"))
     check(files, "Missing scores")
@@ -214,6 +257,10 @@ if __name__ == "__main__":
                 f"{file.stem:8} {rule:7} {values}   paired gap {pair['gap_pp']:+.2f} pp"
                 f"   {pair['kept']}/{pair['groups']} groups   {pair['questions']}/172 questions"
             )
+            if args.skeleton:
+                scores = skeleton(file, rule, args.rounds)
+                m = " ".join(f"{v * 100:5.2f}" for v in scores)
+                print(f"    Skeleton      n=30   {m}   gap {100 * (scores[0] - scores[1]):+.2f} pp")
             if args.breakdown:
                 for tier, row in result["tiers"].items():
                     m = " ".join(f"{v * 100:5.2f}" for v in row["scores"])

@@ -12,6 +12,7 @@ These runs cover **255 questions**. The first table reports accuracy on the 172 
 | [gpt-6.2-sol](sol.json) | 3 | 47.04 | 38.03 | 26.02 | 23.16 | +9.01 |
 | [claude-opus-5-5](opus55.json) | 2 | 46.08 | 34.30 | 27.76 | 25.29 | +11.77 |
 | [claude-opus-5-6](opus56.json) | 2 | 55.09 | 42.88 | 27.11 | 24.35 | +12.21 |
+| [gemini-4-neon-xhigh](neon.json) | 3 | 45.93 | 40.12 | 26.07 | 26.41 | +5.81 |
 
 Gap is ordered minus shuffled. We average four videos within each of ten scene questions, then weight all questions equally across the reported runs. Each condition has 202 exact-match inputs and 83 structured inputs per run. The still condition uses one sampled image per clip. See [how each input is built](../../observer.py).
 
@@ -25,23 +26,33 @@ Claude Code runs share a usage limit. The table above counts only rounds that co
 | gpt-6.2-sol | 46.51 | 36.99 | 25.29 | 22.38 | +9.52 |
 | claude-opus-5-5 | 46.08 | 34.30 | 27.76 | 25.29 | +11.77 |
 | claude-opus-5-6 | 55.09 | 42.88 | 27.11 | 24.35 | +12.21 |
+| gemini-4-neon-xhigh | 46.37 | 40.55 | 26.38 | 26.45 | +5.81 |
 
 See the [tracking format audit](tracking/) for strict arrays, one-row-per-line responses and a static-box baseline. The 172-question exact-match table is unaffected.
 
 ## Request audit
 
-Each row links to the trial credits. The last four columns count excluded trials in the named condition, with 285 inputs per condition per run.
+Each row links to trial credits. The retained count includes responses with invalid formats. The last four columns count excluded trials in the named condition, with 285 inputs per condition per run.
 
-| Model | Client | Verified | Ordered | Shuffled | Still | Text |
+| Model | Client | Retained | Ordered | Shuffled | Still | Text |
 |---|---|---:|---:|---:|---:|---:|
 | [gpt-6.3-astra](astra.csv) | Codex CLI 0.179.0 | 3,256/3,420 | 51 | 58 | 39 | 16 |
 | [gpt-6.2-sol](sol.csv) | Codex CLI 0.179.0 | 3,259/3,420 | 61 | 53 | 20 | 27 |
 | [claude-opus-5-5](opus55.csv) | Claude Code 2.1.356 | 2,278/2,280 | 0 | 0 | 0 | 2 |
 | [claude-opus-5-6](opus56.csv) | Claude Code 2.1.356 | 2,261/2,280 | 9 | 5 | 2 | 3 |
+| [gemini-4-neon-xhigh](neon.csv) | API · xhigh | 3,412/3,420 | 3 | 2 | 2 | 1 |
 
-Each process used a fresh context at high effort. The host supplied the prompt and up to 64 PNGs together. The client ran two unscored image-order controls per model before scoring. Accepted trials require evidence of one inference request and no tool calls. Codex ran with the [pinned CLI adapter](https://github.com/dangxingyu/noisybench/tree/6dc602464d326a05d4d6368589c1a8a02b285061/examples/onepass) on Linux. Claude Code ran in an isolated macOS workspace with the same packets. The local cost guard tracks usage separately from the single-request checks.
+For Codex and Claude Code, each process used a fresh context at high effort. Both clients ran two unscored image-order controls per model. The client sent the prompt and up to 64 PNGs together. Retained CLI trials require evidence of one inference request and no tool calls. Codex ran with the [pinned CLI adapter](https://github.com/dangxingyu/noisybench/tree/6dc602464d326a05d4d6368589c1a8a02b285061/examples/onepass) on Linux. Claude Code ran in an isolated macOS workspace with the same packets. The local cost guard tracks usage separately from the single-request checks.
 
-Every reported cell has a recorded status. Some traces contained multiple request events. These events alone cannot tell us how often the provider performed inference. Trials that failed the request checks are marked `excluded` and receive zero credit without a retry. `all_assigned` records whether the table covers all three planned runs. `complete_design` also requires zero exclusions. Format errors and abstentions also score zero and have their own status. Model outputs and session identifiers are omitted.
+Every reported cell has a recorded status. Some CLI traces contained multiple request events. These events alone cannot tell us how often the provider performed inference. Trials that failed the request checks are marked `excluded` and receive zero credit, with no replacement answer. `all_assigned` records whether the table covers all three planned runs. `complete_design` also requires zero exclusions. Format errors and abstentions also score zero and have their own status. Model outputs and session identifiers are omitted.
+
+### Gemini 4 Neon
+
+This external submission used an API at **xhigh** with tools disabled. It covers 3,420 inputs across three rounds. We checked the 3,420 packet fingerprints, frame counts totaling 110,394 images and all prompts against v49, then regraded the final answers. The resulting 11,592 per-metric entries matched the submitted report before the request check. The archive did not include the two separate image-order controls used by the CLI adapters. We can check the submission records but cannot independently observe how the provider processed each request.
+
+Eight interrupted streams were retried. Those eight trials receive zero credit in all tables, including the tracking diagnostic. This adjustment left every official bounded metric unchanged. Usage records for 1,501 trials contain an initial prompt count and more than 65,536 completion tokens, consistent with provider-side continuation. Five of those also had a transport retry. We count requests at the client boundary. The input protocol uses fixed images. The inference budgets differ across models.
+
+The [One-shot Skeleton row](https://dangxingyu.github.io/noisybench/leaderboard/?lang=en&board=one-shot&model=Neon#qa) uses the 720 existing records for the 30 groups marked in INDEX.csv. It includes one of the eight exclusions. No separate original-harness run was submitted. Run `python scores/v49/verify.py --skeleton` to extract these groups from each full evaluation. Earlier Skeleton results for other clients are separate runs.
 
 ## Order gap by visual tier
 
@@ -53,6 +64,7 @@ Each gap below is ordered accuracy minus shuffled accuracy in percentage points.
 | gpt-6.2-sol | +17.89 | +1.67 | +0.33 | 0.00 |
 | claude-opus-5-5 | +22.56 | +2.50 | +1.50 | 0.00 |
 | claude-opus-5-6 | +20.12 | +2.50 | +7.00 | 0.00 |
+| gemini-4-neon-xhigh | +13.82 | -0.83 | -2.00 | 3.33 |
 
 ## Sensitivity to exclusions
 
@@ -64,6 +76,7 @@ Keep a question in a given run only when both ordered and shuffled observations 
 | gpt-6.2-sol | 438/516 | 171/172 | 50.24 | 39.89 | +10.36 |
 | claude-opus-5-5 | 344/344 | 172/172 | 46.08 | 34.30 | +11.77 |
 | claude-opus-5-6 | 341/344 | 172/172 | 55.38 | 42.88 | +12.50 |
+| gemini-4-neon-xhigh | 512/516 | 172/172 | 46.03 | 40.21 | +5.81 |
 
 ## Recompute offline
 
