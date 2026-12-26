@@ -17,10 +17,30 @@ def rows(path):
         yield from csv.DictReader(handle)
 
 
-def check_ordered(folder, index, model, provider):
+def check_retries(folder, index, name, report):
+    policy = report['empty_retry']
+    require((policy['original_max_tokens'], policy['retry_max_tokens']) == (8192, 32768), 'Wrong limits')
+    attempts = [r for r in rows(folder.parents[1] / 'empty-retries.csv') if r['model'] == name]
+    keys = {(r['repetition'], r['label']) for r in attempts}
+    require(len(keys) == len(attempts) == policy['retried'], 'Missing or duplicate retry')
+    require(all(rep in ('1', '2', '3') and k in index for rep, k in keys), 'Unknown trial')
+    require(all(r['original_finish'] == 'length' and r['original_empty'] == '1'
+                and r['retry_empty'] in ('0', '1') and r['retry_finish'] in ('stop', 'length')
+                for r in attempts), 'Ineligible retry')
+    require(sum(int(index[k]['skeleton']) for _, k in keys) == policy['skeleton_retried'], 'Wrong subset')
+    remaining = [r for r in attempts if r['retry_empty'] == '1']
+    require(len(remaining) == policy['remaining_empty'] and
+            all(r['valid'] == '0' and float(r['trial_credit']) == 0 for r in remaining), 'Wrong empty score')
+    length = policy['original_length'] - len(keys) + sum(r['retry_finish'] == 'length' for r in attempts)
+    require(length == report['transport']['length'], 'Truncation count mismatch')
+
+
+def check_ordered(folder, index, name, model, provider):
     report = json.loads((folder / 'report.json').read_text())
     meta = report['transport']
-    require(report['mode'] == 'openrouter-one-pass' and report['series'] == model + '-high', 'Wrong series')
+    require(report['mode'] == 'openrouter-ordered-empty-retry' and
+            report['series'] == model + '-high', 'Wrong series')
+    check_retries(folder, index, name, report)
     require(meta['provider'] == report['adapter'] == provider and meta['effort'] == 'high', 'Wrong provider')
     require(report['subset'] == 'full' and report['runs'] == 3 and report['checked_controls'] == 2, 'Bad scope')
     require(report['complete_design'] is False and report['all_assigned'] is False, 'Ordered-only design')

@@ -2,28 +2,34 @@
 
 [Interactive leaderboard](https://dangxingyu.github.io/noisybench/leaderboard/?lang=en#full) · [Excel workbook](https://github.com/dangxingyu/noisybench/raw/refs/heads/main/scores/v49/ordered/NoisyBench-v49-ordered.xlsx) · [Models](summary.csv) · [Questions](questions.csv)
 
-The thirteen rows in the [model table](summary.csv) use each model's complete runs. Each trial contains ordered images in one client request with tools disabled. Astra and Sol ran through Codex CLI and both Opus models through Claude Code. A collaborator submitted the Gemini API run. See [request checks and exclusions](../#request-audit) before comparing clients.
+The thirteen rows in the [model table](summary.csv) use each model's complete runs. Each request contains ordered images with tools disabled. The OpenRouter rows include the [empty-answer retries](#empty-answers) described below. Astra and Sol ran through Codex CLI and both Opus models through Claude Code. A collaborator submitted the Gemini API run. See [request checks and exclusions](../#request-audit) before comparing clients.
 
 ## OpenRouter
 
-Eight models completed three ordered runs each. Each run combines 60 verified Skeleton inputs with 225 additional inputs. All trials used 64 chronological frames, high reasoning effort, the same provider per model, no fallback and no tools. We checked two input-order controls on archived receipts. The [reports](openrouter/) list the routes and counts. The flag `complete_design` is false because the other three conditions were not run.
+Eight models completed three ordered runs each. Each run covers 60 Skeleton inputs and 225 additional inputs. All requests used 64 chronological frames, high reasoning effort, a fixed provider per model, no fallback and no tools. The [reports](openrouter/) record the provider and input counts. The other three input conditions were not run.
 
-We preserved each failure and retried the same request body in a fresh context on the original route. We scored the first verifiable response, including wrong, invalid, truncated or empty answers. There were 13 unbilled rate limits on five trials and five further trials without a usable response or accounting record. The [retry log](transport.csv) lists one row per affected trial. All 10 were recovered. For Kimi K3 run 1 Q070, the original HTTP 200 lacked accounting details and no usable answer was recorded. Treating all five post-dispatch failures as zero instead would lower both Kimi scores by 0.13 percentage points and leave the rankings unchanged.
+### Empty answers
 
-### Response audit
+We kept all 6,061 nonempty responses, including incorrect, malformed and truncated answers. The other 779 responses reached the output limit without returning any final text. We repeated each of these once in a fresh context with the same request except for `max_tokens`, which increased from 8,192 to 32,768. The replacement always counts, including zeros. Each trial still contributes exactly one response to its original run. This policy applied to the eight OpenRouter rows only.
 
-Counts below refer to the 855 scored trials per model across three ordered runs. A response can both reach the 8,192-token limit and have no final text. The two columns overlap. An empty answer scores zero. The last column counts resubmissions after transport errors or incomplete receipts, excluding rate limits. See [all failed attempts](transport.csv).
+Of the 779 replacements, 678 contained text, 616 met the default format rules and 251 earned at least partial credit. The remaining 101 empty responses scored zero. The [trial log](empty-retries.csv) identifies each replacement by model, repetition and input. The [original results](https://github.com/dangxingyu/noisybench/tree/16b5751a7b7cc00619a03e325e7e1cf50fd5cbdd/scores/v49/ordered) use the first verified responses throughout. The score change also reflects fresh sampling.
 
-| Model | Reached limit | Empty answer | Resubmitted |
-|---|---:|---:|---:|
-| DeepSeek V4.1 Flash 1214 | 280 | 280 | 0 |
-| GLM-5.3 Flash | 42 | 41 | 0 |
-| GLM-5.4 | 15 | 10 | 0 |
-| Gemma 4 31B | 32 | 25 | 0 |
-| Kimi K3 | 141 | 140 | 2 |
-| Kimi K3.1 Pro | 167 | 163 | 2 |
-| MiniMax M3.1 Flash | 119 | 114 | 1 |
-| Qwen4 35B A3B | 10 | 6 | 0 |
+| Model | Empty at first | Returned text | Still empty | Reached limit in scored set |
+|---|---:|---:|---:|---:|
+| DeepSeek V4.1 Flash 1214 | 280 | 244 | 36 | 36 |
+| GLM-5.3 Flash | 41 | 36 | 5 | 6 |
+| GLM-5.4 | 10 | 10 | 0 | 5 |
+| Gemma 4 31B | 25 | 25 | 0 | 7 |
+| Kimi K3 | 140 | 139 | 1 | 2 |
+| Kimi K3.1 Pro | 163 | 148 | 15 | 19 |
+| MiniMax M3.1 Flash | 114 | 70 | 44 | 50 |
+| Qwen4 35B A3B | 6 | 6 | 0 | 4 |
+
+Each row covers 855 scored trials. The final column includes truncated responses with text. In each report, `transport.new` and `transport.reused` describe the original inputs. The `empty_retry` section records how many responses were replaced, including the Skeleton subset. The standalone Skeleton results retain their original protocol.
+
+### Transport failures
+
+The [transport log](transport.csv) records failed requests by stage. We resubmitted identical requests when the provider returned no verifiable response. The initial stage had 13 rate limits on five inputs and five further failures. One follow-up for GLM-5.3 Flash received HTTP 520. All 11 inputs were recovered. The log's finish status and credit refer to the first verified response within that stage. A later empty-answer retry can change the final credit. Reports list transport recoveries after dispatch under `recovered`.
 
 ## Overall
 

@@ -46,8 +46,14 @@ class OrderedTables(unittest.TestCase):
         attempts = list(read_csv(HERE / "transport.csv"))
         keys = {(r["model"], r["repetition"], r["label"]) for r in attempts}
         self.assertEqual(len(keys), len(attempts))
-        self.assertEqual(len(keys), 10)
-        self.assertEqual(sum(int(r["failed_attempts"]) for r in attempts), 18)
+        self.assertEqual(Counter(r["stage"] for r in attempts), {"original": 10, "empty retry": 1})
+        self.assertEqual(sum(int(r["failed_attempts"]) for r in attempts), 19)
+        replacements = list(read_csv(HERE / "empty-retries.csv"))
+        self.assertEqual(len(replacements), 779)
+        self.assertEqual({r["model"] for r in replacements}, {m for m, _, _ in OPEN.values()})
+        self.assertEqual(sum(int(r["retry_empty"]) for r in replacements), 101)
+        self.assertEqual(sum(int(r["valid"]) for r in replacements), 616)
+        self.assertEqual(sum(float(r["trial_credit"]) > 0 for r in replacements), 251)
         self.assertTrue(all(r["condition"] == "ordered" and r["retry"] == "same payload"
                             for r in attempts))
         for slug, (model, _, _) in OPEN.items():
@@ -59,14 +65,29 @@ class OrderedTables(unittest.TestCase):
             self.assertEqual({(r["repetition"], r["label"]) for r in subset if r["error"] != "rate limit"},
                              {(str(z["repetition"]), z["label"]) for z in report["recovered"]})
             grades = defaultdict(list)
+            valid = {}
             for r in read_csv(folder / "credits.csv"):
                 if r["rule"] == "matched" and r["format"] not in ("boxes", "point_track"):
+                    valid[r["repetition"], r["label"]] = r["status"] == "ok"
                     grades[r["repetition"], r["label"]].append(float(r["credit"]))
             for r in read_csv(folder / "tracking.csv"):
                 if r["metric"] in TASKS[r["format"]][1]:
+                    valid[r["repetition"], r["label"]] = r["status"] in ("strict", "rows")
                     grades[r["repetition"], r["label"]].append(float(r["row_credit"]))
+            self.assertEqual(len(grades), 855)
+            retried = {(r["repetition"], r["label"]): r for r in replacements if r["model"] == model}
+            for key, r in retried.items():
+                self.assertEqual(int(r["valid"]), int(valid[key]))
+                self.assertAlmostEqual(float(r["trial_credit"]), fmean(grades[key]))
             for r in subset:
-                self.assertAlmostEqual(float(r["trial_credit"]), fmean(grades[r["repetition"], r["label"]]))
+                key = r["repetition"], r["label"]
+                if r["stage"] == "original" and key in retried:
+                    self.assertEqual((r["empty_answer"], r["finish"]), ("1", "length"))
+                    self.assertEqual(float(r["trial_credit"]), 0)
+                else:
+                    if r["stage"] == "empty retry":
+                        self.assertEqual(r["finish"], retried[key]["retry_finish"])
+                    self.assertAlmostEqual(float(r["trial_credit"]), fmean(grades[key]))
 
     def test_overall_weights(self):
         tasks = {f: dict.fromkeys(keys, 0) for f, (_, keys) in TASKS.items()}

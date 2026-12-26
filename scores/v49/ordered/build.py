@@ -57,7 +57,7 @@ def fetch(slug, index):
     if slug in OPEN:
         folder = HERE / "openrouter" / slug
         path, alternative = folder / "credits.csv", folder / "tracking.csv"
-        verified, audited, reference = check_ordered(folder, index, *OPEN[slug][1:])
+        verified, audited, reference = check_ordered(folder, index, *OPEN[slug])
         n = 3
     else:
         path = ROOT / (slug + ".csv")

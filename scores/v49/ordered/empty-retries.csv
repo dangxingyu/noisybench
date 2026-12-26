@@ -1,0 +1,780 @@
+model,repetition,label,original_finish,original_empty,retry_finish,retry_empty,valid,trial_credit
+DeepSeek V4.1 Flash 1214,1,B07,length,1,length,1,0,0.0
+DeepSeek V4.1 Flash 1214,1,B08,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,1,B09,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,1,B11,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,1,B12,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,1,B13,length,1,stop,0,1,1.0
+DeepSeek V4.1 Flash 1214,1,B14,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,1,B15,length,1,stop,0,1,1.0
+DeepSeek V4.1 Flash 1214,1,B16,length,1,stop,0,1,1.0
+DeepSeek V4.1 Flash 1214,1,B18,length,1,stop,0,1,1.0
+DeepSeek V4.1 Flash 1214,1,B19,length,1,stop,0,1,1.0
+DeepSeek V4.1 Flash 1214,1,B25,length,1,stop,0,1,1.0
+DeepSeek V4.1 Flash 1214,1,B27,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,1,B28,length,1,stop,0,1,1.0
+DeepSeek V4.1 Flash 1214,1,B29,length,1,stop,0,1,1.0
+DeepSeek V4.1 Flash 1214,1,B30,length,1,length,1,0,0.0
+DeepSeek V4.1 Flash 1214,1,B31,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,1,B32,length,1,stop,0,1,1.0
+DeepSeek V4.1 Flash 1214,1,B33,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,1,B34,length,1,stop,0,1,1.0
+DeepSeek V4.1 Flash 1214,1,B35,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,1,B36,length,1,length,1,0,0.0
+DeepSeek V4.1 Flash 1214,1,B37,length,1,length,1,0,0.0
+DeepSeek V4.1 Flash 1214,1,B38,length,1,stop,0,1,1.0
+DeepSeek V4.1 Flash 1214,1,B39,length,1,length,1,0,0.0
+DeepSeek V4.1 Flash 1214,1,B40,length,1,stop,0,1,1.0
+DeepSeek V4.1 Flash 1214,1,B41,length,1,stop,0,1,1.0
+DeepSeek V4.1 Flash 1214,1,B42,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,1,B43,length,1,length,1,0,0.0
+DeepSeek V4.1 Flash 1214,1,B44,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,1,B45,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,1,B46,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,1,B47,length,1,stop,0,1,1.0
+DeepSeek V4.1 Flash 1214,1,B48,length,1,stop,0,1,1.0
+DeepSeek V4.1 Flash 1214,1,B49,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,1,B50,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,1,MX02A,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,1,MX08A,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,1,Q002,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,1,Q004,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,1,Q006,length,1,stop,0,1,1.0
+DeepSeek V4.1 Flash 1214,1,Q010,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,1,Q011,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,1,Q012,length,1,stop,0,1,1.0
+DeepSeek V4.1 Flash 1214,1,Q013,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,1,Q015,length,1,stop,0,1,1.0
+DeepSeek V4.1 Flash 1214,1,Q018,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,1,Q019,length,1,stop,0,0,0.0
+DeepSeek V4.1 Flash 1214,1,Q020,length,1,stop,0,0,0.0
+DeepSeek V4.1 Flash 1214,1,Q021,length,1,stop,0,0,0.0
+DeepSeek V4.1 Flash 1214,1,Q022,length,1,stop,0,0,0.0
+DeepSeek V4.1 Flash 1214,1,Q030,length,1,stop,0,1,1.0
+DeepSeek V4.1 Flash 1214,1,Q033,length,1,stop,0,1,1.0
+DeepSeek V4.1 Flash 1214,1,Q034,length,1,stop,0,1,1.0
+DeepSeek V4.1 Flash 1214,1,Q036,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,1,Q037,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,1,Q038,length,1,length,1,0,0.0
+DeepSeek V4.1 Flash 1214,1,Q042,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,1,Q054,length,1,stop,0,1,0.13788313689421725
+DeepSeek V4.1 Flash 1214,1,Q055,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,1,Q059,length,1,stop,0,1,0.2078207097657776
+DeepSeek V4.1 Flash 1214,1,Q062,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,1,Q064,length,1,stop,0,1,0.13333333333333333
+DeepSeek V4.1 Flash 1214,1,Q065,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,1,Q067,length,1,length,1,0,0.0
+DeepSeek V4.1 Flash 1214,1,Q069,length,1,stop,0,1,0.1481916209206807
+DeepSeek V4.1 Flash 1214,1,Q070,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,1,Q072,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,1,Q074,length,1,stop,0,1,0.07407407407407407
+DeepSeek V4.1 Flash 1214,1,Q077,length,1,length,1,0,0.0
+DeepSeek V4.1 Flash 1214,1,Q080,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,1,Q097,length,1,stop,0,0,0.0
+DeepSeek V4.1 Flash 1214,1,Q104,length,1,stop,0,1,0.3544716377314791
+DeepSeek V4.1 Flash 1214,1,Q114,length,1,stop,0,1,0.04746459897166976
+DeepSeek V4.1 Flash 1214,1,Q115,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,1,Q117,length,1,length,1,0,0.0
+DeepSeek V4.1 Flash 1214,1,Q127,length,1,length,1,0,0.0
+DeepSeek V4.1 Flash 1214,1,Q129,length,1,stop,0,1,0.13333333333333333
+DeepSeek V4.1 Flash 1214,1,Q144,length,1,stop,0,1,0.13333333333333333
+DeepSeek V4.1 Flash 1214,1,Q145,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,1,Q150,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,1,Q157,length,1,stop,0,1,0.2857142857142857
+DeepSeek V4.1 Flash 1214,1,Q159,length,1,stop,0,1,0.13333333333333333
+DeepSeek V4.1 Flash 1214,1,Q164,length,1,stop,0,1,0.07407407407407407
+DeepSeek V4.1 Flash 1214,1,Q170,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,1,Q174,length,1,stop,0,1,0.2574662037218114
+DeepSeek V4.1 Flash 1214,1,Q175,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,1,Q177,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,1,Q182,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,1,Q190,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,1,Q195,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,1,Q197,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,2,B07,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,2,B08,length,1,stop,0,1,1.0
+DeepSeek V4.1 Flash 1214,2,B09,length,1,stop,0,1,1.0
+DeepSeek V4.1 Flash 1214,2,B10,length,1,stop,0,1,1.0
+DeepSeek V4.1 Flash 1214,2,B11,length,1,stop,0,1,1.0
+DeepSeek V4.1 Flash 1214,2,B12,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,2,B13,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,2,B15,length,1,stop,0,1,1.0
+DeepSeek V4.1 Flash 1214,2,B16,length,1,stop,0,1,1.0
+DeepSeek V4.1 Flash 1214,2,B18,length,1,stop,0,1,1.0
+DeepSeek V4.1 Flash 1214,2,B27,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,2,B28,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,2,B29,length,1,stop,0,1,1.0
+DeepSeek V4.1 Flash 1214,2,B30,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,2,B31,length,1,length,1,0,0.0
+DeepSeek V4.1 Flash 1214,2,B32,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,2,B33,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,2,B34,length,1,stop,0,1,1.0
+DeepSeek V4.1 Flash 1214,2,B35,length,1,length,1,0,0.0
+DeepSeek V4.1 Flash 1214,2,B36,length,1,stop,0,1,1.0
+DeepSeek V4.1 Flash 1214,2,B37,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,2,B38,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,2,B39,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,2,B40,length,1,stop,0,1,1.0
+DeepSeek V4.1 Flash 1214,2,B41,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,2,B42,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,2,B43,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,2,B44,length,1,stop,0,1,1.0
+DeepSeek V4.1 Flash 1214,2,B45,length,1,length,1,0,0.0
+DeepSeek V4.1 Flash 1214,2,B46,length,1,length,1,0,0.0
+DeepSeek V4.1 Flash 1214,2,B47,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,2,B48,length,1,stop,0,1,1.0
+DeepSeek V4.1 Flash 1214,2,B49,length,1,length,1,0,0.0
+DeepSeek V4.1 Flash 1214,2,B50,length,1,stop,0,1,1.0
+DeepSeek V4.1 Flash 1214,2,MX08A,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,2,Q002,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,2,Q004,length,1,stop,0,1,1.0
+DeepSeek V4.1 Flash 1214,2,Q006,length,1,stop,0,1,1.0
+DeepSeek V4.1 Flash 1214,2,Q010,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,2,Q012,length,1,stop,0,1,1.0
+DeepSeek V4.1 Flash 1214,2,Q013,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,2,Q014,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,2,Q017,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,2,Q019,length,1,stop,0,0,0.0
+DeepSeek V4.1 Flash 1214,2,Q020,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,2,Q021,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,2,Q022,length,1,stop,0,0,0.0
+DeepSeek V4.1 Flash 1214,2,Q034,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,2,Q035,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,2,Q036,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,2,Q038,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,2,Q039,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,2,Q040,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,2,Q042,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,2,Q046,length,1,stop,0,0,0.0
+DeepSeek V4.1 Flash 1214,2,Q060,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,2,Q062,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,2,Q064,length,1,stop,0,1,0.13333333333333333
+DeepSeek V4.1 Flash 1214,2,Q067,length,1,length,1,0,0.0
+DeepSeek V4.1 Flash 1214,2,Q072,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,2,Q074,length,1,stop,0,1,0.19679654712114725
+DeepSeek V4.1 Flash 1214,2,Q075,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,2,Q077,length,1,length,1,0,0.0
+DeepSeek V4.1 Flash 1214,2,Q080,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,2,Q084,length,1,stop,0,1,0.17017241121999213
+DeepSeek V4.1 Flash 1214,2,Q085,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,2,Q087,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,2,Q097,length,1,length,1,0,0.0
+DeepSeek V4.1 Flash 1214,2,Q114,length,1,stop,0,1,0.03003538570417551
+DeepSeek V4.1 Flash 1214,2,Q115,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,2,Q117,length,1,length,1,0,0.0
+DeepSeek V4.1 Flash 1214,2,Q120,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,2,Q122,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,2,Q124,length,1,stop,0,1,0.13333333333333333
+DeepSeek V4.1 Flash 1214,2,Q125,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,2,Q127,length,1,length,1,0,0.0
+DeepSeek V4.1 Flash 1214,2,Q129,length,1,stop,0,1,0.04511703044309229
+DeepSeek V4.1 Flash 1214,2,Q135,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,2,Q139,length,1,stop,0,1,0.13333333333333333
+DeepSeek V4.1 Flash 1214,2,Q144,length,1,stop,0,1,0.13333333333333333
+DeepSeek V4.1 Flash 1214,2,Q154,length,1,stop,0,1,0.13333333333333333
+DeepSeek V4.1 Flash 1214,2,Q155,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,2,Q157,length,1,length,1,0,0.0
+DeepSeek V4.1 Flash 1214,2,Q159,length,1,stop,0,1,0.13333333333333333
+DeepSeek V4.1 Flash 1214,2,Q165,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,2,Q170,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,2,Q174,length,1,stop,0,1,0.13333333333333333
+DeepSeek V4.1 Flash 1214,2,Q179,length,1,length,1,0,0.0
+DeepSeek V4.1 Flash 1214,2,Q180,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,2,Q185,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,2,Q195,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,2,Q200,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,3,B07,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,3,B08,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,3,B09,length,1,stop,0,1,1.0
+DeepSeek V4.1 Flash 1214,3,B10,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,3,B11,length,1,stop,0,1,1.0
+DeepSeek V4.1 Flash 1214,3,B12,length,1,stop,0,1,1.0
+DeepSeek V4.1 Flash 1214,3,B13,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,3,B14,length,1,stop,0,1,1.0
+DeepSeek V4.1 Flash 1214,3,B15,length,1,stop,0,1,1.0
+DeepSeek V4.1 Flash 1214,3,B17,length,1,stop,0,1,1.0
+DeepSeek V4.1 Flash 1214,3,B22,length,1,stop,0,1,1.0
+DeepSeek V4.1 Flash 1214,3,B27,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,3,B28,length,1,stop,0,1,1.0
+DeepSeek V4.1 Flash 1214,3,B29,length,1,stop,0,1,1.0
+DeepSeek V4.1 Flash 1214,3,B30,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,3,B31,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,3,B32,length,1,length,1,0,0.0
+DeepSeek V4.1 Flash 1214,3,B33,length,1,stop,0,1,1.0
+DeepSeek V4.1 Flash 1214,3,B34,length,1,length,1,0,0.0
+DeepSeek V4.1 Flash 1214,3,B35,length,1,length,1,0,0.0
+DeepSeek V4.1 Flash 1214,3,B36,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,3,B37,length,1,stop,0,1,1.0
+DeepSeek V4.1 Flash 1214,3,B38,length,1,stop,0,1,1.0
+DeepSeek V4.1 Flash 1214,3,B39,length,1,stop,0,1,1.0
+DeepSeek V4.1 Flash 1214,3,B40,length,1,stop,0,1,1.0
+DeepSeek V4.1 Flash 1214,3,B41,length,1,stop,0,1,1.0
+DeepSeek V4.1 Flash 1214,3,B42,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,3,B43,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,3,B44,length,1,length,1,0,0.0
+DeepSeek V4.1 Flash 1214,3,B45,length,1,length,1,0,0.0
+DeepSeek V4.1 Flash 1214,3,B46,length,1,length,1,0,0.0
+DeepSeek V4.1 Flash 1214,3,B47,length,1,stop,0,1,1.0
+DeepSeek V4.1 Flash 1214,3,B48,length,1,length,1,0,0.0
+DeepSeek V4.1 Flash 1214,3,B49,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,3,B50,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,3,M26,length,1,stop,0,1,1.0
+DeepSeek V4.1 Flash 1214,3,MX02A,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,3,Q002,length,1,stop,0,1,1.0
+DeepSeek V4.1 Flash 1214,3,Q006,length,1,stop,0,1,1.0
+DeepSeek V4.1 Flash 1214,3,Q010,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,3,Q012,length,1,stop,0,1,1.0
+DeepSeek V4.1 Flash 1214,3,Q013,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,3,Q018,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,3,Q019,length,1,stop,0,0,0.0
+DeepSeek V4.1 Flash 1214,3,Q020,length,1,stop,0,0,0.0
+DeepSeek V4.1 Flash 1214,3,Q021,length,1,stop,0,0,0.0
+DeepSeek V4.1 Flash 1214,3,Q022,length,1,stop,0,0,0.0
+DeepSeek V4.1 Flash 1214,3,Q030,length,1,stop,0,1,1.0
+DeepSeek V4.1 Flash 1214,3,Q034,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,3,Q035,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,3,Q036,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,3,Q037,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,3,Q038,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,3,Q039,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,3,Q042,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,3,Q055,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,3,Q057,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,3,Q059,length,1,stop,0,1,0.13333333333333333
+DeepSeek V4.1 Flash 1214,3,Q062,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,3,Q064,length,1,stop,0,1,0.3269183490952259
+DeepSeek V4.1 Flash 1214,3,Q067,length,1,length,1,0,0.0
+DeepSeek V4.1 Flash 1214,3,Q069,length,1,stop,0,1,0.13333333333333333
+DeepSeek V4.1 Flash 1214,3,Q074,length,1,stop,0,1,0.24405835411373913
+DeepSeek V4.1 Flash 1214,3,Q075,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,3,Q077,length,1,stop,0,0,0.0
+DeepSeek V4.1 Flash 1214,3,Q097,length,1,length,1,0,0.0
+DeepSeek V4.1 Flash 1214,3,Q101,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,3,Q110,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,3,Q114,length,1,stop,0,1,0.1972735760971055
+DeepSeek V4.1 Flash 1214,3,Q115,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,3,Q117,length,1,length,1,0,0.0
+DeepSeek V4.1 Flash 1214,3,Q119,length,1,length,1,0,0.0
+DeepSeek V4.1 Flash 1214,3,Q120,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,3,Q122,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,3,Q127,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,3,Q129,length,1,length,1,0,0.0
+DeepSeek V4.1 Flash 1214,3,Q134,length,1,stop,0,1,0.07407407407407407
+DeepSeek V4.1 Flash 1214,3,Q135,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,3,Q139,length,1,stop,0,1,0.13333333333333333
+DeepSeek V4.1 Flash 1214,3,Q145,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,3,Q150,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,3,Q155,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,3,Q157,length,1,length,1,0,0.0
+DeepSeek V4.1 Flash 1214,3,Q159,length,1,stop,0,1,0.09826993994990063
+DeepSeek V4.1 Flash 1214,3,Q169,length,1,stop,0,1,0.13333333333333333
+DeepSeek V4.1 Flash 1214,3,Q170,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,3,Q172,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,3,Q174,length,1,stop,0,1,0.2574662037218114
+DeepSeek V4.1 Flash 1214,3,Q175,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,3,Q179,length,1,stop,0,1,0.13333333333333333
+DeepSeek V4.1 Flash 1214,3,Q180,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,3,Q185,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,3,Q189,length,1,stop,0,1,0.13333333333333333
+DeepSeek V4.1 Flash 1214,3,Q190,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,3,Q192,length,1,stop,0,1,0.0
+DeepSeek V4.1 Flash 1214,3,Q199,length,1,stop,0,1,0.13333333333333333
+GLM-5.3 Flash,1,B13,length,1,stop,0,1,0.0
+GLM-5.3 Flash,1,B14,length,1,stop,0,1,1.0
+GLM-5.3 Flash,1,B31,length,1,stop,0,1,0.0
+GLM-5.3 Flash,1,B35,length,1,stop,0,1,0.0
+GLM-5.3 Flash,1,B38,length,1,stop,0,1,0.0
+GLM-5.3 Flash,1,B39,length,1,stop,0,1,0.0
+GLM-5.3 Flash,1,B41,length,1,length,1,0,0.0
+GLM-5.3 Flash,1,B42,length,1,stop,0,1,0.0
+GLM-5.3 Flash,1,B43,length,1,stop,0,1,0.0
+GLM-5.3 Flash,1,B44,length,1,length,1,0,0.0
+GLM-5.3 Flash,1,B45,length,1,stop,0,1,0.0
+GLM-5.3 Flash,1,B46,length,1,stop,0,1,1.0
+GLM-5.3 Flash,1,B47,length,1,stop,0,1,0.0
+GLM-5.3 Flash,1,B48,length,1,length,1,0,0.0
+GLM-5.3 Flash,1,B50,length,1,stop,0,1,0.0
+GLM-5.3 Flash,1,Q127,length,1,stop,0,1,0.0
+GLM-5.3 Flash,2,B31,length,1,stop,0,1,0.0
+GLM-5.3 Flash,2,B32,length,1,stop,0,1,1.0
+GLM-5.3 Flash,2,B35,length,1,length,1,0,0.0
+GLM-5.3 Flash,2,B43,length,1,stop,0,1,0.0
+GLM-5.3 Flash,2,B46,length,1,stop,0,1,0.0
+GLM-5.3 Flash,2,B47,length,1,stop,0,1,0.0
+GLM-5.3 Flash,2,B49,length,1,stop,0,1,1.0
+GLM-5.3 Flash,2,B50,length,1,stop,0,1,1.0
+GLM-5.3 Flash,2,Q097,length,1,stop,0,0,0.0
+GLM-5.3 Flash,2,Q127,length,1,stop,0,1,0.0
+GLM-5.3 Flash,3,B11,length,1,stop,0,1,1.0
+GLM-5.3 Flash,3,B17,length,1,stop,0,1,1.0
+GLM-5.3 Flash,3,B31,length,1,stop,0,1,0.0
+GLM-5.3 Flash,3,B32,length,1,stop,0,1,1.0
+GLM-5.3 Flash,3,B33,length,1,stop,0,1,0.0
+GLM-5.3 Flash,3,B37,length,1,stop,0,1,1.0
+GLM-5.3 Flash,3,B38,length,1,stop,0,1,0.0
+GLM-5.3 Flash,3,B39,length,1,stop,0,1,0.0
+GLM-5.3 Flash,3,B40,length,1,stop,0,1,0.0
+GLM-5.3 Flash,3,B43,length,1,stop,0,1,1.0
+GLM-5.3 Flash,3,B45,length,1,length,1,0,0.0
+GLM-5.3 Flash,3,B47,length,1,stop,0,1,1.0
+GLM-5.3 Flash,3,B50,length,1,stop,0,1,0.0
+GLM-5.3 Flash,3,Q097,length,1,stop,0,0,0.0
+GLM-5.3 Flash,3,Q127,length,1,stop,0,1,0.0
+GLM-5.4,1,B13,length,1,stop,0,1,1.0
+GLM-5.4,1,B36,length,1,stop,0,1,1.0
+GLM-5.4,1,B41,length,1,stop,0,1,1.0
+GLM-5.4,2,B46,length,1,stop,0,1,0.0
+GLM-5.4,2,B50,length,1,stop,0,1,1.0
+GLM-5.4,3,B08,length,1,stop,0,1,1.0
+GLM-5.4,3,B32,length,1,stop,0,1,0.0
+GLM-5.4,3,B34,length,1,stop,0,1,0.0
+GLM-5.4,3,B38,length,1,stop,0,1,0.0
+GLM-5.4,3,B49,length,1,stop,0,1,0.0
+Gemma 4 31B,1,B28,length,1,stop,0,1,1.0
+Gemma 4 31B,1,B29,length,1,stop,0,1,0.0
+Gemma 4 31B,1,B33,length,1,stop,0,1,0.0
+Gemma 4 31B,1,B35,length,1,stop,0,1,1.0
+Gemma 4 31B,1,B39,length,1,stop,0,1,1.0
+Gemma 4 31B,1,B42,length,1,stop,0,1,0.0
+Gemma 4 31B,1,B44,length,1,stop,0,1,0.0
+Gemma 4 31B,1,B45,length,1,stop,0,1,0.0
+Gemma 4 31B,1,B46,length,1,stop,0,1,1.0
+Gemma 4 31B,1,B47,length,1,stop,0,1,0.0
+Gemma 4 31B,1,Q021,length,1,stop,0,0,0.0
+Gemma 4 31B,1,Q097,length,1,stop,0,0,0.0
+Gemma 4 31B,2,B12,length,1,stop,0,1,0.0
+Gemma 4 31B,2,B18,length,1,stop,0,1,0.0
+Gemma 4 31B,2,B31,length,1,stop,0,1,1.0
+Gemma 4 31B,2,B36,length,1,stop,0,1,0.0
+Gemma 4 31B,2,B38,length,1,stop,0,1,0.0
+Gemma 4 31B,2,B39,length,1,stop,0,1,0.0
+Gemma 4 31B,2,B46,length,1,stop,0,1,0.0
+Gemma 4 31B,2,Q020,length,1,stop,0,0,0.0
+Gemma 4 31B,3,B13,length,1,stop,0,1,0.0
+Gemma 4 31B,3,B41,length,1,stop,0,1,0.0
+Gemma 4 31B,3,B47,length,1,stop,0,1,1.0
+Gemma 4 31B,3,Q019,length,1,stop,0,0,0.0
+Gemma 4 31B,3,Q127,length,1,stop,0,0,0.0
+Kimi K3,1,B08,length,1,stop,0,1,1.0
+Kimi K3,1,B09,length,1,stop,0,1,0.0
+Kimi K3,1,B12,length,1,stop,0,1,1.0
+Kimi K3,1,B29,length,1,stop,0,1,1.0
+Kimi K3,1,B33,length,1,stop,0,1,0.0
+Kimi K3,1,B34,length,1,stop,0,1,0.0
+Kimi K3,1,B35,length,1,stop,0,1,0.0
+Kimi K3,1,B36,length,1,stop,0,1,1.0
+Kimi K3,1,B37,length,1,stop,0,1,1.0
+Kimi K3,1,B38,length,1,stop,0,1,0.0
+Kimi K3,1,B39,length,1,stop,0,1,0.0
+Kimi K3,1,B40,length,1,stop,0,1,0.0
+Kimi K3,1,B41,length,1,stop,0,1,0.0
+Kimi K3,1,B42,length,1,stop,0,1,0.0
+Kimi K3,1,B43,length,1,stop,0,1,1.0
+Kimi K3,1,B46,length,1,stop,0,1,1.0
+Kimi K3,1,B47,length,1,stop,0,1,1.0
+Kimi K3,1,Q019,length,1,stop,0,0,0.0
+Kimi K3,1,Q020,length,1,stop,0,0,0.0
+Kimi K3,1,Q021,length,1,stop,0,0,0.0
+Kimi K3,1,Q022,length,1,stop,0,0,0.0
+Kimi K3,1,Q055,length,1,stop,0,1,0.0
+Kimi K3,1,Q060,length,1,stop,0,1,0.0
+Kimi K3,1,Q062,length,1,stop,0,1,0.0
+Kimi K3,1,Q067,length,1,stop,0,0,0.0
+Kimi K3,1,Q070,length,1,stop,0,1,0.0
+Kimi K3,1,Q077,length,1,stop,0,0,0.0
+Kimi K3,1,Q089,length,1,stop,0,1,0.2301223781742082
+Kimi K3,1,Q090,length,1,stop,0,1,0.0
+Kimi K3,1,Q097,length,1,stop,0,0,0.0
+Kimi K3,1,Q099,length,1,stop,0,1,0.010969109911545413
+Kimi K3,1,Q100,length,1,stop,0,1,0.0
+Kimi K3,1,Q104,length,1,stop,0,1,0.3470703416228827
+Kimi K3,1,Q105,length,1,stop,0,1,0.0
+Kimi K3,1,Q115,length,1,stop,0,1,0.0
+Kimi K3,1,Q117,length,1,stop,0,0,0.0
+Kimi K3,1,Q120,length,1,stop,0,1,0.0
+Kimi K3,1,Q127,length,1,stop,0,0,0.0
+Kimi K3,1,Q145,length,1,stop,0,1,0.0
+Kimi K3,1,Q157,length,1,stop,0,0,0.0
+Kimi K3,1,Q162,length,1,stop,0,1,1.0
+Kimi K3,1,Q164,length,1,stop,0,1,0.20221166670174073
+Kimi K3,1,Q165,length,1,stop,0,1,0.0
+Kimi K3,1,Q169,length,1,stop,0,1,0.0511585942215556
+Kimi K3,1,Q170,length,1,stop,0,1,0.0
+Kimi K3,1,Q175,length,1,stop,0,1,0.0
+Kimi K3,1,Q184,length,1,stop,0,1,0.0470031694266409
+Kimi K3,1,Q185,length,1,stop,0,1,0.0
+Kimi K3,1,Q190,length,1,stop,0,1,0.0
+Kimi K3,1,Q200,length,1,stop,0,1,0.0
+Kimi K3,2,B07,length,1,stop,0,1,0.0
+Kimi K3,2,B31,length,1,stop,0,1,0.0
+Kimi K3,2,B33,length,1,stop,0,1,0.0
+Kimi K3,2,B34,length,1,stop,0,1,0.0
+Kimi K3,2,B35,length,1,stop,0,1,1.0
+Kimi K3,2,B37,length,1,stop,0,1,1.0
+Kimi K3,2,B38,length,1,stop,0,1,0.0
+Kimi K3,2,B39,length,1,stop,0,1,0.0
+Kimi K3,2,B42,length,1,stop,0,1,1.0
+Kimi K3,2,B46,length,1,stop,0,1,1.0
+Kimi K3,2,B48,length,1,stop,0,1,1.0
+Kimi K3,2,B49,length,1,stop,0,1,0.0
+Kimi K3,2,Q019,length,1,stop,0,0,0.0
+Kimi K3,2,Q020,length,1,stop,0,0,0.0
+Kimi K3,2,Q022,length,1,stop,0,0,0.0
+Kimi K3,2,Q042,length,1,stop,0,1,0.0
+Kimi K3,2,Q055,length,1,stop,0,1,0.0
+Kimi K3,2,Q059,length,1,stop,0,1,0.09386975751821015
+Kimi K3,2,Q065,length,1,stop,0,1,0.0
+Kimi K3,2,Q067,length,1,stop,0,0,0.0
+Kimi K3,2,Q068,length,1,stop,0,1,0.0
+Kimi K3,2,Q069,length,1,stop,0,1,0.03679238582285673
+Kimi K3,2,Q074,length,1,stop,0,1,0.07652622469212032
+Kimi K3,2,Q075,length,1,stop,0,1,0.0
+Kimi K3,2,Q077,length,1,stop,0,0,0.0
+Kimi K3,2,Q080,length,1,stop,0,1,0.0
+Kimi K3,2,Q083,length,1,stop,0,1,0.0
+Kimi K3,2,Q097,length,1,stop,0,0,0.0
+Kimi K3,2,Q100,length,1,stop,0,1,0.0
+Kimi K3,2,Q105,length,1,stop,0,1,0.0
+Kimi K3,2,Q113,length,1,stop,0,1,0.0
+Kimi K3,2,Q114,length,1,stop,0,1,0.04936327955381415
+Kimi K3,2,Q117,length,1,stop,0,0,0.0
+Kimi K3,2,Q127,length,1,stop,0,0,0.0
+Kimi K3,2,Q128,length,1,stop,0,1,0.0
+Kimi K3,2,Q133,length,1,stop,0,1,0.0
+Kimi K3,2,Q136-4,length,1,stop,0,1,0.0
+Kimi K3,2,Q150,length,1,stop,0,1,0.0
+Kimi K3,2,Q157,length,1,stop,0,1,0.0
+Kimi K3,2,Q169,length,1,stop,0,1,0.01723093761676024
+Kimi K3,2,Q170,length,1,stop,0,1,0.0
+Kimi K3,2,Q180,length,1,stop,0,1,0.0
+Kimi K3,2,Q185,length,1,stop,0,1,0.0
+Kimi K3,3,B27,length,1,stop,0,1,1.0
+Kimi K3,3,B31,length,1,stop,0,1,0.0
+Kimi K3,3,B32,length,1,stop,0,1,0.0
+Kimi K3,3,B33,length,1,stop,0,1,0.0
+Kimi K3,3,B34,length,1,stop,0,1,0.0
+Kimi K3,3,B36,length,1,stop,0,1,1.0
+Kimi K3,3,B38,length,1,stop,0,1,0.0
+Kimi K3,3,B39,length,1,stop,0,1,1.0
+Kimi K3,3,B40,length,1,stop,0,1,1.0
+Kimi K3,3,B41,length,1,stop,0,1,0.0
+Kimi K3,3,B42,length,1,stop,0,1,1.0
+Kimi K3,3,B43,length,1,stop,0,1,0.0
+Kimi K3,3,B44,length,1,stop,0,1,1.0
+Kimi K3,3,B46,length,1,stop,0,1,1.0
+Kimi K3,3,B47,length,1,stop,0,1,1.0
+Kimi K3,3,B49,length,1,stop,0,1,0.0
+Kimi K3,3,Q019,length,1,stop,0,0,0.0
+Kimi K3,3,Q020,length,1,stop,0,0,0.0
+Kimi K3,3,Q021,length,1,stop,0,0,0.0
+Kimi K3,3,Q062,length,1,stop,0,1,0.0
+Kimi K3,3,Q067,length,1,length,1,0,0.0
+Kimi K3,3,Q069,length,1,stop,0,1,0.1255214835568166
+Kimi K3,3,Q070,length,1,stop,0,1,0.0
+Kimi K3,3,Q074,length,1,stop,0,1,0.05963643507964694
+Kimi K3,3,Q075,length,1,stop,0,1,0.0
+Kimi K3,3,Q077,length,1,stop,0,0,0.0
+Kimi K3,3,Q079,length,1,stop,0,1,0.11159508198201529
+Kimi K3,3,Q085,length,1,stop,0,1,0.0
+Kimi K3,3,Q090,length,1,stop,0,1,0.0
+Kimi K3,3,Q097,length,1,stop,0,0,0.0
+Kimi K3,3,Q099,length,1,stop,0,1,0.1305245728470437
+Kimi K3,3,Q108,length,1,stop,0,1,0.0
+Kimi K3,3,Q110,length,1,stop,0,1,0.0
+Kimi K3,3,Q115,length,1,stop,0,1,0.0
+Kimi K3,3,Q117,length,1,stop,0,0,0.0
+Kimi K3,3,Q127,length,1,stop,0,0,0.0
+Kimi K3,3,Q129,length,1,stop,0,1,0.011947479511738997
+Kimi K3,3,Q135,length,1,stop,0,1,0.0
+Kimi K3,3,Q136-2,length,1,stop,0,1,1.0
+Kimi K3,3,Q139,length,1,stop,0,1,0.005496221347823371
+Kimi K3,3,Q145,length,1,stop,0,1,0.0
+Kimi K3,3,Q149,length,1,stop,0,1,0.040207174033748294
+Kimi K3,3,Q150,length,1,stop,0,1,0.0
+Kimi K3,3,Q152,length,1,stop,0,1,0.0
+Kimi K3,3,Q155,length,1,stop,0,1,0.0
+Kimi K3,3,Q164,length,1,stop,0,1,0.17264589424474056
+Kimi K3,3,Q200,length,1,stop,0,1,0.0
+Kimi K3.1 Pro,1,B27,length,1,stop,0,1,1.0
+Kimi K3.1 Pro,1,B28,length,1,stop,0,1,1.0
+Kimi K3.1 Pro,1,B30,length,1,stop,0,1,0.0
+Kimi K3.1 Pro,1,B38,length,1,stop,0,1,1.0
+Kimi K3.1 Pro,1,B40,length,1,stop,0,1,1.0
+Kimi K3.1 Pro,1,B41,length,1,stop,0,1,1.0
+Kimi K3.1 Pro,1,B46,length,1,stop,0,1,1.0
+Kimi K3.1 Pro,1,B50,length,1,stop,0,1,1.0
+Kimi K3.1 Pro,1,M16,length,1,stop,0,1,0.0
+Kimi K3.1 Pro,1,Q019,length,1,length,1,0,0.0
+Kimi K3.1 Pro,1,Q020,length,1,stop,0,1,0.0
+Kimi K3.1 Pro,1,Q021,length,1,stop,0,1,0.0
+Kimi K3.1 Pro,1,Q022,length,1,stop,0,1,0.0
+Kimi K3.1 Pro,1,Q036,length,1,stop,0,1,0.0
+Kimi K3.1 Pro,1,Q038,length,1,stop,0,1,0.0
+Kimi K3.1 Pro,1,Q042,length,1,stop,0,1,0.0
+Kimi K3.1 Pro,1,Q059,length,1,stop,0,1,0.035576058639204024
+Kimi K3.1 Pro,1,Q060,length,1,stop,0,1,0.0
+Kimi K3.1 Pro,1,Q061,length,1,stop,0,1,0.0
+Kimi K3.1 Pro,1,Q061-2,length,1,stop,0,1,0.0
+Kimi K3.1 Pro,1,Q067,length,1,length,1,0,0.0
+Kimi K3.1 Pro,1,Q070,length,1,stop,0,1,0.0
+Kimi K3.1 Pro,1,Q074,length,1,stop,0,1,0.14963715459761337
+Kimi K3.1 Pro,1,Q075,length,1,stop,0,1,0.0
+Kimi K3.1 Pro,1,Q077,length,1,stop,0,1,0.0
+Kimi K3.1 Pro,1,Q086,length,1,stop,0,1,0.0
+Kimi K3.1 Pro,1,Q097,length,1,length,1,0,0.0
+Kimi K3.1 Pro,1,Q100,length,1,stop,0,1,0.0
+Kimi K3.1 Pro,1,Q105,length,1,stop,0,1,0.0
+Kimi K3.1 Pro,1,Q115,length,1,stop,0,1,0.0
+Kimi K3.1 Pro,1,Q117,length,1,stop,0,1,0.14285714285714285
+Kimi K3.1 Pro,1,Q119,length,1,stop,0,1,0.16039867064145266
+Kimi K3.1 Pro,1,Q120,length,1,stop,0,1,0.0
+Kimi K3.1 Pro,1,Q127,length,1,length,1,0,0.0
+Kimi K3.1 Pro,1,Q134,length,1,stop,0,1,0.1549951046465854
+Kimi K3.1 Pro,1,Q135,length,1,stop,0,1,0.0
+Kimi K3.1 Pro,1,Q136-2,length,1,stop,0,1,1.0
+Kimi K3.1 Pro,1,Q136-3,length,1,stop,0,1,0.0
+Kimi K3.1 Pro,1,Q139,length,1,stop,0,1,0.01607267645003494
+Kimi K3.1 Pro,1,Q144,length,1,stop,0,1,0.1111111111111111
+Kimi K3.1 Pro,1,Q145,length,1,stop,0,1,0.0
+Kimi K3.1 Pro,1,Q149,length,1,stop,0,1,0.06250812646913048
+Kimi K3.1 Pro,1,Q150,length,1,stop,0,1,0.0
+Kimi K3.1 Pro,1,Q154,length,1,stop,0,1,0.0035103731526661287
+Kimi K3.1 Pro,1,Q155,length,1,stop,0,1,0.0
+Kimi K3.1 Pro,1,Q157,length,1,length,1,0,0.0
+Kimi K3.1 Pro,1,Q159,length,1,stop,0,1,0.12688145791409597
+Kimi K3.1 Pro,1,Q169,length,1,stop,0,1,0.0
+Kimi K3.1 Pro,1,Q175,length,1,stop,0,1,0.0
+Kimi K3.1 Pro,1,Q187,length,1,stop,0,1,0.0
+Kimi K3.1 Pro,1,Q190,length,1,stop,0,1,0.0
+Kimi K3.1 Pro,1,Q192,length,1,stop,0,1,0.0
+Kimi K3.1 Pro,1,Q199,length,1,stop,0,1,0.10591163003183103
+Kimi K3.1 Pro,2,B27,length,1,stop,0,1,1.0
+Kimi K3.1 Pro,2,B28,length,1,stop,0,1,1.0
+Kimi K3.1 Pro,2,B30,length,1,stop,0,1,1.0
+Kimi K3.1 Pro,2,B38,length,1,stop,0,1,1.0
+Kimi K3.1 Pro,2,B41,length,1,stop,0,1,1.0
+Kimi K3.1 Pro,2,B45,length,1,stop,0,1,1.0
+Kimi K3.1 Pro,2,B46,length,1,stop,0,1,1.0
+Kimi K3.1 Pro,2,B48,length,1,stop,0,1,1.0
+Kimi K3.1 Pro,2,B49,length,1,stop,0,1,1.0
+Kimi K3.1 Pro,2,Q016,length,1,stop,0,1,1.0
+Kimi K3.1 Pro,2,Q017,length,1,stop,0,1,0.0
+Kimi K3.1 Pro,2,Q018,length,1,stop,0,1,0.0
+Kimi K3.1 Pro,2,Q019,length,1,length,1,0,0.0
+Kimi K3.1 Pro,2,Q020,length,1,stop,0,1,0.0
+Kimi K3.1 Pro,2,Q021,length,1,stop,0,1,0.0
+Kimi K3.1 Pro,2,Q022,length,1,stop,0,1,0.0
+Kimi K3.1 Pro,2,Q036,length,1,stop,0,1,0.0
+Kimi K3.1 Pro,2,Q038,length,1,stop,0,1,0.0
+Kimi K3.1 Pro,2,Q040,length,1,stop,0,1,0.0
+Kimi K3.1 Pro,2,Q042,length,1,stop,0,1,0.0
+Kimi K3.1 Pro,2,Q045,length,1,stop,0,0,0.0
+Kimi K3.1 Pro,2,Q055,length,1,stop,0,1,0.0
+Kimi K3.1 Pro,2,Q059,length,1,stop,0,1,0.024755316898189866
+Kimi K3.1 Pro,2,Q060,length,1,stop,0,1,0.0
+Kimi K3.1 Pro,2,Q065,length,1,stop,0,1,0.0
+Kimi K3.1 Pro,2,Q067,length,1,length,1,0,0.0
+Kimi K3.1 Pro,2,Q070,length,1,stop,0,1,0.0
+Kimi K3.1 Pro,2,Q077,length,1,stop,0,0,0.0
+Kimi K3.1 Pro,2,Q080,length,1,stop,0,1,0.0
+Kimi K3.1 Pro,2,Q090,length,1,stop,0,1,0.0
+Kimi K3.1 Pro,2,Q097,length,1,length,1,0,0.0
+Kimi K3.1 Pro,2,Q100,length,1,stop,0,1,0.0
+Kimi K3.1 Pro,2,Q105,length,1,stop,0,1,0.0
+Kimi K3.1 Pro,2,Q109,length,1,stop,0,1,0.07150261089367908
+Kimi K3.1 Pro,2,Q110,length,1,stop,0,1,0.0
+Kimi K3.1 Pro,2,Q115,length,1,stop,0,1,0.0
+Kimi K3.1 Pro,2,Q117,length,1,stop,0,1,0.2857142857142857
+Kimi K3.1 Pro,2,Q120,length,1,stop,0,1,0.0
+Kimi K3.1 Pro,2,Q127,length,1,length,1,0,0.0
+Kimi K3.1 Pro,2,Q135,length,1,stop,0,1,0.0
+Kimi K3.1 Pro,2,Q136,length,1,stop,0,1,0.0
+Kimi K3.1 Pro,2,Q136-3,length,1,stop,0,1,0.0
+Kimi K3.1 Pro,2,Q144,length,1,stop,0,1,0.028129395218002815
+Kimi K3.1 Pro,2,Q145,length,1,stop,0,1,0.0
+Kimi K3.1 Pro,2,Q149,length,1,stop,0,1,0.0
+Kimi K3.1 Pro,2,Q155,length,1,stop,0,1,0.0
+Kimi K3.1 Pro,2,Q157,length,1,stop,0,0,0.0
+Kimi K3.1 Pro,2,Q162,length,1,stop,0,1,0.0
+Kimi K3.1 Pro,2,Q165,length,1,stop,0,1,0.0
+Kimi K3.1 Pro,2,Q170,length,1,stop,0,1,0.0
+Kimi K3.1 Pro,2,Q185,length,1,stop,0,1,0.0
+Kimi K3.1 Pro,2,Q190,length,1,stop,0,1,0.0
+Kimi K3.1 Pro,2,Q199,length,1,stop,0,1,0.0557105617932552
+Kimi K3.1 Pro,3,B27,length,1,stop,0,1,1.0
+Kimi K3.1 Pro,3,B28,length,1,stop,0,1,1.0
+Kimi K3.1 Pro,3,B33,length,1,stop,0,1,1.0
+Kimi K3.1 Pro,3,B39,length,1,stop,0,1,1.0
+Kimi K3.1 Pro,3,B43,length,1,stop,0,1,1.0
+Kimi K3.1 Pro,3,B45,length,1,stop,0,1,1.0
+Kimi K3.1 Pro,3,B47,length,1,stop,0,1,1.0
+Kimi K3.1 Pro,3,Q012,length,1,stop,0,1,1.0
+Kimi K3.1 Pro,3,Q017,length,1,stop,0,1,0.0
+Kimi K3.1 Pro,3,Q019,length,1,stop,0,1,0.0
+Kimi K3.1 Pro,3,Q020,length,1,stop,0,1,0.0
+Kimi K3.1 Pro,3,Q021,length,1,stop,0,1,0.0
+Kimi K3.1 Pro,3,Q022,length,1,stop,0,1,0.0
+Kimi K3.1 Pro,3,Q036,length,1,stop,0,1,0.0
+Kimi K3.1 Pro,3,Q037,length,1,stop,0,1,0.0
+Kimi K3.1 Pro,3,Q038,length,1,stop,0,1,0.0
+Kimi K3.1 Pro,3,Q042,length,1,stop,0,1,0.0
+Kimi K3.1 Pro,3,Q043,length,1,stop,0,1,1.0
+Kimi K3.1 Pro,3,Q055,length,1,stop,0,1,0.0
+Kimi K3.1 Pro,3,Q059,length,1,stop,0,1,0.13333333333333333
+Kimi K3.1 Pro,3,Q060,length,1,stop,0,1,0.0
+Kimi K3.1 Pro,3,Q065,length,1,stop,0,1,0.0
+Kimi K3.1 Pro,3,Q067,length,1,length,1,0,0.0
+Kimi K3.1 Pro,3,Q069,length,1,stop,0,1,0.20116738144202548
+Kimi K3.1 Pro,3,Q070,length,1,stop,0,1,0.0
+Kimi K3.1 Pro,3,Q072,length,1,stop,0,1,0.0
+Kimi K3.1 Pro,3,Q075,length,1,stop,0,1,0.0
+Kimi K3.1 Pro,3,Q077,length,1,length,1,0,0.0
+Kimi K3.1 Pro,3,Q080,length,1,stop,0,1,0.0
+Kimi K3.1 Pro,3,Q089,length,1,stop,0,1,0.17399957637551614
+Kimi K3.1 Pro,3,Q097,length,1,length,1,0,0.0
+Kimi K3.1 Pro,3,Q100,length,1,stop,0,0,0.0
+Kimi K3.1 Pro,3,Q105,length,1,stop,0,1,0.0
+Kimi K3.1 Pro,3,Q110,length,1,stop,0,1,0.0
+Kimi K3.1 Pro,3,Q114,length,1,stop,0,1,0.0
+Kimi K3.1 Pro,3,Q115,length,1,stop,0,1,0.0
+Kimi K3.1 Pro,3,Q117,length,1,length,1,0,0.0
+Kimi K3.1 Pro,3,Q119,length,1,stop,0,1,0.12717386329389377
+Kimi K3.1 Pro,3,Q120,length,1,stop,0,1,0.0
+Kimi K3.1 Pro,3,Q125,length,1,stop,0,1,0.0
+Kimi K3.1 Pro,3,Q127,length,1,length,1,0,0.0
+Kimi K3.1 Pro,3,Q135,length,1,stop,0,1,0.0
+Kimi K3.1 Pro,3,Q136-3,length,1,stop,0,1,1.0
+Kimi K3.1 Pro,3,Q145,length,1,stop,0,1,0.0
+Kimi K3.1 Pro,3,Q150,length,1,stop,0,1,0.0
+Kimi K3.1 Pro,3,Q155,length,1,stop,0,1,0.0
+Kimi K3.1 Pro,3,Q157,length,1,length,1,0,0.0
+Kimi K3.1 Pro,3,Q162,length,1,stop,0,1,0.0
+Kimi K3.1 Pro,3,Q165,length,1,stop,0,0,0.0
+Kimi K3.1 Pro,3,Q174,length,1,stop,0,1,0.05558103226152284
+Kimi K3.1 Pro,3,Q175,length,1,stop,0,1,0.0
+Kimi K3.1 Pro,3,Q177,length,1,stop,0,1,0.0
+Kimi K3.1 Pro,3,Q180,length,1,stop,0,1,0.0
+Kimi K3.1 Pro,3,Q186,length,1,stop,0,1,1.0
+Kimi K3.1 Pro,3,Q192,length,1,stop,0,1,0.0
+Kimi K3.1 Pro,3,Q195,length,1,stop,0,1,0.0
+Kimi K3.1 Pro,3,Q200,length,1,stop,0,1,0.0
+MiniMax M3.1 Flash,1,B07,length,1,stop,0,1,1.0
+MiniMax M3.1 Flash,1,B09,length,1,stop,0,1,0.0
+MiniMax M3.1 Flash,1,B10,length,1,stop,0,1,1.0
+MiniMax M3.1 Flash,1,B11,length,1,stop,0,1,1.0
+MiniMax M3.1 Flash,1,B13,length,1,stop,0,1,1.0
+MiniMax M3.1 Flash,1,B14,length,1,stop,0,1,1.0
+MiniMax M3.1 Flash,1,B23,length,1,stop,0,1,1.0
+MiniMax M3.1 Flash,1,B25,length,1,stop,0,1,1.0
+MiniMax M3.1 Flash,1,B26,length,1,stop,0,1,1.0
+MiniMax M3.1 Flash,1,B28,length,1,stop,0,1,1.0
+MiniMax M3.1 Flash,1,B29,length,1,stop,0,1,0.0
+MiniMax M3.1 Flash,1,B30,length,1,stop,0,1,1.0
+MiniMax M3.1 Flash,1,B31,length,1,length,1,0,0.0
+MiniMax M3.1 Flash,1,B32,length,1,stop,0,1,0.0
+MiniMax M3.1 Flash,1,B33,length,1,length,1,0,0.0
+MiniMax M3.1 Flash,1,B34,length,1,length,1,0,0.0
+MiniMax M3.1 Flash,1,B35,length,1,length,1,0,0.0
+MiniMax M3.1 Flash,1,B36,length,1,stop,0,1,0.0
+MiniMax M3.1 Flash,1,B37,length,1,length,1,0,0.0
+MiniMax M3.1 Flash,1,B38,length,1,stop,0,1,1.0
+MiniMax M3.1 Flash,1,B39,length,1,stop,0,1,0.0
+MiniMax M3.1 Flash,1,B40,length,1,stop,0,1,0.0
+MiniMax M3.1 Flash,1,B41,length,1,length,1,0,0.0
+MiniMax M3.1 Flash,1,B42,length,1,length,1,0,0.0
+MiniMax M3.1 Flash,1,B43,length,1,stop,0,1,0.0
+MiniMax M3.1 Flash,1,B44,length,1,stop,0,1,1.0
+MiniMax M3.1 Flash,1,B45,length,1,stop,0,1,1.0
+MiniMax M3.1 Flash,1,B46,length,1,length,1,0,0.0
+MiniMax M3.1 Flash,1,B47,length,1,length,1,0,0.0
+MiniMax M3.1 Flash,1,B48,length,1,stop,0,1,0.0
+MiniMax M3.1 Flash,1,B49,length,1,stop,0,1,0.0
+MiniMax M3.1 Flash,1,B50,length,1,stop,0,1,1.0
+MiniMax M3.1 Flash,1,Q045,length,1,length,0,0,0.0
+MiniMax M3.1 Flash,1,Q067,length,1,length,1,0,0.0
+MiniMax M3.1 Flash,1,Q077,length,1,stop,0,0,0.0
+MiniMax M3.1 Flash,1,Q097,length,1,length,1,0,0.0
+MiniMax M3.1 Flash,1,Q127,length,1,stop,0,0,0.0
+MiniMax M3.1 Flash,1,Q157,length,1,stop,0,0,0.0
+MiniMax M3.1 Flash,1,Q161,length,1,stop,0,1,0.0
+MiniMax M3.1 Flash,2,B07,length,1,stop,0,1,1.0
+MiniMax M3.1 Flash,2,B08,length,1,stop,0,1,1.0
+MiniMax M3.1 Flash,2,B09,length,1,stop,0,1,1.0
+MiniMax M3.1 Flash,2,B10,length,1,stop,0,1,1.0
+MiniMax M3.1 Flash,2,B11,length,1,stop,0,1,1.0
+MiniMax M3.1 Flash,2,B13,length,1,stop,0,1,1.0
+MiniMax M3.1 Flash,2,B14,length,1,stop,0,1,0.0
+MiniMax M3.1 Flash,2,B15,length,1,stop,0,1,1.0
+MiniMax M3.1 Flash,2,B18,length,1,stop,0,1,1.0
+MiniMax M3.1 Flash,2,B23,length,1,stop,0,1,1.0
+MiniMax M3.1 Flash,2,B28,length,1,stop,0,1,0.0
+MiniMax M3.1 Flash,2,B29,length,1,stop,0,1,1.0
+MiniMax M3.1 Flash,2,B30,length,1,stop,0,1,1.0
+MiniMax M3.1 Flash,2,B31,length,1,stop,0,1,1.0
+MiniMax M3.1 Flash,2,B32,length,1,length,1,0,0.0
+MiniMax M3.1 Flash,2,B33,length,1,length,1,0,0.0
+MiniMax M3.1 Flash,2,B34,length,1,length,1,0,0.0
+MiniMax M3.1 Flash,2,B35,length,1,length,1,0,0.0
+MiniMax M3.1 Flash,2,B36,length,1,length,1,0,0.0
+MiniMax M3.1 Flash,2,B37,length,1,length,1,0,0.0
+MiniMax M3.1 Flash,2,B38,length,1,stop,0,1,1.0
+MiniMax M3.1 Flash,2,B39,length,1,stop,0,1,0.0
+MiniMax M3.1 Flash,2,B40,length,1,length,1,0,0.0
+MiniMax M3.1 Flash,2,B41,length,1,length,1,0,0.0
+MiniMax M3.1 Flash,2,B42,length,1,length,1,0,0.0
+MiniMax M3.1 Flash,2,B43,length,1,stop,0,1,1.0
+MiniMax M3.1 Flash,2,B44,length,1,length,1,0,0.0
+MiniMax M3.1 Flash,2,B45,length,1,length,1,0,0.0
+MiniMax M3.1 Flash,2,B46,length,1,stop,0,1,1.0
+MiniMax M3.1 Flash,2,B47,length,1,length,1,0,0.0
+MiniMax M3.1 Flash,2,B48,length,1,stop,0,1,0.0
+MiniMax M3.1 Flash,2,B49,length,1,length,1,0,0.0
+MiniMax M3.1 Flash,2,B50,length,1,stop,0,1,1.0
+MiniMax M3.1 Flash,2,Q014,length,1,stop,0,1,0.0
+MiniMax M3.1 Flash,2,Q022,length,1,stop,0,0,0.0
+MiniMax M3.1 Flash,2,Q067,length,1,stop,0,0,0.0
+MiniMax M3.1 Flash,2,Q077,length,1,length,1,0,0.0
+MiniMax M3.1 Flash,2,Q097,length,1,length,1,0,0.0
+MiniMax M3.1 Flash,2,Q117,length,1,stop,0,0,0.0
+MiniMax M3.1 Flash,2,Q127,length,1,length,1,0,0.0
+MiniMax M3.1 Flash,2,Q157,length,1,length,1,0,0.0
+MiniMax M3.1 Flash,3,B07,length,1,stop,0,1,1.0
+MiniMax M3.1 Flash,3,B08,length,1,stop,0,1,1.0
+MiniMax M3.1 Flash,3,B09,length,1,stop,0,1,1.0
+MiniMax M3.1 Flash,3,B10,length,1,stop,0,1,1.0
+MiniMax M3.1 Flash,3,B12,length,1,stop,0,1,0.0
+MiniMax M3.1 Flash,3,B14,length,1,stop,0,1,0.0
+MiniMax M3.1 Flash,3,B27,length,1,stop,0,1,0.0
+MiniMax M3.1 Flash,3,B28,length,1,stop,0,1,1.0
+MiniMax M3.1 Flash,3,B29,length,1,stop,0,1,0.0
+MiniMax M3.1 Flash,3,B30,length,1,stop,0,1,1.0
+MiniMax M3.1 Flash,3,B31,length,1,length,1,0,0.0
+MiniMax M3.1 Flash,3,B32,length,1,length,1,0,0.0
+MiniMax M3.1 Flash,3,B33,length,1,stop,0,1,0.0
+MiniMax M3.1 Flash,3,B34,length,1,length,1,0,0.0
+MiniMax M3.1 Flash,3,B35,length,1,stop,0,1,1.0
+MiniMax M3.1 Flash,3,B36,length,1,length,1,0,0.0
+MiniMax M3.1 Flash,3,B37,length,1,length,1,0,0.0
+MiniMax M3.1 Flash,3,B38,length,1,length,1,0,0.0
+MiniMax M3.1 Flash,3,B39,length,1,length,1,0,0.0
+MiniMax M3.1 Flash,3,B40,length,1,length,1,0,0.0
+MiniMax M3.1 Flash,3,B41,length,1,length,1,0,0.0
+MiniMax M3.1 Flash,3,B42,length,1,length,1,0,0.0
+MiniMax M3.1 Flash,3,B43,length,1,stop,0,1,1.0
+MiniMax M3.1 Flash,3,B44,length,1,length,1,0,0.0
+MiniMax M3.1 Flash,3,B45,length,1,stop,0,1,1.0
+MiniMax M3.1 Flash,3,B46,length,1,length,1,0,0.0
+MiniMax M3.1 Flash,3,B47,length,1,length,1,0,0.0
+MiniMax M3.1 Flash,3,B48,length,1,length,1,0,0.0
+MiniMax M3.1 Flash,3,B49,length,1,length,1,0,0.0
+MiniMax M3.1 Flash,3,B50,length,1,stop,0,1,1.0
+MiniMax M3.1 Flash,3,Q067,length,1,stop,0,0,0.0
+MiniMax M3.1 Flash,3,Q097,length,1,stop,0,0,0.0
+MiniMax M3.1 Flash,3,Q127,length,1,stop,0,0,0.0
+MiniMax M3.1 Flash,3,Q157,length,1,length,1,0,0.0
+Qwen4 35B A3B,1,Q097,length,1,stop,0,0,0.0
+Qwen4 35B A3B,1,Q127,length,1,stop,0,1,0.0
+Qwen4 35B A3B,2,B42,length,1,stop,0,1,0.0
+Qwen4 35B A3B,2,Q097,length,1,stop,0,1,0.0
+Qwen4 35B A3B,3,Q097,length,1,stop,0,0,0.0
+Qwen4 35B A3B,3,Q157,length,1,stop,0,1,0.2857142857142857
