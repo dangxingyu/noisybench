@@ -2,7 +2,9 @@
 
 [Interactive results](https://dangxingyu.github.io/noisybench/leaderboard/?lang=en#full) · [Protocol](../../docs/protocol.md) · [Question index](../../INDEX.csv) · [Scoring code](../../report.py)
 
-These runs cover **255 questions**. The first table reports accuracy on the 172 exact-match questions. Each linked JSON also reports the other 83 questions by task and metric. Reconstruction has its own protocol.
+[Ordered results for all 255 questions](ordered/) · [Model comparison](ordered/summary.csv) · [Question-by-question scores](ordered/questions.csv)
+
+These runs cover **255 questions**. The tables below report accuracy on the 172 exact-match questions. The ordered results also show the other 83 questions by task and metric. Reconstruction has its own protocol.
 
 ## Answer match
 
