@@ -2,7 +2,28 @@
 
 [Interactive leaderboard](https://dangxingyu.github.io/noisybench/leaderboard/?lang=en#full) · [Excel workbook](https://github.com/dangxingyu/noisybench/raw/refs/heads/main/scores/v49/ordered/NoisyBench-v49-ordered.xlsx) · [Models](summary.csv) · [Questions](questions.csv)
 
-The five rows in the [model table](summary.csv) use each model's complete runs. Each trial contains ordered images in one client request with tools disabled. Astra and Sol ran through Codex CLI and both Opus models through Claude Code. A collaborator submitted the Gemini API run. See [request checks and exclusions](../#request-audit) before comparing clients.
+The thirteen rows in the [model table](summary.csv) use each model's complete runs. Each trial contains ordered images in one client request with tools disabled. Astra and Sol ran through Codex CLI and both Opus models through Claude Code. A collaborator submitted the Gemini API run. See [request checks and exclusions](../#request-audit) before comparing clients.
+
+## OpenRouter
+
+Eight models completed three ordered runs each. Each run combines 60 verified Skeleton inputs with 225 additional inputs. All trials used 64 chronological frames, high reasoning effort, the same provider per model, no fallback and no tools. We checked two input-order controls on archived receipts. The [reports](openrouter/) list the routes and counts. The flag `complete_design` is false because the other three conditions were not run.
+
+We preserved each failure and retried the same request body in a fresh context on the original route. We scored the first verifiable response, including wrong, invalid, truncated or empty answers. There were 13 unbilled rate limits on five trials and five further trials without a usable response or accounting record. The [retry log](transport.csv) lists one row per affected trial. All 10 were recovered. For Kimi K3 run 1 Q070, the original HTTP 200 lacked accounting details and no usable answer was recorded. Treating all five post-dispatch failures as zero instead would lower both Kimi scores by 0.13 percentage points and leave the rankings unchanged.
+
+### Response audit
+
+Counts below refer to the 855 scored trials per model across three ordered runs. A response can both reach the 8,192-token limit and have no final text. The two columns overlap. An empty answer scores zero. The last column counts resubmissions after transport errors or incomplete receipts, excluding rate limits. See [all failed attempts](transport.csv).
+
+| Model | Reached limit | Empty answer | Resubmitted |
+|---|---:|---:|---:|
+| DeepSeek V4.1 Flash 1214 | 280 | 280 | 0 |
+| GLM-5.3 Flash | 42 | 41 | 0 |
+| GLM-5.4 | 15 | 10 | 0 |
+| Gemma 4 31B | 32 | 25 | 0 |
+| Kimi K3 | 141 | 140 | 2 |
+| Kimi K3.1 Pro | 167 | 163 | 2 |
+| MiniMax M3.1 Flash | 119 | 114 | 1 |
+| Qwen4 35B A3B | 10 | 6 | 0 |
 
 ## Overall
 
@@ -15,11 +36,11 @@ Box credit = (visible mIoU + occlusion F1 + reappearance mIoU) / 3
 
 Each structured question uses the bounded metric in the table below. Box tracking averages its three bounded metrics first. The QA tiers, additional diagnostic metrics and the Skeleton subset contribute no extra weight. Reconstruction runs under a separate protocol. We compute the same score independently for shuffled, still and text-only input to measure ablations. Only the ordered condition enters the ranking.
 
-This composite was added after the runs. It measures average task credit, so it can include partial credit. It is sensitive to the mix of tasks and makes no correction for guessing.
+We introduced the composite after the original five models ran and before the additional eight full runs. It measures average task credit, so it can include partial credit. It is sensitive to the mix of tasks and makes no correction for guessing.
 
 ## Reading the columns
 
-The two CSV files store scores between 0 and 1. The website and workbook display percentages. QA measures exact accuracy on 172 questions. Structured measures mean task credit on the other 83. A missed request or invalid answer scores zero.
+The two CSV files store scores between 0 and 1. The website and workbook display percentages. QA measures exact accuracy on 172 questions. Structured measures mean task credit on the other 83. A trial with no verified response after recovery or an invalid answer scores zero.
 
 | Questions | Columns | How to read them |
 | --- | --- | --- |

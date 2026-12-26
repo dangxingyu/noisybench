@@ -15,6 +15,16 @@ Each of the **255 questions** contributes once. [Overall](ordered/) combines 172
 | GPT-6.2 Sol | 3 | 34.19 | 47.04 | 7.56 |
 | Claude Opus 5.5 | 2 | 33.92 | 46.08 | 8.73 |
 | Gemini 4 Neon | 3 | 33.26 | 45.93 | 6.99 |
+| Kimi K3.1 Pro | 3 | 26.40 | 37.45 | 3.49 |
+| GLM-5.4 | 3 | 24.22 | 33.04 | 5.94 |
+| Kimi K3 | 3 | 23.25 | 32.46 | 4.17 |
+| GLM-5.3 Flash | 3 | 22.35 | 29.75 | 7.02 |
+| Qwen4 35B A3B | 3 | 21.41 | 28.54 | 6.65 |
+| Gemma 4 31B | 3 | 21.20 | 28.44 | 6.19 |
+| MiniMax M3.1 Flash | 3 | 18.47 | 25.92 | 3.04 |
+| DeepSeek V4.1 Flash 1214 | 3 | 16.50 | 23.01 | 3.01 |
+
+Eight models evaluated through OpenRouter have ordered results only. Each completed three runs of 285 inputs, including 60 verified Skeleton trials per run. See the [transport log](ordered/transport.csv) for retries after provider failures. The four-condition comparisons below cover the other five models.
 
 The following comparisons isolate accuracy on the 172 exact-match questions.
 

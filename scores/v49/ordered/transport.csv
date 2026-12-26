@@ -1,0 +1,11 @@
+model,repetition,condition,label,error,failed_attempts,retry,finish,empty_answer,trial_credit
+DeepSeek V4.1 Flash 1214,1,ordered,Q029,rate limit,4,same payload,stop,0,0.0
+DeepSeek V4.1 Flash 1214,1,ordered,Q070,rate limit,1,same payload,length,1,0.0
+DeepSeek V4.1 Flash 1214,1,ordered,Q072,rate limit,1,same payload,length,1,0.0
+DeepSeek V4.1 Flash 1214,1,ordered,Q074,rate limit,1,same payload,length,1,0.0
+DeepSeek V4.1 Flash 1214,1,ordered,Q180,rate limit,6,same payload,stop,0,0.0
+Kimi K3,1,ordered,Q070,unverified response (missing usage),1,same payload,length,1,0.0
+Kimi K3,2,ordered,Q118,unverified response (missing usage),1,same payload,stop,0,1.0
+Kimi K3.1 Pro,2,ordered,B50,unverified response (missing usage),1,same payload,stop,0,1.0
+Kimi K3.1 Pro,2,ordered,Q015,provider timeout,1,same payload,stop,0,0.0
+MiniMax M3.1 Flash,2,ordered,Q127,provider error,1,same payload,length,1,0.0

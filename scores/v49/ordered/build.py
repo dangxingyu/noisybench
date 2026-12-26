@@ -12,11 +12,13 @@ from statistics import fmean
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 if __package__:
+    from .ordered_check import check_ordered
     from ..overall import TASKS, composite
     from ..tracking.verify_rows import audit
     from ..verify import TIERS, check, read_csv, verify
 else:
     sys.path.insert(0, str(ROOT))
+    from ordered_check import check_ordered
     from overall import TASKS, composite
     from tracking.verify_rows import audit
     from verify import TIERS, check, read_csv, verify
@@ -28,6 +30,17 @@ MODELS = {
     "opus55": ("Claude Opus 5.5", "Claude Code", "high"),
     "neon": ("Gemini 4 Neon", "API", "xhigh"),
 }
+OPEN = {
+    "ds1214": ('DeepSeek V4.1 Flash 1214', 'deepseek/deepseek-v4.1-flash-1214', 'fireworks'),
+    "g4": ('Gemma 4 31B', 'google/gemma-4-31b-it', 'coreweave/fp4'),
+    "glm54": ('GLM-5.4', 'z-ai/glm-5.4', 'z-ai/fp8'),
+    "glmf": ('GLM-5.3 Flash', 'z-ai/glm-5.3-flash', 'z-ai/fp8'),
+    "k3": ('Kimi K3', 'moonshotai/kimi-k3', 'moonshotai'),
+    "k31": ('Kimi K3.1 Pro', 'moonshotai/kimi-k3.1-pro', 'moonshotai/mxfp4'),
+    "mini": ('MiniMax M3.1 Flash', 'minimax/minimax-m3.1-flash', 'fireworks'),
+    "q4": ('Qwen4 35B A3B', 'qwen/qwen4-35b-a3b', 'coreweave/bf16'),
+}
+MODELS.update({k: (v[0], "OpenRouter", "high") for k, v in OPEN.items()})
 STRUCTURED = {fmt: (keys[0], n) for fmt, (n, keys) in TASKS.items()}
 AXES = [("exact", "exact", 172)] + [(tier, "exact", size) for tier, size in TIERS.items()]
 AXES.extend((fmt, key, n) for fmt, (n, keys) in TASKS.items() for key in keys)
@@ -41,12 +54,18 @@ def equal(a, b):
 
 
 def fetch(slug, index):
-    path = ROOT / (slug + ".csv")
-    verified = verify(path)
-    reference = json.loads(path.with_suffix(".json").read_text(encoding="utf8"))
-    n = reference["runs"] // 4
-    alternative = ROOT / "tracking" / path.name
-    audited = audit(alternative)
+    if slug in OPEN:
+        folder = HERE / "openrouter" / slug
+        path, alternative = folder / "credits.csv", folder / "tracking.csv"
+        verified, audited, reference = check_ordered(folder, index, *OPEN[slug][1:])
+        n = 3
+    else:
+        path = ROOT / (slug + ".csv")
+        verified = verify(path)
+        reference = json.loads(path.with_suffix(".json").read_text(encoding="utf8"))
+        n = reference["runs"] // 4
+        alternative = ROOT / "tracking" / path.name
+        audited = audit(alternative)
     tracks = {}
     for row in read_csv(alternative):
         if row["arm"] == "ordered":
@@ -150,6 +169,14 @@ def collect():
                              strict=calc("strict_runs", n), strict_common=calc("strict_runs", common))
         equal(summary[slug]["all"][0], fmean(q["credit"][slug] for q in comparisons if q["primary"]))
         for slot, limit in (("all", n), ("common", common)):
+            if slug in OPEN:
+                tier_values = defaultdict(lambda: defaultdict(list))
+                for r in read_csv(HERE / "openrouter" / slug / "credits.csv"):
+                    if r["metric"] == "exact" and r["rule"] == "matched" and int(r["repetition"]) <= limit:
+                        tier_values[index[r["label"]]["tier"]][r["question"]].append(float(r["credit"]))
+                for i, tier in enumerate(TIERS, 1):
+                    equal(summary[slug][slot][i + 2], fmean(map(fmean, tier_values[tier].values())))
+                continue
             reference = verify(ROOT / (slug + ".csv"), rounds=limit)["matched"]
             for i, group_name in enumerate(TIERS, 1):
                 equal(summary[slug][slot][i + 2], reference["tiers"][group_name]["scores"][0])
