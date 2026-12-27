@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NoisyBench · Motion perception</title>
+<link rel="stylesheet" href="../scene/study.css?v=6a632e05ac1f"></head>
+<body data-root=".." data-mode="camera">
+<header><nav><strong>NoisyBench</strong><div id="tabs"></div><a id="bank"></a></nav></header>
+<main>
+<div id="intro"><div><h1></h1><p id="lead"></p></div><button id="download" disabled></button></div>
+<div id="bar"><select id="tier" aria-label="Scene group"></select><select id="items" aria-label="Question"></select><div class="row"><button id="before"></button><span id="count"></span><button id="next"></button></div></div>
+<section id="work">
+<div><div id="screen"><canvas id="raw" hidden></canvas><video id="film" muted playsinline hidden preload="auto"></video><video id="ref" muted playsinline hidden preload="none"></video><canvas id="pictures" hidden></canvas><div id="wait"></div></div>
+<div id="controls"><button id="play"></button><span id="clock"></span><input type="range" min="0" id="seek" value="0" aria-label="Frame"><select id="speed" aria-label="Playback rate"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select></div>
+<div id="switch"><button id="noise"></button><button id="colour"></button><span id="fps"></span></div>
+</div>
+<aside><small id="tag"></small><h2></h2><p id="cue"></p>
+<textarea id="answer" rows="3" maxlength="1200" spellcheck="false" aria-label="Description"></textarea>
+<div id="tracks"></div>
+<div id="actions"><button id="save"></button><button id="review"></button></div>
+<div id="feedback" hidden></div>
+</aside>
+</section>
+<footer><p id="explain"></p><a id="related"></a></footer></main>
+<script src="../play/js/raster48.js"></script><script src="../feature/soft-display.js?v=5a3e69b64011"></script>
+<script src="../scene/data.js?v=6a632e05ac1f"></script><script src="../scene/study.js?v=6a632e05ac1f"></script></body></html>

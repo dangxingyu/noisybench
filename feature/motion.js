@@ -1844,13 +1844,14 @@ root.innerHTML=`<div class="nm-lead">
   <button type="button" id="nm-next">${stepIcon(1)} ${L('One frame','下一帧')}</button>
  </div></div>
 </div>
+<div style="display:flex;gap:12px;flex-wrap:wrap;margin:12px 0 22px"><a style="font-weight:620;color:#184ec5;padding:8px 14px;background:#eff4ff;border-radius:8px" href="scene/?lang=${lang}">${L('Describe the scene · 75','一句话场景问答 · 75')}</a><a style="font-weight:620;color:#184ec5;padding:8px 14px;background:#eff4ff;border-radius:8px" href="camera/?lang=${lang}">${L('Camera paths · 26','相机轨迹 · 26')}</a></div>
 <div id="nt-controls" hidden></div>
 <div id="nm-same" hidden></div>
 <div id="nm-order" hidden></div>
 <div id="nm-levels">${sample.map(band).join('')}</div>
 <div class="nm-end">
  <a href="?lang=${lang}&amp;build=9f8e69e9ac65&amp;demo=1" class="nm-gesture">${L('Eight-dot demo','八点演示')}</a>
- <div><span>${L('Try the original questions on letters, motion and camera pose.','继续挑战噪声里的文字、轨迹和相机位姿。')}</span>
+ <div><span>${L('Try the questions on letters, motion and camera paths.','继续挑战噪声里的文字、动作和相机轨迹。')}</span>
  <a href="inventory/?lang=${lang}&amp;build=9f8e69e9ac65#main">${L('All 68 groups','查看全部 68 组')} ${icon('arr')}</a></div>
 </div>`
 

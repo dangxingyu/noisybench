@@ -364,7 +364,7 @@ function attach({host, width, height, reference=null, cover=null, alternate=null
    restore()
  }
 }
-// A downscaled RGB reference uses four spatial samples per output pixel.
+// Downscale only once to the displayed pixel grid.
 // The four samples all come from the same decoded video frame. Leave
 // playback to the media element and expose it directly while seeking.
 function reduceColour(host,video,cover,d,mini,aspect) {
@@ -373,9 +373,7 @@ function reduceColour(host,video,cover,d,mini,aspect) {
  const w=Math.round(d*(mini?Math.min(rect.width,rect.height*aspect):rect.width))
  const h=Math.round(d*(mini?Math.min(rect.height,rect.width/aspect):rect.height))
  if(!(w&&h))return
- // nb-reduce-half-48. Prefilter only small RGB views. Intermediates hold the same exposure.
- let half=null,filter=null
- let top=null,twice=null,ctx=null,pen=null,id=null,dead=false
+ let top=null,ctx=null,id=null,dead=false
  const visible=()=>!dead && !video.hidden && (!cover || cover.hidden)
  const supported=()=>video.videoWidth>0&&video.videoHeight>0&&
      ((video.videoWidth>w&&video.videoHeight>h)||mini||!!window.NBFrames)&&
@@ -452,39 +450,19 @@ function reduceColour(host,video,cover,d,mini,aspect) {
    try{
      if(!top){
        top=document.createElement('canvas')
-       twice=document.createElement('canvas')
        top.width=Math.min(w,video.videoWidth);top.height=Math.min(h,video.videoHeight)
-       if(w<video.videoWidth){twice.width=2*w;twice.height=2*h}
        top.setAttribute('aria-hidden','true')
        top.className='nb-colour-fit'
        top.style.cssText='position:absolute;inset:0;width:100%;height:100%;display:none;pointer-events:none;object-fit:fill'
        if(mini)top.style.objectFit='contain'
        ctx=top.getContext('2d',{alpha:false})
-       pen=twice.getContext('2d',{alpha:false})
-       if(!pen||!ctx){dead=true;return}
-       // One bilinear lookup halfway between every pair averages its
-       // 2 x 2 subpixel samples. No temporal state or sharpening.
-       pen.imageSmoothingEnabled=ctx.imageSmoothingEnabled=true
-       pen.imageSmoothingQuality=ctx.imageSmoothingQuality='low'
+       if(!ctx){dead=true;return}
+       ctx.imageSmoothingEnabled=true
+       ctx.imageSmoothingQuality='high'
        if(cover)cover.after(top)
        else video.after(top)
      }
-     const small=video.videoWidth===864 && video.videoHeight===576 && w<360 && h<240
-     if(small&&!half){
-       half=document.createElement('canvas')
-       half.width=Math.ceil(video.videoWidth/2)
-       half.height=Math.ceil(video.videoHeight/2)
-       filter=half.getContext('2d',{alpha:false})
-       if(filter){filter.imageSmoothingEnabled=true;filter.imageSmoothingQuality='low'}
-     }
-     const picture=locked?source:video
-     if(top.width===video.videoWidth){
-       ctx.drawImage(picture,0,0)
-     }else{
-       if(small&&filter)filter.drawImage(picture,0,0,half.width,half.height)
-       pen.drawImage(small&&filter?half:picture,0,0,2*w,2*h)
-       ctx.drawImage(twice,0,0,w,h)
-     }
+     ctx.drawImage(locked?source:video,0,0,top.width,top.height)
      lastTime=Number.isFinite(stamp)?stamp:null
      top.style.display='block'
      if(!canSample && !video.paused && id===null)id=requestAnimationFrame(next)

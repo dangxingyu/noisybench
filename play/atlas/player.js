@@ -335,6 +335,7 @@ function showPanel(){
  <div class="question-side">
    <div class="eyeline">${reading?L('Separate track','单独计分'):'Phase '+q.phase} &nbsp; · &nbsp; ${L('Frame numbers start at 0','帧号从 0 开始')}</div>
    <p class="question">${esc(T(q.questions))}</p>
+   ${q.phase===2&&q.fmt!=='camera'?'<a target="_top" href="../scene/?lang='+L('en','zh')+'#DESC-'+q.scene+'">'+L('Describe this scene','同场景 · 一句话问答')+'</a>':''}
    ${context()}<p class="format-guide">${esc(helpText())}</p>
    ${reading?geometryInfo():form()}
    <div class="review-actions">${button('eye',reading?L('Show scene film','查看场景视频'):L('Reveal reference','显示参考答案'),'data-do="reveal"','btn dark')}
@@ -769,6 +770,9 @@ dialog.addEventListener('keydown',e=>{
  }else if(e.key==='Home'||e.key==='End'){e.preventDefault();seek(e.key==='Home'?0:q.n-1)}
 });
 function open(item,group,bookmark){
+ if(item.fmt==='camera'&&!new URLSearchParams(location.search).has('archive')){
+   location.replace('../camera/?lang='+L('en','zh')+'#Q'+num(item.no));return;
+ }
  if(!dialog.open)previousFocus=document.activeElement;
  else quit();
  q=item;pool=group;idx=pool.findIndex(x=>x.id===item.id);
