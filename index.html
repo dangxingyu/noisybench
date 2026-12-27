@@ -3,16 +3,16 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>NoisyBench — Inverse Graphics from Noise</title>
+    <title>NoisyBench — Motion Perception from Noise</title>
     <meta name="theme-color" content="#0b0d0e">
-    <link rel="preload" as="image" href="feature/poster.webp?v=7ad85f592535" fetchpriority="high">
+    <link rel="preload" as="image" href="feature/poster.webp?v=50e88f11bf8c" fetchpriority="high">
     <link rel="preload" as="font" href="assets/dm-sans.woff2" type="font/woff2" crossorigin>
-    <meta property="og:title" content="NoisyBench — Inverse Graphics from Noise">
+    <meta property="og:title" content="NoisyBench — Motion Perception from Noise">
     <meta property="og:description" content="Explore selected NoisyBench questions, from sparse dots to full 3D scenes.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://dangxingyu.github.io/noisybench/">
     <link rel="canonical" href="https://dangxingyu.github.io/noisybench/">
-    <meta property="og:image" content="https://dangxingyu.github.io/noisybench/feature/cover.jpg?v=21b7a92725fe">
+    <meta property="og:image" content="https://dangxingyu.github.io/noisybench/feature/cover.jpg?v=23133d47b744">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
@@ -180,7 +180,7 @@ header.night #repo49{color:#eeece4}
           <div class="nb-page np-frame">
             <div class="np-copy">
               <h1>NoisyBench</h1>
-              <p class="np-title">Inverse Graphics from <em>Noise</em></p>
+              <p class="np-title">Motion Perception from <em>Noise</em></p>
               <p class="np-question" data-zh="在可控噪声下评估运动感知、目标跟踪与动态三维重建。">Motion perception, tracking and dynamic 3D reconstruction in noise.</p>
             <div class="np-links49"><a href="skeleton/?build=0ade1645388b" data-subset id="try-skeleton"><span data-zh="查看 Skeleton 小卷">View Skeleton</span><span data-zh="30 组问答 · 1 项重建">30 QA groups · 1 reconstruction</span></a><a id="results49" href="leaderboard/?build=cf3af28203" data-leader><svg viewBox="0 0 18 18" aria-hidden="true" fill="currentColor"><rect x="1" y="7" width="4" height="9" rx="1"/><rect x="7" y="2" width="4" height="14" rx="1"/><rect x="13" y="10" width="4" height="6" rx="1"/></svg><span data-zh="查看 API 总榜">API leaderboard</span></a></div>
             </div>
@@ -235,7 +235,7 @@ header.night #repo49{color:#eeece4}
               <div class="se-copy">
                 <div class="se-panel se-title">
                   <h1>NoisyBench</h1>
-                  <p class="se-line">Inverse Graphics from <em>Noise</em></p>
+                  <p class="se-line">Motion Perception from <em>Noise</em></p>
                   <p class="se-summary" data-zh="八个点在做什么？先看慢动作，再看加速。加上噪声，你还能认出来吗？">What are these eight dots doing? Watch them speed up. Can you still see the move in noise?</p>
                   <div class="se-cta">
                     <a class="se-primary" href="#trailer"><svg><use href="#play"/></svg><span data-zh="观看预告片">Watch trailer</span><small>1:06</small></a>
@@ -300,17 +300,17 @@ header.night #repo49{color:#eeece4}
       </script>
       <dialog id="trailer" aria-label="NoisyBench film" data-label="NoisyBench 预告片">
         <div class="ft-top"><span data-zh="NoisyBench · 预告片">NoisyBench · Trailer</span><button type="button" class="ft-index" aria-controls="ft-index" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5h2m4 0h12M3 12h2m4 0h12M3 18.5h2m4 0h12"/></svg><span data-zh="影片目录">Chapters</span></button><button type="button" data-sound><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4 6 9H3v6h3l5 5z"/><path class="quiet" d="m16 10 5 5m0-5-5 5"/><path class="loud" d="M15 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/></svg><span>Unmute</span></button><button type="button" data-lite>Lite</button><button type="button" class="ft-close" aria-label="Close film" data-label="关闭影片"><svg><use href="#close"/></svg></button></div>
-        <div class="ft-content"><video muted data-seconds="66.4" playsinline preload="none" controls controlslist="noremoteplayback" data-poster="feature/first-frame.png?v=ec0861e3e8a5" aria-label="NoisyBench trailer" data-label="NoisyBench 预告片"><track src="feature/trailer-en.vtt?v=bfb78fd15aa9" label="English" kind="captions" srclang="en"></video>
+        <div class="ft-content"><video muted data-seconds="66.4" playsinline preload="none" controls controlslist="noremoteplayback" data-poster="feature/first-frame.png?v=ec0861e3e8a5" aria-label="NoisyBench trailer" data-label="NoisyBench 预告片"><track src="feature/trailer-en.vtt?v=3db31f54f38d" label="English" kind="captions" srclang="en"></video>
           <button type="button" class="ft-open" aria-label="Play film" data-label="播放影片" hidden><svg><use href="#play"/></svg></button>
           <progress class="ft-delivery" max="1" value="0" aria-label="Loading film" data-label="正在加载影片" hidden></progress>
-          <p class="ft-warning" hidden><span data-zh="影片暂时无法播放。">Film unavailable.</span> <a href="feature/small.mp4?film=11" target="_blank" rel="noopener" data-zh="打开轻量版">Direct MP4</a></p>
+          <p class="ft-warning" hidden><span data-zh="影片暂时无法播放。">Film unavailable.</span> <a href="feature/small.mp4?film=12" target="_blank" rel="noopener" data-zh="打开轻量版">Direct MP4</a></p>
           <div id="ft-index" hidden>
             <div class="ft-intro"><h3 data-zh="从镜头到任务">From film to task</h3><p data-zh="选镜头播放，或打开对应练习。影片包含合成场景、参考标注和一次深度重建实验。">Play a shot or try the related task. The film uses synthetic scenes, reference labels and one depth estimate.</p></div>
             <ol></ol>
           </div>
         </div>
         <div class="ft-bottom"><a class="ft-related" href="#challenge"><span></span><svg><use href="#arr"/></svg></a>
-          <a href="assets/noisybench.mp4?film=11" download="NoisyBench-Trailer.mp4"><svg><use href="#download"/></svg><span data-zh="下载影片">Save film</span></a></div>
+          <a href="assets/noisybench.mp4?film=12" download="NoisyBench-Trailer.mp4"><svg><use href="#download"/></svg><span data-zh="下载影片">Save film</span></a></div>
       </dialog>
 
  <div id="studio">
@@ -435,7 +435,7 @@ header.night #repo49{color:#eeece4}
   <section class="nb-page nb-resources" id="resources" aria-labelledby="resources-title">
     <h2 id="resources-title" data-zh="资料和影片">Resources</h2>
     <div class="nb-outro">
-      <a href="#trailer" aria-label="Watch the trailer" data-label="播放预告片" class="nb-key"><img src="feature/poster.webp?v=7ad85f592535" alt="" loading="lazy"><span><svg><use href="#play"/></svg> 1:06</span></a>
+      <a href="#trailer" aria-label="Watch the trailer" data-label="播放预告片" class="nb-key"><img src="feature/poster.webp?v=50e88f11bf8c" alt="" loading="lazy"><span><svg><use href="#play"/></svg> 1:06</span></a>
       <div id="resources-links">
        <a id="retest49" href="https://github.com/dangxingyu/noisybench/blob/main/README.md"><span data-zh="v49 复测指南与评分代码">v49 evaluation guide and code</span><small>GitHub</small></a>
        <a id="datasets49" href="https://github.com/dangxingyu/noisybench/releases/tag/v49.0.0"><span data-zh="原始视频、相机标定与重建真值">Videos, calibration and 3D references</span><small>ZIP</small></a>
@@ -445,8 +445,8 @@ header.night #repo49{color:#eeece4}
        <a data-iv="skills" href="inventory/?build=9f8e69e9ac65#skills"><span data-zh="按能力浏览题目">Browse by motion skill</span><small data-zh="查看">Open</small></a>
        <a href="skeleton/?build=0ade1645388b" data-subset><span data-zh="Skeleton 小卷">Skeleton</span><small data-zh="30 组问答 · 1 项重建">30 QA groups · 1 reconstruction</small></a>
        <a href="feature/NoisyBench-Motion.csv?v=400fc2903918" download><span data-zh="当前题库 · 运动感知任务图">Motion map · current set</span><small>CSV</small></a>
-       <a href="assets/noisybench.mp4?film=11" download="NoisyBench-Trailer.mp4"><span data-zh="预告片">Trailer</span><small>16∶9 · MP4</small></a>
-       <a href="feature/short.mp4" download="NoisyBench-Short.mp4"><span data-zh="竖屏短片">Vertical short</span><small>9∶16 · MP4</small></a>
+       <a href="assets/noisybench.mp4?film=12" download="NoisyBench-Trailer.mp4"><span data-zh="预告片">Trailer</span><small>16∶9 · MP4</small></a>
+       <a href="feature/short.mp4?film=12" download="NoisyBench-Short.mp4"><span data-zh="竖屏短片">Vertical short</span><small>9∶16 · MP4</small></a>
        <a href="memes/?build=9f8e69e9ac65" data-core-clips><span data-zh="主卷短片">Core clips</span><small data-zh="查看">Open</small></a>
        <a href="memes/index.html?duel=1&amp;build=9f8e69e9ac65" data-meme="pair"><span data-zh="同帧挑战 · 看动作，猜梗">Same-frame challenge</span><small data-zh="双屏演示">Dual view</small></a>
        <a href="challenge.html?build=9f8e69e9ac65" id="challengeLink"><span data-zh="猜动作 · 独立挑战页">Motion challenge</span><small data-zh="单独分享">Share</small></a>
@@ -476,7 +476,7 @@ header.night #repo49{color:#eeece4}
 <script src="feature/motion.js?v=049b5e52782f"></script>
 <script src="feature/display.js?v=a2f3f51e0bf9"></script>
 <script src="feature/edition.js?v=39bb2bbd121b"></script>
-<script src="feature/story.js?v=c9eca112f1d6"></script>
+<script src="feature/story.js?v=cb686c528511"></script>
 <script>document.querySelectorAll('a[data-iv]').forEach(function(a){ a.href='inventory/?lang='+document.documentElement.lang+'&build=9f8e69e9ac65'+'#'+a.dataset.iv; });</script>
 <script>document.querySelectorAll('[data-subset]').forEach(function(a){a.href='skeleton/?lang='+document.documentElement.lang+'&build=0ade1645388b'});</script>
 <script>

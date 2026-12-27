@@ -161,7 +161,7 @@ These authored Blender studies take visual cues from photographs and video. Layo
 
 ## 预告片 / The film
 
-《Inverse Graphics from Noise》用原创镜头连接可交互的样例。片中转场、配色、轨迹线和姿态轴用于讲解。静态花店的点云由 16 帧公开噪声和已知相机运行平面扫描恢复。切回彩色场景是为了对照。请用无损输入做评测。
+《Motion Perception from Noise》用原创镜头连接可交互的样例。片中转场、配色、轨迹线和姿态轴用于讲解。静态花店的点云由 16 帧公开噪声和已知相机运行平面扫描恢复。切回彩色场景是为了对照。请用无损输入做评测。
 
 - The rolling theatre, lenses, camera paths, screens, animation and edit were created for NoisyBench. The [Cléo trailer](https://x.com/HavenFeng/status/2127849402815701017) inspired the use of continuous camera moves and matches between worlds. This film contains no footage or audio from it.
 - *The Invisible Turn* is an original score. Instruments use [Versilian Studios Chamber Orchestra 2 Community Edition](https://versilian-studios.com/vsco-community/) samples released under [CC0](https://github.com/sgossner/VSCO-2-CE). Sound effects are synthesized.

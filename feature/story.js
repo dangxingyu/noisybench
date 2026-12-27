@@ -60,7 +60,7 @@ function timeline(beats, reduced = false) {
   };
 }
 
-const story={"title": "NoisyBench", "subtitle": "Inverse Graphics from Noise", "beats": [{"title": ["Opening", "序幕"], "screens": 0.92, "seconds": 4.9, "hold": 0.08, "switchAt": 0.49, "pose": {"dissolve": 0, "transport": 0, "reveal": 0}}, {"title": ["One frame", "单帧"], "screens": 0.84, "seconds": 3.8, "hold": 0.25, "switchAt": 0.53, "pose": {"dissolve": 1, "transport": 0, "reveal": 0}}, {"title": ["Motion", "运动"], "screens": 1.06, "seconds": 7.6, "hold": 0.34, "switchAt": 0.51, "pose": {"dissolve": 1, "transport": 1, "reveal": 0}}, {"title": ["Reveal", "揭晓"], "screens": 0, "seconds": 4.0, "hold": 0.25, "pose": {"dissolve": 1, "transport": 1, "reveal": 1}}]}
+const story={"title": "NoisyBench", "subtitle": "Motion Perception from Noise", "beats": [{"title": ["Opening", "序幕"], "screens": 0.92, "seconds": 4.9, "hold": 0.08, "switchAt": 0.49, "pose": {"dissolve": 0, "transport": 0, "reveal": 0}}, {"title": ["One frame", "单帧"], "screens": 0.84, "seconds": 3.8, "hold": 0.25, "switchAt": 0.53, "pose": {"dissolve": 1, "transport": 0, "reveal": 0}}, {"title": ["Motion", "运动"], "screens": 1.06, "seconds": 7.6, "hold": 0.34, "switchAt": 0.51, "pose": {"dissolve": 1, "transport": 1, "reveal": 0}}, {"title": ["Reveal", "揭晓"], "screens": 0, "seconds": 4.0, "hold": 0.25, "pose": {"dissolve": 1, "transport": 1, "reveal": 1}}]}
 const chapters=[[0,"","八个点","Eight dots","猜猜是什么动作","Name the move","#challenge"],[6.4,"","猜动作","Name the move","你猜到了吗？","Try the challenge","#challenge"],[12.9,"U02","涩谷路口","Shibuya crossing","跟踪出租车","Track the taxi","#q-059"],[19.9,"P03","旋转单词","Rotating word","再读一组字符","Try another sequence","#q-035"],[23.9,"P05","转盘缺口","Spinning disc","判断旋转方向","Judge the spin","#q-011"],[26.4,"HF04","分腿挺举","Split jerk","标记动作时刻","Time the lift","#q-182"],[29.4,"HF03","运球跳投","Jump shot","跟踪篮球","Track the ball","#q-179"],[35.9,"HF01","机械臂取件","Robot pickup","跟踪纸箱","Track the box","#q-169"],[39.4,"U03","列车进站","At the station","对照车门状态","Compare the doors","#scene-U03"],[42.4,"R08","水下巡检","Underwater","跟踪相机组件","Track the mount","#q-099"],[44.4,"H04","从噪声估深度","Depth from noise","查看深度重建","Explore depth","#rebuild-H04"],[48.9,"H04","花市交接","The handoff","标出关键帧","Mark the event","#q-152"],[51.4,"","场景概览","Scene overview","按能力看题目","Browse by skill","#taxonomy"],[55.9,"N03","雪岭缆车","Above the snow","查看三维重建","Inspect the reconstruction","reconstruct/index.html"],[58.9,"","NoisyBench","NoisyBench","探索任务图","Browse the map","#taxonomy"]].map(row=>{if(row[6].startsWith('lab.html#'))row[6]=row[6].replace('lab.html#','lab.html?lang='+document.documentElement.lang+'&build=9f8e69e9ac65'+'#');if(row[6]==='reconstruct/index.html')row[6]+='?lang='+document.documentElement.lang+'&build=9f8e69e9ac65';return row})
 ;
 // The title is a moving view of a colour cloud. The experimental frames are drawn separately.
@@ -236,10 +236,10 @@ function city(canvas,invalidate,signal) {
 // The public copy is a single fragmented file. Append its fragments as they
 // arrive so the first shot can play before the last one is downloaded.
 function screening(movie,src,ready,problem){
- // MSE is optional. Some embedded browsers only decode WebM. Some network
- // paths send the whole object for Range. Each alternative uses a separate file.
+ // GitHub Pages serves fast-start MP4s, not fMP4 fragments. Use the native
+ // player for range requests and keep a blob fallback for embedded browsers.
  const mime='video/mp4; codecs="avc1.640028,mp4a.40.2"'
- const small='feature/small.mp4?film=11',webm='feature/compat.webm?film=11'
+ const small='feature/small.mp4?film=12',webm='feature/compat.webm?film=12'
  const modal=movie.closest('dialog'),pace=modal.querySelector('.ft-delivery'),warn=modal.querySelector('.ft-warning')
  const light=modal.querySelector('[data-lite]')
  const lang=(en,zh)=>document.documentElement.lang==='zh'?zh:en
@@ -269,13 +269,12 @@ function screening(movie,src,ready,problem){
  const available=t=>{try{return !!movie.canPlayType(t)}catch(_){return false}}
  const mp4=available(mime)||available('video/mp4')
  const vp9=available('video/webm; codecs="vp9,opus"')
- const mselive=!!(window.MediaSource?.isTypeSupported?.(mime)&&window.ReadableStream)
  const disk=location.protocol==='file:'
  const slow=!!navigator.connection?.saveData||/^(slow-)?2g$/.test(navigator.connection?.effectiveType)
- const startLite=(!mselive||slow)&&mp4
+ const startLite=slow&&mp4
  const waiting=document.createElement('p')
  waiting.className='ft-buffer';waiting.hidden=true;waiting.setAttribute('role','status')
- waiting.innerHTML='<span></span> <a href="feature/small.mp4?film=11" target="_blank" rel="noopener"></a>'
+ waiting.innerHTML='<span></span> <a href="feature/small.mp4?film=12" target="_blank" rel="noopener"></a>'
  waiting.lastElementChild.href=small
  waiting.lastElementChild.textContent=lang('Open MP4','直接打开 MP4')
  warn.after(waiting)
@@ -292,7 +291,7 @@ function screening(movie,src,ready,problem){
   waitId=setTimeout(say,1200)
  }
  const types={
-  hd:[src,'video/mp4'],mp4:[small,'video/mp4'],webm:[webm,'video/webm'],native:[small,'video/mp4'],standard:[webm,'video/webm']
+  hd:[src,'video/mp4'],mp4:[small,'video/mp4'],webm:[webm,'video/webm'],mp4blob:[small,'video/mp4'],webmblob:[webm,'video/webm']
  }
  const log=[]
  let current=null,attempted=[]
@@ -305,6 +304,7 @@ function screening(movie,src,ready,problem){
  }
  function update(){
    if(!light)return
+   light.hidden=vp9&&!mp4
    const lite=current&&current.mode!=='hd'
    light.textContent=lite?lang('HD','高清'):lang('Lite','轻量版')
    light.setAttribute('aria-label',lite?lang('Switch to HD','切换到高清版'):lang('Switch to smaller file','切换到轻量版'))
@@ -316,7 +316,7 @@ function screening(movie,src,ready,problem){
    movie.dataset.attempts=String(log.length)
    clear(r)
    if(!modal.open)return
-   const order=vp9&&!mp4?['webm','standard','mp4','native']:['mp4','webm','native','standard']
+   const order=vp9&&!mp4?['webm','webmblob','mp4','mp4blob']:['mp4','webm','mp4blob','webmblob']
    const next=order.find(k=>!attempted.includes(k))
    if(next){open(next,time,wanted);return}
    warn.hidden=false
@@ -336,17 +336,6 @@ function screening(movie,src,ready,problem){
     clearTimeout(r.timer)
     if(!r.done)r.timer=setTimeout(()=>{if(r===current)error(r,'stall')},r.received?18500:11800)
  }
- function listen(obj,name,signal){
-   return new Promise((yes,no)=>{
-     function stop(){
-       obj.removeEventListener(name,done);obj.removeEventListener('error',fail);signal.removeEventListener('abort',fail)
-     }
-     function fail(){stop();no(new Error('Media interrupted'))}
-     function done(){stop();yes()}
-     if(signal.aborted)return fail()
-     obj.addEventListener(name,done,{once:true});obj.addEventListener('error',fail,{once:true});signal.addEventListener('abort',fail,{once:true})
-   })
- }
  async function load(r){
     const {mode,ctl:{signal}}=r
     const [path,type]=types[mode]
@@ -358,19 +347,13 @@ function screening(movie,src,ready,problem){
        attempt(r)
     }
     pace.value=0;pace.hidden=false;timeout(r)
-    if(disk||mode==='native'||mode==='standard'){
+    if(disk||!mode.endsWith('blob')){
        attach(path);return
-    }
-    const source=mode==='hd'&&mselive?new MediaSource():null
-    if(source){
-       const opened=listen(source,'sourceopen',signal)
-       attach(source);await opened
     }
     const response=await fetch(path,{signal,credentials:'same-origin'})
     if(!response.ok||/text\/html/i.test(response.headers.get('content-type')||''))throw Error('Film unavailable')
     const size=response.headers.get('content-encoding')?0:Number(response.headers.get('content-length'))||0
-    const buffer=source?.addSourceBuffer(mime),parts=[]
-    if(source)source.duration=Number(movie.dataset.seconds)||66.4
+    const parts=[]
     if(response.body){
       const reader=response.body.getReader()
       for(;;){
@@ -379,16 +362,12 @@ function screening(movie,src,ready,problem){
          if(done)break
          r.received+=value.length;timeout(r)
          if(size)pace.value=r.received/size;else pace.removeAttribute('value')
-         if(buffer){
-           buffer.appendBuffer(value)
-           await listen(buffer,'updateend',signal)
-         }else parts.push(value)
+         parts.push(value)
       }
     }else{const b=await response.blob();parts.push(b);r.received=b.size}
     if(signal.aborted)return
     if(!r.received||size&&size!==r.received)throw Error('Short film')
-    if(source&&buffer&&response.body){if(source.readyState==='open')source.endOfStream()}
-    else attach(new Blob(parts,{type}))
+    attach(new Blob(parts,{type}))
     r.done=true;clearTimeout(r.timer);pace.hidden=true
  }
  function open(mode,time=0,wanted=true){
@@ -416,7 +395,7 @@ function screening(movie,src,ready,problem){
  movie.addEventListener('canplay',()=>{
    flush()
    if(!current)return
-   if(['native','standard'].includes(current.mode)||disk){current.done=true;clearTimeout(current.timer);pace.hidden=true}
+   if(!current.mode.endsWith('blob')||disk){current.done=true;clearTimeout(current.timer);pace.hidden=true}
  })
  if(light)light.addEventListener('click',()=>{
     const lite=current&&current.mode!=='hd',t=movie.currentTime||0
@@ -802,7 +781,7 @@ if(still){
 
 function film(){
  const modal=document.querySelector('#trailer'),movie=modal.querySelector('video'),button=modal.querySelector('.ft-open')
- const screen=screening(movie,'assets/noisybench.mp4?film=11',()=>button.hidden=true,()=>{if(modal.open)button.hidden=false})
+ const screen=screening(movie,'assets/noisybench.mp4?film=12',()=>button.hidden=true,()=>{if(modal.open)button.hidden=false})
  let last='#home',returnTo=null
  const contents=modal.querySelector('#ft-index'),toggle=modal.querySelector('.ft-index'),related=modal.querySelector('.ft-related')
  const chinese=()=>document.documentElement.lang==='zh'
@@ -839,7 +818,7 @@ function film(){
    playScene.type='button'
    const img=new Image()
    img.alt=''
-   img.src='feature/stills/'+Math.round(t*60)+'.webp?v=9af4c33b577a'
+   img.src='feature/stills/'+Math.round(t*60)+'.webp?v=2d9521f759b5'
    const title=zh?titleZh:titleEn
    playScene.setAttribute('aria-label',(zh?'播放 ':'Play ')+clock+' '+title)
    time.dateTime='PT'+t+'S';time.textContent=clock

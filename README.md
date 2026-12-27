@@ -1,6 +1,6 @@
 # NoisyBench
 
-[Inverse Graphics from Noise](https://dangxingyu.github.io/noisybench/)
+[Motion Perception from Noise](https://dangxingyu.github.io/noisybench/)
 
 Explore motion perception in point-light displays, 3D cartoons and full scenes. The current set keeps question IDs stable across revisions. Updated prompts and videos may differ from earlier evaluations.
 
