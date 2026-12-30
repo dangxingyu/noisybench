@@ -113,6 +113,18 @@
     t(data.groups+' groups · '+data.inputs+' inputs',data.groups+' 组 · '+data.inputs+' 份输入')
   $('#reading').innerHTML='<b>'+counts+'</b><span>'+sub+'</span>'+(paired?'<span class="swatch">'+a+'</span><span class="swatch compare">'+b+'</span>':'')
   $('#rule').textContent=rule
+  const match=$('#video-sk'),video=window.VIDEO_READ
+  match.hidden=part!=='skeleton'||!video
+  if(!match.hidden&&!match.childElementCount){
+   const signed=(video.delta>0?'+':'')+nums(video.delta)
+   match.innerHTML=`<button type="button" id="video-pair" aria-haspopup="dialog">
+    <span class="sk-name"><b>${h(video.model)}</b>${t('Input comparison','输入方式对照')}</span>
+    <span class="sk-stat">${t('64 frames','64 帧')}<b>${nums(video.first)}</b></span>
+    <span class="sk-stat">${t('Native video','原生视频')}<b>${nums(video.second)}</b></span>
+    <span class="sk-diff">${signed} ${t('pp','个百分点')}</span>
+    <span class="sk-drill">${t('Compare answers','逐题对照')}</span></button>`
+   $('#video-pair').onclick=()=>showDrill(video.model,true)
+  }
   $('#csv').hidden=BOARD.preview
   const sorting=sort||axes[0][0]
   const sorted=[...data.rows].sort((a,b)=>{
@@ -132,19 +144,22 @@
   $('#board').innerHTML=note+(rows?'<table class="ranks" aria-label="'+panelTitle()+'"><thead><tr><th scope="col">#</th>'+cell('model',t('Model','模型'),'model')+ruleLine+bands+'</tr></thead><tbody>'+rows+'</tbody></table>':
     '<p class="empty">'+t('The paired runs are still being checked.','正在核对本组实验的完整结果。')+'</p>')
  }
- function showDrill(name){
-  const {data,axes,paired,part}=info()
-  const row=data.rows.find(e=>e.model===name)
+ function showDrill(name,compareVideo=false){
+  const {data,part,axes:baseAxes,paired:basePaired}=info()
+  const paired=compareVideo||basePaired
+  const axes=compareVideo?[['first',t('64 frames','64 帧')],['second',t('Native video','原生视频')],['delta',t('Δ pp','差值')]]:baseAxes
+  const row=compareVideo?window.VIDEO_READ:data.rows.find(e=>e.model===name)
   if(!row)return
   const ids=Object.keys(row.items), isQA=part==='qa'
   const scoreCols=axes.slice(0,paired?2:1)
   const links=ids.map(id=>{
    const q=getId.get(id),text=row.examples?.[id], evidence=row.evidence?.[id]
-   const description=isQA?'<small role="note">'+(text?.trim()?h(text):t('No answer','未回答'))+'</small>':''
+   const actual=row.readout?.[id]
+   const description=compareVideo?'<small>'+t('Native read · '+actual[2]+' frames','原生读取 · '+actual[2]+' 帧')+'</small>':isQA?'<small role="note">'+(text?.trim()?h(text):t('No answer','未回答'))+'</small>':''
    const details=evidence?'<details class="evidence"><summary>'+t('Scoring evidence','评分依据')+'</summary><dl>'+
     evidence.map((quote,i)=>'<dt>'+axes[i+1][1]+'</dt><dd>'+(quote?'“'+h(quote)+'”':t('No credit','未得分'))+'</dd>').join('')+'</dl></details>':''
    return '<tr data-k="'+h(id)+'"><td><a href="?q='+encodeURIComponent(id)+'#tasks" data-question="'+h(id)+'">'+h(id)+'<span>'+h(q.title)+'</span></a>'+
-    description+details+'</td>'+row.items[id].map(v=>'<td>'+nums(v)+'</td>').join('')+'</tr>'
+    description+details+'</td>'+row.items[id].map((v,i)=>'<td>'+(compareVideo?'<span class="sk-answer">'+(h(actual[i])||'—')+'</span>':'')+nums(v)+'</td>').join('')+'</tr>'
   })
   const scoreSummary=axes.map(([k,n])=>n+' '+nums(row[k])).join(' · ')
   const facet=q=>isQA?(FILMS[q.take].src.sparse?'sparse':'dynamic'):q.cue
@@ -154,8 +169,13 @@
   const anyTitle=isQA?t('All inputs','全部输入'):t('All cues','全部能力')
   const pickCue=cues.length>1?'<select id="detail-cue" aria-label="'+selectTitle+'">'+
     opt('',anyTitle)+cues.map(k=>opt(k,facetTitle(k))).join('')+'</select>':''
-  $('#drill-title').textContent=name+' · '+panelTitle()+(isQA&&qaView!=='all'?' · '+facetTitle(qaView):'')
-  $('#detail-body').innerHTML='<p class="breakdown" aria-live="polite"></p>'+
+  $('#drill-title').textContent=name+' · '+(compareVideo?t('Native video','原生视频'):panelTitle())+(isQA&&qaView!=='all'?' · '+facetTitle(qaView):'')
+  const comparisonNote=compareVideo?'<div class="sk-note">'+t('One native read per clip, compression off. The API chose timestamps across each clip. The 64-frame run used fixed positions in Codex. Scores give each group equal weight.', '每段视频只读一次，关闭压缩。原生接口按整段时间采样，Codex 使用固定的 64 个位置。每组等权。')+' <a href="native.csv" download>'+t('Answers CSV','下载逐题结果')+'</a></div>':''
+  const splitScores=compareVideo?'<div class="sk-break">'+
+   '<b></b>'+Object.values(levels).map(n=>'<b>'+n+'</b>').join('')+
+   scoreCols.map((entry,i)=>'<span>'+entry[1]+'</span>'+Object.keys(levels).map(key=>'<strong>'+nums(row.tiers[key][i])+'</strong>').join('')).join('')+
+   '</div>':''
+  $('#detail-body').innerHTML=comparisonNote+splitScores+'<p class="breakdown" aria-live="polite"></p>'+
    '<div class="row drill-controls"><label class="search row"><input id="detail-filter" type="search" aria-label="'+t('Filter by question','按题目筛选')+'" placeholder="'+t('Find a question','搜索题号或场景')+'"></label>'+pickCue+
    '<label><input type="checkbox" id="missed"> '+t('Below full credit','仅看未得满分的题目')+'</label></div>'+
    '<table><thead><tr><th>'+t('Question','题目')+'</th>'+scoreCols.map(x=>'<th>'+x[1]+'</th>').join('')+'</tr></thead><tbody>'+links.join('')+'</tbody></table>'+
@@ -185,6 +205,7 @@
    return [facetTitle(key),count,...scores.map((x,i)=>axes[i][1]+' '+nums(x))].join(' · ')
   }
   const find=()=>{
+   if(compareVideo)$('#detail-body .sk-break').hidden=!!$('#detail-cue')?.value
    const term=$('#detail-filter').value.trim().toLowerCase(),key=$('#detail-cue')?.value
    const missed=$('#missed').checked
    let count=0

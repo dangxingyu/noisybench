@@ -18,16 +18,17 @@
   <link rel="canonical" href="https://dangxingyu.github.io/noisybench/">
   <link rel="icon" href="assets/mark.svg">
   <link rel="preload" href="assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=e1093a3c398ae8">
+  <link rel="stylesheet" href="style.css?v=17e85b73f7573c">
   <script defer src="assets/gait.js?v=e0e1a17381470e"></script>
   <script defer src="assets/scores.js?v=76f8a532be4c8d"></script>
+  <script defer src="assets/native.js?v=432c85dbfe2b6a"></script>
   <script defer src="assets/offline.js?v=bd4c8678d9c542"></script>
   <script defer src="assets/films.js?v=03831a540aa0fb"></script>
   <script defer src="assets/tasks.js?v=622d610f2592ba"></script>
   <script defer src="drawing.js?v=bad13a405c6bfa"></script>
   <script defer src="screen.js?v=cdf922ef6a8223"></script>
   <script defer src="task-map.js?v=4e8c4b902fcbfd"></script>
-  <script defer src="app.js?v=64c4ac2c9302c9"></script>
+  <script defer src="app.js?v=4a7121d2f0193c"></script>
 </head>
 <body>
 <a class="skip" href="#results">Skip to results</a>
@@ -69,6 +70,7 @@
     <button data-qa="dynamic" data-zh="动态噪声">Dynamic noise</button>
     <button data-qa="sparse" data-zh="稀疏光点">Point lights</button>
   </div></div>
+  <div id="video-sk" hidden></div>
   <div id="board" aria-live="polite"><noscript>Turn on JavaScript for the interactive results or download the CSV.</noscript></div>
   <div class="board-foot row"><span id="rule"></span>
    <div class="row"><a href="#methods" data-zh="计分规则">Scoring</a><a id="csv" href="results.csv?v=93469ecaf74426" download data-zh="下载结果">Results CSV</a></div>

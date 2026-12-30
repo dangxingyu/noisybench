@@ -483,3 +483,35 @@ body:has(dialog[open],.expanded){overflow:hidden}
  .nf-row .nf-grid strong{border-left:4px solid var(--pigment);padding-left:6px}
  .nf-fold,#nf-world nav{grid-template-columns:minmax(0,1fr);gap:6px!important;padding:10px}
 }
+#video-sk{background:#edf2ff;border-radius:7px;margin:0 0 12px;font-variant-numeric:tabular-nums}
+#video-pair{width:100%;text-align:left;display:grid;grid-template-columns:1.25fr 1fr 1.15fr .75fr auto;align-items:center;font-size:14px;color:#384c75;gap:12px 24px;padding:13px 18px}
+#video-pair b{font-weight:620;color:#162956}
+.sk-name{display:grid;font-size:13px;color:#455e8c}
+.sk-name b{letter-spacing:-.02em;font-size:16px}
+.sk-stat{display:flex;align-items:baseline;justify-content:center;gap:12px;white-space:nowrap}
+.sk-stat b{letter-spacing:-.035em;font-size:24px}
+.sk-diff{font-weight:550;color:#162956}
+.sk-drill{color:var(--blue);text-align:right;font-weight:580}
+#video-pair:hover .sk-drill{text-decoration:underline;text-underline-offset:3px}
+.sk-note{font-size:14px;color:var(--quiet);margin:14px 0 10px}
+.sk-note a{white-space:nowrap}
+.sk-answer{display:inline-block;min-width:36px;text-align:right;color:#152b64;font-family:var(--mono);font-weight:600;padding-right:14px}
+@media(max-width:910px){
+ #video-pair{font-size:13px;gap:6px 14px;padding:12px;grid-template-columns:1.25fr .85fr 1fr auto}
+ .sk-drill{grid-column:1/-1;text-align:left}
+ .sk-stat{display:grid;gap:0;justify-content:start}
+ .sk-stat b{font-size:21px}
+}
+@media(max-width:620px){
+ #video-pair{grid-template-columns:1fr 1.05fr 1fr}
+ .sk-name{grid-column:1/-1;display:flex;align-items:baseline;gap:8px}
+ .sk-name b{font-size:15px}
+ .sk-diff{align-self:end;text-align:right;padding-bottom:4px}
+ .sk-answer{display:block;min-width:0;padding-right:0;white-space:nowrap}
+ .sk-note{font-size:13px}
+}
+.sk-break{display:grid;grid-template-columns:1.3fr repeat(3,1fr);background:#f0f3f8;border-radius:5px;padding:9px 13px;text-align:right;gap:3px 9px;font-size:14px;font-variant-numeric:tabular-nums}
+.sk-break span{text-align:left}
+.sk-break b{font-weight:500;font-size:.93em;color:var(--quiet)}
+.sk-break strong{font-weight:580}
+@media(max-width:550px){.sk-break{font-size:12px;gap:3px;padding:8px}}
