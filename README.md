@@ -44,6 +44,8 @@ Ten groups have four takes. Each group has one vote. The [Skeleton subset](https
 - [Run the benchmark](docs/motion.md) covers packet verification, the matched background and camera comparisons, free response grading and model adapters.
 - [3D reconstruction](docs/reconstruction.md) has a separate submission format, camera calibration and local metrics. Previous releases include the [v49 results](scores/v49/) and [scene tasks v1](docs/scene-tasks.md).
 
+[Astra on Skeleton](scores/v50/native/README.md) compares one native video read with 64 ordered frames on the same questions. The comparison is scored separately.
+
 ## Download only the split you need
 
 ```bash

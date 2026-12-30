@@ -1,6 +1,6 @@
 # NoisyBench v50 · results
 
-[Live results](https://dangxingyu.github.io/noisybench/#results) · [Table](results.csv) · [Breakdown](breakdown.csv) · [Final answers](answers.jsonl) · [Protocol](../../docs/motion.md)
+[Live results](https://dangxingyu.github.io/noisybench/#results) · [Table](results.csv) · [Breakdown](breakdown.csv) · [Final answers](answers.jsonl) · [Protocol](../../docs/motion.md) · [Astra video](native/README.md)
 
 ## Recompute the table
 
@@ -49,7 +49,7 @@ Each primary pass is one independent, ordered evaluation. If a model has multipl
 
 ## Inputs and scoring
 
-Each model receives the question plus 64 ordered PNGs in one fresh request. Tools are disabled. No optical flow, difference images, clean answer views or previous turns accompany a primary input. RGB appears only in the camera control. Native video and shuffled input are separate experiments outside this release.
+Each model receives the question plus 64 ordered PNGs in one fresh request. Tools are disabled. No optical flow, difference images, clean answer views or previous turns accompany a primary input. RGB appears only in the camera control. The separate [Astra native-video comparison](native/README.md) uses the same Skeleton questions and leaves the main table unchanged. Shuffled input is outside this release.
 
 - Astra and Sol use Codex CLI. Both Opus models use Claude Code. The CLI checks one request, one prompt and zero tools. Model effort is high. [CLI example](../../examples/motion_cli.py)
 - Open-weight models use direct image requests with high reasoning effort, a 32,768-token output ceiling and one [pinned route](../../protocol/v50/routes.json) per model. No fallback provider is allowed. [Request example](../../examples/motion_router.py)

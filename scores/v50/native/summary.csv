@@ -1,0 +1,7 @@
+split,groups,inputs,frames_pct,video_pct,delta_pp,frames_correct,video_correct,both,frames_only,video_only,neither
+skeleton,30,60,39.166667,46.666667,7.5,17.0,23.0,13,4,10,33
+basic,10,10,80.0,90.0,10.0,8.0,9.0,8,0,1,1
+cartoon,10,10,20.0,20.0,0.0,2.0,2.0,2,0,0,8
+detailed,10,40,17.5,30.0,12.5,7.0,12.0,3,4,9,24
+sparse,7,7,100.0,100.0,0.0,7.0,7.0,7,0,0,0
+dynamic,23,53,20.652174,30.434783,9.782609,10.0,16.0,6,4,10,33
