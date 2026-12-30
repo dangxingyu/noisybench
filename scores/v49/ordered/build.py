@@ -115,7 +115,7 @@ def fetch(slug, index):
 
 
 def collect():
-    index = {r["trial"]: r for r in read_csv(ROOT.parents[1] / "INDEX.csv") if r["format"] != "mesh"}
+    index = {r["trial"]: r for r in read_csv(ROOT.parents[1] / "protocol/v49/INDEX.csv") if r["format"] != "mesh"}
     counts = Counter(r["question"] for r in index.values())
     check(Counter(counts.values()) == {1: 245, 4: 10}, "Question inventory mismatch")
     data = {slug: fetch(slug, index) for slug in MODELS}

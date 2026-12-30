@@ -1,0 +1,76 @@
+scene,title,tier,groups,inputs,unique_clips,camera,description,objectives,cues
+U02,Taxi turn,detailed,5,5,4,CAM-060,DESC-U02,Q056 Q057 Q058 Q059 CAM-060,Reading in motion | Rotation & pose | Tracking & occlusion
+N03,Crossing gondolas,detailed,4,7,7,,DESC-N03,Q126 Q126-2 Q126-3 Q126-4 Q127 Q128 Q129,Direction & displacement | Timing & synchrony | Tracking & occlusion
+HF01,Robot gripper,detailed,5,8,8,CAM-170,DESC-HF01,Q166 Q167 Q168 Q168-2 Q168-3 Q168-4 Q169 CAM-170,Reading in motion | Relative motion | Rotation & pose | Timing & synchrony | Tracking & occlusion
+I05,Washer door,detailed,4,4,5,CAM-110,DESC-I05,Q107 Q108 Q109 CAM-110,Reading in motion | Relative motion | Rotation & pose | Tracking & occlusion
+HF03,Jump shot,detailed,5,8,7,CAM-180,DESC-HF03,Q176 Q176-2 Q176-3 Q176-4 Q177 Q178 Q179 CAM-180,Direction & displacement | Reading in motion | Rotation & pose | Timing & synchrony | Tracking & occlusion
+HF06,Over the log,detailed,4,7,6,CAM-195,DESC-HF06,Q191 Q192 Q193 Q193-2 Q193-3 Q193-4 CAM-195,Reading in motion | Rotation & pose | Timing & synchrony
+I07,Grand piano,detailed,5,5,5,CAM-120,DESC-I07,Q116 Q117 Q118 Q119 CAM-120,Relative motion | Rotation & pose | Shape from motion | Tracking & occlusion
+R04,Chip placement,detailed,4,4,3,CAM-090,DESC-R04,Q086 Q087 Q089 CAM-090,Rotation & pose | Timing & synchrony | Tracking & occlusion
+G05,Reappearing animals,cartoon,4,4,4,,DESC-G05,M17 M18 M19 M20,Tracking & occlusion
+G01,Bounce locations,cartoon,4,4,4,,DESC-G01,M01 M02 M03 M04,Direction & displacement
+G08,Pancake flips,cartoon,4,4,4,,DESC-G08,M29 M30 M31 M32,Rotation & pose
+MX10,Desert ride,detailed,1,1,1,,DESC-MX10,MX10B,Rotation & pose
+B19,Human actions,basic,4,4,4,,DESC-B19,B19 B20 B21 B22,Body motion
+D03,Vertical extrema and spin,basic,2,2,2,,DESC-D03,Q015 Q016,Direction & displacement
+B07,Coherent dots,basic,4,4,4,,DESC-B07,B07 B08 B09 B10,Motion detection & grouping
+B11,Paired motion,basic,4,4,4,,DESC-B11,B11 B12 B13 B14,Motion detection & grouping
+B15,Rolling motion,basic,4,4,4,,DESC-B15,B15 B16 B17 B18,Relative motion
+B23,Crossing walkers,basic,4,4,4,,DESC-B23,B23 B24 B25 B26,Tracking & occlusion
+B27,Natural gait,basic,4,4,4,,DESC-B27,B27 B28 B29 B30,Body motion
+B31,Three dots on edges,basic,20,20,20,,DESC-B31,B31 B32 B33 B34 B35 B36 B37 B38 B39 B40 B41 B42 B43 B44 B45 B46 B47 B48 B49 B50,Shape from motion
+D01,Holes and contours,basic,2,2,2,,DESC-D01,Q001 Q002,Shape from motion
+P01,Plate thickness,basic,2,2,2,,DESC-P01,Q003 Q004,Shape from motion
+P04,Mirror images,basic,2,2,2,,DESC-P04,Q005 Q006,Shape from motion
+P06,Rotation axis,basic,2,2,2,,DESC-P06,Q007 Q008,Rotation & pose
+P02,Object count,basic,2,2,2,,DESC-P02,Q009 Q010,Shape from motion
+P05,Rotation direction,basic,2,2,2,,DESC-P05,Q011 Q012,Rotation & pose
+P07,Grid displacement,basic,2,2,2,,DESC-P07,Q013 Q014,Direction & displacement
+P08,Planar motion · SE(2),basic,2,2,2,,DESC-P08,Q017 Q018,Rotation & pose
+P09,Object pose · SE(3),basic,2,2,2,,DESC-P09,Q019 Q020,Rotation & pose
+P10,Relative pose · SE(3),basic,2,2,2,,DESC-P10,Q021 Q022,Rotation & pose
+D04,Direction reversals,basic,2,2,2,,DESC-D04,Q027 Q028,Speed & repetition
+P13,Object vs. camera,basic,2,2,2,,DESC-P13,Q029 Q030,Relative motion
+P14,Surface slip,basic,2,2,2,,DESC-P14,Q031 Q032,Motion detection & grouping
+D02,Moving letters,basic,2,2,2,,DESC-D02,Q033 Q034,Reading in motion
+P03,Rotating glyphs,basic,2,2,2,,DESC-P03,Q035 Q036,Reading in motion
+V01,Slit reading,basic,2,2,2,,DESC-V01,Q037 Q038,Reading in motion
+V02,Arrows and signs,basic,2,2,2,,DESC-V02,Q039 Q040,Reading in motion
+V03,Code order,basic,2,2,2,,DESC-V03,Q041 Q042,Reading in motion
+P12,Identity after occlusion,basic,2,2,2,,DESC-P12,Q043 Q044,Tracking & occlusion
+P11,Point tracking,basic,2,2,2,,DESC-P11,Q045 Q046,Tracking & occlusion
+MX01,Desert ride,detailed,1,1,1,,DESC-MX01,MX01B,Rotation & pose
+MX02,Rising digits,basic,1,1,1,,DESC-MX02,MX02A,Reading in motion
+MX04,Crossing digits,basic,1,1,1,,DESC-MX04,MX04A,Relative motion
+MX06,Crossing digits,basic,1,1,1,,DESC-MX06,MX06A,Relative motion
+MX08,Rising digits,basic,1,1,1,,DESC-MX08,MX08A,Reading in motion
+MX09,Crossing digits,basic,1,1,1,,DESC-MX09,MX09B,Timing & synchrony
+MX11,Crossing digits,basic,1,1,1,,DESC-MX11,MX11B,Timing & synchrony
+G02,Crank and press,cartoon,4,4,4,,DESC-G02,M05 M06 M07 M08,Speed & repetition
+G03,Three breakfast events,cartoon,4,4,4,,DESC-G03,M09 M10 M11 M12,Timing & synchrony
+G04,Swimming in phase,cartoon,4,4,4,,DESC-G04,M13 M14 M15 M16,Motion detection & grouping
+G06,Split and recovery,cartoon,4,4,4,,DESC-G06,M21 M22 M23 M24,Body motion
+G07,Stopping in a tracking shot,cartoon,4,4,4,,DESC-G07,M25 M26 M27 M28,Relative motion
+G09,Fan structure,cartoon,4,4,4,,DESC-G09,M33 M34 M35 M36,Shape from motion
+G10,Forklift ID,cartoon,4,4,4,,DESC-G10,M37 M38 M39 M40,Reading in motion
+U01,Street sign,detailed,5,5,4,CAM-055,DESC-U01,Q051 Q052 Q053 Q054 CAM-055,Direction & displacement | Reading in motion | Relative motion | Rotation & pose | Tracking & occlusion
+U03,Train doors,detailed,4,7,7,CAM-065,DESC-U03,Q061 Q061-2 Q061-3 Q061-4 Q062 Q064 CAM-065,Rotation & pose | Timing & synchrony | Tracking & occlusion
+U05,Container hoist,detailed,5,5,5,CAM-070,DESC-U05,Q066 Q067 Q068 Q069 CAM-070,Relative motion | Rotation & pose | Timing & synchrony | Tracking & occlusion
+U06,Canal gates,detailed,4,7,7,CAM-075,DESC-U06,Q071 Q071-2 Q071-3 Q071-4 Q072 Q074 CAM-075,Direction & displacement | Rotation & pose | Timing & synchrony | Tracking & occlusion
+U07,Aircraft pushback,detailed,5,5,4,CAM-080,DESC-U07,Q076 Q077 Q078 Q079 CAM-080,Relative motion | Rotation & pose | Timing & synchrony | Tracking & occlusion
+R02,The rack lift,detailed,3,3,3,CAM-085,DESC-R02,Q083 Q084 CAM-085,Relative motion | Rotation & pose | Tracking & occlusion
+R08,Pipe inspection,detailed,5,5,5,CAM-100,DESC-R08,Q096 Q097 Q098 Q099 CAM-100,Direction & displacement | Rotation & pose | Tracking & occlusion
+I02,Swivel chair,detailed,4,4,4,CAM-105,DESC-I02,Q101 Q103 Q104 CAM-105,Direction & displacement | Rotation & pose | Tracking & occlusion
+I06,Library cart,detailed,4,7,7,CAM-115,DESC-I06,Q111 Q111-2 Q111-3 Q111-4 Q113 Q114 CAM-115,Direction & displacement | Relative motion | Rotation & pose | Tracking & occlusion
+N02,Canoe stroke,detailed,4,4,3,CAM-125,DESC-N02,Q122 Q123 Q124 CAM-125,Direction & displacement | Rotation & pose | Timing & synchrony | Tracking & occlusion
+N05,Passing sail,detailed,3,3,3,CAM-135,DESC-N05,Q133 Q134 CAM-135,Direction & displacement | Rotation & pose | Tracking & occlusion
+N06,Windmill,detailed,3,6,6,,DESC-N06,Q136 Q136-2 Q136-3 Q136-4 Q138 Q139,Rotation & pose | Tracking & occlusion
+H01,Up the steps,detailed,3,3,3,CAM-145,DESC-H01,Q141 Q144 CAM-145,Direction & displacement | Rotation & pose | Tracking & occlusion
+H03,Studio turn,detailed,2,2,3,CAM-150,DESC-H03,Q149 CAM-150,Rotation & pose | Tracking & occlusion
+H04,Passing flowers,detailed,4,4,4,CAM-155,DESC-H04,Q152 Q153 Q154 CAM-155,Relative motion | Rotation & pose | Timing & synchrony | Tracking & occlusion
+H07,The next hold,detailed,3,3,4,,DESC-H07,Q157 Q158 Q159,Relative motion | Tracking & occlusion
+H08,Rowing stroke,detailed,4,7,6,CAM-165,DESC-H08,Q161 Q161-2 Q161-3 Q161-4 Q162 Q164 CAM-165,Rotation & pose | Timing & synchrony | Tracking & occlusion
+HF02,Tightening a screw,detailed,5,5,5,CAM-175,DESC-HF02,Q171 Q172 Q173 Q174 CAM-175,Rotation & pose | Speed & repetition | Timing & synchrony | Tracking & occlusion
+HF04,Split jerk,detailed,5,5,5,CAM-185,DESC-HF04,Q181 Q182 Q183 Q184 CAM-185,Body motion | Reading in motion | Rotation & pose | Timing & synchrony | Tracking & occlusion
+HF05,Pancake toss,detailed,5,8,7,CAM-190,DESC-HF05,Q186 Q187 Q188 Q188-2 Q188-3 Q188-4 Q189 CAM-190,Relative motion | Rotation & pose | Timing & synchrony | Tracking & occlusion
+HF07,Reef crossing,detailed,5,5,3,CAM-200,DESC-HF07,Q196 Q197 Q198 Q199 CAM-200,Direction & displacement | Rotation & pose | Timing & synchrony | Tracking & occlusion

@@ -1,0 +1,9208 @@
+{
+ "B07": {
+  "key": "B07",
+  "width": 640,
+  "height": 480,
+  "frames": 240,
+  "cuts": [],
+  "fps": 60,
+  "codec": "video",
+  "scale": 1,
+  "assets": {
+   "sparse": {
+    "file": "B07/sparse.mp4",
+    "sha256": "eacdb282266f46c885b9560b0cd9146d14456e9470e37dc0e6ae9c5d739b95f7",
+    "bytes": 449974,
+    "w": 640,
+    "h": 480,
+    "n": 240,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "B08": {
+  "key": "B08",
+  "width": 640,
+  "height": 480,
+  "frames": 240,
+  "cuts": [],
+  "fps": 60,
+  "codec": "video",
+  "scale": 1,
+  "assets": {
+   "sparse": {
+    "file": "B08/sparse.mp4",
+    "sha256": "d5a82ce3a478e3c407b3a878e56562fb852d097e40727f9d963d44e2403f0f83",
+    "bytes": 449066,
+    "w": 640,
+    "h": 480,
+    "n": 240,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "B09": {
+  "key": "B09",
+  "width": 640,
+  "height": 480,
+  "frames": 240,
+  "cuts": [],
+  "fps": 60,
+  "codec": "video",
+  "scale": 1,
+  "assets": {
+   "sparse": {
+    "file": "B09/sparse.mp4",
+    "sha256": "342f126d90e5113db5735d33659e39adb44b6f950cb8b64d82098634a7520d96",
+    "bytes": 449974,
+    "w": 640,
+    "h": 480,
+    "n": 240,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "B10": {
+  "key": "B10",
+  "width": 640,
+  "height": 480,
+  "frames": 240,
+  "cuts": [],
+  "fps": 60,
+  "codec": "video",
+  "scale": 1,
+  "assets": {
+   "sparse": {
+    "file": "B10/sparse.mp4",
+    "sha256": "0182fecfa3f5778f7b88130354d66a9cf3d578de0c587050af679e4b8300229f",
+    "bytes": 449066,
+    "w": 640,
+    "h": 480,
+    "n": 240,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "B11": {
+  "key": "B11",
+  "width": 640,
+  "height": 480,
+  "frames": 324,
+  "cuts": [],
+  "fps": 60,
+  "codec": "video",
+  "scale": 1,
+  "assets": {
+   "sparse": {
+    "file": "B11/sparse.mp4",
+    "sha256": "9018d893b8039907ba7ee8f05d207fe41be6c25240a22414b089cf0e7cf0f326",
+    "bytes": 321523,
+    "w": 640,
+    "h": 480,
+    "n": 324,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "B12": {
+  "key": "B12",
+  "width": 640,
+  "height": 480,
+  "frames": 324,
+  "cuts": [],
+  "fps": 60,
+  "codec": "video",
+  "scale": 1,
+  "assets": {
+   "sparse": {
+    "file": "B12/sparse.mp4",
+    "sha256": "92399523b85d5d931f1498b6cd298b1eeabdc6f5bee67f8b5796c53eae37fe3d",
+    "bytes": 320862,
+    "w": 640,
+    "h": 480,
+    "n": 324,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "B13": {
+  "key": "B13",
+  "width": 640,
+  "height": 480,
+  "frames": 324,
+  "cuts": [],
+  "fps": 60,
+  "codec": "video",
+  "scale": 1,
+  "assets": {
+   "sparse": {
+    "file": "B13/sparse.mp4",
+    "sha256": "0dd6e469deb6e0159acce8ab32f0f10c8039d81fefd64a7ad98957325db27736",
+    "bytes": 320862,
+    "w": 640,
+    "h": 480,
+    "n": 324,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "B14": {
+  "key": "B14",
+  "width": 640,
+  "height": 480,
+  "frames": 324,
+  "cuts": [],
+  "fps": 60,
+  "codec": "video",
+  "scale": 1,
+  "assets": {
+   "sparse": {
+    "file": "B14/sparse.mp4",
+    "sha256": "c0026d7a2987ec0b7e27759d5910a3c3282803188b7e99c5447fe9a7d2abe74b",
+    "bytes": 321523,
+    "w": 640,
+    "h": 480,
+    "n": 324,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "B15": {
+  "key": "B15",
+  "width": 640,
+  "height": 480,
+  "frames": 276,
+  "cuts": [],
+  "fps": 60,
+  "codec": "video",
+  "scale": 1,
+  "assets": {
+   "sparse": {
+    "file": "B15/sparse.mp4",
+    "sha256": "c8b3fefdddcc0c403e63bb385a864764e5b165aae375f3ad103d686c6735513f",
+    "bytes": 134147,
+    "w": 640,
+    "h": 480,
+    "n": 276,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "B16": {
+  "key": "B16",
+  "width": 640,
+  "height": 480,
+  "frames": 276,
+  "cuts": [],
+  "fps": 60,
+  "codec": "video",
+  "scale": 1,
+  "assets": {
+   "sparse": {
+    "file": "B16/sparse.mp4",
+    "sha256": "4b6ea945868fec67dfbe3ac22859b96c1c1f48920534b504227df7fcffe93a21",
+    "bytes": 134509,
+    "w": 640,
+    "h": 480,
+    "n": 276,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "B17": {
+  "key": "B17",
+  "width": 640,
+  "height": 480,
+  "frames": 276,
+  "cuts": [],
+  "fps": 60,
+  "codec": "video",
+  "scale": 1,
+  "assets": {
+   "sparse": {
+    "file": "B17/sparse.mp4",
+    "sha256": "40944e11d27cbe0d1c725bf7354a4419457051aed884c07bffc58786526a4d29",
+    "bytes": 134509,
+    "w": 640,
+    "h": 480,
+    "n": 276,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "B18": {
+  "key": "B18",
+  "width": 640,
+  "height": 480,
+  "frames": 276,
+  "cuts": [],
+  "fps": 60,
+  "codec": "video",
+  "scale": 1,
+  "assets": {
+   "sparse": {
+    "file": "B18/sparse.mp4",
+    "sha256": "e7d3437b731cc4f7633c9567e0c9506b2c08fca1ba6a52eda40c7c6b1a7eebbc",
+    "bytes": 134147,
+    "w": 640,
+    "h": 480,
+    "n": 276,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "B19": {
+  "key": "B19",
+  "width": 640,
+  "height": 480,
+  "frames": 300,
+  "cuts": [],
+  "fps": 60,
+  "codec": "video",
+  "scale": 1,
+  "assets": {
+   "sparse": {
+    "file": "B19/sparse.mp4",
+    "sha256": "6878336ac88e8680299334f71a5f5dc6968b073fcd347b44775e7e00b8860616",
+    "bytes": 193681,
+    "w": 640,
+    "h": 480,
+    "n": 300,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "B20": {
+  "key": "B20",
+  "width": 640,
+  "height": 480,
+  "frames": 300,
+  "cuts": [],
+  "fps": 60,
+  "codec": "video",
+  "scale": 1,
+  "assets": {
+   "sparse": {
+    "file": "B20/sparse.mp4",
+    "sha256": "f2eadf01a2551d34ab2c651d1b8bdf8a2cf1ab7bb62432a6339b0982bd60afe3",
+    "bytes": 192440,
+    "w": 640,
+    "h": 480,
+    "n": 300,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "B21": {
+  "key": "B21",
+  "width": 640,
+  "height": 480,
+  "frames": 300,
+  "cuts": [],
+  "fps": 60,
+  "codec": "video",
+  "scale": 1,
+  "assets": {
+   "sparse": {
+    "file": "B21/sparse.mp4",
+    "sha256": "a82fd3a24992e8cda20404cea954c61c4eaf296ac3d9a8101d3b1ed130ca735e",
+    "bytes": 193877,
+    "w": 640,
+    "h": 480,
+    "n": 300,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "B22": {
+  "key": "B22",
+  "width": 640,
+  "height": 480,
+  "frames": 300,
+  "cuts": [],
+  "fps": 60,
+  "codec": "video",
+  "scale": 1,
+  "assets": {
+   "sparse": {
+    "file": "B22/sparse.mp4",
+    "sha256": "a41f091df070e6ce3851c71c92e461ce53e58dcbd00e392ac547a29fcf2acffd",
+    "bytes": 190505,
+    "w": 640,
+    "h": 480,
+    "n": 300,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "B23": {
+  "key": "B23",
+  "width": 640,
+  "height": 480,
+  "frames": 360,
+  "cuts": [],
+  "fps": 60,
+  "codec": "video",
+  "scale": 1,
+  "assets": {
+   "sparse": {
+    "file": "B23/sparse.mp4",
+    "sha256": "56298a491cddf276b840d7afe3614f47d81079ba9aa9bba7ee48ebcb06cdb4e6",
+    "bytes": 1357350,
+    "w": 640,
+    "h": 480,
+    "n": 360,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "B24": {
+  "key": "B24",
+  "width": 640,
+  "height": 480,
+  "frames": 360,
+  "cuts": [],
+  "fps": 60,
+  "codec": "video",
+  "scale": 1,
+  "assets": {
+   "sparse": {
+    "file": "B24/sparse.mp4",
+    "sha256": "8b18595b2d2bed7e0a45e5c847aa17f0dbb351d98796ef589a8d9246da725b6b",
+    "bytes": 1357155,
+    "w": 640,
+    "h": 480,
+    "n": 360,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "B25": {
+  "key": "B25",
+  "width": 640,
+  "height": 480,
+  "frames": 360,
+  "cuts": [],
+  "fps": 60,
+  "codec": "video",
+  "scale": 1,
+  "assets": {
+   "sparse": {
+    "file": "B25/sparse.mp4",
+    "sha256": "ef7b590d51903307a3d2fc9f22560f3ee337299abede27ff8a00b5c973092005",
+    "bytes": 1357350,
+    "w": 640,
+    "h": 480,
+    "n": 360,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "B26": {
+  "key": "B26",
+  "width": 640,
+  "height": 480,
+  "frames": 360,
+  "cuts": [],
+  "fps": 60,
+  "codec": "video",
+  "scale": 1,
+  "assets": {
+   "sparse": {
+    "file": "B26/sparse.mp4",
+    "sha256": "fd4959752ec7f0cf72d50933b2eacaed79fd394345ceb9e857772493890d0a86",
+    "bytes": 1357155,
+    "w": 640,
+    "h": 480,
+    "n": 360,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "B27": {
+  "key": "B27",
+  "width": 640,
+  "height": 480,
+  "frames": 300,
+  "cuts": [],
+  "fps": 60,
+  "codec": "video",
+  "scale": 1,
+  "assets": {
+   "sparse": {
+    "file": "B27/sparse.mp4",
+    "sha256": "c8c95ae8239c0efa582ad4515a2eb8d5a040cf436501b991b8c82e2697810a22",
+    "bytes": 1920910,
+    "w": 640,
+    "h": 480,
+    "n": 300,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "B28": {
+  "key": "B28",
+  "width": 640,
+  "height": 480,
+  "frames": 300,
+  "cuts": [],
+  "fps": 60,
+  "codec": "video",
+  "scale": 1,
+  "assets": {
+   "sparse": {
+    "file": "B28/sparse.mp4",
+    "sha256": "1e89a0d27037762a90bdc010817086431ea7606d5789ec7dcb28910202a61a91",
+    "bytes": 1920910,
+    "w": 640,
+    "h": 480,
+    "n": 300,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "B29": {
+  "key": "B29",
+  "width": 640,
+  "height": 480,
+  "frames": 300,
+  "cuts": [],
+  "fps": 60,
+  "codec": "video",
+  "scale": 1,
+  "assets": {
+   "sparse": {
+    "file": "B29/sparse.mp4",
+    "sha256": "600858db028172a6b94500e3a8d7f2ab9ae5ed6e5ef4c7fac8ec61b8450d1a64",
+    "bytes": 1920910,
+    "w": 640,
+    "h": 480,
+    "n": 300,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "B30": {
+  "key": "B30",
+  "width": 640,
+  "height": 480,
+  "frames": 300,
+  "cuts": [],
+  "fps": 60,
+  "codec": "video",
+  "scale": 1,
+  "assets": {
+   "sparse": {
+    "file": "B30/sparse.mp4",
+    "sha256": "4b67660acb6d340ecbc2c37c6f8ceeac13b178655ff05a090c7388ad13b0d835",
+    "bytes": 1920910,
+    "w": 640,
+    "h": 480,
+    "n": 300,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "B31": {
+  "key": "B31",
+  "width": 640,
+  "height": 480,
+  "frames": 348,
+  "cuts": [],
+  "fps": 60,
+  "codec": "video",
+  "scale": 1,
+  "assets": {
+   "sparse": {
+    "file": "B31/sparse.mp4",
+    "sha256": "52a3f840fe17ba40017221023a06b4523f6bcde682f3009c0a1a4729c8bd91a4",
+    "bytes": 229116,
+    "w": 640,
+    "h": 480,
+    "n": 348,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "B32": {
+  "key": "B32",
+  "width": 640,
+  "height": 480,
+  "frames": 348,
+  "cuts": [],
+  "fps": 60,
+  "codec": "video",
+  "scale": 1,
+  "assets": {
+   "sparse": {
+    "file": "B32/sparse.mp4",
+    "sha256": "895a47d68bac46e2d32cc1a4a3b3f731d1d94a94ee7be600c40e51e99b5037d0",
+    "bytes": 228257,
+    "w": 640,
+    "h": 480,
+    "n": 348,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "B33": {
+  "key": "B33",
+  "width": 640,
+  "height": 480,
+  "frames": 348,
+  "cuts": [],
+  "fps": 60,
+  "codec": "video",
+  "scale": 1,
+  "assets": {
+   "sparse": {
+    "file": "B33/sparse.mp4",
+    "sha256": "603bde68f392e290a9fdc38d4231e27a19435c9f8d4087917927fb3b6c1afd89",
+    "bytes": 228565,
+    "w": 640,
+    "h": 480,
+    "n": 348,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "B34": {
+  "key": "B34",
+  "width": 640,
+  "height": 480,
+  "frames": 348,
+  "cuts": [],
+  "fps": 60,
+  "codec": "video",
+  "scale": 1,
+  "assets": {
+   "sparse": {
+    "file": "B34/sparse.mp4",
+    "sha256": "bc2866e0ee3c1fec228581088d8aee4d5b7e6d97e617b4944c5d4c52750e7a70",
+    "bytes": 228979,
+    "w": 640,
+    "h": 480,
+    "n": 348,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "B35": {
+  "key": "B35",
+  "width": 640,
+  "height": 480,
+  "frames": 348,
+  "cuts": [],
+  "fps": 60,
+  "codec": "video",
+  "scale": 1,
+  "assets": {
+   "sparse": {
+    "file": "B35/sparse.mp4",
+    "sha256": "c6023cadf3dc77247f593108b7ef53e6208eaee18c5022724e43e80b0425c9cf",
+    "bytes": 228241,
+    "w": 640,
+    "h": 480,
+    "n": 348,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "B36": {
+  "key": "B36",
+  "width": 640,
+  "height": 480,
+  "frames": 348,
+  "cuts": [],
+  "fps": 60,
+  "codec": "video",
+  "scale": 1,
+  "assets": {
+   "sparse": {
+    "file": "B36/sparse.mp4",
+    "sha256": "90eb3f7469408acb8e54619394e49b34b281ae1a825991ab0794b4ffeeb1303d",
+    "bytes": 228234,
+    "w": 640,
+    "h": 480,
+    "n": 348,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "B37": {
+  "key": "B37",
+  "width": 640,
+  "height": 480,
+  "frames": 348,
+  "cuts": [],
+  "fps": 60,
+  "codec": "video",
+  "scale": 1,
+  "assets": {
+   "sparse": {
+    "file": "B37/sparse.mp4",
+    "sha256": "9efd094351223ba77027a0077bed90dc557ddefb68a42a6a5c6832fb7ef5132d",
+    "bytes": 228111,
+    "w": 640,
+    "h": 480,
+    "n": 348,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "B38": {
+  "key": "B38",
+  "width": 640,
+  "height": 480,
+  "frames": 348,
+  "cuts": [],
+  "fps": 60,
+  "codec": "video",
+  "scale": 1,
+  "assets": {
+   "sparse": {
+    "file": "B38/sparse.mp4",
+    "sha256": "b47e6d19daf154d46be2c31c97f9c546773183d604a032291de1c5a4d07fb893",
+    "bytes": 228127,
+    "w": 640,
+    "h": 480,
+    "n": 348,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "B39": {
+  "key": "B39",
+  "width": 640,
+  "height": 480,
+  "frames": 348,
+  "cuts": [],
+  "fps": 60,
+  "codec": "video",
+  "scale": 1,
+  "assets": {
+   "sparse": {
+    "file": "B39/sparse.mp4",
+    "sha256": "8b0926b865564d03e9bc7d08d386ced816cc519adb0df5d3ddb91794b22bd39b",
+    "bytes": 227877,
+    "w": 640,
+    "h": 480,
+    "n": 348,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "B40": {
+  "key": "B40",
+  "width": 640,
+  "height": 480,
+  "frames": 348,
+  "cuts": [],
+  "fps": 60,
+  "codec": "video",
+  "scale": 1,
+  "assets": {
+   "sparse": {
+    "file": "B40/sparse.mp4",
+    "sha256": "08a6d1cb7bb9409eb4b25aeae4339b094f14e28e4c70d96b45856b9d2bb3c9cf",
+    "bytes": 227999,
+    "w": 640,
+    "h": 480,
+    "n": 348,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "B41": {
+  "key": "B41",
+  "width": 640,
+  "height": 480,
+  "frames": 348,
+  "cuts": [],
+  "fps": 60,
+  "codec": "video",
+  "scale": 1,
+  "assets": {
+   "sparse": {
+    "file": "B41/sparse.mp4",
+    "sha256": "71764695670bef114654414d0db790573fb8c81d90477c936e2dcd984978420f",
+    "bytes": 230066,
+    "w": 640,
+    "h": 480,
+    "n": 348,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "B42": {
+  "key": "B42",
+  "width": 640,
+  "height": 480,
+  "frames": 348,
+  "cuts": [],
+  "fps": 60,
+  "codec": "video",
+  "scale": 1,
+  "assets": {
+   "sparse": {
+    "file": "B42/sparse.mp4",
+    "sha256": "9b22f4962f88ebd949e94067d8c1874506922cdea44ddb2920812655a91aa537",
+    "bytes": 229577,
+    "w": 640,
+    "h": 480,
+    "n": 348,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "B43": {
+  "key": "B43",
+  "width": 640,
+  "height": 480,
+  "frames": 348,
+  "cuts": [],
+  "fps": 60,
+  "codec": "video",
+  "scale": 1,
+  "assets": {
+   "sparse": {
+    "file": "B43/sparse.mp4",
+    "sha256": "d9c088f4ef3dd555273d4118ae7eb9441771c8cc407df7cdd328cd16f5bb9750",
+    "bytes": 231078,
+    "w": 640,
+    "h": 480,
+    "n": 348,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "B44": {
+  "key": "B44",
+  "width": 640,
+  "height": 480,
+  "frames": 348,
+  "cuts": [],
+  "fps": 60,
+  "codec": "video",
+  "scale": 1,
+  "assets": {
+   "sparse": {
+    "file": "B44/sparse.mp4",
+    "sha256": "4f988cf3b0eda7cf86afde32927037f6762bd450ee819355179011c7a9fb5566",
+    "bytes": 230517,
+    "w": 640,
+    "h": 480,
+    "n": 348,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "B45": {
+  "key": "B45",
+  "width": 640,
+  "height": 480,
+  "frames": 348,
+  "cuts": [],
+  "fps": 60,
+  "codec": "video",
+  "scale": 1,
+  "assets": {
+   "sparse": {
+    "file": "B45/sparse.mp4",
+    "sha256": "2ff49e15fc5a6b8486eeede19b84b1207f6697ecddcd434437b592cc40dfc308",
+    "bytes": 230272,
+    "w": 640,
+    "h": 480,
+    "n": 348,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "B46": {
+  "key": "B46",
+  "width": 640,
+  "height": 480,
+  "frames": 348,
+  "cuts": [],
+  "fps": 60,
+  "codec": "video",
+  "scale": 1,
+  "assets": {
+   "sparse": {
+    "file": "B46/sparse.mp4",
+    "sha256": "71a58f424cf1892aeecdc7854faa1a6e075ba6973e940676ed5bde68aed13d61",
+    "bytes": 229183,
+    "w": 640,
+    "h": 480,
+    "n": 348,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "B47": {
+  "key": "B47",
+  "width": 640,
+  "height": 480,
+  "frames": 348,
+  "cuts": [],
+  "fps": 60,
+  "codec": "video",
+  "scale": 1,
+  "assets": {
+   "sparse": {
+    "file": "B47/sparse.mp4",
+    "sha256": "9b1357e94e8b868ed32c9e4b5f1d74ef6d661937c40b0306393bd8f96e001e2e",
+    "bytes": 228714,
+    "w": 640,
+    "h": 480,
+    "n": 348,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "B48": {
+  "key": "B48",
+  "width": 640,
+  "height": 480,
+  "frames": 348,
+  "cuts": [],
+  "fps": 60,
+  "codec": "video",
+  "scale": 1,
+  "assets": {
+   "sparse": {
+    "file": "B48/sparse.mp4",
+    "sha256": "ca13f7ce8a9f204a98dbd47391441698a21cc6a2798830f5f19fd827ab766bd0",
+    "bytes": 229273,
+    "w": 640,
+    "h": 480,
+    "n": 348,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "B49": {
+  "key": "B49",
+  "width": 640,
+  "height": 480,
+  "frames": 348,
+  "cuts": [],
+  "fps": 60,
+  "codec": "video",
+  "scale": 1,
+  "assets": {
+   "sparse": {
+    "file": "B49/sparse.mp4",
+    "sha256": "18ecb41a0f67eb4b60d26a40875631111a438cc1255a0a724f885344bad07f63",
+    "bytes": 230081,
+    "w": 640,
+    "h": 480,
+    "n": 348,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "B50": {
+  "key": "B50",
+  "width": 640,
+  "height": 480,
+  "frames": 348,
+  "cuts": [],
+  "fps": 60,
+  "codec": "video",
+  "scale": 1,
+  "assets": {
+   "sparse": {
+    "file": "B50/sparse.mp4",
+    "sha256": "f041f29b1e362ff17c98ae27197694365034f97d612d1dbb7b05a806447c2d50",
+    "bytes": 229129,
+    "w": 640,
+    "h": 480,
+    "n": 348,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "Q001": {
+  "key": "Q001",
+  "width": 576,
+  "height": 384,
+  "frames": 240,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "scale": 2,
+  "tones": [
+   40,
+   220
+  ],
+  "assets": {
+   "fixed": {
+    "file": "Q001/fixed.bin",
+    "sha256": "c3e8a05d90c1e9e3713b5c5ade0362e9d5fbde723908e9f89256a67462db84fc",
+    "bytes": 1658880
+   },
+   "dynamic": {
+    "file": "Q001/dynamic.bin",
+    "sha256": "c9851f9877b1324dc89c603e9c5791b47f111613f1eb19f02e6424a11b4bc651",
+    "bytes": 1658880
+   },
+   "rgb": {
+    "file": "Q001/rgb.mp4",
+    "sha256": "f9aab24860550eac5b7482f330e1af10b70e4b8623831861bb0b8251c5e387e5",
+    "bytes": 479494,
+    "w": 1152,
+    "h": 768,
+    "n": 240,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "Q002": {
+  "key": "Q002",
+  "width": 576,
+  "height": 384,
+  "frames": 240,
+  "cuts": [],
+  "fps": 60,
+  "codec": "gray",
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "Q002/fixed.gray",
+    "sha256": "46e759d988eb815e2412a4b092744265d0e39ad7835ac2d9b4452ca76d5ad385",
+    "bytes": 53084160
+   },
+   "dynamic": {
+    "file": "Q002/dynamic.gray",
+    "sha256": "4150d060e7b31d7b1993478119687a4e46412250fff64dc4f8e20a46074f1c16",
+    "bytes": 53084160
+   },
+   "rgb": {
+    "file": "Q002/rgb.mp4",
+    "sha256": "5bc93cc513ecb82ea1ae360b42f3f48aec86ca7f7b61e8a4340974b8a54e2096",
+    "bytes": 339767,
+    "w": 1152,
+    "h": 768,
+    "n": 240,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "Q003": {
+  "key": "Q003",
+  "width": 576,
+  "height": 384,
+  "frames": 240,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "scale": 2,
+  "tones": [
+   40,
+   220
+  ],
+  "assets": {
+   "fixed": {
+    "file": "Q003/fixed.bin",
+    "sha256": "cdb4678680b9fc50f7f01d51cfeaf2c1f37c7f43737c0ed68454ab165f3526e1",
+    "bytes": 1658880
+   },
+   "dynamic": {
+    "file": "Q003/dynamic.bin",
+    "sha256": "a2060dd27c6cbcab70379ace732305e1bab8718e01b3f3765d4fadd35d8036ab",
+    "bytes": 1658880
+   },
+   "rgb": {
+    "file": "Q003/rgb.mp4",
+    "sha256": "65c064d29414a7410ac291859a6a38456fb20395d9d7a4eb0dd725b8faaed773",
+    "bytes": 2485958,
+    "w": 1152,
+    "h": 768,
+    "n": 240,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "Q004": {
+  "key": "Q004",
+  "width": 576,
+  "height": 384,
+  "frames": 240,
+  "cuts": [],
+  "fps": 60,
+  "codec": "gray",
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "Q004/fixed.gray",
+    "sha256": "ed89d94e5bdf8629425559484e5def7380fc21668d3d52301dd2524e893e0cc4",
+    "bytes": 53084160
+   },
+   "dynamic": {
+    "file": "Q004/dynamic.gray",
+    "sha256": "229160c0c910aae76286ff9416475d2b7b555740a761bedd1b322878221c240f",
+    "bytes": 53084160
+   },
+   "rgb": {
+    "file": "Q004/rgb.mp4",
+    "sha256": "4c964ba70b801172231a5d9a341a4a4a1caddcfe9b13f26043fa0d889fd77b74",
+    "bytes": 2553413,
+    "w": 1152,
+    "h": 768,
+    "n": 240,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "Q005": {
+  "key": "Q005",
+  "width": 576,
+  "height": 384,
+  "frames": 240,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "scale": 2,
+  "tones": [
+   40,
+   220
+  ],
+  "assets": {
+   "fixed": {
+    "file": "Q005/fixed.bin",
+    "sha256": "1950e9d13c46e3dedf4f841152aef7edc623dded5154b7172ad6acaf670c42f6",
+    "bytes": 1658880
+   },
+   "dynamic": {
+    "file": "Q005/dynamic.bin",
+    "sha256": "8961afcd01672e7e650c38f9377dc6080cc98636e6c801fa9ea1b263ef4fff4a",
+    "bytes": 1658880
+   },
+   "rgb": {
+    "file": "Q005/rgb.mp4",
+    "sha256": "40a4e14faeb2fe31f8f936a72e0ed113bb40edaf4f3385cef0f5c588c6303cc7",
+    "bytes": 2997646,
+    "w": 1152,
+    "h": 768,
+    "n": 240,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "Q006": {
+  "key": "Q006",
+  "width": 576,
+  "height": 384,
+  "frames": 240,
+  "cuts": [],
+  "fps": 60,
+  "codec": "gray",
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "Q006/fixed.gray",
+    "sha256": "127005402349d7a2b6b8e3fa9d4ef03b7f96f8ae784fb3f777ffff23d93b0a16",
+    "bytes": 53084160
+   },
+   "dynamic": {
+    "file": "Q006/dynamic.gray",
+    "sha256": "1077a299b0243d244eefe5f893d4e26dc60d32e3cedbdd003ad034fd13afa08d",
+    "bytes": 53084160
+   },
+   "rgb": {
+    "file": "Q006/rgb.mp4",
+    "sha256": "4b751887e63aecd517eaecfa8e23fbbfdbb98b852329460cc1fef712ed416693",
+    "bytes": 3009456,
+    "w": 1152,
+    "h": 768,
+    "n": 240,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "Q007": {
+  "key": "Q007",
+  "width": 576,
+  "height": 384,
+  "frames": 240,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "scale": 2,
+  "tones": [
+   40,
+   220
+  ],
+  "assets": {
+   "fixed": {
+    "file": "Q007/fixed.bin",
+    "sha256": "97bc4264022e432fe125c7c9f3687340445c5db05671cd84630fcd6cdbe93d13",
+    "bytes": 1658880
+   },
+   "dynamic": {
+    "file": "Q007/dynamic.bin",
+    "sha256": "1b9ddb78a0e27050c9bfe8be7a0dd9be1d764082f56f47d32ade415af6f5de1f",
+    "bytes": 1658880
+   },
+   "rgb": {
+    "file": "Q007/rgb.mp4",
+    "sha256": "55a9eafb1feb1058a0ca32c05a867f628662084afae6bb92be2664e2e2ffc4ca",
+    "bytes": 2262337,
+    "w": 1152,
+    "h": 768,
+    "n": 240,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "Q008": {
+  "key": "Q008",
+  "width": 576,
+  "height": 384,
+  "frames": 240,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "scale": 2,
+  "tones": [
+   40,
+   220
+  ],
+  "assets": {
+   "fixed": {
+    "file": "Q008/fixed.bin",
+    "sha256": "aac40dc3007e185b98b9522b78310eb00457c4b2b2c7ee2df850e11597b9f846",
+    "bytes": 1658880
+   },
+   "dynamic": {
+    "file": "Q008/dynamic.bin",
+    "sha256": "2ed6b065f15555b40e7e6375cecad982a906fb1c959a31d6ea4a29bc9e597ff2",
+    "bytes": 1658880
+   },
+   "rgb": {
+    "file": "Q008/rgb.mp4",
+    "sha256": "59e19e4e4aab2ca50e32aadb5c9ca3d17810cbdc7d8c106b622a28b8921bef0d",
+    "bytes": 2486475,
+    "w": 1152,
+    "h": 768,
+    "n": 240,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "Q009": {
+  "key": "Q009",
+  "width": 576,
+  "height": 384,
+  "frames": 240,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "scale": 2,
+  "tones": [
+   40,
+   220
+  ],
+  "assets": {
+   "fixed": {
+    "file": "Q009/fixed.bin",
+    "sha256": "ec5fcac4c0d3ec71620056ab4d1a157c2e2851f0f0b98de2016f9cd5b40ae48a",
+    "bytes": 1658880
+   },
+   "dynamic": {
+    "file": "Q009/dynamic.bin",
+    "sha256": "135255068fedb661abc1c30b6568834f6e4aacf64a80111341809793471a8ec6",
+    "bytes": 1658880
+   },
+   "rgb": {
+    "file": "Q009/rgb.mp4",
+    "sha256": "21bafd179f0847a54dc6279d59c00ccbdb8679b35cb47bf115728a82c9d03389",
+    "bytes": 3420427,
+    "w": 1152,
+    "h": 768,
+    "n": 240,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "Q010": {
+  "key": "Q010",
+  "width": 576,
+  "height": 384,
+  "frames": 240,
+  "cuts": [],
+  "fps": 60,
+  "codec": "gray",
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "Q010/fixed.gray",
+    "sha256": "2cdf1cd6addd2af8edf66fc62013535f7de9da3c72d7edf2dbae7d27f82910c9",
+    "bytes": 53084160
+   },
+   "dynamic": {
+    "file": "Q010/dynamic.gray",
+    "sha256": "3a55127d8d154041623bdef2c24a51749bd8ea1cc635b1837b5eba19c6b7a322",
+    "bytes": 53084160
+   },
+   "rgb": {
+    "file": "Q010/rgb.mp4",
+    "sha256": "cbd238ebd109927dbab8bf0c85da4e66aff14a344ed14d982d74c8900e736573",
+    "bytes": 3329041,
+    "w": 1152,
+    "h": 768,
+    "n": 240,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "Q011": {
+  "key": "Q011",
+  "width": 576,
+  "height": 384,
+  "frames": 240,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "scale": 2,
+  "tones": [
+   40,
+   220
+  ],
+  "assets": {
+   "fixed": {
+    "file": "Q011/fixed.bin",
+    "sha256": "b687ad13a34a7acaed21e59a90ad094c8d7cc1768721dfbef1b9b46874898eed",
+    "bytes": 1658880
+   },
+   "dynamic": {
+    "file": "Q011/dynamic.bin",
+    "sha256": "7066b65f367234034ddb6ee66052167fd6132da6ee4b4eb3454cf500170ae6b1",
+    "bytes": 1658880
+   },
+   "rgb": {
+    "file": "Q011/rgb.mp4",
+    "sha256": "e13b85188b1cb1902c9baa5308911a32bfd1c1837e672b674fe90d3eedaf6a14",
+    "bytes": 686558,
+    "w": 1152,
+    "h": 768,
+    "n": 240,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "Q012": {
+  "key": "Q012",
+  "width": 576,
+  "height": 384,
+  "frames": 240,
+  "cuts": [],
+  "fps": 60,
+  "codec": "gray",
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "Q012/fixed.gray",
+    "sha256": "eac03bed8a269ecf190b412789e89d979e271ef5167544ba6aeb6160dc447635",
+    "bytes": 53084160
+   },
+   "dynamic": {
+    "file": "Q012/dynamic.gray",
+    "sha256": "3c43544da8911518071e6abbd6ee63819e1b2dece9033733e6c8a908f3854614",
+    "bytes": 53084160
+   },
+   "rgb": {
+    "file": "Q012/rgb.mp4",
+    "sha256": "33e48b3c17748c4d0354ba0917c84b5c37282396300b04b49f6addf77147bcfa",
+    "bytes": 688750,
+    "w": 1152,
+    "h": 768,
+    "n": 240,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "Q013": {
+  "key": "Q013",
+  "width": 576,
+  "height": 384,
+  "frames": 240,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "scale": 2,
+  "tones": [
+   40,
+   220
+  ],
+  "assets": {
+   "fixed": {
+    "file": "Q013/fixed.bin",
+    "sha256": "d9f2b5e85e243629becb198aa74aa829432d44ffeee05d3d5e67b6a4dab7b0ef",
+    "bytes": 1658880
+   },
+   "dynamic": {
+    "file": "Q013/dynamic.bin",
+    "sha256": "a366f09a698f747cab93a0ae5b9371ebb359bf5bc8e24d242d475fa831f1a65c",
+    "bytes": 1658880
+   },
+   "rgb": {
+    "file": "Q013/rgb.mp4",
+    "sha256": "905186ccb9f6236504e111237b2816ee43b0d1789bb1f6148ebe0e238e1f2aab",
+    "bytes": 8498437,
+    "w": 1152,
+    "h": 768,
+    "n": 240,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "Q014": {
+  "key": "Q014",
+  "width": 576,
+  "height": 384,
+  "frames": 240,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "scale": 2,
+  "tones": [
+   40,
+   220
+  ],
+  "assets": {
+   "fixed": {
+    "file": "Q014/fixed.bin",
+    "sha256": "bd9e4a8d4a1b2cf62e152b21165c51845cd1240730b854ec2272c8a5046ee6ab",
+    "bytes": 1658880
+   },
+   "dynamic": {
+    "file": "Q014/dynamic.bin",
+    "sha256": "57bf92007f3e55e07a8e1a12612a48f4c779817d5e681ad24dd1fc94c7ef943b",
+    "bytes": 1658880
+   },
+   "rgb": {
+    "file": "Q014/rgb.mp4",
+    "sha256": "451e411ee29da42b915c1a562944117d5668f9ed3e4767464f993af758fc418d",
+    "bytes": 8466301,
+    "w": 1152,
+    "h": 768,
+    "n": 240,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "Q015": {
+  "key": "Q015",
+  "width": 576,
+  "height": 384,
+  "frames": 264,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "scale": 2,
+  "tones": [
+   40,
+   220
+  ],
+  "assets": {
+   "fixed": {
+    "file": "Q015/fixed.bin",
+    "sha256": "7d39360d68f63d1a925a93f25eb6797dade03c6b1f5c4db5bbf4fdc19b1b89b5",
+    "bytes": 1824768
+   },
+   "dynamic": {
+    "file": "Q015/dynamic.bin",
+    "sha256": "e77e517b559675c66a15a0e6e9ed9ea94dbf979e5ed9699b0f2c4859db73b0cb",
+    "bytes": 1824768
+   },
+   "rgb": {
+    "file": "Q015/rgb.mp4",
+    "sha256": "ac4b54023579016c949f524afc234fcca6dbda341945554438a6d2f515430df1",
+    "bytes": 254355,
+    "w": 1152,
+    "h": 768,
+    "n": 264,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "Q016": {
+  "key": "Q016",
+  "width": 576,
+  "height": 384,
+  "frames": 264,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "scale": 2,
+  "tones": [
+   40,
+   220
+  ],
+  "assets": {
+   "fixed": {
+    "file": "Q016/fixed.bin",
+    "sha256": "441e395f3677fa025dc44ce5e5336335cbe151686ceb5ae54121495305aa2a99",
+    "bytes": 1824768
+   },
+   "dynamic": {
+    "file": "Q016/dynamic.bin",
+    "sha256": "4edac4e7f87830873049f22ae6888d53c2651e038cfe51b814716c80f6044883",
+    "bytes": 1824768
+   },
+   "rgb": {
+    "file": "Q016/rgb.mp4",
+    "sha256": "bcb466768a3c563dee6455ec71397cf478f6714cdca17f01a42df22c6f1cbbed",
+    "bytes": 286100,
+    "w": 1152,
+    "h": 768,
+    "n": 264,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "Q017": {
+  "key": "Q017",
+  "width": 576,
+  "height": 384,
+  "frames": 240,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "scale": 2,
+  "tones": [
+   40,
+   220
+  ],
+  "assets": {
+   "fixed": {
+    "file": "Q017/fixed.bin",
+    "sha256": "28ecd095a1c309ae3924ebd0e00842f434de15930e369024b628e8fb03cd82d4",
+    "bytes": 1658880
+   },
+   "dynamic": {
+    "file": "Q017/dynamic.bin",
+    "sha256": "a16b4dfb2bce2588111d696f76e3c8dfa4bb05388a3c3e1954c5b6619e8dbf6b",
+    "bytes": 1658880
+   },
+   "rgb": {
+    "file": "Q017/rgb.mp4",
+    "sha256": "7dee94b209efc0b846b6e262d075f610781d07203531e4a78a83c9fbaec98dd2",
+    "bytes": 5190724,
+    "w": 1152,
+    "h": 768,
+    "n": 240,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "Q018": {
+  "key": "Q018",
+  "width": 576,
+  "height": 384,
+  "frames": 240,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "scale": 2,
+  "tones": [
+   40,
+   220
+  ],
+  "assets": {
+   "fixed": {
+    "file": "Q018/fixed.bin",
+    "sha256": "35b134663c4a6311d8ae56296bd3768ce9fcadedadecf52c0b585b991e431349",
+    "bytes": 1658880
+   },
+   "dynamic": {
+    "file": "Q018/dynamic.bin",
+    "sha256": "199c9a7c4ab9c8823f9d2cf994b257d50223d2985ddb4ac2aad39910d9521ea3",
+    "bytes": 1658880
+   },
+   "rgb": {
+    "file": "Q018/rgb.mp4",
+    "sha256": "4b61a362d21a05a9470dc09fb571c66090f81fa65f36172ecbcb9bb2fb4d50da",
+    "bytes": 5327680,
+    "w": 1152,
+    "h": 768,
+    "n": 240,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "Q019": {
+  "key": "Q019",
+  "width": 768,
+  "height": 384,
+  "frames": 290,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "scale": 2,
+  "tones": [
+   40,
+   220
+  ],
+  "assets": {
+   "fixed": {
+    "file": "Q019/fixed.bin",
+    "sha256": "abbb4d9d3833db3e03b1ddbeafb98baf14e65b26ee9f261b26fcbf681d623a79",
+    "bytes": 2672640
+   },
+   "dynamic": {
+    "file": "Q019/dynamic.bin",
+    "sha256": "163c6b08772d2e54f95d349287479379adee81d8919da14b91002734c13630d7",
+    "bytes": 2672640
+   },
+   "rgb": {
+    "file": "Q019/rgb.mp4",
+    "sha256": "696fe321396e27d5327b95b8f267d267d3598216ac8f336c83b858ef8d928e75",
+    "bytes": 1449945,
+    "w": 1536,
+    "h": 768,
+    "n": 290,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "Q020": {
+  "key": "Q020",
+  "width": 768,
+  "height": 384,
+  "frames": 290,
+  "cuts": [],
+  "fps": 60,
+  "codec": "gray",
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "Q020/fixed.gray",
+    "sha256": "c771d35fc6886121faa3332f2750f43b7e9dc9bf633d241dba0aa4093684a8cd",
+    "bytes": 85524480
+   },
+   "dynamic": {
+    "file": "Q020/dynamic.gray",
+    "sha256": "18f6546abeb570bb49049b4579e8f55d770e3a6b09626fd712892975d90becf6",
+    "bytes": 85524480
+   },
+   "rgb": {
+    "file": "Q020/rgb.mp4",
+    "sha256": "5a62833b0c86902531684ba1131cf6c416671fb025e9037257a76540aff7d465",
+    "bytes": 1270923,
+    "w": 1536,
+    "h": 768,
+    "n": 290,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "Q021": {
+  "key": "Q021",
+  "width": 768,
+  "height": 384,
+  "frames": 290,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "scale": 2,
+  "tones": [
+   40,
+   220
+  ],
+  "assets": {
+   "fixed": {
+    "file": "Q021/fixed.bin",
+    "sha256": "2edb96126b9543d080917bfe7435c1936bffca22e52187ab7dd63a34116a0aa8",
+    "bytes": 2672640
+   },
+   "dynamic": {
+    "file": "Q021/dynamic.bin",
+    "sha256": "a0000252dc0626ecdd6b241a442f588a3a3f583ae50228ac15b5447d32faad8e",
+    "bytes": 2672640
+   },
+   "rgb": {
+    "file": "Q021/rgb.mp4",
+    "sha256": "2d2466884ad926567a3def2b1b4466c1a14fcff97dc9c8ab5612c15463358bba",
+    "bytes": 1207252,
+    "w": 1536,
+    "h": 768,
+    "n": 290,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "Q022": {
+  "key": "Q022",
+  "width": 768,
+  "height": 384,
+  "frames": 290,
+  "cuts": [],
+  "fps": 60,
+  "codec": "gray",
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "Q022/fixed.gray",
+    "sha256": "6a6c23f389c6542c45d420abdfd5a3ea67822fd7f1bd9bbce1a95733e05e987f",
+    "bytes": 85524480
+   },
+   "dynamic": {
+    "file": "Q022/dynamic.gray",
+    "sha256": "5585f652b89e38f67056c94ecff6dcf41d9dec2bcb1e58256df6b5694c6257ff",
+    "bytes": 85524480
+   },
+   "rgb": {
+    "file": "Q022/rgb.mp4",
+    "sha256": "e09807602e2d8c7f5158559279e2483431dabaade74865b2e548014c45c855ab",
+    "bytes": 1416098,
+    "w": 1536,
+    "h": 768,
+    "n": 290,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "Q027": {
+  "key": "Q027",
+  "width": 576,
+  "height": 384,
+  "frames": 213,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "scale": 2,
+  "tones": [
+   40,
+   220
+  ],
+  "assets": {
+   "fixed": {
+    "file": "Q027/fixed.bin",
+    "sha256": "d03ab114f10d01ada9d8098ff9af66069392a51d5a3a50f3ee896e5dfc4915f1",
+    "bytes": 1472256
+   },
+   "dynamic": {
+    "file": "Q027/dynamic.bin",
+    "sha256": "e4345ff7f05bd3c6d26f4617b91b492ffa39451d7262d134d5456f8c515150a3",
+    "bytes": 1472256
+   },
+   "rgb": {
+    "file": "Q027/rgb.mp4",
+    "sha256": "013c00d1e288e6eae67ad06eae4f64283a07229e9e02cd0a7d9bf83545a8517c",
+    "bytes": 124468,
+    "w": 1152,
+    "h": 768,
+    "n": 213,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "Q028": {
+  "key": "Q028",
+  "width": 576,
+  "height": 384,
+  "frames": 210,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "scale": 2,
+  "tones": [
+   40,
+   220
+  ],
+  "assets": {
+   "fixed": {
+    "file": "Q028/fixed.bin",
+    "sha256": "53ef9a4060fbac0b1f8c4e714406a61a56524aacec6657b86a955f6d9b368d14",
+    "bytes": 1451520
+   },
+   "dynamic": {
+    "file": "Q028/dynamic.bin",
+    "sha256": "a4b11618378d945d77444ef7ee72303ccaa69db542aae0addce24270be227d11",
+    "bytes": 1451520
+   },
+   "rgb": {
+    "file": "Q028/rgb.mp4",
+    "sha256": "a55761330a2ac81bb804390f04988874fe2b77ce1f72543ae486f608d368732c",
+    "bytes": 121140,
+    "w": 1152,
+    "h": 768,
+    "n": 210,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "Q029": {
+  "key": "Q029",
+  "width": 576,
+  "height": 384,
+  "frames": 240,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "scale": 2,
+  "tones": [
+   40,
+   220
+  ],
+  "assets": {
+   "fixed": {
+    "file": "Q029/fixed.bin",
+    "sha256": "93183b571dfff2c04c6356c29e271cb6c16bac5a40b76ddab120df6c4b643fba",
+    "bytes": 1658880
+   },
+   "dynamic": {
+    "file": "Q029/dynamic.bin",
+    "sha256": "bf28877d248385232708c5a71e6aaa0d041cc6f3a4297d75e8688036afb99bc1",
+    "bytes": 1658880
+   },
+   "rgb": {
+    "file": "Q029/rgb.mp4",
+    "sha256": "f14b3ff36107a587c8b7166d8ac772b201a2b00bc9e909eff9230b8cbd3bb93d",
+    "bytes": 2532358,
+    "w": 1152,
+    "h": 768,
+    "n": 240,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "Q030": {
+  "key": "Q030",
+  "width": 576,
+  "height": 384,
+  "frames": 240,
+  "cuts": [],
+  "fps": 60,
+  "codec": "gray",
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "Q030/fixed.gray",
+    "sha256": "e2754bc4e940aa6b0f9ca874d18a9318ca9d757511d59a69385f2d24363caf33",
+    "bytes": 53084160
+   },
+   "dynamic": {
+    "file": "Q030/dynamic.gray",
+    "sha256": "6e4e9e460a8b97a43f7870274f3ecd7a0e604c78df201f46ddeba647bd32252b",
+    "bytes": 53084160
+   },
+   "rgb": {
+    "file": "Q030/rgb.mp4",
+    "sha256": "d70ac2e38e126dae959a130892239979f5a9e7dc846b105737206708cc43b7fb",
+    "bytes": 2280124,
+    "w": 1152,
+    "h": 768,
+    "n": 240,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "Q031": {
+  "key": "Q031",
+  "width": 576,
+  "height": 384,
+  "frames": 306,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "scale": 2,
+  "tones": [
+   40,
+   220
+  ],
+  "assets": {
+   "fixed": {
+    "file": "Q031/fixed.bin",
+    "sha256": "388623485c81f06418187d3166279b125bbaa84be2e5f910847e4a3f99bd8729",
+    "bytes": 2115072
+   },
+   "dynamic": {
+    "file": "Q031/dynamic.bin",
+    "sha256": "787b6ad8f115dba8e6937f09e7f577ee8b14067dc019a21c7b7ed867920c9ba1",
+    "bytes": 2115072
+   },
+   "rgb": {
+    "file": "Q031/rgb.mp4",
+    "sha256": "10c8b58a5a63bcfba7fc509409ddff76a1a5d4ea64e5f6557f74a03c82d0453d",
+    "bytes": 1460087,
+    "w": 1152,
+    "h": 768,
+    "n": 306,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "Q032": {
+  "key": "Q032",
+  "width": 576,
+  "height": 384,
+  "frames": 306,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "scale": 2,
+  "tones": [
+   40,
+   220
+  ],
+  "assets": {
+   "fixed": {
+    "file": "Q032/fixed.bin",
+    "sha256": "a005d4342ff1e69aee7605261fa9b2e408859fa789fb60619af5da080e4717d9",
+    "bytes": 2115072
+   },
+   "dynamic": {
+    "file": "Q032/dynamic.bin",
+    "sha256": "75de1e02fd0d3f57845717e6d431ca85ed3350e16f2ebb60aedd3e8c0959f07d",
+    "bytes": 2115072
+   },
+   "rgb": {
+    "file": "Q032/rgb.mp4",
+    "sha256": "8344e797a25a59268543e20d215db8e04590f85cdab831b147dc7ea0797a710f",
+    "bytes": 1459292,
+    "w": 1152,
+    "h": 768,
+    "n": 306,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "Q033": {
+  "key": "Q033",
+  "width": 576,
+  "height": 384,
+  "frames": 228,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "scale": 2,
+  "tones": [
+   40,
+   220
+  ],
+  "assets": {
+   "fixed": {
+    "file": "Q033/fixed.bin",
+    "sha256": "f5fbbfb6ec7f94fbd2ba1e31c63c560c45f3bc3e8237fc4a357747748ccc1f1c",
+    "bytes": 1575936
+   },
+   "dynamic": {
+    "file": "Q033/dynamic.bin",
+    "sha256": "004c8e0ea6b6fe12d225de0dee096b7a879d809be56e7ec64a8449c6fd3ed40b",
+    "bytes": 1575936
+   },
+   "rgb": {
+    "file": "Q033/rgb.mp4",
+    "sha256": "cb034d8cd8fdb1bae37d0880ae2b944c06f361f7568949c23a8aa9c7effcdaeb",
+    "bytes": 153671,
+    "w": 1152,
+    "h": 768,
+    "n": 228,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "Q034": {
+  "key": "Q034",
+  "width": 576,
+  "height": 384,
+  "frames": 228,
+  "cuts": [],
+  "fps": 60,
+  "codec": "gray",
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "Q034/fixed.gray",
+    "sha256": "0176369f9e540e8bcc09d8d0a1fb2d3fc5b91016cc31f2812da1adef6aa9bf98",
+    "bytes": 50429952
+   },
+   "dynamic": {
+    "file": "Q034/dynamic.gray",
+    "sha256": "1027373b893d96357447f8eac1048d91ccda81c053abbe1be9caf9c90cf0e644",
+    "bytes": 50429952
+   },
+   "rgb": {
+    "file": "Q034/rgb.mp4",
+    "sha256": "76904f7ef384f775f33af734b7aae12ffc82a8c9e06c72b369c5dcb38a65cb8c",
+    "bytes": 364616,
+    "w": 1152,
+    "h": 768,
+    "n": 228,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "Q035": {
+  "key": "Q035",
+  "width": 576,
+  "height": 384,
+  "frames": 240,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "scale": 2,
+  "tones": [
+   40,
+   220
+  ],
+  "assets": {
+   "fixed": {
+    "file": "Q035/fixed.bin",
+    "sha256": "8ad845f5b05385e12aef9cd30e5ecbfd61bea0385f5576099e00ac1bdadda400",
+    "bytes": 1658880
+   },
+   "dynamic": {
+    "file": "Q035/dynamic.bin",
+    "sha256": "6377c32af2bfb5407006096afab783c7a97dd5317799e4342857eac482c70f02",
+    "bytes": 1658880
+   },
+   "rgb": {
+    "file": "Q035/rgb.mp4",
+    "sha256": "f0dded66af0e90a094b1941f179381f71566cf46d72fa61b413fe891bddf064a",
+    "bytes": 2429326,
+    "w": 1152,
+    "h": 768,
+    "n": 240,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "Q036": {
+  "key": "Q036",
+  "width": 576,
+  "height": 384,
+  "frames": 240,
+  "cuts": [],
+  "fps": 60,
+  "codec": "gray",
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "Q036/fixed.gray",
+    "sha256": "fa4287b943b3b1fbb3cf8180388c35334cf5f539a2a626307c5d94e716beb53e",
+    "bytes": 53084160
+   },
+   "dynamic": {
+    "file": "Q036/dynamic.gray",
+    "sha256": "bf0f462e4807bdbab61c850dcba80fb899512fa07aa8d83afe0653f2122224f0",
+    "bytes": 53084160
+   },
+   "rgb": {
+    "file": "Q036/rgb.mp4",
+    "sha256": "1b5eb2a2e9d889067b19ac2bfaf853cbe3bc2b0e4be11765544cdf35604961c7",
+    "bytes": 2457841,
+    "w": 1152,
+    "h": 768,
+    "n": 240,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "Q037": {
+  "key": "Q037",
+  "width": 576,
+  "height": 384,
+  "frames": 309,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "scale": 2,
+  "tones": [
+   40,
+   220
+  ],
+  "assets": {
+   "fixed": {
+    "file": "Q037/fixed.bin",
+    "sha256": "06a2ff551eaa4d9bcb02605620657e39cc4e7b30f0c148742a6fd92b2596dae1",
+    "bytes": 2135808
+   },
+   "dynamic": {
+    "file": "Q037/dynamic.bin",
+    "sha256": "15c1f6e4c54c05b5dc59ab10ca4bdd56631ea1d7aa4770af3b3c15498dfacdf7",
+    "bytes": 2135808
+   },
+   "rgb": {
+    "file": "Q037/rgb.mp4",
+    "sha256": "50024bcd891e82fc6d268a9427b8103afea2f78933e009dca5b0d84b7f1f3c07",
+    "bytes": 102631,
+    "w": 1152,
+    "h": 768,
+    "n": 309,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "Q038": {
+  "key": "Q038",
+  "width": 576,
+  "height": 384,
+  "frames": 332,
+  "cuts": [],
+  "fps": 60,
+  "codec": "gray",
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "Q038/fixed.gray",
+    "sha256": "9c597987e5e34551737fb6e2443cefb84f8bcaab68e0c0bc6170b417c9321ceb",
+    "bytes": 73433088
+   },
+   "dynamic": {
+    "file": "Q038/dynamic.gray",
+    "sha256": "3d777122f276cc673fc79d3865cf620998f5f0b35cb4b4a50fb8a13637941f50",
+    "bytes": 73433088
+   },
+   "rgb": {
+    "file": "Q038/rgb.mp4",
+    "sha256": "b0b0a41fc1b17a212351a125de2e1f893204acdcd62756de5aecfcd8d2b16315",
+    "bytes": 133959,
+    "w": 1152,
+    "h": 768,
+    "n": 332,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "Q039": {
+  "key": "Q039",
+  "width": 576,
+  "height": 384,
+  "frames": 264,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "scale": 2,
+  "tones": [
+   40,
+   220
+  ],
+  "assets": {
+   "fixed": {
+    "file": "Q039/fixed.bin",
+    "sha256": "3c1e690414ad7574f3967a8af01b53f9bec4e608902e95e680768d747f32016c",
+    "bytes": 1824768
+   },
+   "dynamic": {
+    "file": "Q039/dynamic.bin",
+    "sha256": "3818e3a8ce1ee53baa89ed23b358b56e9b684c7e41cdd057f4e34ef1f1d17cd9",
+    "bytes": 1824768
+   },
+   "rgb": {
+    "file": "Q039/rgb.mp4",
+    "sha256": "32608d3ddc3812d8fea69b90a56aa27a1e68c20937da42b087d64d0d3c66fb11",
+    "bytes": 962497,
+    "w": 1152,
+    "h": 768,
+    "n": 264,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "Q040": {
+  "key": "Q040",
+  "width": 576,
+  "height": 384,
+  "frames": 264,
+  "cuts": [],
+  "fps": 60,
+  "codec": "gray",
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "Q040/fixed.gray",
+    "sha256": "d1181720b7354b4970cea67a0e57b7d16eb8909182ce7a8b24469104cefb2b54",
+    "bytes": 58392576
+   },
+   "dynamic": {
+    "file": "Q040/dynamic.gray",
+    "sha256": "3c1f4d3d39e694a4560bec9b6813c0383f284a85cd810c7decd0f358b05ef430",
+    "bytes": 58392576
+   },
+   "rgb": {
+    "file": "Q040/rgb.mp4",
+    "sha256": "eeae52691f61a88d7c92b0c18e93ee2a140299787d4838cba9fb2f3eb169fe1a",
+    "bytes": 959583,
+    "w": 1152,
+    "h": 768,
+    "n": 264,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "Q041": {
+  "key": "Q041",
+  "width": 576,
+  "height": 384,
+  "frames": 305,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "scale": 2,
+  "tones": [
+   40,
+   220
+  ],
+  "assets": {
+   "fixed": {
+    "file": "Q041/fixed.bin",
+    "sha256": "5f3c2c4542241a24bb901ef6dba2d880c48ebe43bc4a70890128a313f9611a7f",
+    "bytes": 2108160
+   },
+   "dynamic": {
+    "file": "Q041/dynamic.bin",
+    "sha256": "bfb026bc866044583039e83a985fc204f48d842cb663d69444285eef0f45dce7",
+    "bytes": 2108160
+   },
+   "rgb": {
+    "file": "Q041/rgb.mp4",
+    "sha256": "de341e16f50f1181760abbaafe2c7411e583d1f97b84e362b791684b5eabdd73",
+    "bytes": 113096,
+    "w": 1152,
+    "h": 768,
+    "n": 305,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "Q042": {
+  "key": "Q042",
+  "width": 576,
+  "height": 384,
+  "frames": 319,
+  "cuts": [],
+  "fps": 60,
+  "codec": "gray",
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "Q042/fixed.gray",
+    "sha256": "75f460e4591679e77cc5ecd2d5c604b576a8d5b301ba6895a99d47c9e11b9249",
+    "bytes": 70557696
+   },
+   "dynamic": {
+    "file": "Q042/dynamic.gray",
+    "sha256": "b15ed58306e5ce2bcd0e7a4a6b4220a2be82be08f7dbd37a29c6b9d6945f27ec",
+    "bytes": 70557696
+   },
+   "rgb": {
+    "file": "Q042/rgb.mp4",
+    "sha256": "4dd961419333ae924db8479f26b6884f69d1b15fb31dc08b690f5e1aa3cbb9e9",
+    "bytes": 128102,
+    "w": 1152,
+    "h": 768,
+    "n": 319,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "Q043": {
+  "key": "Q043",
+  "width": 576,
+  "height": 384,
+  "frames": 254,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "scale": 2,
+  "tones": [
+   40,
+   220
+  ],
+  "assets": {
+   "fixed": {
+    "file": "Q043/fixed.bin",
+    "sha256": "1d1ed1716e934b7670e4a7c5d22587ee5f02fdb946c5251804d33c58a7a5db44",
+    "bytes": 1755648
+   },
+   "dynamic": {
+    "file": "Q043/dynamic.bin",
+    "sha256": "5448f862672ae4f18745baac62f78df9a4fc32768d1a52799ddc5e4a0a081e71",
+    "bytes": 1755648
+   },
+   "rgb": {
+    "file": "Q043/rgb.mp4",
+    "sha256": "d93e7f4138a53b33938896268c2f9cb1184ce8ae2e02b14f2be6042b30f985ab",
+    "bytes": 873401,
+    "w": 1152,
+    "h": 768,
+    "n": 254,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "Q044": {
+  "key": "Q044",
+  "width": 576,
+  "height": 384,
+  "frames": 254,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "scale": 2,
+  "tones": [
+   40,
+   220
+  ],
+  "assets": {
+   "fixed": {
+    "file": "Q044/fixed.bin",
+    "sha256": "447c5c06b8fb5500312d86e4654e50f260a995308b6919a12395afd6b18ff263",
+    "bytes": 1755648
+   },
+   "dynamic": {
+    "file": "Q044/dynamic.bin",
+    "sha256": "1c31d6d89b45fca8e16852a74dd563719214fc2b16cd3a89ec7088ae3b1b4d4e",
+    "bytes": 1755648
+   },
+   "rgb": {
+    "file": "Q044/rgb.mp4",
+    "sha256": "89f342d0c4405d53c9d444d2a802a1401715fdcaacc804fb0b89437eedf05dcf",
+    "bytes": 875790,
+    "w": 1152,
+    "h": 768,
+    "n": 254,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "Q045": {
+  "key": "Q045",
+  "width": 576,
+  "height": 384,
+  "frames": 286,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "scale": 2,
+  "tones": [
+   40,
+   220
+  ],
+  "assets": {
+   "fixed": {
+    "file": "Q045/fixed.bin",
+    "sha256": "19fb0dd449c2c1b41dcc1cfd8db8fa4e60402af8afb9e0cec280f30261791d64",
+    "bytes": 1976832
+   },
+   "dynamic": {
+    "file": "Q045/dynamic.bin",
+    "sha256": "f6e69ec0e5b11f03e2e4fd1bcc7b33fc89d03b259ad83ee59bad80465d3a8c9f",
+    "bytes": 1976832
+   },
+   "rgb": {
+    "file": "Q045/rgb.mp4",
+    "sha256": "7bcd24cb7516c22f6ae6a5050c9cc07ef145cb16ced6c03ab600ed76f1911f49",
+    "bytes": 389548,
+    "w": 1152,
+    "h": 768,
+    "n": 286,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "Q046": {
+  "key": "Q046",
+  "width": 576,
+  "height": 384,
+  "frames": 286,
+  "cuts": [],
+  "fps": 60,
+  "codec": "gray",
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "Q046/fixed.gray",
+    "sha256": "b1235a115cee8ec8175beb324fcff2d954dade76b99c7cb153d84a52e9cd3a41",
+    "bytes": 63258624
+   },
+   "dynamic": {
+    "file": "Q046/dynamic.gray",
+    "sha256": "030d35d60fe71b78fd455ce4e004965e5848a0bbe85a63489abb7aee544aec8e",
+    "bytes": 63258624
+   },
+   "rgb": {
+    "file": "Q046/rgb.mp4",
+    "sha256": "91f9c1c0078b1807f14fd7f8e3b90f6bb3442c9ac74c383a9766d17b318cd7a4",
+    "bytes": 348111,
+    "w": 1152,
+    "h": 768,
+    "n": 286,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "M01": {
+  "key": "M01",
+  "width": 640,
+  "height": 360,
+  "frames": 192,
+  "cuts": [],
+  "fps": 60,
+  "codec": "gray",
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "M01/fixed.gray",
+    "sha256": "5b3615107aafbd70b7a69145c53357823e9382cb0dab9c3fa2375e28260142fb",
+    "bytes": 44236800
+   },
+   "dynamic": {
+    "file": "M01/dynamic.gray",
+    "sha256": "3be1a0da4ebbd411cd43b565e6c2c23e3c36b631a4c36a2a119fec3def62ce26",
+    "bytes": 44236800
+   },
+   "rgb": {
+    "file": "M01/rgb.mp4",
+    "sha256": "16a1777b3e74d5b34229e0a8de30d2d37e190f5a592c9fb7d38f3ad496361331",
+    "bytes": 1911638,
+    "w": 640,
+    "h": 360,
+    "n": 192,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "M02": {
+  "key": "M02",
+  "width": 640,
+  "height": 360,
+  "frames": 192,
+  "cuts": [],
+  "fps": 60,
+  "codec": "gray",
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "M02/fixed.gray",
+    "sha256": "f7f5548bad25816b5670653c43017a83d9c6c2b1c3896e6dfad09cdbb6d3613d",
+    "bytes": 44236800
+   },
+   "dynamic": {
+    "file": "M02/dynamic.gray",
+    "sha256": "357da553c74891bd633586fa2e48e1d32818fd0c8ab92196de270984e4dbb1d4",
+    "bytes": 44236800
+   },
+   "rgb": {
+    "file": "M02/rgb.mp4",
+    "sha256": "d78af1882d93312af2c77b7ff2d64fc971cd5afe1f3131fa61f02fee32a3719c",
+    "bytes": 1926484,
+    "w": 640,
+    "h": 360,
+    "n": 192,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "M03": {
+  "key": "M03",
+  "width": 640,
+  "height": 360,
+  "frames": 192,
+  "cuts": [],
+  "fps": 60,
+  "codec": "gray",
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "M03/fixed.gray",
+    "sha256": "2da67e756e0afc631f2b42d5fd2dc153b10b0e66459e3497d5d6284e76f27b0e",
+    "bytes": 44236800
+   },
+   "dynamic": {
+    "file": "M03/dynamic.gray",
+    "sha256": "b02afc925fe386f65127c1af977b1a95ab9a12c4b48d381b90240f7823eb0de0",
+    "bytes": 44236800
+   },
+   "rgb": {
+    "file": "M03/rgb.mp4",
+    "sha256": "a873f9269013dc6f71b9eb608928644a6a2887284f79ad38c62cd0a2b889507d",
+    "bytes": 1935150,
+    "w": 640,
+    "h": 360,
+    "n": 192,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "M04": {
+  "key": "M04",
+  "width": 640,
+  "height": 360,
+  "frames": 192,
+  "cuts": [],
+  "fps": 60,
+  "codec": "gray",
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "M04/fixed.gray",
+    "sha256": "dca45bcbcb511afeb95352147f0782abc929dbd3f8e7fc57a9f8acd208547986",
+    "bytes": 44236800
+   },
+   "dynamic": {
+    "file": "M04/dynamic.gray",
+    "sha256": "2f0c92e6145e28993d8ed59f7b1db0239c43cb3c7807979a4bee3a243f17a716",
+    "bytes": 44236800
+   },
+   "rgb": {
+    "file": "M04/rgb.mp4",
+    "sha256": "31f92a0ca91738d9fb2f99f7058742bfed5df253129572ca3ef48282b798a73e",
+    "bytes": 1920936,
+    "w": 640,
+    "h": 360,
+    "n": 192,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "M05": {
+  "key": "M05",
+  "width": 640,
+  "height": 360,
+  "frames": 336,
+  "cuts": [],
+  "fps": 60,
+  "codec": "gray",
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "M05/fixed.gray",
+    "sha256": "2d34494fec1f7b48ee094f88e96250247d2be364b4d5106c38e8cc3dc5ec5cc2",
+    "bytes": 77414400
+   },
+   "dynamic": {
+    "file": "M05/dynamic.gray",
+    "sha256": "be5d7441757ce4ad0d3ecc066839d8d21df39fc42838d4735b9eb80e5d817cc1",
+    "bytes": 77414400
+   },
+   "rgb": {
+    "file": "M05/rgb.mp4",
+    "sha256": "f875bcb415f450ca417f2ff8059d893b1ec9a343d77edd71986a85ab3d375599",
+    "bytes": 5902622,
+    "w": 640,
+    "h": 360,
+    "n": 336,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "M06": {
+  "key": "M06",
+  "width": 640,
+  "height": 360,
+  "frames": 336,
+  "cuts": [],
+  "fps": 60,
+  "codec": "gray",
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "M06/fixed.gray",
+    "sha256": "53ea0c4435df9992224f6e3b0c764a660943ba2c060b14251591a1ce4f5739cb",
+    "bytes": 77414400
+   },
+   "dynamic": {
+    "file": "M06/dynamic.gray",
+    "sha256": "a99f3901374279849d344941eeb26c7e1ffaee234327868062ba86cda2b3e05e",
+    "bytes": 77414400
+   },
+   "rgb": {
+    "file": "M06/rgb.mp4",
+    "sha256": "4858ccf466e17b0d3128ba037048fd1da14ca00fc954b1a05bd401abbcf5354a",
+    "bytes": 4512849,
+    "w": 640,
+    "h": 360,
+    "n": 336,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "M07": {
+  "key": "M07",
+  "width": 640,
+  "height": 360,
+  "frames": 336,
+  "cuts": [],
+  "fps": 60,
+  "codec": "gray",
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "M07/fixed.gray",
+    "sha256": "554cc7c5a9076c7c77015eae491b1d0054c8ac037ede9061746db63e06ecbd4a",
+    "bytes": 77414400
+   },
+   "dynamic": {
+    "file": "M07/dynamic.gray",
+    "sha256": "84f1ab62aa11cc71b74904f741e1120c0dc91f7adafa709d1f42ff4b514e6829",
+    "bytes": 77414400
+   },
+   "rgb": {
+    "file": "M07/rgb.mp4",
+    "sha256": "06d51b38a114ae7f313d5dd1b57bac57b52c4c463534c4a6f6e230724ee08c7a",
+    "bytes": 5500295,
+    "w": 640,
+    "h": 360,
+    "n": 336,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "M08": {
+  "key": "M08",
+  "width": 640,
+  "height": 360,
+  "frames": 336,
+  "cuts": [],
+  "fps": 60,
+  "codec": "gray",
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "M08/fixed.gray",
+    "sha256": "cbc8edb7ea4feb6fde2f8582a9eb9ab0da63a1bc3c8a542f712c4aadf875f22d",
+    "bytes": 77414400
+   },
+   "dynamic": {
+    "file": "M08/dynamic.gray",
+    "sha256": "49c912ef84cbeec271347aee40db2fbe6d3463a9112f73fe6b0bd80fdf874445",
+    "bytes": 77414400
+   },
+   "rgb": {
+    "file": "M08/rgb.mp4",
+    "sha256": "b7ebca24798d15a57efdb4c0acd7e6fcef37c8085337facfaac1626a0fa90824",
+    "bytes": 5054338,
+    "w": 640,
+    "h": 360,
+    "n": 336,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "M09": {
+  "key": "M09",
+  "width": 640,
+  "height": 360,
+  "frames": 240,
+  "cuts": [],
+  "fps": 60,
+  "codec": "gray",
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "M09/fixed.gray",
+    "sha256": "42364684da22d78c04086afc08541be16243539ee9905d6e9ebe531f6427dc59",
+    "bytes": 55296000
+   },
+   "dynamic": {
+    "file": "M09/dynamic.gray",
+    "sha256": "3d59c5483b805027affa45b2e8c026052087298098d22b2e579f36d365ad31f1",
+    "bytes": 55296000
+   },
+   "rgb": {
+    "file": "M09/rgb.mp4",
+    "sha256": "8decc8ee8ee693aa45d8d022b86878f6c7f80bab29dbfb92a5fa2ff29ac92cdb",
+    "bytes": 2381387,
+    "w": 640,
+    "h": 360,
+    "n": 240,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "M10": {
+  "key": "M10",
+  "width": 640,
+  "height": 360,
+  "frames": 240,
+  "cuts": [],
+  "fps": 60,
+  "codec": "gray",
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "M10/fixed.gray",
+    "sha256": "cee57472722ad4d54ee768f0dff3356e659bf085b395dabb8689d1495f71eb7d",
+    "bytes": 55296000
+   },
+   "dynamic": {
+    "file": "M10/dynamic.gray",
+    "sha256": "27ea855ace2278de2d7080079cab68b61e5fd7b89d2f023611edb045309d79b7",
+    "bytes": 55296000
+   },
+   "rgb": {
+    "file": "M10/rgb.mp4",
+    "sha256": "40d8e281c64b264473826855044a087d3de441fd3b10ea013f5ed121337f5ddc",
+    "bytes": 2336629,
+    "w": 640,
+    "h": 360,
+    "n": 240,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "M11": {
+  "key": "M11",
+  "width": 640,
+  "height": 360,
+  "frames": 240,
+  "cuts": [],
+  "fps": 60,
+  "codec": "gray",
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "M11/fixed.gray",
+    "sha256": "d2855b75743b5e7c7a5407ab67811efd09f0e2b85077e4ed6c6fde4c80aefbf8",
+    "bytes": 55296000
+   },
+   "dynamic": {
+    "file": "M11/dynamic.gray",
+    "sha256": "8a50204cacde49b3be776e49a42b7b9b3aa6b09b42e9bc7595def22296b41075",
+    "bytes": 55296000
+   },
+   "rgb": {
+    "file": "M11/rgb.mp4",
+    "sha256": "1c92d1690911e8f1d1b5c52baddc16eea7750f64c8638fb64864ca195fc66ffd",
+    "bytes": 2358448,
+    "w": 640,
+    "h": 360,
+    "n": 240,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "M12": {
+  "key": "M12",
+  "width": 640,
+  "height": 360,
+  "frames": 240,
+  "cuts": [],
+  "fps": 60,
+  "codec": "gray",
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "M12/fixed.gray",
+    "sha256": "46ec9e1dc23ce2b5a7a874ffd8486c3b767f291244d60d61763c9a98c4e698b1",
+    "bytes": 55296000
+   },
+   "dynamic": {
+    "file": "M12/dynamic.gray",
+    "sha256": "7de1363128d6ffd9644fc015bca187d67b9dc8bcb16c61999c0c8c73bb211f1e",
+    "bytes": 55296000
+   },
+   "rgb": {
+    "file": "M12/rgb.mp4",
+    "sha256": "ff424ffc4bb3784dd15c9e696a1c1aa3177c14da9178d8fefadc025ee3b414f2",
+    "bytes": 2347620,
+    "w": 640,
+    "h": 360,
+    "n": 240,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "M13": {
+  "key": "M13",
+  "width": 640,
+  "height": 360,
+  "frames": 288,
+  "cuts": [],
+  "fps": 60,
+  "codec": "gray",
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "M13/fixed.gray",
+    "sha256": "a0538c1df1db2d70c6ea11a0b575fed460e8aac786cc89fe633e66764aa79761",
+    "bytes": 66355200
+   },
+   "dynamic": {
+    "file": "M13/dynamic.gray",
+    "sha256": "b1ab426d33bd80a75270029f6380310dbe52ccbbacd1cab04f9d5383ddd082bc",
+    "bytes": 66355200
+   },
+   "rgb": {
+    "file": "M13/rgb.mp4",
+    "sha256": "f24124c06bf33d3466cf700439ec9ee447ca8d73a35260efe7e672b8ee1a9e71",
+    "bytes": 2380346,
+    "w": 640,
+    "h": 360,
+    "n": 288,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "M14": {
+  "key": "M14",
+  "width": 640,
+  "height": 360,
+  "frames": 288,
+  "cuts": [],
+  "fps": 60,
+  "codec": "gray",
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "M14/fixed.gray",
+    "sha256": "ed77bdc43b1f5839bf99e099a11e9ebab4bc27eff69ad3bda3ca6aaef5ce21fb",
+    "bytes": 66355200
+   },
+   "dynamic": {
+    "file": "M14/dynamic.gray",
+    "sha256": "3340d2f41240bb52470ea1c0faf44581f2bd1e0745b203dbe3772829cb8ff063",
+    "bytes": 66355200
+   },
+   "rgb": {
+    "file": "M14/rgb.mp4",
+    "sha256": "02bd8b1a3a3b675e863b657d198e1558b6cf2d79359038091e0e76f0e82c131f",
+    "bytes": 2379540,
+    "w": 640,
+    "h": 360,
+    "n": 288,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "M15": {
+  "key": "M15",
+  "width": 640,
+  "height": 360,
+  "frames": 288,
+  "cuts": [],
+  "fps": 60,
+  "codec": "gray",
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "M15/fixed.gray",
+    "sha256": "dd9e0dc70ade35ad01d154745685da01c6420e570230464f89824f207a48900a",
+    "bytes": 66355200
+   },
+   "dynamic": {
+    "file": "M15/dynamic.gray",
+    "sha256": "9bdfd5b447f10f6b9ef37419e2063ba641026cef0f146181fe2e9f73bc006538",
+    "bytes": 66355200
+   },
+   "rgb": {
+    "file": "M15/rgb.mp4",
+    "sha256": "030c56746a24acaa559742c59ec9f171a3ded34e95b145ea1743266f84c3ca78",
+    "bytes": 2376244,
+    "w": 640,
+    "h": 360,
+    "n": 288,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "M16": {
+  "key": "M16",
+  "width": 640,
+  "height": 360,
+  "frames": 288,
+  "cuts": [],
+  "fps": 60,
+  "codec": "gray",
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "M16/fixed.gray",
+    "sha256": "3fe81ca4b811031f4e56f16e56684dc3bb36ff518aac319a5bdbfc2f04f0c4f9",
+    "bytes": 66355200
+   },
+   "dynamic": {
+    "file": "M16/dynamic.gray",
+    "sha256": "b21714439262daa1e522b76ab95ccd301b18d406f3f5f9af3959b7c0d49d0b95",
+    "bytes": 66355200
+   },
+   "rgb": {
+    "file": "M16/rgb.mp4",
+    "sha256": "dce41fcc1dacd295ae3191047d38cc1feda73ebf671abe16c9c16b9cfd4278d2",
+    "bytes": 2383340,
+    "w": 640,
+    "h": 360,
+    "n": 288,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "M17": {
+  "key": "M17",
+  "width": 640,
+  "height": 360,
+  "frames": 360,
+  "cuts": [],
+  "fps": 60,
+  "codec": "gray",
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "M17/fixed.gray",
+    "sha256": "5109e9e529643cbfd6f7311818168f4c65fe930d3c6fba0d5e694fe6852f8455",
+    "bytes": 82944000
+   },
+   "dynamic": {
+    "file": "M17/dynamic.gray",
+    "sha256": "dcfa0860f3f1c23a56d5085b400dd79ff6ead5362928cf96548dc420323b5843",
+    "bytes": 82944000
+   },
+   "rgb": {
+    "file": "M17/rgb.mp4",
+    "sha256": "a6aeecc9d46c885bda15f2587bf62d431f47fa5e6533d14df0cc5947f61c3ed3",
+    "bytes": 4492325,
+    "w": 640,
+    "h": 360,
+    "n": 360,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "M18": {
+  "key": "M18",
+  "width": 640,
+  "height": 360,
+  "frames": 360,
+  "cuts": [],
+  "fps": 60,
+  "codec": "gray",
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "M18/fixed.gray",
+    "sha256": "df3b578a494f2327a570fe5beedb839deea82cdd79d4d4eb12e4223c24864174",
+    "bytes": 82944000
+   },
+   "dynamic": {
+    "file": "M18/dynamic.gray",
+    "sha256": "be1b6e53a9cb51faf7e46929287036f6a2eaf4f5820d848d313a0d26881bc07f",
+    "bytes": 82944000
+   },
+   "rgb": {
+    "file": "M18/rgb.mp4",
+    "sha256": "4901b1dd60c403312d63ba6f6b5ed66084dd48ae6b9e07fe7de2e4a6a5788c1c",
+    "bytes": 4557187,
+    "w": 640,
+    "h": 360,
+    "n": 360,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "M19": {
+  "key": "M19",
+  "width": 640,
+  "height": 360,
+  "frames": 360,
+  "cuts": [],
+  "fps": 60,
+  "codec": "gray",
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "M19/fixed.gray",
+    "sha256": "20db774f025b854a51a5bda798ce72e6bf03cf7b661dbbe3eb4b7e5165e90ab4",
+    "bytes": 82944000
+   },
+   "dynamic": {
+    "file": "M19/dynamic.gray",
+    "sha256": "18dbfe27451fd5befb121b6754f7546987d5aeb7864d9cf3116883abdd60b683",
+    "bytes": 82944000
+   },
+   "rgb": {
+    "file": "M19/rgb.mp4",
+    "sha256": "89a1a25639865d91a2924c431ec6668c446762a53f681a026e40188100b3455f",
+    "bytes": 4517732,
+    "w": 640,
+    "h": 360,
+    "n": 360,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "M20": {
+  "key": "M20",
+  "width": 640,
+  "height": 360,
+  "frames": 360,
+  "cuts": [],
+  "fps": 60,
+  "codec": "gray",
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "M20/fixed.gray",
+    "sha256": "a519e6f4f7b0b64d92e92a586412fbdab64fc26c42313d17ce43305a0870c6fa",
+    "bytes": 82944000
+   },
+   "dynamic": {
+    "file": "M20/dynamic.gray",
+    "sha256": "d29950202d190456aea8229d1eab2e84f946a21f77f04c03c628e81ef2c10fa5",
+    "bytes": 82944000
+   },
+   "rgb": {
+    "file": "M20/rgb.mp4",
+    "sha256": "294571baa2c5de31ce7464687a181c61833b2764c3ec2dee41fc8b649e140c66",
+    "bytes": 4492066,
+    "w": 640,
+    "h": 360,
+    "n": 360,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "M21": {
+  "key": "M21",
+  "width": 640,
+  "height": 360,
+  "frames": 270,
+  "cuts": [],
+  "fps": 60,
+  "codec": "gray",
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "M21/fixed.gray",
+    "sha256": "5528d9f9a12c6db9b47ec4e64a2bdc1d50990063b6813c9dd4872b19111dd3ea",
+    "bytes": 62208000
+   },
+   "dynamic": {
+    "file": "M21/dynamic.gray",
+    "sha256": "1d606f8bc83c9404c998dd16f1a9da48aea5ac48e3e1fb974fe88f1fbdba8ccc",
+    "bytes": 62208000
+   },
+   "rgb": {
+    "file": "M21/rgb.mp4",
+    "sha256": "f50fe3ff9b7fb93c588b7185e67d6f63109bc15a2983adf829a27a711005d0e1",
+    "bytes": 1006465,
+    "w": 640,
+    "h": 360,
+    "n": 270,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "M22": {
+  "key": "M22",
+  "width": 640,
+  "height": 360,
+  "frames": 270,
+  "cuts": [],
+  "fps": 60,
+  "codec": "gray",
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "M22/fixed.gray",
+    "sha256": "d959fa650c0242fb6b2f38829c9635a228ab5455fe3966df6ccf1a802e1e4329",
+    "bytes": 62208000
+   },
+   "dynamic": {
+    "file": "M22/dynamic.gray",
+    "sha256": "9d3da29c70b1d561cd896fa98df03fbd6539956e4efe5b1a684c83494da187d3",
+    "bytes": 62208000
+   },
+   "rgb": {
+    "file": "M22/rgb.mp4",
+    "sha256": "cec39a1ade57774728235abd6624f7f42d7f27ad124c0ffab2c891117306b428",
+    "bytes": 1051785,
+    "w": 640,
+    "h": 360,
+    "n": 270,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "M23": {
+  "key": "M23",
+  "width": 640,
+  "height": 360,
+  "frames": 270,
+  "cuts": [],
+  "fps": 60,
+  "codec": "gray",
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "M23/fixed.gray",
+    "sha256": "c1d9ad1983a3b94375ecda96b06982026b3b1a1e9884abee7c93c55654761d14",
+    "bytes": 62208000
+   },
+   "dynamic": {
+    "file": "M23/dynamic.gray",
+    "sha256": "0d46916e0b1f868775541452cab1b01f830d8863581caed9bf5b8d821d8a1df9",
+    "bytes": 62208000
+   },
+   "rgb": {
+    "file": "M23/rgb.mp4",
+    "sha256": "cd3fcdd2e90407ab763cdbaa78e96de0289dccb84f97a72c5cb057044eb4052d",
+    "bytes": 1007836,
+    "w": 640,
+    "h": 360,
+    "n": 270,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "M24": {
+  "key": "M24",
+  "width": 640,
+  "height": 360,
+  "frames": 270,
+  "cuts": [],
+  "fps": 60,
+  "codec": "gray",
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "M24/fixed.gray",
+    "sha256": "1587aec6e1f3175426c10589694877d2d7aa712f523cbaf97d7a7c1d28da16d3",
+    "bytes": 62208000
+   },
+   "dynamic": {
+    "file": "M24/dynamic.gray",
+    "sha256": "462fb755e04aa8da7392f066734362483a92fba58c7a343ac2fb60edd028bc2d",
+    "bytes": 62208000
+   },
+   "rgb": {
+    "file": "M24/rgb.mp4",
+    "sha256": "487f1578858f3775a4e6aa30d0aa9847e54d5a168281b3bf70724924678c34a6",
+    "bytes": 1050352,
+    "w": 640,
+    "h": 360,
+    "n": 270,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "M25": {
+  "key": "M25",
+  "width": 640,
+  "height": 360,
+  "frames": 300,
+  "cuts": [],
+  "fps": 60,
+  "codec": "gray",
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "M25/fixed.gray",
+    "sha256": "457f72bc3ff427ffae7c0c263be3c6f3944bb4b7ce8992704afc5df458252fad",
+    "bytes": 69120000
+   },
+   "dynamic": {
+    "file": "M25/dynamic.gray",
+    "sha256": "1183201df164e1da36c97c82520e2b70004239bda4b9c9168eba473f36b9b44d",
+    "bytes": 69120000
+   },
+   "rgb": {
+    "file": "M25/rgb.mp4",
+    "sha256": "f186198b761ed210d4525acdb658d2c216d0bfe06d0cff463bb5e459e9d814b4",
+    "bytes": 4398269,
+    "w": 640,
+    "h": 360,
+    "n": 300,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "M26": {
+  "key": "M26",
+  "width": 640,
+  "height": 360,
+  "frames": 300,
+  "cuts": [],
+  "fps": 60,
+  "codec": "gray",
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "M26/fixed.gray",
+    "sha256": "4fe37965e163355dc4ab9c3f2eb1a15d6895aca24a1774129f828db0b113fe34",
+    "bytes": 69120000
+   },
+   "dynamic": {
+    "file": "M26/dynamic.gray",
+    "sha256": "39cb2929554aeec735f79682a4ef794e4c1acbdb34a1bd62b16f9e0c3522ed9b",
+    "bytes": 69120000
+   },
+   "rgb": {
+    "file": "M26/rgb.mp4",
+    "sha256": "6922a7793f922f2d3131fb71df94a03bb4c7d9be8a4eded6fd18a9ae56710725",
+    "bytes": 4499046,
+    "w": 640,
+    "h": 360,
+    "n": 300,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "M27": {
+  "key": "M27",
+  "width": 640,
+  "height": 360,
+  "frames": 300,
+  "cuts": [],
+  "fps": 60,
+  "codec": "gray",
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "M27/fixed.gray",
+    "sha256": "7fa6ed9dd5987e55f91d47d6264cf303032d169118166c445c9d4a509d77a67b",
+    "bytes": 69120000
+   },
+   "dynamic": {
+    "file": "M27/dynamic.gray",
+    "sha256": "1edf2808741d7b1b44fa32a0710d1ea81445dee9b924f543ff15d01efde44194",
+    "bytes": 69120000
+   },
+   "rgb": {
+    "file": "M27/rgb.mp4",
+    "sha256": "4ce3196d63966cc6b40dc8fbc711e54f4d0707150de72b2d0b3ad2d8bc9eadff",
+    "bytes": 4425114,
+    "w": 640,
+    "h": 360,
+    "n": 300,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "M28": {
+  "key": "M28",
+  "width": 640,
+  "height": 360,
+  "frames": 300,
+  "cuts": [],
+  "fps": 60,
+  "codec": "gray",
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "M28/fixed.gray",
+    "sha256": "9c29f8c897396e0b78889722bd1b3552db00d169fe9841b204d50a477f3a8c1f",
+    "bytes": 69120000
+   },
+   "dynamic": {
+    "file": "M28/dynamic.gray",
+    "sha256": "380744e7de76b2be61a8652e47e0bfce39b87110fc420d1ff102f1ef614a5bdc",
+    "bytes": 69120000
+   },
+   "rgb": {
+    "file": "M28/rgb.mp4",
+    "sha256": "faec2f244cbdbc6d82df9d8d302b9cabefc54f305fc37795be72ddff8d7f0090",
+    "bytes": 4549993,
+    "w": 640,
+    "h": 360,
+    "n": 300,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "M29": {
+  "key": "M29",
+  "width": 640,
+  "height": 360,
+  "frames": 180,
+  "cuts": [],
+  "fps": 60,
+  "codec": "gray",
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "M29/fixed.gray",
+    "sha256": "b9a2806b2bba591323c5db1796479f8fad4c65dce2ceab7459908ced3bd2bd13",
+    "bytes": 41472000
+   },
+   "dynamic": {
+    "file": "M29/dynamic.gray",
+    "sha256": "e198aba2c39c4402ef7f789c24e1d69a4e15c6037f6acc149bfc2f7033f5ca47",
+    "bytes": 41472000
+   },
+   "rgb": {
+    "file": "M29/rgb.mp4",
+    "sha256": "71ccadcba51f21be06cbfda68c1b1b9eda8235997338a64785d6a2c39026dd06",
+    "bytes": 1073938,
+    "w": 640,
+    "h": 360,
+    "n": 180,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "M30": {
+  "key": "M30",
+  "width": 640,
+  "height": 360,
+  "frames": 180,
+  "cuts": [],
+  "fps": 60,
+  "codec": "gray",
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "M30/fixed.gray",
+    "sha256": "2cd3848bdf17d7f5c6104a92a618792ba80f973acf77a7a92012337984794dab",
+    "bytes": 41472000
+   },
+   "dynamic": {
+    "file": "M30/dynamic.gray",
+    "sha256": "18eeef25b6cbb9b3dd9ed2c6f621939c8ce4f31e33d3d26f23d2dd087835e331",
+    "bytes": 41472000
+   },
+   "rgb": {
+    "file": "M30/rgb.mp4",
+    "sha256": "58bcb752a78df79fce746fe859d9fe3f67321a028e67f201011ba8d97fdef715",
+    "bytes": 1076285,
+    "w": 640,
+    "h": 360,
+    "n": 180,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "M31": {
+  "key": "M31",
+  "width": 640,
+  "height": 360,
+  "frames": 180,
+  "cuts": [],
+  "fps": 60,
+  "codec": "gray",
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "M31/fixed.gray",
+    "sha256": "9c2c14c42e0b4985928d4dafc9f5dd1c7496c8669eac21f9031f7e65c0b65d6f",
+    "bytes": 41472000
+   },
+   "dynamic": {
+    "file": "M31/dynamic.gray",
+    "sha256": "76b4fbefd9df5e25ae986986d633fce245e1a60d22771e55f2cb04c99b884223",
+    "bytes": 41472000
+   },
+   "rgb": {
+    "file": "M31/rgb.mp4",
+    "sha256": "e452ea02807de41ad2e7de16d65fe8bc7dc36fa146b77c72b18d20b8ba2a8306",
+    "bytes": 1081109,
+    "w": 640,
+    "h": 360,
+    "n": 180,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "M32": {
+  "key": "M32",
+  "width": 640,
+  "height": 360,
+  "frames": 180,
+  "cuts": [],
+  "fps": 60,
+  "codec": "gray",
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "M32/fixed.gray",
+    "sha256": "4b8a06225926926d62149007b4383aada8c684bdb25e90c9f48d37e595bac4b1",
+    "bytes": 41472000
+   },
+   "dynamic": {
+    "file": "M32/dynamic.gray",
+    "sha256": "f8153bd43d6c076bf8038f956af79ed6384a70611fcf41e720a31bcf90aa87eb",
+    "bytes": 41472000
+   },
+   "rgb": {
+    "file": "M32/rgb.mp4",
+    "sha256": "5749c9dd1a003c6311fdb8ae323ba67aa46233422cf01d8367e22e31ba870c95",
+    "bytes": 1078682,
+    "w": 640,
+    "h": 360,
+    "n": 180,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "M33": {
+  "key": "M33",
+  "width": 640,
+  "height": 360,
+  "frames": 210,
+  "cuts": [],
+  "fps": 60,
+  "codec": "gray",
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "M33/fixed.gray",
+    "sha256": "681aeb11fde6a4bb8a05e60bd66e06cf3199d227e0f185e5950711dfe54b080f",
+    "bytes": 48384000
+   },
+   "dynamic": {
+    "file": "M33/dynamic.gray",
+    "sha256": "4c281d2ff411aab01f093603fb424cd338b6639c4b145a887a8d8655a69779ec",
+    "bytes": 48384000
+   },
+   "rgb": {
+    "file": "M33/rgb.mp4",
+    "sha256": "360e0c1b8bbc03e7c1beeed8bebf21a3c4759727fc12597af7a08c9c398b7acd",
+    "bytes": 1167342,
+    "w": 640,
+    "h": 360,
+    "n": 210,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "M34": {
+  "key": "M34",
+  "width": 640,
+  "height": 360,
+  "frames": 210,
+  "cuts": [],
+  "fps": 60,
+  "codec": "gray",
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "M34/fixed.gray",
+    "sha256": "4fa6d9d6beb16b166af1a6c76dc805a33b617e3b4d933db040bf640fc5974119",
+    "bytes": 48384000
+   },
+   "dynamic": {
+    "file": "M34/dynamic.gray",
+    "sha256": "b03203de357e8ef5913feea0e462a9642b46d231b9c497cbbb674c980c045866",
+    "bytes": 48384000
+   },
+   "rgb": {
+    "file": "M34/rgb.mp4",
+    "sha256": "8ce7be81d6adc12d3508d7b14b4bfe1fed94ea9bd02946932ff7882791371bf3",
+    "bytes": 1672808,
+    "w": 640,
+    "h": 360,
+    "n": 210,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "M35": {
+  "key": "M35",
+  "width": 640,
+  "height": 360,
+  "frames": 210,
+  "cuts": [],
+  "fps": 60,
+  "codec": "gray",
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "M35/fixed.gray",
+    "sha256": "128d5eebde8d6ea206c77e32bf8fe55e8b74722480bd172d6a2443800dd73175",
+    "bytes": 48384000
+   },
+   "dynamic": {
+    "file": "M35/dynamic.gray",
+    "sha256": "b1b8e1b3804f3d36907898c5c54daefaf2e1366433c4259f8be91eec64f69047",
+    "bytes": 48384000
+   },
+   "rgb": {
+    "file": "M35/rgb.mp4",
+    "sha256": "98e8b239c3c0ee3b0e97f20d4430c3f1aeb3958f7b1ebb8d628e618a2aa91edf",
+    "bytes": 1517226,
+    "w": 640,
+    "h": 360,
+    "n": 210,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "M36": {
+  "key": "M36",
+  "width": 640,
+  "height": 360,
+  "frames": 210,
+  "cuts": [],
+  "fps": 60,
+  "codec": "gray",
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "M36/fixed.gray",
+    "sha256": "84c26750812c1c5559318c2778227d4724e9246158c863c99bf6e74f20306947",
+    "bytes": 48384000
+   },
+   "dynamic": {
+    "file": "M36/dynamic.gray",
+    "sha256": "a267dfa627bc5f611d06080b100ce1fb8d45f52e8f90c35cc2d368412f60e1dd",
+    "bytes": 48384000
+   },
+   "rgb": {
+    "file": "M36/rgb.mp4",
+    "sha256": "9929035f16782ef2504bcb824e00a31cd3f8f845286a970099216fcc26f46133",
+    "bytes": 1341495,
+    "w": 640,
+    "h": 360,
+    "n": 210,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "M37": {
+  "key": "M37",
+  "width": 640,
+  "height": 360,
+  "frames": 240,
+  "cuts": [],
+  "fps": 60,
+  "codec": "gray",
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "M37/fixed.gray",
+    "sha256": "38178439bb3044b39520a3b56dff0ac1fbc660ed85a65fbc36708852ff8c5388",
+    "bytes": 55296000
+   },
+   "dynamic": {
+    "file": "M37/dynamic.gray",
+    "sha256": "2dd293c055932d57c8bbd3b5e4f677680577521094cc5fb4aa82035e92ce3c60",
+    "bytes": 55296000
+   },
+   "rgb": {
+    "file": "M37/rgb.mp4",
+    "sha256": "428d51ae4e5b6fa51f15bc04b8972595910bdea5920d58296ce2491ced33797d",
+    "bytes": 1173472,
+    "w": 640,
+    "h": 360,
+    "n": 240,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "M38": {
+  "key": "M38",
+  "width": 640,
+  "height": 360,
+  "frames": 240,
+  "cuts": [],
+  "fps": 60,
+  "codec": "gray",
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "M38/fixed.gray",
+    "sha256": "60593df04de5cd5a2384862bc2e3afd1070d7ae093e909ce4505437409a4ff43",
+    "bytes": 55296000
+   },
+   "dynamic": {
+    "file": "M38/dynamic.gray",
+    "sha256": "8af57e90130236a921b6e02c704290794f2c4508f2e323e29e214792175a5467",
+    "bytes": 55296000
+   },
+   "rgb": {
+    "file": "M38/rgb.mp4",
+    "sha256": "e801a3a027bf6fdb371a3af6ee9fdc3f771358c23f4b5a29f04f7c64d9529a48",
+    "bytes": 1157783,
+    "w": 640,
+    "h": 360,
+    "n": 240,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "M39": {
+  "key": "M39",
+  "width": 640,
+  "height": 360,
+  "frames": 240,
+  "cuts": [],
+  "fps": 60,
+  "codec": "gray",
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "M39/fixed.gray",
+    "sha256": "2c803f701b57ce7d2322ed3c82ef401746ddfb37d823b74338011df4196bd3ac",
+    "bytes": 55296000
+   },
+   "dynamic": {
+    "file": "M39/dynamic.gray",
+    "sha256": "622bf33ced97e678905935be3c5ad23b1899ece21b932fd865a7a836a2775936",
+    "bytes": 55296000
+   },
+   "rgb": {
+    "file": "M39/rgb.mp4",
+    "sha256": "97a5353234de26928fad316968eb579befbc31b4f3e75d95a0897d076cc1cbd2",
+    "bytes": 1165883,
+    "w": 640,
+    "h": 360,
+    "n": 240,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "M40": {
+  "key": "M40",
+  "width": 640,
+  "height": 360,
+  "frames": 240,
+  "cuts": [],
+  "fps": 60,
+  "codec": "gray",
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "M40/fixed.gray",
+    "sha256": "b11d8a8aef3c884427de0f68ed47aa3396e1d6af5a28036cb708ccbab53e04f6",
+    "bytes": 55296000
+   },
+   "dynamic": {
+    "file": "M40/dynamic.gray",
+    "sha256": "d8517d040f40f12e0a44580c3cbddcdc1e3f80287ce81e306338af22f86c8e7f",
+    "bytes": 55296000
+   },
+   "rgb": {
+    "file": "M40/rgb.mp4",
+    "sha256": "d3cdaa7d11956b4c68276f053629631d8a807cc5c06506a14bfdf18944a2f8c9",
+    "bytes": 1162247,
+    "w": 640,
+    "h": 360,
+    "n": 240,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "MX01B": {
+  "key": "MX01B",
+  "width": 288,
+  "height": 216,
+  "frames": 240,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "scale": 1,
+  "tones": [
+   0,
+   255
+  ],
+  "assets": {
+   "fixed": {
+    "file": "MX01B/fixed.bin",
+    "sha256": "3fb0dfbc3477f44ac2d02e12429e8ff44a4ce8b9e66f4a982cc50f682bb93a2e",
+    "bytes": 1866240
+   },
+   "dynamic": {
+    "file": "MX01B/dynamic.bin",
+    "sha256": "874187d0291efed64c3742659f2ef0f824128eda214a1d95dc3347646aacc257",
+    "bytes": 1866240
+   },
+   "rgb": {
+    "file": "MX01B/rgb.mp4",
+    "sha256": "e4121127dcbf012ef14055432320f0e70043c4b20b46fe3e7df63718e922d485",
+    "bytes": 2077566,
+    "w": 864,
+    "h": 648,
+    "n": 240,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "MX02A": {
+  "key": "MX02A",
+  "width": 288,
+  "height": 216,
+  "frames": 216,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "scale": 1,
+  "tones": [
+   0,
+   255
+  ],
+  "assets": {
+   "fixed": {
+    "file": "MX02A/fixed.bin",
+    "sha256": "2cbd7d04612ee33bf754d5efbfd0a782055980fcfaa34cb8c8d295537b00409b",
+    "bytes": 1679616
+   },
+   "dynamic": {
+    "file": "MX02A/dynamic.bin",
+    "sha256": "b72c19847269623544ca9dac109ae2a171cc7f3c24be440420097ff4cefa50fb",
+    "bytes": 1679616
+   },
+   "rgb": {
+    "file": "MX02A/rgb.mp4",
+    "sha256": "e631930954b5cbe53f53d0255e08ed53e4946a74f23d61d2602fc2b75d3835b8",
+    "bytes": 1054598,
+    "w": 864,
+    "h": 648,
+    "n": 216,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "MX04A": {
+  "key": "MX04A",
+  "width": 288,
+  "height": 216,
+  "frames": 276,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "scale": 1,
+  "tones": [
+   0,
+   255
+  ],
+  "assets": {
+   "fixed": {
+    "file": "MX04A/fixed.bin",
+    "sha256": "34529d40e1150fb361ecfc0850536eed8c48152fcd03643596f7a5c55445298d",
+    "bytes": 2146176
+   },
+   "dynamic": {
+    "file": "MX04A/dynamic.bin",
+    "sha256": "75450432fd5cf0ee1b235d2e371d8cee9b630f242a9b0712cc3cf139737ae09f",
+    "bytes": 2146176
+   },
+   "rgb": {
+    "file": "MX04A/rgb.mp4",
+    "sha256": "6d2cafa1518deb8ac69f0f09c5440b25a6d73707300a04b329281ea0d148a847",
+    "bytes": 1233841,
+    "w": 864,
+    "h": 648,
+    "n": 276,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "MX06A": {
+  "key": "MX06A",
+  "width": 288,
+  "height": 216,
+  "frames": 276,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "scale": 1,
+  "tones": [
+   0,
+   255
+  ],
+  "assets": {
+   "fixed": {
+    "file": "MX06A/fixed.bin",
+    "sha256": "55d91be136b022a1d7357189388011af340bba197240d34f6d3b6109b227fa99",
+    "bytes": 2146176
+   },
+   "dynamic": {
+    "file": "MX06A/dynamic.bin",
+    "sha256": "b5206d50a8078d385062000ae61a4da9044e744566033bb2d3b0a20b0ca4e696",
+    "bytes": 2146176
+   },
+   "rgb": {
+    "file": "MX06A/rgb.mp4",
+    "sha256": "450166a68aa8be0d9f9f0057cc56b7e8ac9817243523a82e6f395399f456d46c",
+    "bytes": 1212702,
+    "w": 864,
+    "h": 648,
+    "n": 276,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "MX08A": {
+  "key": "MX08A",
+  "width": 288,
+  "height": 216,
+  "frames": 216,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "scale": 1,
+  "tones": [
+   0,
+   255
+  ],
+  "assets": {
+   "fixed": {
+    "file": "MX08A/fixed.bin",
+    "sha256": "9f279f81e68278ac7e635ac634ea360229740cf65ed073e4f58f5393df3c10fe",
+    "bytes": 1679616
+   },
+   "dynamic": {
+    "file": "MX08A/dynamic.bin",
+    "sha256": "cb00e14dd0d1df72441c4664106fe9022119a015b2b485ac632b7369ce83449e",
+    "bytes": 1679616
+   },
+   "rgb": {
+    "file": "MX08A/rgb.mp4",
+    "sha256": "43617a1a56952beec4ef7c6d6cec64413ef6b8a68421e19854c338b15cb3740b",
+    "bytes": 1037892,
+    "w": 864,
+    "h": 648,
+    "n": 216,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "MX09B": {
+  "key": "MX09B",
+  "width": 288,
+  "height": 216,
+  "frames": 276,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "scale": 1,
+  "tones": [
+   0,
+   255
+  ],
+  "assets": {
+   "fixed": {
+    "file": "MX09B/fixed.bin",
+    "sha256": "c39092cfcfa467eb7ce13c11f0fb3f47615e2a40a3e91e30634057403835aeeb",
+    "bytes": 2146176
+   },
+   "dynamic": {
+    "file": "MX09B/dynamic.bin",
+    "sha256": "f8cba7ab2d04a0af5428aa44be6bef67fbdd803a84c88b8342917f2cf3f875eb",
+    "bytes": 2146176
+   },
+   "rgb": {
+    "file": "MX09B/rgb.mp4",
+    "sha256": "26dea9671f8f14605a7773c5717c066be81a6a5129d1426481ebc068274a2824",
+    "bytes": 1219401,
+    "w": 864,
+    "h": 648,
+    "n": 276,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "MX10B": {
+  "key": "MX10B",
+  "width": 288,
+  "height": 216,
+  "frames": 240,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "scale": 1,
+  "tones": [
+   0,
+   255
+  ],
+  "assets": {
+   "fixed": {
+    "file": "MX10B/fixed.bin",
+    "sha256": "e724299627e790407c0d3ab41071774a3f050d53fa700f9d70c4747ba89f25d7",
+    "bytes": 1866240
+   },
+   "dynamic": {
+    "file": "MX10B/dynamic.bin",
+    "sha256": "47838868fff4a42df9f71155cd0f352867bc837c6feec8bb811a105f0b0d55b8",
+    "bytes": 1866240
+   },
+   "rgb": {
+    "file": "MX10B/rgb.mp4",
+    "sha256": "e4cc5cf40e54d1a82abb279ea61b7422b32e391e0bb91aaf0999225adca91aba",
+    "bytes": 1887379,
+    "w": 864,
+    "h": 648,
+    "n": 240,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "MX11B": {
+  "key": "MX11B",
+  "width": 288,
+  "height": 216,
+  "frames": 276,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "scale": 1,
+  "tones": [
+   0,
+   255
+  ],
+  "assets": {
+   "fixed": {
+    "file": "MX11B/fixed.bin",
+    "sha256": "736795ceb46f2b1e58471bdfeda1aa169cf62450115b916a2366df626387eb36",
+    "bytes": 2146176
+   },
+   "dynamic": {
+    "file": "MX11B/dynamic.bin",
+    "sha256": "7f45bccc228bdf30f5859aad43b714b2e6ec9452f8bc90ff872a4e9041d49466",
+    "bytes": 2146176
+   },
+   "rgb": {
+    "file": "MX11B/rgb.mp4",
+    "sha256": "ddc5bf19161010ec90bba8abb08a2152726f558a8732913e8df7de062629909a",
+    "bytes": 1216552,
+    "w": 864,
+    "h": 648,
+    "n": 276,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "U03": {
+  "key": "U03",
+  "width": 640,
+  "height": 360,
+  "frames": 456,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "U03/fixed.bin",
+    "sha256": "969d267dc83df4f8c023924da0ba41a87512ee8080501146304f4d75c93912af",
+    "bytes": 13132800
+   },
+   "dynamic": {
+    "file": "U03/dynamic.bin",
+    "sha256": "16f88c1a4256bae58532723eb1fc5a8a1126fce49b1dc5d0d9e56f5b5de87d39",
+    "bytes": 13132800
+   },
+   "rgb": {
+    "file": "U03/rgb.mp4",
+    "sha256": "15c2739a9a93d404601c9a5ac132326895c0493108b9b1c22042cf0c0d151525",
+    "bytes": 12660541,
+    "w": 1920,
+    "h": 1080,
+    "n": 456,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "U03_arrival": {
+  "key": "U03_arrival",
+  "width": 576,
+  "height": 384,
+  "frames": 453,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "U03_arrival/fixed.bin",
+    "sha256": "922ab0f6497c2a72dde2bb9bce4a279f4e0d856df68ce8ffb803f04d29d15529",
+    "bytes": 12524544
+   },
+   "dynamic": {
+    "file": "U03_arrival/dynamic.bin",
+    "sha256": "300c31ffe698a75c91c60e88cfa1ac6bd01c01bdedc436548a1d83b4781ccada",
+    "bytes": 12524544
+   },
+   "rgb": {
+    "file": "U03_arrival/rgb.mp4",
+    "sha256": "ebbd5eba1e276c4d144c2f82dafa0e6c93859e1b088141ebf7a306e27d0bec75",
+    "bytes": 23580590,
+    "w": 1920,
+    "h": 1280,
+    "n": 453,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "U03_2": {
+  "key": "U03_2",
+  "width": 640,
+  "height": 360,
+  "frames": 456,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "U03_2/fixed.bin",
+    "sha256": "af9a70973078c228832de2d16a9a34383f4f8f290d22b9775db9a7e94264cc12",
+    "bytes": 13132800
+   },
+   "dynamic": {
+    "file": "U03_2/dynamic.bin",
+    "sha256": "bf26ae384df0909901399da6f2ba91220ff1eec3149a5be0273b4cc1d9f4fe28",
+    "bytes": 13132800
+   },
+   "rgb": {
+    "file": "U03_2/rgb.mp4",
+    "sha256": "aae5e49eabcf6d3aa70699f568be6abd5d8681ce91e2965c698bcff4f659d4ba",
+    "bytes": 12617367,
+    "w": 1920,
+    "h": 1080,
+    "n": 456,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "U03_3": {
+  "key": "U03_3",
+  "width": 640,
+  "height": 360,
+  "frames": 456,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "U03_3/fixed.bin",
+    "sha256": "b69ac7b06eddd10fae1b3ca42b5ae8c03f0c0fc82b822f186858bce0f958fe23",
+    "bytes": 13132800
+   },
+   "dynamic": {
+    "file": "U03_3/dynamic.bin",
+    "sha256": "b801fc3a9bcb1c4e48d80c3004159972a8989d278d5a5c73d2989a899e4632fb",
+    "bytes": 13132800
+   },
+   "rgb": {
+    "file": "U03_3/rgb.mp4",
+    "sha256": "e195e3982256781d91b121281b42864a918162cb97a4429cee1a893278dafa64",
+    "bytes": 12652161,
+    "w": 1920,
+    "h": 1080,
+    "n": 456,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "U03_4": {
+  "key": "U03_4",
+  "width": 640,
+  "height": 360,
+  "frames": 456,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "U03_4/fixed.bin",
+    "sha256": "260c9379408ae1715b03fa67dce5c568069c49b7ef4369c83a67ee268ea01d33",
+    "bytes": 13132800
+   },
+   "dynamic": {
+    "file": "U03_4/dynamic.bin",
+    "sha256": "871da5b2d1dc108289286191f37b3a0193520e16a3c0f5e597de08f8463cee63",
+    "bytes": 13132800
+   },
+   "rgb": {
+    "file": "U03_4/rgb.mp4",
+    "sha256": "4d54309246045768e168d6b595954e2a6bbbcace10a04d94d9afbec54eb2d8de",
+    "bytes": 12670293,
+    "w": 1920,
+    "h": 1080,
+    "n": 456,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "U03_track": {
+  "key": "U03_track",
+  "width": 576,
+  "height": 384,
+  "frames": 421,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "U03_track/fixed.bin",
+    "sha256": "0fbd9a84c2d67a68c5f968e8e14e94a6076fe2e634a03810cf632440f1c68b85",
+    "bytes": 11639808
+   },
+   "dynamic": {
+    "file": "U03_track/dynamic.bin",
+    "sha256": "54c7d01a057cc2963041f31f679d3242d2b454215e9eac49099167bc0b9cd7b5",
+    "bytes": 11639808
+   },
+   "rgb": {
+    "file": "U03_track/rgb.mp4",
+    "sha256": "b21fffba33edeb8868fa224a257d9b436b290d9ba2c6b6f4de6e8c3f336294cc",
+    "bytes": 23458157,
+    "w": 1920,
+    "h": 1280,
+    "n": 421,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "U03_cam": {
+  "key": "U03_cam",
+  "width": 640,
+  "height": 360,
+  "frames": 212,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "U03_cam/fixed.bin",
+    "sha256": "c54bd1107ce86f3dc732010a5b222f265f4cbc340bc2fc48c570bb441ba4665b",
+    "bytes": 6105600
+   },
+   "dynamic": {
+    "file": "U03_cam/dynamic.bin",
+    "sha256": "eef34390bb29941edb1ed0b8753a584d23b3e8c4423540ad232a51455d374aa1",
+    "bytes": 6105600
+   },
+   "rgb": {
+    "file": "U03_cam/rgb.mp4",
+    "sha256": "fa93abf298cc0e34359f5139b4d926033698561432183d49514728a2ba3f77de",
+    "bytes": 10292442,
+    "w": 1920,
+    "h": 1080,
+    "n": 212,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "U06": {
+  "key": "U06",
+  "width": 576,
+  "height": 384,
+  "frames": 450,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "U06/fixed.bin",
+    "sha256": "6cf035b95804300328a6a49c955af289536ce4ba2fc504fdcbda254571df2017",
+    "bytes": 12441600
+   },
+   "dynamic": {
+    "file": "U06/dynamic.bin",
+    "sha256": "56e86da1eeca325a286006cbfd02b97bf02818276ba262b86e623f5b82116213",
+    "bytes": 12441600
+   },
+   "rgb": {
+    "file": "U06/rgb.mp4",
+    "sha256": "5e8ed1802a29362d428dc410fec2a1cf95790a84482c5c2445f57aff1669ff02",
+    "bytes": 21749973,
+    "w": 1920,
+    "h": 1280,
+    "n": 450,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "U06_passage": {
+  "key": "U06_passage",
+  "width": 576,
+  "height": 384,
+  "frames": 548,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "U06_passage/fixed.bin",
+    "sha256": "0c18e28748b5bdac05d8f0e8d93cd29a4ebf7e8e497f38cf28a611e67675a09f",
+    "bytes": 15151104
+   },
+   "dynamic": {
+    "file": "U06_passage/dynamic.bin",
+    "sha256": "c08d90d871753479b6caac8614fb5f5d2d5150d5944615446cae7d70deae2992",
+    "bytes": 15151104
+   },
+   "rgb": {
+    "file": "U06_passage/rgb.mp4",
+    "sha256": "4b8ef37ad8fe574b0500502469c45f5066886abfaad07596166e277b1d0c9710",
+    "bytes": 31185402,
+    "w": 1920,
+    "h": 1280,
+    "n": 548,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "U06_2": {
+  "key": "U06_2",
+  "width": 576,
+  "height": 384,
+  "frames": 450,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "U06_2/fixed.bin",
+    "sha256": "2b6fc75dd523db2194d29d3aaedbc296253bb373f1654af2cec0f2776d2fc0bc",
+    "bytes": 12441600
+   },
+   "dynamic": {
+    "file": "U06_2/dynamic.bin",
+    "sha256": "a19f73f43b12f30c8c0395f4f342109dd5a8872832caa394002799f9ee54968a",
+    "bytes": 12441600
+   },
+   "rgb": {
+    "file": "U06_2/rgb.mp4",
+    "sha256": "4cf93c0f09db8421d54aa91802a29649fa655c5691b3905ed2f43694bf778d11",
+    "bytes": 21574306,
+    "w": 1920,
+    "h": 1280,
+    "n": 450,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "U06_3": {
+  "key": "U06_3",
+  "width": 576,
+  "height": 384,
+  "frames": 450,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "U06_3/fixed.bin",
+    "sha256": "2665ec60f0e92d3fb0429cb6c0c3946b0f93a5cb6912b38b88fb94161cede0a6",
+    "bytes": 12441600
+   },
+   "dynamic": {
+    "file": "U06_3/dynamic.bin",
+    "sha256": "504b42cb3bcdfea1ddfd511a60a77b74c518b62305c7800b0eb52ac8793ddf45",
+    "bytes": 12441600
+   },
+   "rgb": {
+    "file": "U06_3/rgb.mp4",
+    "sha256": "186ee8b1ecbdaba99ba98a72244edb32a8fc739277169bc768aa71268961e6da",
+    "bytes": 21749806,
+    "w": 1920,
+    "h": 1280,
+    "n": 450,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "U06_4": {
+  "key": "U06_4",
+  "width": 576,
+  "height": 384,
+  "frames": 450,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "U06_4/fixed.bin",
+    "sha256": "34a2f433d1303a69042a0cc59c83c42d6888b2b1363716035b09d86f74cf63ae",
+    "bytes": 12441600
+   },
+   "dynamic": {
+    "file": "U06_4/dynamic.bin",
+    "sha256": "f407822057cce4aeae37d6e52cb049ae268efca9f891eeecd95c6b5ccccd98b0",
+    "bytes": 12441600
+   },
+   "rgb": {
+    "file": "U06_4/rgb.mp4",
+    "sha256": "c4f1094e3fec9b6773bed9bd1a2eef2d6b97905199e609e0cea3787092c29486",
+    "bytes": 21621142,
+    "w": 1920,
+    "h": 1280,
+    "n": 450,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "U06_track": {
+  "key": "U06_track",
+  "width": 576,
+  "height": 384,
+  "frames": 530,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "U06_track/fixed.bin",
+    "sha256": "4e855fe5234ccd1f9328b0601a72421845d2d8bf0064ad67bf724c1e463a0d7a",
+    "bytes": 14653440
+   },
+   "dynamic": {
+    "file": "U06_track/dynamic.bin",
+    "sha256": "bdfa1f2cb17370367693840e553ff84d6f00853290a080af734466b89827e68d",
+    "bytes": 14653440
+   },
+   "rgb": {
+    "file": "U06_track/rgb.mp4",
+    "sha256": "2cc9f830f987db2e8e5362d3f66f988667f7becd30a741ab9641f4fe5dcfae13",
+    "bytes": 64610522,
+    "w": 1920,
+    "h": 1280,
+    "n": 530,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "U06_cam": {
+  "key": "U06_cam",
+  "width": 576,
+  "height": 384,
+  "frames": 239,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "U06_cam/fixed.bin",
+    "sha256": "17a420c17775db93df938ebc5ac962a71f8135890473284f9c3b7fb15ce5187a",
+    "bytes": 6607872
+   },
+   "dynamic": {
+    "file": "U06_cam/dynamic.bin",
+    "sha256": "d5c15b330b574d238f290f7fceeaa3eccb2ad57df4e5c2f607d96f4a0b755b4d",
+    "bytes": 6607872
+   },
+   "rgb": {
+    "file": "U06_cam/rgb.mp4",
+    "sha256": "e0a1d21bc4397192d20a3d18d536ef7ce1ebd1dcc9f31c3a8c4a64cb21fbdc27",
+    "bytes": 19120026,
+    "w": 1920,
+    "h": 1280,
+    "n": 239,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "R02": {
+  "key": "R02",
+  "width": 640,
+  "height": 360,
+  "frames": 600,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "R02/fixed.bin",
+    "sha256": "9101b014e185d98d2403933c77a270171c14dcaf79cc8eeadecfb90751e69e6a",
+    "bytes": 17280000
+   },
+   "dynamic": {
+    "file": "R02/dynamic.bin",
+    "sha256": "0f6a7c2daea99a80b28445b134bd842d0a5f83730f48fd55e278b0af09569b67",
+    "bytes": 17280000
+   },
+   "rgb": {
+    "file": "R02/rgb.mp4",
+    "sha256": "a768de5c04bc9fb3c46fee9ed3ed10fc0d59e676c458800a6fe99e4b83e90654",
+    "bytes": 15858145,
+    "w": 1920,
+    "h": 1080,
+    "n": 600,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "R02_transit": {
+  "key": "R02_transit",
+  "width": 640,
+  "height": 360,
+  "frames": 446,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "R02_transit/fixed.bin",
+    "sha256": "ccf7534432568d1f26796bbc81c61a2f16b35ed23c8c74629987272ef78e9f63",
+    "bytes": 12844800
+   },
+   "dynamic": {
+    "file": "R02_transit/dynamic.bin",
+    "sha256": "90bad97052c835e1ee28b8b57a10ba3af05e83be74473ed84fd33091ea41486b",
+    "bytes": 12844800
+   },
+   "rgb": {
+    "file": "R02_transit/rgb.mp4",
+    "sha256": "ce6b8218a9c51da64066eaa506b04017bce7126bd8097a96b5114b6b7eb180a4",
+    "bytes": 15862728,
+    "w": 1920,
+    "h": 1080,
+    "n": 446,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "R02_ab": {
+  "key": "R02_ab",
+  "width": 640,
+  "height": 360,
+  "frames": 240,
+  "cuts": [
+   120
+  ],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "R02_ab/fixed.bin",
+    "sha256": "902dba4013b391b64fcff858431d2250f527442870dca2792fd85e7a8506edb6",
+    "bytes": 6912000
+   },
+   "dynamic": {
+    "file": "R02_ab/dynamic.bin",
+    "sha256": "81b07fd4c9aa75b751260c99021cc47dbb877e51038462e84e1d6ff670e08daa",
+    "bytes": 6912000
+   },
+   "rgb": {
+    "file": "R02_ab/rgb.mp4",
+    "sha256": "dbf9ec8d7138bf9c41a7a599b736c7acec0458b1b4d711804afe938ae7c6813e",
+    "bytes": 9639600,
+    "w": 1920,
+    "h": 1080,
+    "n": 240,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "H04": {
+  "key": "H04",
+  "width": 576,
+  "height": 384,
+  "frames": 442,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "H04/fixed.bin",
+    "sha256": "b0ab4aa43ccdb9098bba00db9d8ffc6f48a78f05449ca64e72fa4e60921711f3",
+    "bytes": 12220416
+   },
+   "dynamic": {
+    "file": "H04/dynamic.bin",
+    "sha256": "a54624f39b83bb92e3469b206679fa2726050dae5ba051dbae3c916ee0205fae",
+    "bytes": 12220416
+   },
+   "rgb": {
+    "file": "H04/rgb.mp4",
+    "sha256": "29063636c1ea72e02e9a67d06b269b403489a1d34d070b3c5235196bbf128392",
+    "bytes": 35627050,
+    "w": 1920,
+    "h": 1280,
+    "n": 442,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "H04_ab": {
+  "key": "H04_ab",
+  "width": 576,
+  "height": 384,
+  "frames": 240,
+  "cuts": [
+   120
+  ],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "H04_ab/fixed.bin",
+    "sha256": "3df6c3344d9dab5e45e9c467fde9785eb49b493c27001b42f37dc992c61a0269",
+    "bytes": 6635520
+   },
+   "dynamic": {
+    "file": "H04_ab/dynamic.bin",
+    "sha256": "3a25fca2422ae550eee8c250524ed9c11f86cbdab783737cd94f781329a9f9bd",
+    "bytes": 6635520
+   },
+   "rgb": {
+    "file": "H04_ab/rgb.mp4",
+    "sha256": "aa223098a41dc2ae6d88f47f546b77e4abc9f02360317fe318a67b0fb5f4fb88",
+    "bytes": 20030090,
+    "w": 1920,
+    "h": 1280,
+    "n": 240,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "H04_track": {
+  "key": "H04_track",
+  "width": 576,
+  "height": 384,
+  "frames": 362,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "H04_track/fixed.bin",
+    "sha256": "200b06a624b68ae6a6083741ee052ad07e8fc121c8340f8239393de6ac6a9745",
+    "bytes": 10008576
+   },
+   "dynamic": {
+    "file": "H04_track/dynamic.bin",
+    "sha256": "fcd736cfe92d47daaec8546ac1b177f05ba08568d6bf0a50ff378e204612a5fd",
+    "bytes": 10008576
+   },
+   "rgb": {
+    "file": "H04_track/rgb.mp4",
+    "sha256": "4498d64dff729084acf5ef7806df7a2b9b1083cd6b959d146675c3bb7732c487",
+    "bytes": 24420855,
+    "w": 1920,
+    "h": 1280,
+    "n": 362,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "H04_cam": {
+  "key": "H04_cam",
+  "width": 576,
+  "height": 384,
+  "frames": 232,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "H04_cam/fixed.bin",
+    "sha256": "3147bb9b509488aae2f7e5f222fa36b8060a8dde3d3682eb28e50435c691cef8",
+    "bytes": 6414336
+   },
+   "dynamic": {
+    "file": "H04_cam/dynamic.bin",
+    "sha256": "90fa98806e95464b6e1da13f8bc84dc49d4f162bef891461d88ad9eec874bd76",
+    "bytes": 6414336
+   },
+   "rgb": {
+    "file": "H04_cam/rgb.mp4",
+    "sha256": "cf219094decebe762f929a976afffcd69d03c43ab8c7334627b01bb040d3ab9f",
+    "bytes": 20595177,
+    "w": 1920,
+    "h": 1280,
+    "n": 232,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "HF03": {
+  "key": "HF03",
+  "width": 640,
+  "height": 360,
+  "frames": 888,
+  "cuts": [
+   244,
+   409,
+   781
+  ],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "HF03/fixed.bin",
+    "sha256": "50eebac2e12781909469b218f68ba369eeeff0e78bb5ab785830a43b35c0dcd7",
+    "bytes": 25574400
+   },
+   "dynamic": {
+    "file": "HF03/dynamic.bin",
+    "sha256": "0cae9302ffee6611fd696554f4f26ce367fc4f89dd9ecaca11937ff1bc4a6452",
+    "bytes": 25574400
+   },
+   "rgb": {
+    "file": "HF03/rgb.mp4",
+    "sha256": "b91d50476c7d5b4da85e2b76eab48b27ed602d4cafc80a5fe49ad2bd8b5d05b3",
+    "bytes": 30562487,
+    "w": 1920,
+    "h": 1080,
+    "n": 888,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "HF03_board": {
+  "key": "HF03_board",
+  "width": 640,
+  "height": 360,
+  "frames": 384,
+  "cuts": [
+   192
+  ],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "HF03_board/fixed.bin",
+    "sha256": "b03265fada7a6a89ad6542ac4953bd917f890c430f8bfeb1eea8ec0e2e9276cf",
+    "bytes": 11059200
+   },
+   "dynamic": {
+    "file": "HF03_board/dynamic.bin",
+    "sha256": "b1c281c4fa9762f617515c0ff20b5db9c93ca41bc82b64090d8d3134b098573f",
+    "bytes": 11059200
+   },
+   "rgb": {
+    "file": "HF03_board/rgb.mp4",
+    "sha256": "58461542b2b027ba46086185a61b1f4dc54fc84a6f420576ce603cf91dba9651",
+    "bytes": 9094121,
+    "w": 1920,
+    "h": 1080,
+    "n": 384,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "HF03_board_2": {
+  "key": "HF03_board_2",
+  "width": 640,
+  "height": 360,
+  "frames": 384,
+  "cuts": [
+   192
+  ],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "HF03_board_2/fixed.bin",
+    "sha256": "d12cef44e4ee6a602af023248f4c998b14e70234acadad4aaa7b32eae5912512",
+    "bytes": 11059200
+   },
+   "dynamic": {
+    "file": "HF03_board_2/dynamic.bin",
+    "sha256": "2ba65125460840e58db609cc006ca7cd6503a6a871a3c29392ee04e81ebfe504",
+    "bytes": 11059200
+   },
+   "rgb": {
+    "file": "HF03_board_2/rgb.mp4",
+    "sha256": "dc144867f089cd9b28e9b4ca3c65140a6456fa6d61786ff3d1f0a66f9ed35f35",
+    "bytes": 9113083,
+    "w": 1920,
+    "h": 1080,
+    "n": 384,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "HF03_board_3": {
+  "key": "HF03_board_3",
+  "width": 640,
+  "height": 360,
+  "frames": 384,
+  "cuts": [
+   192
+  ],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "HF03_board_3/fixed.bin",
+    "sha256": "cee37368fb52fad60cb69baf7b8edf2d464651182500fa79320ae5e8c9675585",
+    "bytes": 11059200
+   },
+   "dynamic": {
+    "file": "HF03_board_3/dynamic.bin",
+    "sha256": "0678d09958ee5bf46fe2576d64cd0429e76c429e50f0e15b0f5a22c4f7a2ad8d",
+    "bytes": 11059200
+   },
+   "rgb": {
+    "file": "HF03_board_3/rgb.mp4",
+    "sha256": "ee3458e6ca9ea7270e2f3963fe6dadf8f00bed9f5899b87d7ae18b92e50498df",
+    "bytes": 9100522,
+    "w": 1920,
+    "h": 1080,
+    "n": 384,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "HF03_board_4": {
+  "key": "HF03_board_4",
+  "width": 640,
+  "height": 360,
+  "frames": 384,
+  "cuts": [
+   192
+  ],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "HF03_board_4/fixed.bin",
+    "sha256": "76e9fe38f82df854349131378cf0a069f6002b9f85ba358aab4e943bad55a7ae",
+    "bytes": 11059200
+   },
+   "dynamic": {
+    "file": "HF03_board_4/dynamic.bin",
+    "sha256": "20e57ecb782cfa7c3ac1b32795d0448f47eb93173a5769f301a6412a82103170",
+    "bytes": 11059200
+   },
+   "rgb": {
+    "file": "HF03_board_4/rgb.mp4",
+    "sha256": "70956ac7897dc5b4a9a8489f785ae497348e566ccab1e2bb4365f7c49631e5e8",
+    "bytes": 9103867,
+    "w": 1920,
+    "h": 1080,
+    "n": 384,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "HF03_ab": {
+  "key": "HF03_ab",
+  "width": 640,
+  "height": 360,
+  "frames": 680,
+  "cuts": [
+   340
+  ],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "HF03_ab/fixed.bin",
+    "sha256": "e3454e09c26776016ef87d550052ef254e9f6ad5d51542b316574447dabda5f8",
+    "bytes": 19584000
+   },
+   "dynamic": {
+    "file": "HF03_ab/dynamic.bin",
+    "sha256": "842eb922e5541873a0c78af2a6329947c268d132204880ae5bce59e1331017f6",
+    "bytes": 19584000
+   },
+   "rgb": {
+    "file": "HF03_ab/rgb.mp4",
+    "sha256": "be21a2b7b4c7be623b607cc877a65d15d1314a9b32cb74c2fee78f5bd8533971",
+    "bytes": 19546523,
+    "w": 1920,
+    "h": 1080,
+    "n": 680,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "HF03_track": {
+  "key": "HF03_track",
+  "width": 640,
+  "height": 360,
+  "frames": 240,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "HF03_track/fixed.bin",
+    "sha256": "6d094ffb4e5184099ebb5cf99e85656aab7386bcfe074e661b59855dabfac157",
+    "bytes": 6912000
+   },
+   "dynamic": {
+    "file": "HF03_track/dynamic.bin",
+    "sha256": "8eceb4f3cd5a463e49de934e199c315d78217c33e1b3af37332abe6a322abc31",
+    "bytes": 6912000
+   },
+   "rgb": {
+    "file": "HF03_track/rgb.mp4",
+    "sha256": "7f555de08bc29c216f08503e632c66e994a2121701549310c72062121834cc71",
+    "bytes": 9120698,
+    "w": 1920,
+    "h": 1080,
+    "n": 240,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "HF06": {
+  "key": "HF06",
+  "width": 640,
+  "height": 360,
+  "frames": 522,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "HF06/fixed.bin",
+    "sha256": "bdf87941209cbeedb99fbe7429f1c728aed684eaa8e33d22e43ec3a77e116cd1",
+    "bytes": 15033600
+   },
+   "dynamic": {
+    "file": "HF06/dynamic.bin",
+    "sha256": "a381fae4fa4dbe7d61a80944ea30580c4437a72846a5617e1ce7ffcc3e750fb8",
+    "bytes": 15033600
+   },
+   "rgb": {
+    "file": "HF06/rgb.mp4",
+    "sha256": "caf1ce5ce004f293d4c08136f03ec7bc84b1d5c35abbd3799a4d5f465ebb379b",
+    "bytes": 15043302,
+    "w": 1920,
+    "h": 1080,
+    "n": 522,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "HF06_tree": {
+  "key": "HF06_tree",
+  "width": 640,
+  "height": 360,
+  "frames": 400,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "HF06_tree/fixed.bin",
+    "sha256": "f8c0f4c4e2a6707033a90e3d61a38161e2a3b5c7862bd284ded75dd2578e7eec",
+    "bytes": 11520000
+   },
+   "dynamic": {
+    "file": "HF06_tree/dynamic.bin",
+    "sha256": "96aa00377877f78ab272c81e71514e7044dadd39ca9721c9d968688373e21e05",
+    "bytes": 11520000
+   },
+   "rgb": {
+    "file": "HF06_tree/rgb.mp4",
+    "sha256": "52b6e449cbfa7d54852a4b36d17f8d223a627c5c7f8ba78bb8922eb96cb4c0c6",
+    "bytes": 12796518,
+    "w": 1920,
+    "h": 1080,
+    "n": 400,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "HF06_read": {
+  "key": "HF06_read",
+  "width": 576,
+  "height": 384,
+  "frames": 222,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "HF06_read/fixed.bin",
+    "sha256": "03eb970c1cd5ed0626f6857eccd5df05ea37259707ded97ab257b12c578039b6",
+    "bytes": 6137856
+   },
+   "dynamic": {
+    "file": "HF06_read/dynamic.bin",
+    "sha256": "81de35506aba8b3ff36e0674ac09d3bcf1de5f25a653859472b0847e3bcc0418",
+    "bytes": 6137856
+   },
+   "rgb": {
+    "file": "HF06_read/rgb.mp4",
+    "sha256": "bb0511f7ccdd20e12e1e74c9502b08c25003538b09b7dda08f86466951bee804",
+    "bytes": 5638766,
+    "w": 1920,
+    "h": 1280,
+    "n": 222,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "HF06_2": {
+  "key": "HF06_2",
+  "width": 640,
+  "height": 360,
+  "frames": 522,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "HF06_2/fixed.bin",
+    "sha256": "aa31b23893959d5be2ead10bbb781c8f9b20888d8a58460442bbf66a1511b813",
+    "bytes": 15033600
+   },
+   "dynamic": {
+    "file": "HF06_2/dynamic.bin",
+    "sha256": "f269696b866af189b86b0daa614f9c28c12b731536c5b30a9b6c6fe681eff0ec",
+    "bytes": 15033600
+   },
+   "rgb": {
+    "file": "HF06_2/rgb.mp4",
+    "sha256": "bd43d0cf4a312d937fa8b1278c518aa5f222829facfabba8c2da5ea45304453f",
+    "bytes": 15035568,
+    "w": 1920,
+    "h": 1080,
+    "n": 522,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "HF06_3": {
+  "key": "HF06_3",
+  "width": 640,
+  "height": 360,
+  "frames": 522,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "HF06_3/fixed.bin",
+    "sha256": "e0a5c7026c1378f2f1bea067de3953fa9b69dc610aab3abcf4e28b7706dae4b6",
+    "bytes": 15033600
+   },
+   "dynamic": {
+    "file": "HF06_3/dynamic.bin",
+    "sha256": "2c0a6f681dd6f59db9a499b47a294a9c5e09bd0fe2808a1a6a21f272cd3115d3",
+    "bytes": 15033600
+   },
+   "rgb": {
+    "file": "HF06_3/rgb.mp4",
+    "sha256": "3608ac9311e2b4ca52245799d4ffc725d0e969b6a78947a608d31dded96cbe1f",
+    "bytes": 15047296,
+    "w": 1920,
+    "h": 1080,
+    "n": 522,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "HF06_4": {
+  "key": "HF06_4",
+  "width": 640,
+  "height": 360,
+  "frames": 522,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "HF06_4/fixed.bin",
+    "sha256": "c0d46fa8a726bcdc5e389bc394d3e2f3e87191d0fbe7d71cc904ac79db69cfdf",
+    "bytes": 15033600
+   },
+   "dynamic": {
+    "file": "HF06_4/dynamic.bin",
+    "sha256": "92c0d1365e9e045b821273332f3a14d7cb71ff566b0735c006fe5338528e9007",
+    "bytes": 15033600
+   },
+   "rgb": {
+    "file": "HF06_4/rgb.mp4",
+    "sha256": "37778225f140cb1f68dc59d01f7abd56788c0478ce8e306f0403f0e401b09e73",
+    "bytes": 15072876,
+    "w": 1920,
+    "h": 1080,
+    "n": 522,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "U07": {
+  "key": "U07",
+  "width": 576,
+  "height": 384,
+  "frames": 568,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "U07/fixed.bin",
+    "sha256": "e3b8085ecbb01b4e183f2df54373610f8370011733205252bd49d6863ea422e1",
+    "bytes": 15704064
+   },
+   "dynamic": {
+    "file": "U07/dynamic.bin",
+    "sha256": "4ff2e32c10cb007cbbcbb4fa65de199d2e3ccb55698cb11bf11ab7f8a056bf8d",
+    "bytes": 15704064
+   },
+   "rgb": {
+    "file": "U07/rgb.mp4",
+    "sha256": "883d4fbe5807ebe0265f1c8f600465c3904958f804673cd73717aa611922affa",
+    "bytes": 24772885,
+    "w": 1920,
+    "h": 1280,
+    "n": 568,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "U07_ab": {
+  "key": "U07_ab",
+  "width": 576,
+  "height": 384,
+  "frames": 240,
+  "cuts": [
+   120
+  ],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "U07_ab/fixed.bin",
+    "sha256": "90c6a409d6cebc4c14f99bb121100a2e0459479f54f5a3e4ec62c35e11168a1e",
+    "bytes": 6635520
+   },
+   "dynamic": {
+    "file": "U07_ab/dynamic.bin",
+    "sha256": "d8a757e86f6133fae9aa0c425c7ff06e6bbef051ce2d8df8e9538d5d86c8ce1e",
+    "bytes": 6635520
+   },
+   "rgb": {
+    "file": "U07_ab/rgb.mp4",
+    "sha256": "6b08bf19588df6be3848f80a1a28fc68550e852be124779aa68ec15be6040e89",
+    "bytes": 10995206,
+    "w": 1920,
+    "h": 1280,
+    "n": 240,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "U07_track": {
+  "key": "U07_track",
+  "width": 576,
+  "height": 384,
+  "frames": 502,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "U07_track/fixed.bin",
+    "sha256": "695e9f12a06a1eba338c8bcde2693ed79ad0e071aa2eb796213485f19cbd1478",
+    "bytes": 13879296
+   },
+   "dynamic": {
+    "file": "U07_track/dynamic.bin",
+    "sha256": "558106f674859f28cbb6296946878262bdea7059f16d29d83ef04950f2bf498f",
+    "bytes": 13879296
+   },
+   "rgb": {
+    "file": "U07_track/rgb.mp4",
+    "sha256": "be2ce79661cd1d46b29fffa868138e6967deba6b271c4c6e0b3af36f21ff370e",
+    "bytes": 19491868,
+    "w": 1920,
+    "h": 1280,
+    "n": 502,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "U07_views": {
+  "key": "U07_views",
+  "width": 576,
+  "height": 384,
+  "frames": 1136,
+  "cuts": [
+   568
+  ],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "U07_views/fixed.bin",
+    "sha256": "af62643f885bc8c697e00d318b21ec44129d08427a6af4a86ac9a34cb55db22a",
+    "bytes": 31408128
+   },
+   "dynamic": {
+    "file": "U07_views/dynamic.bin",
+    "sha256": "e26accfa6f98e8c18895e3ef87d3f96ea9cf5d994c966b585ee93b2ed826d72a",
+    "bytes": 31408128
+   },
+   "rgb": {
+    "file": "U07_views/rgb.mp4",
+    "sha256": "337e33fcc9ec219b1d0cd22f3093ffa9c014071b74261ea3a78e24b04850dcae",
+    "bytes": 49926448,
+    "w": 1920,
+    "h": 1280,
+    "n": 1136,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "N03": {
+  "key": "N03",
+  "width": 576,
+  "height": 384,
+  "frames": 264,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "N03/fixed.bin",
+    "sha256": "bb116c070e186f7170f5bf5725e69f082ce8528a0d13b30ad8d44acd2fe1ceb0",
+    "bytes": 7299072
+   },
+   "dynamic": {
+    "file": "N03/dynamic.bin",
+    "sha256": "c159701fb0a8d9a31ada77ed0f34712bf59a33ebe653bc67da33069c5781fb68",
+    "bytes": 7299072
+   },
+   "rgb": {
+    "file": "N03/rgb.mp4",
+    "sha256": "1902852eddc5c76f852328d830e131e4839477748d7c8bb49c6c06d99f6e9528",
+    "bytes": 14865915,
+    "w": 1920,
+    "h": 1280,
+    "n": 264,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "N03_2": {
+  "key": "N03_2",
+  "width": 576,
+  "height": 384,
+  "frames": 264,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "N03_2/fixed.bin",
+    "sha256": "747a23c1212b45483916e021f63558cb79a307501d3f6044e84b03b6a015980f",
+    "bytes": 7299072
+   },
+   "dynamic": {
+    "file": "N03_2/dynamic.bin",
+    "sha256": "2ac5f4fdaaa88957171260291d25b806cb955d5c2f8b52ff02612cd20234dba5",
+    "bytes": 7299072
+   },
+   "rgb": {
+    "file": "N03_2/rgb.mp4",
+    "sha256": "ac5f750ddaeb13a5813dd0a5b5550407b05191cc9820ea08c28f8904d85d53be",
+    "bytes": 14872186,
+    "w": 1920,
+    "h": 1280,
+    "n": 264,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "N03_3": {
+  "key": "N03_3",
+  "width": 576,
+  "height": 384,
+  "frames": 264,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "N03_3/fixed.bin",
+    "sha256": "783de215644e67bb20baba674c524745c13c0f750699086b15d018c9f5311ae3",
+    "bytes": 7299072
+   },
+   "dynamic": {
+    "file": "N03_3/dynamic.bin",
+    "sha256": "76ddde367fff8c5f24f9692316160ce019b2209d98c90470aa46c6170c59773d",
+    "bytes": 7299072
+   },
+   "rgb": {
+    "file": "N03_3/rgb.mp4",
+    "sha256": "8df7f133a2050bb7092b3569987380ddbd279f90efd26093d34df28dc11e46b6",
+    "bytes": 14887494,
+    "w": 1920,
+    "h": 1280,
+    "n": 264,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "N03_4": {
+  "key": "N03_4",
+  "width": 576,
+  "height": 384,
+  "frames": 264,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "N03_4/fixed.bin",
+    "sha256": "ab00d6778749b9a48f6b8ec8ed90516acb6c32aef9f85493390fbef38d567a0c",
+    "bytes": 7299072
+   },
+   "dynamic": {
+    "file": "N03_4/dynamic.bin",
+    "sha256": "1e11dfba2d8d5c367cb3199982da96eeaa72f37313c28875c65b43e1cfb9df8b",
+    "bytes": 7299072
+   },
+   "rgb": {
+    "file": "N03_4/rgb.mp4",
+    "sha256": "c66eff7fe0b1e4409252e9517b954388eb7f5b72e4c13552d1ec3297126ae78b",
+    "bytes": 14897195,
+    "w": 1920,
+    "h": 1280,
+    "n": 264,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "N03_ab": {
+  "key": "N03_ab",
+  "width": 576,
+  "height": 384,
+  "frames": 240,
+  "cuts": [
+   120
+  ],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "N03_ab/fixed.bin",
+    "sha256": "c651911df198ff72a96daf249fd6e0049680ca039f494e4c52a01f85e192c9d6",
+    "bytes": 6635520
+   },
+   "dynamic": {
+    "file": "N03_ab/dynamic.bin",
+    "sha256": "9df372efc71443d49784dc734e69cecf561be6731070bd689bb2244bc2f5ba82",
+    "bytes": 6635520
+   },
+   "rgb": {
+    "file": "N03_ab/rgb.mp4",
+    "sha256": "541fb7e903886dca516d82c7a5f68559c740c45fd274edacfd5c8298a9a8a751",
+    "bytes": 16308526,
+    "w": 1920,
+    "h": 1280,
+    "n": 240,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "N03_track": {
+  "key": "N03_track",
+  "width": 576,
+  "height": 384,
+  "frames": 239,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "N03_track/fixed.bin",
+    "sha256": "8ae1df1534c7427b9e3dd9b2a12f1f26a99062d95d79979c95ff77098a5b6324",
+    "bytes": 6607872
+   },
+   "dynamic": {
+    "file": "N03_track/dynamic.bin",
+    "sha256": "22b68246b4b213ccdda23c612f217c49332f5c785549dfbcb6df72166e037c10",
+    "bytes": 6607872
+   },
+   "rgb": {
+    "file": "N03_track/rgb.mp4",
+    "sha256": "d5d4ad28c32f7189a16dc417c939b45c12dea48735ad429a4affe9c3701ed7b8",
+    "bytes": 10226245,
+    "w": 1920,
+    "h": 1280,
+    "n": 239,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "N03_views": {
+  "key": "N03_views",
+  "width": 576,
+  "height": 384,
+  "frames": 528,
+  "cuts": [
+   264
+  ],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "N03_views/fixed.bin",
+    "sha256": "3e6fd86df699049c09c744fd20a39f38042f9d0ad097b36214bd9808961e7258",
+    "bytes": 14598144
+   },
+   "dynamic": {
+    "file": "N03_views/dynamic.bin",
+    "sha256": "cf631be04178c6008687c62287f64d245e33c2a871367ec64752a68ec0b37da2",
+    "bytes": 14598144
+   },
+   "rgb": {
+    "file": "N03_views/rgb.mp4",
+    "sha256": "33d11ed88dc1e354742553dd56533233092664f43675af016a8f0ee024dea83b",
+    "bytes": 29856161,
+    "w": 1920,
+    "h": 1280,
+    "n": 528,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "HF02": {
+  "key": "HF02",
+  "width": 640,
+  "height": 360,
+  "frames": 590,
+  "cuts": [
+   104
+  ],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "HF02/fixed.bin",
+    "sha256": "e07b087081ad9de0e120a739eb30cbafca61c4c6a534709f4401db0b0bb33335",
+    "bytes": 16992000
+   },
+   "dynamic": {
+    "file": "HF02/dynamic.bin",
+    "sha256": "ee171fd139bbb6d7fa795a1f10fa56625c03b39f8052335ba9035b8852887819",
+    "bytes": 16992000
+   },
+   "rgb": {
+    "file": "HF02/rgb.mp4",
+    "sha256": "628786c4cc17948209d6b1ec683f2b2fd1b4da63cb59fce9fe02b3f04c499c22",
+    "bytes": 10207603,
+    "w": 1920,
+    "h": 1080,
+    "n": 590,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "HF02_fan": {
+  "key": "HF02_fan",
+  "width": 576,
+  "height": 384,
+  "frames": 420,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "HF02_fan/fixed.bin",
+    "sha256": "264d1af165f5ae6e136510f472f10cf4e4b46efc6fa63fecae7c3ad25ac9e554",
+    "bytes": 11612160
+   },
+   "dynamic": {
+    "file": "HF02_fan/dynamic.bin",
+    "sha256": "ec3a7512a77c854c6eefb31bb07598326f8b303072f1b12b01b706164341a949",
+    "bytes": 11612160
+   },
+   "rgb": {
+    "file": "HF02_fan/rgb.mp4",
+    "sha256": "89cbe883465ad8288d1b2d45caab736b517c3a8ed5a5db986bb739176c7da94f",
+    "bytes": 14880083,
+    "w": 1920,
+    "h": 1280,
+    "n": 420,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "HF02_ab": {
+  "key": "HF02_ab",
+  "width": 576,
+  "height": 384,
+  "frames": 288,
+  "cuts": [
+   144
+  ],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "HF02_ab/fixed.bin",
+    "sha256": "79fd09c5932ae23476af55402dbe945c453eb5eb41caad88eeb0eca0f4a4be1c",
+    "bytes": 7962624
+   },
+   "dynamic": {
+    "file": "HF02_ab/dynamic.bin",
+    "sha256": "065a7a67e35c5751312eed47440c784ee1fcb2f0856efd9a2618d1734bde5abc",
+    "bytes": 7962624
+   },
+   "rgb": {
+    "file": "HF02_ab/rgb.mp4",
+    "sha256": "b514d97c4f7451367fc51a662f098b9fd7d82f7b3c0f2058191d3bbdfdb2a65a",
+    "bytes": 10754688,
+    "w": 1920,
+    "h": 1280,
+    "n": 288,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "HF02_track": {
+  "key": "HF02_track",
+  "width": 576,
+  "height": 384,
+  "frames": 420,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "HF02_track/fixed.bin",
+    "sha256": "3fbf64b8596b6c9ce6087c846e91a920941e7ec91c5aba8dc2e8d88901558305",
+    "bytes": 11612160
+   },
+   "dynamic": {
+    "file": "HF02_track/dynamic.bin",
+    "sha256": "f9a64963470348bac20d4d80008980b59b0de9ae148eabf40f4eee1d9eea5aaf",
+    "bytes": 11612160
+   },
+   "rgb": {
+    "file": "HF02_track/rgb.mp4",
+    "sha256": "786b8d58372c6f06295c2e8d996b6eb02bebb0bda59f6c5dd81126c98a18d2f5",
+    "bytes": 12308098,
+    "w": 1920,
+    "h": 1280,
+    "n": 420,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "HF02_cam": {
+  "key": "HF02_cam",
+  "width": 576,
+  "height": 384,
+  "frames": 253,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "HF02_cam/fixed.bin",
+    "sha256": "09a21af65eceff4e807aac9dbd6117da11481f46e86f86da9c8df7696bc994c1",
+    "bytes": 6994944
+   },
+   "dynamic": {
+    "file": "HF02_cam/dynamic.bin",
+    "sha256": "5d68cbc1ecebb333e4d9b268e2b40c26bf5a3f509116f22dc24f70b3b33c947b",
+    "bytes": 6994944
+   },
+   "rgb": {
+    "file": "HF02_cam/rgb.mp4",
+    "sha256": "71f5301217dcf50c0ab282dbd0c778ae8a857d3496c00fef1efd217a11ec5827",
+    "bytes": 7946143,
+    "w": 1920,
+    "h": 1280,
+    "n": 253,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "I05": {
+  "key": "I05",
+  "width": 640,
+  "height": 360,
+  "frames": 600,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "I05/fixed.bin",
+    "sha256": "42d75c34b4cefbd75a6854f6a171c491ff40677aac9d8a3f1846ae91c7a11f8f",
+    "bytes": 17280000
+   },
+   "dynamic": {
+    "file": "I05/dynamic.bin",
+    "sha256": "641ec6e9e0d179694122898aa03e52d6cdaf6c820f83e7ff3ea20e93c2ceff43",
+    "bytes": 17280000
+   },
+   "rgb": {
+    "file": "I05/rgb.mp4",
+    "sha256": "800930a95bfdf1f336bb99c185c5dfe5b5686e7614b9fdfca45b7c259e72f46e",
+    "bytes": 33086466,
+    "w": 1920,
+    "h": 1080,
+    "n": 600,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "I05_read": {
+  "key": "I05_read",
+  "width": 576,
+  "height": 384,
+  "frames": 222,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "I05_read/fixed.bin",
+    "sha256": "2c187897abaf10428a07cc6e1fcbe6eda31b5b9174a897b42da4cacf98c0eb87",
+    "bytes": 6137856
+   },
+   "dynamic": {
+    "file": "I05_read/dynamic.bin",
+    "sha256": "0ae3eebd05f8db06c3a0b20535467e8c872170575ced9594c32c7670f53801c8",
+    "bytes": 6137856
+   },
+   "rgb": {
+    "file": "I05_read/rgb.mp4",
+    "sha256": "42ad704fa7d5a611891799d2d93c674a1a85609deb597e1d4227e5ba623d3051",
+    "bytes": 6279591,
+    "w": 1920,
+    "h": 1280,
+    "n": 222,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "I05_ab": {
+  "key": "I05_ab",
+  "width": 640,
+  "height": 360,
+  "frames": 240,
+  "cuts": [
+   120
+  ],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "I05_ab/fixed.bin",
+    "sha256": "078f533d6468536e0a46a9bc0444f7c31d5c4615dcda2601652b0aebc2ce4e35",
+    "bytes": 6912000
+   },
+   "dynamic": {
+    "file": "I05_ab/dynamic.bin",
+    "sha256": "d76c4049e005f22cc570304bb340a0c53bac5eb951e058f2eed3b3169197da16",
+    "bytes": 6912000
+   },
+   "rgb": {
+    "file": "I05_ab/rgb.mp4",
+    "sha256": "94f9d670a701a03104040b4fdb60187a723f79b2d5364892d4ca6db999ad3c85",
+    "bytes": 10426226,
+    "w": 1920,
+    "h": 1080,
+    "n": 240,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "I05_track": {
+  "key": "I05_track",
+  "width": 640,
+  "height": 360,
+  "frames": 395,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "I05_track/fixed.bin",
+    "sha256": "ad17bc0d3f4aed8e0ceaaf9a06ac39604d1ddff38240f5dfbd1fc0f83d953b3d",
+    "bytes": 11376000
+   },
+   "dynamic": {
+    "file": "I05_track/dynamic.bin",
+    "sha256": "2f97dfe5e859fcceda78df964bdf6d0cae70fb7aee3efac2b35042384bbb2dfb",
+    "bytes": 11376000
+   },
+   "rgb": {
+    "file": "I05_track/rgb.mp4",
+    "sha256": "c1c18cae1177fc00716faf0e6ced9dcc767a1173c07a996ca5f9bb1547a359cd",
+    "bytes": 15718442,
+    "w": 1920,
+    "h": 1080,
+    "n": 395,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "I05_cam": {
+  "key": "I05_cam",
+  "width": 640,
+  "height": 360,
+  "frames": 229,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "I05_cam/fixed.bin",
+    "sha256": "8a499fcd8119f66efae09f8f58e2ffb835e162e73d6c39539c7ca38dc6aacba7",
+    "bytes": 6595200
+   },
+   "dynamic": {
+    "file": "I05_cam/dynamic.bin",
+    "sha256": "e8fd20b570a28ea4a48ef1270f1edf07d5d14e882e10fab7afad444b22c61f74",
+    "bytes": 6595200
+   },
+   "rgb": {
+    "file": "I05_cam/rgb.mp4",
+    "sha256": "d1bfda5b9b775882ec6753e51c7ffb290288a996f44a7421e3640cc7922ea861",
+    "bytes": 11992299,
+    "w": 1920,
+    "h": 1080,
+    "n": 229,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "HF05": {
+  "key": "HF05",
+  "width": 640,
+  "height": 360,
+  "frames": 321,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "HF05/fixed.bin",
+    "sha256": "7845f0fbdadb939557b35c293daf10d3c4e1010207b23d2cb8b59cfdafcc5a44",
+    "bytes": 9244800
+   },
+   "dynamic": {
+    "file": "HF05/dynamic.bin",
+    "sha256": "30bdb652f9d55ee1bc0c7f60acc863be5d5339c7578ccc18a3ace6e1e6b8b330",
+    "bytes": 9244800
+   },
+   "rgb": {
+    "file": "HF05/rgb.mp4",
+    "sha256": "ff16f845aff9e308a25d944d133f522d4d35d69254f844d2d02f9accaad56657",
+    "bytes": 7560247,
+    "w": 1920,
+    "h": 1080,
+    "n": 321,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "HF05_tosses": {
+  "key": "HF05_tosses",
+  "width": 576,
+  "height": 384,
+  "frames": 591,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "HF05_tosses/fixed.bin",
+    "sha256": "11708b4abd84eeebb4dbbd727d82d796ba74e94cd38efaaa7e9692bb24db6ce7",
+    "bytes": 16339968
+   },
+   "dynamic": {
+    "file": "HF05_tosses/dynamic.bin",
+    "sha256": "fb2cd152d69123d24103c6d4e10fff32ec406417a54601ebfe807aa9b1177ff0",
+    "bytes": 16339968
+   },
+   "rgb": {
+    "file": "HF05_tosses/rgb.mp4",
+    "sha256": "6e6a819da96adfc7376aa67a5c87baaba480fcaf89d39639bd3e8018583a3f5c",
+    "bytes": 17463794,
+    "w": 1920,
+    "h": 1280,
+    "n": 591,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "HF05_2": {
+  "key": "HF05_2",
+  "width": 640,
+  "height": 360,
+  "frames": 321,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "HF05_2/fixed.bin",
+    "sha256": "cf8f72d01ab00b50a62fcacef272f9c42f9cbbc3376fa8d52e9795663aa3efe0",
+    "bytes": 9244800
+   },
+   "dynamic": {
+    "file": "HF05_2/dynamic.bin",
+    "sha256": "a8d063fadd2026f90c10ac1d62544769a72a62deda3b2fba04ddd73bb237fe89",
+    "bytes": 9244800
+   },
+   "rgb": {
+    "file": "HF05_2/rgb.mp4",
+    "sha256": "44e5c73115c0fe0bbe7a54cbec1b0d798c669223a1bcae054795b31a9f928015",
+    "bytes": 7652355,
+    "w": 1920,
+    "h": 1080,
+    "n": 321,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "HF05_3": {
+  "key": "HF05_3",
+  "width": 640,
+  "height": 360,
+  "frames": 321,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "HF05_3/fixed.bin",
+    "sha256": "6589083356a947c0bcf2f4035277b58a8034e072b23246d09446d697a17d59fe",
+    "bytes": 9244800
+   },
+   "dynamic": {
+    "file": "HF05_3/dynamic.bin",
+    "sha256": "a273726cd6b8657cc9e5f7da99305670dd0184ad1c1eacc458988e3a893bd534",
+    "bytes": 9244800
+   },
+   "rgb": {
+    "file": "HF05_3/rgb.mp4",
+    "sha256": "1ee5732c991f0e7dc3a04ff535c1a616c16f32cc46a2236b7a1173fda71008a0",
+    "bytes": 7515115,
+    "w": 1920,
+    "h": 1080,
+    "n": 321,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "HF05_4": {
+  "key": "HF05_4",
+  "width": 640,
+  "height": 360,
+  "frames": 321,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "HF05_4/fixed.bin",
+    "sha256": "008ebe1a4bb287962763f75d384fedc8a8ae6a1092da9711e763174d154f6ef0",
+    "bytes": 9244800
+   },
+   "dynamic": {
+    "file": "HF05_4/dynamic.bin",
+    "sha256": "83a0de70909870b6f9579cb31812ba406fe3c594c11d55039376068db1e1f37a",
+    "bytes": 9244800
+   },
+   "rgb": {
+    "file": "HF05_4/rgb.mp4",
+    "sha256": "d58c7055db3045eeb04aa6fbce31da7f1d25fbef2904c7985016cd2a41658836",
+    "bytes": 7581957,
+    "w": 1920,
+    "h": 1080,
+    "n": 321,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "HF05_track": {
+  "key": "HF05_track",
+  "width": 640,
+  "height": 360,
+  "frames": 305,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "HF05_track/fixed.bin",
+    "sha256": "0e9f63f4fc5ec15966bf7e202abdba3426d00873f35338ba6f435d2f12e8b6de",
+    "bytes": 8784000
+   },
+   "dynamic": {
+    "file": "HF05_track/dynamic.bin",
+    "sha256": "2252b244c0900e36bfd16a5cc367e19351dc5e7b0e30d7b9af3a8163a7dee2b9",
+    "bytes": 8784000
+   },
+   "rgb": {
+    "file": "HF05_track/rgb.mp4",
+    "sha256": "92f1b10c1c60b21ff1fdd3001c452dc07fb5353ed930e0bed3bae29ab5a3773f",
+    "bytes": 10314985,
+    "w": 1920,
+    "h": 1080,
+    "n": 305,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "HF05_cam": {
+  "key": "HF05_cam",
+  "width": 640,
+  "height": 360,
+  "frames": 239,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "HF05_cam/fixed.bin",
+    "sha256": "666aacd1d2f937f5f12482194bc2630485f272a17e2535798f6bd24c25fda4f8",
+    "bytes": 6883200
+   },
+   "dynamic": {
+    "file": "HF05_cam/dynamic.bin",
+    "sha256": "b8613c9f9433433ca6ee63167ce048535ec43b68f59ac66a4f31474431549855",
+    "bytes": 6883200
+   },
+   "rgb": {
+    "file": "HF05_cam/rgb.mp4",
+    "sha256": "1faf1952f2a6c586b190e03ca98d23a4a8e41f535e944133548429fba8f486a9",
+    "bytes": 6417142,
+    "w": 1920,
+    "h": 1080,
+    "n": 239,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "U05": {
+  "key": "U05",
+  "width": 576,
+  "height": 384,
+  "frames": 720,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "U05/fixed.bin",
+    "sha256": "09c2b66a8a07fac4fca2637bb4006f9111e13dfcaa999d8e891d4b2fa5ad70f6",
+    "bytes": 19906560
+   },
+   "dynamic": {
+    "file": "U05/dynamic.bin",
+    "sha256": "6bef8066b8234e469ab489abd9219c1c48d97c3466bc54d797319b3d84a40018",
+    "bytes": 19906560
+   },
+   "rgb": {
+    "file": "U05/rgb.mp4",
+    "sha256": "7600254b4bda1e25c8df50a2a2e26938446b9b8460232816e5da95744bd7b40d",
+    "bytes": 53870835,
+    "w": 1920,
+    "h": 1280,
+    "n": 720,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "U05_ab": {
+  "key": "U05_ab",
+  "width": 576,
+  "height": 384,
+  "frames": 240,
+  "cuts": [
+   120
+  ],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "U05_ab/fixed.bin",
+    "sha256": "4eb76184316f55a7f86597cd4e7d17774a3987b1f98f9ddbc1686459e258c279",
+    "bytes": 6635520
+   },
+   "dynamic": {
+    "file": "U05_ab/dynamic.bin",
+    "sha256": "d5cee7c83431e3e06abe2aca63eab260c5f6f4d1ba43bbfd2c5a7d2d03320312",
+    "bytes": 6635520
+   },
+   "rgb": {
+    "file": "U05_ab/rgb.mp4",
+    "sha256": "cc44e60a53e9ec78c27796ae36e1d3529a2012a6132dbe930dba51f07a61fc9f",
+    "bytes": 19053445,
+    "w": 1920,
+    "h": 1280,
+    "n": 240,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "U05_track": {
+  "key": "U05_track",
+  "width": 576,
+  "height": 384,
+  "frames": 495,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "U05_track/fixed.bin",
+    "sha256": "a59170d7a35435b8967fe11a2faf29b3ae689236c062179d51685a5939e10d3c",
+    "bytes": 13685760
+   },
+   "dynamic": {
+    "file": "U05_track/dynamic.bin",
+    "sha256": "9750b54ffbf0089dae6e9882657541f4c41fe02b2754e7030be8946ceb8c450a",
+    "bytes": 13685760
+   },
+   "rgb": {
+    "file": "U05_track/rgb.mp4",
+    "sha256": "43f52c2422a890c64c0636a61adfe031c52bb2edf28d2820d6c0e5680030f87c",
+    "bytes": 30476819,
+    "w": 1920,
+    "h": 1280,
+    "n": 495,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "U05_views": {
+  "key": "U05_views",
+  "width": 576,
+  "height": 384,
+  "frames": 1440,
+  "cuts": [
+   720
+  ],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "U05_views/fixed.bin",
+    "sha256": "e3a1aa571ea5e97ff729129818465a59eb625a5290eb780b71f5e2956dc5656f",
+    "bytes": 39813120
+   },
+   "dynamic": {
+    "file": "U05_views/dynamic.bin",
+    "sha256": "13794c1c52fc141c2f7ab813322f94b00ce24eb586c1251669abb1d95b04dbc1",
+    "bytes": 39813120
+   },
+   "rgb": {
+    "file": "U05_views/rgb.mp4",
+    "sha256": "c8ff3d2c20c2fa1ec07fb074f13df8e95e71a0b9b32c64e689a363b59f4dedc0",
+    "bytes": 107485343,
+    "w": 1920,
+    "h": 1280,
+    "n": 1440,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "U05_cam": {
+  "key": "U05_cam",
+  "width": 576,
+  "height": 384,
+  "frames": 300,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "U05_cam/fixed.bin",
+    "sha256": "d0570f056b57d37cc9616cf90e621048213acb3b1716527d06f4bfbefa7512af",
+    "bytes": 8294400
+   },
+   "dynamic": {
+    "file": "U05_cam/dynamic.bin",
+    "sha256": "57f52dddb0365f98d5b3cbe7c1aab8ab6fa2f92555ae9cf067dcb41fc07895dc",
+    "bytes": 8294400
+   },
+   "rgb": {
+    "file": "U05_cam/rgb.mp4",
+    "sha256": "2619fa6cdcc82b6f8fbacd84600bbcb852acf08caa7a9e5be5d23f42925776bc",
+    "bytes": 21989767,
+    "w": 1920,
+    "h": 1280,
+    "n": 300,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "H08": {
+  "key": "H08",
+  "width": 576,
+  "height": 384,
+  "frames": 460,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "H08/fixed.bin",
+    "sha256": "70e14694f1505b803b492b8c5ae1ad0cdec39e490c9700c8d15cad573d84088d",
+    "bytes": 12718080
+   },
+   "dynamic": {
+    "file": "H08/dynamic.bin",
+    "sha256": "f2b84b588f72d7805df1938f96a32016378333c50031fb0ee553f880c93d4ae7",
+    "bytes": 12718080
+   },
+   "rgb": {
+    "file": "H08/rgb.mp4",
+    "sha256": "cdfb2a3f753c3e5a55f5bae577717a026f3c823aeb7c19a5b32de87fc7685604",
+    "bytes": 30724587,
+    "w": 1920,
+    "h": 1280,
+    "n": 460,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "H08_2": {
+  "key": "H08_2",
+  "width": 576,
+  "height": 384,
+  "frames": 460,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "H08_2/fixed.bin",
+    "sha256": "fd55e284da582cddee231de50420ad0ea3a01f5c69524a597930df6f9a9fc6f8",
+    "bytes": 12718080
+   },
+   "dynamic": {
+    "file": "H08_2/dynamic.bin",
+    "sha256": "874168f823a7f836954f325a29a69cbede21b14845015e8f73228f781c50cf90",
+    "bytes": 12718080
+   },
+   "rgb": {
+    "file": "H08_2/rgb.mp4",
+    "sha256": "5524126c90d9d0f883f52713e9709a69c499cd46ede2c8237f4db785a3c2d9ae",
+    "bytes": 30710887,
+    "w": 1920,
+    "h": 1280,
+    "n": 460,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "H08_3": {
+  "key": "H08_3",
+  "width": 576,
+  "height": 384,
+  "frames": 460,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "H08_3/fixed.bin",
+    "sha256": "5f88b1774def503588b81ff06145175af925709cc9e2bb9e11a3d15e9374dad3",
+    "bytes": 12718080
+   },
+   "dynamic": {
+    "file": "H08_3/dynamic.bin",
+    "sha256": "7e45c858a1b026a203739a41c7b0c9560495f9248a348c54bf2baca6373a4e1a",
+    "bytes": 12718080
+   },
+   "rgb": {
+    "file": "H08_3/rgb.mp4",
+    "sha256": "6fa498229a147d71290ec100f9d88dafc406847072e8fc7fee27cd6ebf0320c8",
+    "bytes": 30646144,
+    "w": 1920,
+    "h": 1280,
+    "n": 460,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "H08_4": {
+  "key": "H08_4",
+  "width": 576,
+  "height": 384,
+  "frames": 460,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "H08_4/fixed.bin",
+    "sha256": "0cd21cba7c0ccea6b3efc8d72f4b58487627e566e5a5d3211bcee4686d08cc75",
+    "bytes": 12718080
+   },
+   "dynamic": {
+    "file": "H08_4/dynamic.bin",
+    "sha256": "ca6fddd170ca53b6a052f687de997fc08d2274ff264ddd0ca9e3db5676208fac",
+    "bytes": 12718080
+   },
+   "rgb": {
+    "file": "H08_4/rgb.mp4",
+    "sha256": "ea72077694858801befbb31c9fbf5b45ed2223e6ab667179c1b0d9621aafab21",
+    "bytes": 30794282,
+    "w": 1920,
+    "h": 1280,
+    "n": 460,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "H08_track": {
+  "key": "H08_track",
+  "width": 576,
+  "height": 384,
+  "frames": 399,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "H08_track/fixed.bin",
+    "sha256": "676f84336ecd021fce5582b49c229ed49cc0d6dba5c95382ce99718e3dd18125",
+    "bytes": 11031552
+   },
+   "dynamic": {
+    "file": "H08_track/dynamic.bin",
+    "sha256": "eb0f5f0b47a0454564d0beff13aebbc2cf9e7482674c176c0b1b8b88b2215613",
+    "bytes": 11031552
+   },
+   "rgb": {
+    "file": "H08_track/rgb.mp4",
+    "sha256": "52c60c531ac7b409deaebf99f86f496ae4ec90970a63ed109c614e0838dee324",
+    "bytes": 32437905,
+    "w": 1920,
+    "h": 1280,
+    "n": 399,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "H08_cam": {
+  "key": "H08_cam",
+  "width": 576,
+  "height": 384,
+  "frames": 215,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "H08_cam/fixed.bin",
+    "sha256": "912459f25f79e88b0a5d269e960dc51a69152cfe57b88b34986234d56c8c2ef1",
+    "bytes": 5944320
+   },
+   "dynamic": {
+    "file": "H08_cam/dynamic.bin",
+    "sha256": "c98ded65d0aa15b15e1b5077b1cb15566bb8d2896d83738fb9fc35a90ec1cd43",
+    "bytes": 5944320
+   },
+   "rgb": {
+    "file": "H08_cam/rgb.mp4",
+    "sha256": "d966b0ad5fc90b3d0d581fc7ddce176bb1f6626d53149743945d534769c0fb15",
+    "bytes": 24743741,
+    "w": 1920,
+    "h": 1280,
+    "n": 215,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "HF07": {
+  "key": "HF07",
+  "width": 640,
+  "height": 360,
+  "frames": 556,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "HF07/fixed.bin",
+    "sha256": "73458435d2450d3ed7704dce2aa144b58345c5fed3b57f0d15cd7140d9803732",
+    "bytes": 16012800
+   },
+   "dynamic": {
+    "file": "HF07/dynamic.bin",
+    "sha256": "de28c4be4956c6bdbfed4d13af89bf9e075674e838d49f4bc04e878f83aaac38",
+    "bytes": 16012800
+   },
+   "rgb": {
+    "file": "HF07/rgb.mp4",
+    "sha256": "3e90c9208f4050a6e78b754e8dc3a432ef97795c5932ec28922a8a96cdd0bc2f",
+    "bytes": 21183745,
+    "w": 1920,
+    "h": 1080,
+    "n": 556,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "HF07_ab": {
+  "key": "HF07_ab",
+  "width": 640,
+  "height": 360,
+  "frames": 412,
+  "cuts": [
+   206
+  ],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "HF07_ab/fixed.bin",
+    "sha256": "91dd43e711f05be5afd9909157b2dd0ca38035cdca5941b3fb0350873dc437b2",
+    "bytes": 11865600
+   },
+   "dynamic": {
+    "file": "HF07_ab/dynamic.bin",
+    "sha256": "45cb5b222605cf523cee77597a394beda35ba2f9fb78533227b55913bea4c6b4",
+    "bytes": 11865600
+   },
+   "rgb": {
+    "file": "HF07_ab/rgb.mp4",
+    "sha256": "df4be3405534a7e4ccecf86cff160597043cddf14dc241550f3c7506d3278d31",
+    "bytes": 17899086,
+    "w": 1920,
+    "h": 1080,
+    "n": 412,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "HF07_track": {
+  "key": "HF07_track",
+  "width": 640,
+  "height": 360,
+  "frames": 339,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "HF07_track/fixed.bin",
+    "sha256": "880c97e493626e87edd911f39c93e599cd77adb42aaedafb2033ba83b1e4cccb",
+    "bytes": 9763200
+   },
+   "dynamic": {
+    "file": "HF07_track/dynamic.bin",
+    "sha256": "aaae3462c15e6a0fa544400755c02a0afe629b5cff8e453874e70cfdde2eeb99",
+    "bytes": 9763200
+   },
+   "rgb": {
+    "file": "HF07_track/rgb.mp4",
+    "sha256": "3b5e7aefd564fc62dbe7a5820d8fc96d6f97f42373755285f9297cfaa766fe9b",
+    "bytes": 13698541,
+    "w": 1920,
+    "h": 1080,
+    "n": 339,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "HF01": {
+  "key": "HF01",
+  "width": 640,
+  "height": 360,
+  "frames": 356,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "HF01/fixed.bin",
+    "sha256": "5c54fe2bcc98688a7c25bc1301f103fb3cf7d55e597961e0b336264d7eb9c37f",
+    "bytes": 10252800
+   },
+   "dynamic": {
+    "file": "HF01/dynamic.bin",
+    "sha256": "1322e91f3a809b34dbcade20544e9334de827d18d0faa4f58e7cb6971b19df9a",
+    "bytes": 10252800
+   },
+   "rgb": {
+    "file": "HF01/rgb.mp4",
+    "sha256": "7e9acbdf0a9a4eb48dacf49de44c8464243b737b8facb6b53cfc38cd290d63d7",
+    "bytes": 9723354,
+    "w": 1920,
+    "h": 1080,
+    "n": 356,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "HF01_transfer": {
+  "key": "HF01_transfer",
+  "width": 640,
+  "height": 360,
+  "frames": 502,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "HF01_transfer/fixed.bin",
+    "sha256": "e0a6cbeffaf3bddd20c920aae505b3f159565a934ca63da16493dc42d0149ad1",
+    "bytes": 14457600
+   },
+   "dynamic": {
+    "file": "HF01_transfer/dynamic.bin",
+    "sha256": "511600a3797565bd0573ca5554e1dd83e96595bb657cfcbd2922f51cd593aade",
+    "bytes": 14457600
+   },
+   "rgb": {
+    "file": "HF01_transfer/rgb.mp4",
+    "sha256": "26b64d068f69ee94a54a2f616e7a95af8f1d430478d8055eb4e1eafa241f1b7a",
+    "bytes": 16405161,
+    "w": 1920,
+    "h": 1080,
+    "n": 502,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "HF01_read": {
+  "key": "HF01_read",
+  "width": 576,
+  "height": 384,
+  "frames": 222,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "HF01_read/fixed.bin",
+    "sha256": "a1e0ba93c1ddea37de06046fb36f9ad9b45fa70040d0b9d4cc185f79b4e703b7",
+    "bytes": 6137856
+   },
+   "dynamic": {
+    "file": "HF01_read/dynamic.bin",
+    "sha256": "2b4a6e3efbd9d47eaad761be7f1778413ce8b381cf0deaa6300fd8bb8b76211b",
+    "bytes": 6137856
+   },
+   "rgb": {
+    "file": "HF01_read/rgb.mp4",
+    "sha256": "0b62d6e7e680ea728a4cfb3070c110e4a23abbe3458678f76800f0d74db6c8b4",
+    "bytes": 5717920,
+    "w": 1920,
+    "h": 1280,
+    "n": 222,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "HF01_2": {
+  "key": "HF01_2",
+  "width": 640,
+  "height": 360,
+  "frames": 356,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "HF01_2/fixed.bin",
+    "sha256": "e3284d3b169f05973b93cfd766284431fcde343d89d6c3a0beda85b3637bb007",
+    "bytes": 10252800
+   },
+   "dynamic": {
+    "file": "HF01_2/dynamic.bin",
+    "sha256": "89f70fceb045c8a18379ed1f7e9d7922f6ffe52d5e2bde2f66c0fd64b2366595",
+    "bytes": 10252800
+   },
+   "rgb": {
+    "file": "HF01_2/rgb.mp4",
+    "sha256": "5f0b1acc7bbd18a4b13938945022f79167363a82010ed4117c4c53b465a54669",
+    "bytes": 10148377,
+    "w": 1920,
+    "h": 1080,
+    "n": 356,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "HF01_3": {
+  "key": "HF01_3",
+  "width": 640,
+  "height": 360,
+  "frames": 356,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "HF01_3/fixed.bin",
+    "sha256": "41c683915733510d3d3ef63c6ad9ce81e6d24e59f472a448c062535f3bf76984",
+    "bytes": 10252800
+   },
+   "dynamic": {
+    "file": "HF01_3/dynamic.bin",
+    "sha256": "6a16283cf3a4c47f1586c9a591a5bd2c3424dadbb7a4f06234e946237e4c616d",
+    "bytes": 10252800
+   },
+   "rgb": {
+    "file": "HF01_3/rgb.mp4",
+    "sha256": "ab9c2798531b4648cd3f5bae5b1df077d185e6c478af8aa1101ce9fd679da40a",
+    "bytes": 10116373,
+    "w": 1920,
+    "h": 1080,
+    "n": 356,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "HF01_4": {
+  "key": "HF01_4",
+  "width": 640,
+  "height": 360,
+  "frames": 356,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "HF01_4/fixed.bin",
+    "sha256": "1f933f2131724735ee4ddb69dccd2406bbbd79bbbf11a67ee0bea6219cb2cfe1",
+    "bytes": 10252800
+   },
+   "dynamic": {
+    "file": "HF01_4/dynamic.bin",
+    "sha256": "26f1d5363fea82a2f8fa6c2ae3d936b3f9222a7b46a578841d0d8d388d9b885d",
+    "bytes": 10252800
+   },
+   "rgb": {
+    "file": "HF01_4/rgb.mp4",
+    "sha256": "dc57eb481a8a224b559b33d78e158907b98066e7619768c76aa21fde34022ab0",
+    "bytes": 9710752,
+    "w": 1920,
+    "h": 1080,
+    "n": 356,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "HF01_track": {
+  "key": "HF01_track",
+  "width": 640,
+  "height": 360,
+  "frames": 341,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "HF01_track/fixed.bin",
+    "sha256": "460b6bf72e48c36497aae096c2d8a52fd038f93acbdbf475e43761c19a628597",
+    "bytes": 9820800
+   },
+   "dynamic": {
+    "file": "HF01_track/dynamic.bin",
+    "sha256": "87d160da26253194b171dbf1814d075777055a85323476b12616028d6b00b265",
+    "bytes": 9820800
+   },
+   "rgb": {
+    "file": "HF01_track/rgb.mp4",
+    "sha256": "c8af77337495139ddb05a2d2f466fa79692bf57b022febaa00ad61e62ecb2a7d",
+    "bytes": 11901122,
+    "w": 1920,
+    "h": 1080,
+    "n": 341,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "HF01_cam": {
+  "key": "HF01_cam",
+  "width": 640,
+  "height": 360,
+  "frames": 224,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "HF01_cam/fixed.bin",
+    "sha256": "0bb3c9be0cad5f0a243c343313c091bcfa489c792ba0166d1464238481b34736",
+    "bytes": 6451200
+   },
+   "dynamic": {
+    "file": "HF01_cam/dynamic.bin",
+    "sha256": "922fdfc699d67a8021935e50de237ddf85b53133a5ffca57c0af69133720af61",
+    "bytes": 6451200
+   },
+   "rgb": {
+    "file": "HF01_cam/rgb.mp4",
+    "sha256": "b9f2e1df02856fc3fb8c05e562563fe300e6592037f5634edfc5215eaabf1782",
+    "bytes": 8274061,
+    "w": 1920,
+    "h": 1080,
+    "n": 224,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "I06": {
+  "key": "I06",
+  "width": 576,
+  "height": 384,
+  "frames": 384,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "I06/fixed.bin",
+    "sha256": "8f17ce1c7cdcc579af2148328fd5b166b8a3a24eb1d87426c7516131eddf73d7",
+    "bytes": 10616832
+   },
+   "dynamic": {
+    "file": "I06/dynamic.bin",
+    "sha256": "b5cb3c88b9a372f386d6fb534c8ffaca5341e95a755f3841f99c7ab502510e06",
+    "bytes": 10616832
+   },
+   "rgb": {
+    "file": "I06/rgb.mp4",
+    "sha256": "4ae4c0805ee0adbcdeebaf3f3deab496d2ccf6a3eea82d05d9da4c003b6d9ada",
+    "bytes": 22636212,
+    "w": 1920,
+    "h": 1280,
+    "n": 384,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "I06_2": {
+  "key": "I06_2",
+  "width": 576,
+  "height": 384,
+  "frames": 384,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "I06_2/fixed.bin",
+    "sha256": "ddbe3aaa5f0e665087b8d91202ecdc4dfab5d7640c8fa6d169ac6cff50462a2c",
+    "bytes": 10616832
+   },
+   "dynamic": {
+    "file": "I06_2/dynamic.bin",
+    "sha256": "cb77cf45ea3eeea3463011fb52c19f3dd9a975c0323522894f89547af725c60c",
+    "bytes": 10616832
+   },
+   "rgb": {
+    "file": "I06_2/rgb.mp4",
+    "sha256": "d5ae74fa85ee2e83828540288f9fde717782e8582ceabdbee11fc274b5186040",
+    "bytes": 20736654,
+    "w": 1920,
+    "h": 1280,
+    "n": 384,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "I06_3": {
+  "key": "I06_3",
+  "width": 576,
+  "height": 384,
+  "frames": 384,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "I06_3/fixed.bin",
+    "sha256": "4aafa430768598d24096dd3dc4fde35e852cdf4bb0e8ff6217a0bbf3ec08edda",
+    "bytes": 10616832
+   },
+   "dynamic": {
+    "file": "I06_3/dynamic.bin",
+    "sha256": "5ff745c89da0fb8d8f6165d1952d17dc079a2aa213336aa3aff19a5ba1872303",
+    "bytes": 10616832
+   },
+   "rgb": {
+    "file": "I06_3/rgb.mp4",
+    "sha256": "dcd764cf28b38c2ebb5d31dc0a9e4ea08a8b6105e77b32e3f21e43ca3cba96bc",
+    "bytes": 20556182,
+    "w": 1920,
+    "h": 1280,
+    "n": 384,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "I06_4": {
+  "key": "I06_4",
+  "width": 576,
+  "height": 384,
+  "frames": 384,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "I06_4/fixed.bin",
+    "sha256": "33a0583ba0b89609a31a6adbe20340319630a6bbc02059a6122fd3245632a3c1",
+    "bytes": 10616832
+   },
+   "dynamic": {
+    "file": "I06_4/dynamic.bin",
+    "sha256": "fd1b2e3054adcc34a887610d2ca5c307b2c84cbf613d82ee29189d9a83c65a7b",
+    "bytes": 10616832
+   },
+   "rgb": {
+    "file": "I06_4/rgb.mp4",
+    "sha256": "9a2ace4e9728494ac761863a2febfcfcce6a0797ced537be40f18970c538450e",
+    "bytes": 22658957,
+    "w": 1920,
+    "h": 1280,
+    "n": 384,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "I06_ab": {
+  "key": "I06_ab",
+  "width": 576,
+  "height": 384,
+  "frames": 240,
+  "cuts": [
+   120
+  ],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "I06_ab/fixed.bin",
+    "sha256": "93f5b093526266c694df16acfe61be08551d925a8f57d78132073b99a55afdad",
+    "bytes": 6635520
+   },
+   "dynamic": {
+    "file": "I06_ab/dynamic.bin",
+    "sha256": "62e18be7e84d1bfd0588fae6106c087b88f2683407bfc9609d64967e94256752",
+    "bytes": 6635520
+   },
+   "rgb": {
+    "file": "I06_ab/rgb.mp4",
+    "sha256": "46bc61a86b2913afb8702c6b9da6b1a638b9672bf0d35a7ec3e5880943577fcb",
+    "bytes": 18040629,
+    "w": 1920,
+    "h": 1280,
+    "n": 240,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "I06_track": {
+  "key": "I06_track",
+  "width": 576,
+  "height": 384,
+  "frames": 361,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "I06_track/fixed.bin",
+    "sha256": "dc49f7ffafb8bc644e25ea0fbe2c6fa1aea867ba88c9645ad9340a5cbca72373",
+    "bytes": 9980928
+   },
+   "dynamic": {
+    "file": "I06_track/dynamic.bin",
+    "sha256": "91a18f8f8932b55607f5ca6eae35bef52fd45afe4f3fcefb6f029e1e49463e14",
+    "bytes": 9980928
+   },
+   "rgb": {
+    "file": "I06_track/rgb.mp4",
+    "sha256": "3f8cf248c1205af9744caa8517b5fcf9963057f646933d7c165bbe3e8309fdf7",
+    "bytes": 14895023,
+    "w": 1920,
+    "h": 1280,
+    "n": 361,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "I06_cam": {
+  "key": "I06_cam",
+  "width": 576,
+  "height": 384,
+  "frames": 214,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "I06_cam/fixed.bin",
+    "sha256": "433684c99a89c7abec7dfeef07e72fc7d72beeab681629f79f0fe1a9021f5b97",
+    "bytes": 5916672
+   },
+   "dynamic": {
+    "file": "I06_cam/dynamic.bin",
+    "sha256": "1e7a96999dae56705fc97b14c72159fd3def768969785edeaeefd9e1173563da",
+    "bytes": 5916672
+   },
+   "rgb": {
+    "file": "I06_cam/rgb.mp4",
+    "sha256": "f5528610fb67ec176779c54f43ccf1477c986dcde11df8155a02e6c78938c295",
+    "bytes": 14528810,
+    "w": 1920,
+    "h": 1280,
+    "n": 214,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "H01": {
+  "key": "H01",
+  "width": 576,
+  "height": 384,
+  "frames": 355,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "H01/fixed.bin",
+    "sha256": "36ee59669616685708d946e575e5ccdc6ebd0fc44af65255dbe0b2632512577e",
+    "bytes": 9815040
+   },
+   "dynamic": {
+    "file": "H01/dynamic.bin",
+    "sha256": "b2df55df12cb34639a731f4242ea6f141185e40d3bf70aa4a334d981b1d2e463",
+    "bytes": 9815040
+   },
+   "rgb": {
+    "file": "H01/rgb.mp4",
+    "sha256": "70aed572027aacc6109fe31f57d58a3f75fa421fea4ad2487ed0268e1090dc45",
+    "bytes": 20482361,
+    "w": 1920,
+    "h": 1280,
+    "n": 355,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "H01_track": {
+  "key": "H01_track",
+  "width": 576,
+  "height": 384,
+  "frames": 329,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "H01_track/fixed.bin",
+    "sha256": "f382745dd979c7dee4b330d5051160d29fb8bcbee373529af9c5fd6ec7e7aab5",
+    "bytes": 9096192
+   },
+   "dynamic": {
+    "file": "H01_track/dynamic.bin",
+    "sha256": "04b42ecc7fc89134a415629c446bde3e18d0d7f2d80c08da0e9ef0a3a7107875",
+    "bytes": 9096192
+   },
+   "rgb": {
+    "file": "H01_track/rgb.mp4",
+    "sha256": "6304397a1b5e1c6be661002975afb1b67aeedf8e1b9150b704b604ec24e66aed",
+    "bytes": 19982137,
+    "w": 1920,
+    "h": 1280,
+    "n": 329,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "H01_cam": {
+  "key": "H01_cam",
+  "width": 576,
+  "height": 384,
+  "frames": 227,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "H01_cam/fixed.bin",
+    "sha256": "3c7c57f7627d9567a8824c7c44356c5afb9a1dffe4c344c2e053a110300b35c2",
+    "bytes": 6276096
+   },
+   "dynamic": {
+    "file": "H01_cam/dynamic.bin",
+    "sha256": "99c69f807371b4b28a06bbe59e98287537cc94a8b2268ee6767f2ff10748793c",
+    "bytes": 6276096
+   },
+   "rgb": {
+    "file": "H01_cam/rgb.mp4",
+    "sha256": "4e047842d968e87fda524b1d3906d41199ebb0e2681031d78ce124aa077a69f1",
+    "bytes": 15766370,
+    "w": 1920,
+    "h": 1280,
+    "n": 227,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "U02": {
+  "key": "U02",
+  "width": 576,
+  "height": 384,
+  "frames": 522,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "U02/fixed.bin",
+    "sha256": "4db56f750e6610be9d1b5353429fa86f3dc78bbd8a9fcea66aff1e16e75bdcb0",
+    "bytes": 14432256
+   },
+   "dynamic": {
+    "file": "U02/dynamic.bin",
+    "sha256": "6b3db954620493f67e92d6684e9f3a9d0e80e876e3c2046cbd1f3d52c7c72961",
+    "bytes": 14432256
+   },
+   "rgb": {
+    "file": "U02/rgb.mp4",
+    "sha256": "ebcc9304969e9f106dd5098152f5167f2c534d24f3968456059cc103d29c9c08",
+    "bytes": 46307449,
+    "w": 1920,
+    "h": 1280,
+    "n": 522,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "U02_read": {
+  "key": "U02_read",
+  "width": 576,
+  "height": 384,
+  "frames": 222,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "U02_read/fixed.bin",
+    "sha256": "b1ef2067b5f1a6cd3259a61bd1e738730f41bdc9da6c59162bb157f0939d8f08",
+    "bytes": 6137856
+   },
+   "dynamic": {
+    "file": "U02_read/dynamic.bin",
+    "sha256": "0bfbedc90f0b11284f94ed6d2e4b44e39abdc1902331321466da2707b7eafef7",
+    "bytes": 6137856
+   },
+   "rgb": {
+    "file": "U02_read/rgb.mp4",
+    "sha256": "67fe0929ef7e2ee5b6b7abb41ea0b7f68bc267dabd18d69125ba174499e9498f",
+    "bytes": 7953818,
+    "w": 1920,
+    "h": 1280,
+    "n": 222,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "U02_ab": {
+  "key": "U02_ab",
+  "width": 576,
+  "height": 384,
+  "frames": 240,
+  "cuts": [
+   120
+  ],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "U02_ab/fixed.bin",
+    "sha256": "de1146c9373aca694e17ce112a458e40acd82721c40491e62f161dfb174a51b6",
+    "bytes": 6635520
+   },
+   "dynamic": {
+    "file": "U02_ab/dynamic.bin",
+    "sha256": "86c4a4e9c687473270c849ffc6ee413b2626553bd473a0918cd1816bbd90695c",
+    "bytes": 6635520
+   },
+   "rgb": {
+    "file": "U02_ab/rgb.mp4",
+    "sha256": "065bc7d79f660fc36b4e81032dea301406d1f6bfef2173689092ed999abff0da",
+    "bytes": 24244279,
+    "w": 1920,
+    "h": 1280,
+    "n": 240,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "U02_track": {
+  "key": "U02_track",
+  "width": 576,
+  "height": 384,
+  "frames": 439,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "U02_track/fixed.bin",
+    "sha256": "571e8a3ba674aeec7ce56a6460b85ccaafc3e336127635def3239e39a7442520",
+    "bytes": 12137472
+   },
+   "dynamic": {
+    "file": "U02_track/dynamic.bin",
+    "sha256": "69d0302a6322bbaac708c5e5677720e1a1af7f127369be781ac8faf6ac3153f7",
+    "bytes": 12137472
+   },
+   "rgb": {
+    "file": "U02_track/rgb.mp4",
+    "sha256": "ac0f65fffe9234298da67ad1db853c9a8c98f5455d2d6d904432a74d9a1bec18",
+    "bytes": 37700687,
+    "w": 1920,
+    "h": 1280,
+    "n": 439,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "I07": {
+  "key": "I07",
+  "width": 576,
+  "height": 384,
+  "frames": 396,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "I07/fixed.bin",
+    "sha256": "38bc783d3ceb2118473a39b777017473ef686a9b9df70cb1c530c63228439a91",
+    "bytes": 10948608
+   },
+   "dynamic": {
+    "file": "I07/dynamic.bin",
+    "sha256": "3cd44d9b29b98ab5f034504dcf89807f787e60e9f8ec4358adde7d4eeead743b",
+    "bytes": 10948608
+   },
+   "rgb": {
+    "file": "I07/rgb.mp4",
+    "sha256": "8650e11174cbb31038281004422d98da67f0b76c7bc97d3c2565e96d2ee15010",
+    "bytes": 43676698,
+    "w": 1920,
+    "h": 1280,
+    "n": 396,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "I07_ab": {
+  "key": "I07_ab",
+  "width": 576,
+  "height": 384,
+  "frames": 240,
+  "cuts": [
+   120
+  ],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "I07_ab/fixed.bin",
+    "sha256": "b23a0e47d594cf83fd17f02e7493caad871437c264a55ecc45ded658e7803961",
+    "bytes": 6635520
+   },
+   "dynamic": {
+    "file": "I07_ab/dynamic.bin",
+    "sha256": "df1c1a4fbb32c604c26cc44a10be53336e289cb2d69c517611a0afddb2f32006",
+    "bytes": 6635520
+   },
+   "rgb": {
+    "file": "I07_ab/rgb.mp4",
+    "sha256": "8c6a84f9979c790868b45f055455125818b4e7b1a2353a14c848579d2b111b18",
+    "bytes": 29984346,
+    "w": 1920,
+    "h": 1280,
+    "n": 240,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "I07_track": {
+  "key": "I07_track",
+  "width": 576,
+  "height": 384,
+  "frames": 374,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "I07_track/fixed.bin",
+    "sha256": "a607eae95e629e289669f2c0388235349ce2482b0745e09f7b2980cee8eb8e6e",
+    "bytes": 10340352
+   },
+   "dynamic": {
+    "file": "I07_track/dynamic.bin",
+    "sha256": "e6f90eacc52764ef20f81a2e90537654d13912bf43dc13c791209ce1311d927f",
+    "bytes": 10340352
+   },
+   "rgb": {
+    "file": "I07_track/rgb.mp4",
+    "sha256": "2d320360a443ca495b454e39b2c8b7535274b5c6cd27b0a5ae8c8fcd982b4f9f",
+    "bytes": 28477498,
+    "w": 1920,
+    "h": 1280,
+    "n": 374,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "I07_views": {
+  "key": "I07_views",
+  "width": 576,
+  "height": 384,
+  "frames": 792,
+  "cuts": [
+   396
+  ],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "I07_views/fixed.bin",
+    "sha256": "7b66517b4a2d691ef879f5e64ffba8d7f83edc6e2987d5cf417350a047325ccb",
+    "bytes": 21897216
+   },
+   "dynamic": {
+    "file": "I07_views/dynamic.bin",
+    "sha256": "52e7838733c879c7a322a888a537bd9b0bdf752ba427b455471f07d8f381b89a",
+    "bytes": 21897216
+   },
+   "rgb": {
+    "file": "I07_views/rgb.mp4",
+    "sha256": "4b4ae88eb710f07c2e72db47ce0f15788aabbfb76921e844c468645d6db8ce2c",
+    "bytes": 86233562,
+    "w": 1920,
+    "h": 1280,
+    "n": 792,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "I07_cam": {
+  "key": "I07_cam",
+  "width": 576,
+  "height": 384,
+  "frames": 232,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "I07_cam/fixed.bin",
+    "sha256": "be6ee77742b459a520a5a1704c5d90e59f6aa2b75365a895a85856ad7db6f2b8",
+    "bytes": 6414336
+   },
+   "dynamic": {
+    "file": "I07_cam/dynamic.bin",
+    "sha256": "ee2890f5e41bc28182e7549381f277f328f56fcd7c78c7a94e8814fb3ae32c5b",
+    "bytes": 6414336
+   },
+   "rgb": {
+    "file": "I07_cam/rgb.mp4",
+    "sha256": "742083f07bb73f6a0ae1ffb4ef628a8933db7eeb9f275e7d93244c59d526917f",
+    "bytes": 28394788,
+    "w": 1920,
+    "h": 1280,
+    "n": 232,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "HF04": {
+  "key": "HF04",
+  "width": 576,
+  "height": 384,
+  "frames": 636,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "HF04/fixed.bin",
+    "sha256": "340377a03a8dafc76af9169a8db4f674f4edeb5cb98756ceb15cf576bcc6b52a",
+    "bytes": 17584128
+   },
+   "dynamic": {
+    "file": "HF04/dynamic.bin",
+    "sha256": "62276444d37f509db8d6f3d4f6f20f1fd4d9f33bb8d895b301d170fdb5a1393f",
+    "bytes": 17584128
+   },
+   "rgb": {
+    "file": "HF04/rgb.mp4",
+    "sha256": "bc840797e9d941914a8ea702c1669c6a61cb71f9a5e132d644f5d7bb6eec305c",
+    "bytes": 15080805,
+    "w": 1920,
+    "h": 1280,
+    "n": 636,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "HF04_read": {
+  "key": "HF04_read",
+  "width": 576,
+  "height": 384,
+  "frames": 222,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "HF04_read/fixed.bin",
+    "sha256": "69075eddfd981eea7119f5ff3245ad2ce977ed4d2cbdd2c8bea71c9dd68928cf",
+    "bytes": 6137856
+   },
+   "dynamic": {
+    "file": "HF04_read/dynamic.bin",
+    "sha256": "49cf744b1e658f7286d3a30a9c55075b36d99c6ded2a2b5c014109449d68e786",
+    "bytes": 6137856
+   },
+   "rgb": {
+    "file": "HF04_read/rgb.mp4",
+    "sha256": "1cd4a04095a54e8a559645883c37a46ae3fe2dd056d5bbf95d9572d595621674",
+    "bytes": 4361438,
+    "w": 1920,
+    "h": 1280,
+    "n": 222,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "HF04_ab": {
+  "key": "HF04_ab",
+  "width": 576,
+  "height": 384,
+  "frames": 416,
+  "cuts": [
+   208
+  ],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "HF04_ab/fixed.bin",
+    "sha256": "ea9619323b3a420412f5ad1e7b8dc5aadc3dfd84fd1ed5578329a56285e2773a",
+    "bytes": 11501568
+   },
+   "dynamic": {
+    "file": "HF04_ab/dynamic.bin",
+    "sha256": "c4720147ec9e0dcf7ec511a0ed00257a96f1c4c2a3edd745b550855463ea2209",
+    "bytes": 11501568
+   },
+   "rgb": {
+    "file": "HF04_ab/rgb.mp4",
+    "sha256": "5faf8e334bf5bc70fd472138a8ce9d898a08e2c0035ffda99e54fe13e97702a0",
+    "bytes": 11184589,
+    "w": 1920,
+    "h": 1280,
+    "n": 416,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "HF04_track": {
+  "key": "HF04_track",
+  "width": 576,
+  "height": 384,
+  "frames": 551,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "HF04_track/fixed.bin",
+    "sha256": "2492d69390493c6263e4eef182e03b90afd01e425feda3a60d661b7f59c445b2",
+    "bytes": 15234048
+   },
+   "dynamic": {
+    "file": "HF04_track/dynamic.bin",
+    "sha256": "9cf8ce463e0135b27b6552dbd81b975cf8a0155db6bd97b7f11dc9484dc2944e",
+    "bytes": 15234048
+   },
+   "rgb": {
+    "file": "HF04_track/rgb.mp4",
+    "sha256": "09530f9004d0d5fb2ab001842975d2b92b0f3353b554230a1bfd2fb01db0357d",
+    "bytes": 15138628,
+    "w": 1920,
+    "h": 1280,
+    "n": 551,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "HF04_cam": {
+  "key": "HF04_cam",
+  "width": 576,
+  "height": 384,
+  "frames": 241,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "HF04_cam/fixed.bin",
+    "sha256": "b586ac1c79c6e50e512a94cd78193c744311b3a32540a9cf1b23667c9520bdee",
+    "bytes": 6663168
+   },
+   "dynamic": {
+    "file": "HF04_cam/dynamic.bin",
+    "sha256": "a9481e4ecc4b2ff2dd821d373cce2b86666ef50ac95581ab680339062ccd594d",
+    "bytes": 6663168
+   },
+   "rgb": {
+    "file": "HF04_cam/rgb.mp4",
+    "sha256": "b238ac32786a5e3860b38142b6977f2d710ad5b1a42fe86a9c9b4be43a150dce",
+    "bytes": 7032068,
+    "w": 1920,
+    "h": 1280,
+    "n": 241,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "N02": {
+  "key": "N02",
+  "width": 576,
+  "height": 384,
+  "frames": 510,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "N02/fixed.bin",
+    "sha256": "b9eac9e65fb07d96601f5db9641156fcd97efcd595d6d6910795a4e15669dce5",
+    "bytes": 14100480
+   },
+   "dynamic": {
+    "file": "N02/dynamic.bin",
+    "sha256": "c9cf8ffcaff4821827bb7f521a931008ccd6c27b664cb7d085a3ab45fc60ca1d",
+    "bytes": 14100480
+   },
+   "rgb": {
+    "file": "N02/rgb.mp4",
+    "sha256": "78f490328e45788b193176496ff958b4581fe7676201f8ff16c448951ab844d9",
+    "bytes": 35282980,
+    "w": 1920,
+    "h": 1280,
+    "n": 510,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "N02_bow": {
+  "key": "N02_bow",
+  "width": 576,
+  "height": 384,
+  "frames": 510,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "N02_bow/fixed.bin",
+    "sha256": "da7eb6c3fe1f74674438be8e6778f840534439d87fd75b16e0b6ea817e860bdf",
+    "bytes": 14100480
+   },
+   "dynamic": {
+    "file": "N02_bow/dynamic.bin",
+    "sha256": "c20652175ecf23716091305c17b6facbea4c35e089dab3f74b4e665fcef4ec6a",
+    "bytes": 14100480
+   },
+   "rgb": {
+    "file": "N02_bow/rgb.mp4",
+    "sha256": "235543410685770688ef25a07094957ff572101f98e240698b97d34a6d921276",
+    "bytes": 36103336,
+    "w": 1920,
+    "h": 1280,
+    "n": 510,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "N02_ab": {
+  "key": "N02_ab",
+  "width": 576,
+  "height": 384,
+  "frames": 240,
+  "cuts": [
+   120
+  ],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "N02_ab/fixed.bin",
+    "sha256": "6a3cd6e8c0ceefc5908a17057652e7b997cba516e08b397dbcfe879945842587",
+    "bytes": 6635520
+   },
+   "dynamic": {
+    "file": "N02_ab/dynamic.bin",
+    "sha256": "54f4dbe0e3b08e2dcd4cba93fb6d9c87abd75110b85a52c998c6f20e2d4fbc31",
+    "bytes": 6635520
+   },
+   "rgb": {
+    "file": "N02_ab/rgb.mp4",
+    "sha256": "a15e76e24bb63ba32c1f1dae864c94d518d86c04aef396fb450c2f8900cffd0b",
+    "bytes": 17958297,
+    "w": 1920,
+    "h": 1280,
+    "n": 240,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "R04": {
+  "key": "R04",
+  "width": 576,
+  "height": 384,
+  "frames": 480,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "R04/fixed.bin",
+    "sha256": "b1c20a4cc9e241f3decd5847689cbeab9fc896b606afa02cd7dd8acd88f8bca4",
+    "bytes": 13271040
+   },
+   "dynamic": {
+    "file": "R04/dynamic.bin",
+    "sha256": "b0ad4c2bfeaa833834b19cf0960db71e6bde3eb892c03a838584502f420bb437",
+    "bytes": 13271040
+   },
+   "rgb": {
+    "file": "R04/rgb.mp4",
+    "sha256": "2c137867c1f3f4316575845cf9013c9516498479e7b4702a2fd8247c1945d3ac",
+    "bytes": 23635943,
+    "w": 1920,
+    "h": 1280,
+    "n": 480,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "R04_track": {
+  "key": "R04_track",
+  "width": 576,
+  "height": 384,
+  "frames": 430,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "R04_track/fixed.bin",
+    "sha256": "5bcd6d859883b7d7211d067b4576179aa3d01030698195e696a2e3d48f2992db",
+    "bytes": 11888640
+   },
+   "dynamic": {
+    "file": "R04_track/dynamic.bin",
+    "sha256": "e494e646c7947fcbffed8f73548637663ddc98aebe42e3ef883b98f66d54b094",
+    "bytes": 11888640
+   },
+   "rgb": {
+    "file": "R04_track/rgb.mp4",
+    "sha256": "27ac996ddae5561a8d81f47ed22f4a6ec6b722975460baad2ac68edad56e90f9",
+    "bytes": 21115859,
+    "w": 1920,
+    "h": 1280,
+    "n": 430,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "R04_cam": {
+  "key": "R04_cam",
+  "width": 576,
+  "height": 384,
+  "frames": 222,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "R04_cam/fixed.bin",
+    "sha256": "929fa596e5abd089940c869b45e4639ff5af2f0b64eb2b167603cb9f9651e91d",
+    "bytes": 6137856
+   },
+   "dynamic": {
+    "file": "R04_cam/dynamic.bin",
+    "sha256": "015e669a093206526f30d7658c25a7ba9c726a8fd7f63a682e75e8ae1bc1800e",
+    "bytes": 6137856
+   },
+   "rgb": {
+    "file": "R04_cam/rgb.mp4",
+    "sha256": "a4388c79088de184af6fa4a42cce8f4db28e1c102ec5ba524c4a646654a346c3",
+    "bytes": 14760135,
+    "w": 1920,
+    "h": 1280,
+    "n": 222,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "H03": {
+  "key": "H03",
+  "width": 576,
+  "height": 384,
+  "frames": 420,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "H03/fixed.bin",
+    "sha256": "64354d602bbeb0bc6ec88b8d618007f5f1dab71f9ea623f52d37a59acf4435d1",
+    "bytes": 11612160
+   },
+   "dynamic": {
+    "file": "H03/dynamic.bin",
+    "sha256": "31fb3bb27ba49294bed6265e34b61e942844996da37aae9ad5c482edc7d2eec9",
+    "bytes": 11612160
+   },
+   "rgb": {
+    "file": "H03/rgb.mp4",
+    "sha256": "600104b87dd708b8c837e1b7ec257b1425ffe2a6d813570b5e2d1a4313d1a7ba",
+    "bytes": 17720981,
+    "w": 1920,
+    "h": 1280,
+    "n": 420,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "H03_track": {
+  "key": "H03_track",
+  "width": 576,
+  "height": 384,
+  "frames": 420,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "H03_track/fixed.bin",
+    "sha256": "48d89039a4bf79ed4582b512e7a6b83302c234bf4fdeb2d61f8e6bd62d8e91be",
+    "bytes": 11612160
+   },
+   "dynamic": {
+    "file": "H03_track/dynamic.bin",
+    "sha256": "ea1cd1add929c872c4ed0e6a8f308f96f10e5181b9816877f40bd33852b82a42",
+    "bytes": 11612160
+   },
+   "rgb": {
+    "file": "H03_track/rgb.mp4",
+    "sha256": "19443d2f69234b3b07e3afd30fa170abb69c277dc1dabae98d0ceaceeae3c537",
+    "bytes": 17415926,
+    "w": 1920,
+    "h": 1280,
+    "n": 420,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "H03_cam": {
+  "key": "H03_cam",
+  "width": 576,
+  "height": 384,
+  "frames": 223,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "H03_cam/fixed.bin",
+    "sha256": "ead334ed2e3951c4006fa2c65bfdce986df0d617021dc8164ed317921124b937",
+    "bytes": 6165504
+   },
+   "dynamic": {
+    "file": "H03_cam/dynamic.bin",
+    "sha256": "6c498d20d65bbaa8ac0da0fdfc1fde11c51c6ab070e874fc266163d7670c949b",
+    "bytes": 6165504
+   },
+   "rgb": {
+    "file": "H03_cam/rgb.mp4",
+    "sha256": "c23b7f4e5a9ed44685a73a2c909d79cd73e82b4d1e93fedee9f0b00d1db9c04a",
+    "bytes": 12997119,
+    "w": 1920,
+    "h": 1280,
+    "n": 223,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "U01": {
+  "key": "U01",
+  "width": 576,
+  "height": 384,
+  "frames": 495,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "U01/fixed.bin",
+    "sha256": "220561ae118b621f7b70c02555754e14878b533f439d1cc0aa1303f092f6a3fd",
+    "bytes": 13685760
+   },
+   "dynamic": {
+    "file": "U01/dynamic.bin",
+    "sha256": "f4c323be7491a61f3bea2c1174f655afcf95c8bc498eb662b3917601e0b3d10e",
+    "bytes": 13685760
+   },
+   "rgb": {
+    "file": "U01/rgb.mp4",
+    "sha256": "0382928262e7ba59c59983f69e8498c1366b726841765371902731358ea14abe",
+    "bytes": 60438431,
+    "w": 1920,
+    "h": 1280,
+    "n": 495,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "U01_read": {
+  "key": "U01_read",
+  "width": 576,
+  "height": 384,
+  "frames": 222,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "U01_read/fixed.bin",
+    "sha256": "619ae8b34b0c8e3d8590a9356ce7b9c274247920fd3523e4cc5505ebb8f63009",
+    "bytes": 6137856
+   },
+   "dynamic": {
+    "file": "U01_read/dynamic.bin",
+    "sha256": "11563909f1b10354b0ec5eee4c6fa483bb4efed3ed68270f381397467a841d64",
+    "bytes": 6137856
+   },
+   "rgb": {
+    "file": "U01_read/rgb.mp4",
+    "sha256": "20847601bcb21bcf53414cea73e2246412f2217a672437bf26a5882555312ead",
+    "bytes": 9167780,
+    "w": 1920,
+    "h": 1280,
+    "n": 222,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "U01_ab": {
+  "key": "U01_ab",
+  "width": 576,
+  "height": 384,
+  "frames": 240,
+  "cuts": [
+   120
+  ],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "U01_ab/fixed.bin",
+    "sha256": "d91348b1d23f5f252c5976eaa154fc4dc949c31b8402d49470df9aeee9d2b04f",
+    "bytes": 6635520
+   },
+   "dynamic": {
+    "file": "U01_ab/dynamic.bin",
+    "sha256": "a27821bca0bb30fbd14fbfc704f8bfd7f0be26fda602549f70885e8ce5d39c95",
+    "bytes": 6635520
+   },
+   "rgb": {
+    "file": "U01_ab/rgb.mp4",
+    "sha256": "cf9339f92ebc2954baa162b3dc88e027e0d679fa111148f411c8e2da1536bb42",
+    "bytes": 32294744,
+    "w": 1920,
+    "h": 1280,
+    "n": 240,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "U01_track": {
+  "key": "U01_track",
+  "width": 576,
+  "height": 384,
+  "frames": 446,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "U01_track/fixed.bin",
+    "sha256": "cfb49b9e84046b88f0782457b0f57ed8d8c4b6367384c5860db8f053838da407",
+    "bytes": 12331008
+   },
+   "dynamic": {
+    "file": "U01_track/dynamic.bin",
+    "sha256": "e9b8fc54336b0d3cbe2f81e03952fb46dcfe55bb14fa375e489b61ac8ed21d79",
+    "bytes": 12331008
+   },
+   "rgb": {
+    "file": "U01_track/rgb.mp4",
+    "sha256": "1c9af0a08bfc179b613c679d26ce1165f3a5914c1b154066090a9d4495a7c9fb",
+    "bytes": 51783148,
+    "w": 1920,
+    "h": 1280,
+    "n": 446,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "N05": {
+  "key": "N05",
+  "width": 576,
+  "height": 384,
+  "frames": 514,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "N05/fixed.bin",
+    "sha256": "c2248b2ec7b8f0cb3946868492847a692747da666f5ac2f80c82889db8d507d2",
+    "bytes": 14211072
+   },
+   "dynamic": {
+    "file": "N05/dynamic.bin",
+    "sha256": "bccd0bd756d29f3c8bf3ad2f63d5db38d3b1d009efa4b5fa775a291595b0e6f0",
+    "bytes": 14211072
+   },
+   "rgb": {
+    "file": "N05/rgb.mp4",
+    "sha256": "60ee1dcef757f9145fb20a5901428a601f1131720950ef21ea3e778107a608f7",
+    "bytes": 17499122,
+    "w": 1920,
+    "h": 1280,
+    "n": 514,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "N05_ab": {
+  "key": "N05_ab",
+  "width": 576,
+  "height": 384,
+  "frames": 240,
+  "cuts": [
+   120
+  ],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "N05_ab/fixed.bin",
+    "sha256": "f2db1d5d3977bb38ee546b656cf5684d0742829a40f6448c5f2033bed2a85ccc",
+    "bytes": 6635520
+   },
+   "dynamic": {
+    "file": "N05_ab/dynamic.bin",
+    "sha256": "effa9a78a25de4788d46c59aa1af16b0f2fb5a4c39a0479359622b89d9c2a856",
+    "bytes": 6635520
+   },
+   "rgb": {
+    "file": "N05_ab/rgb.mp4",
+    "sha256": "6397bf608f7aa161a6b0615eca27b82df02d5b16f11c4512e8316c708ae957ce",
+    "bytes": 10101743,
+    "w": 1920,
+    "h": 1280,
+    "n": 240,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "N05_cam": {
+  "key": "N05_cam",
+  "width": 576,
+  "height": 384,
+  "frames": 163,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "N05_cam/fixed.bin",
+    "sha256": "fcbeb755f48303917961352c5cba485b370bf98b9f5d909f5d4b5275f1608258",
+    "bytes": 4506624
+   },
+   "dynamic": {
+    "file": "N05_cam/dynamic.bin",
+    "sha256": "1da4253275c219a76d5d4e16519ce06d17cf9ba6a16d13b3caec230fea0c0c75",
+    "bytes": 4506624
+   },
+   "rgb": {
+    "file": "N05_cam/rgb.mp4",
+    "sha256": "5b094c3e777b27744ef245bb3f8696cd0e861add2b657e6889ee6d1c4d1d4d01",
+    "bytes": 6559780,
+    "w": 1920,
+    "h": 1280,
+    "n": 163,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "H07": {
+  "key": "H07",
+  "width": 576,
+  "height": 384,
+  "frames": 399,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "H07/fixed.bin",
+    "sha256": "b5ac8f5aed7f9ce9db27ea7ff87fcef5ded846eefd1a2bedfd6555b6132146d3",
+    "bytes": 11031552
+   },
+   "dynamic": {
+    "file": "H07/dynamic.bin",
+    "sha256": "b5a983405a2e9890cbbd6df4a615b4d30ce3d01962bf3feb50c7de0d38abbad0",
+    "bytes": 11031552
+   },
+   "rgb": {
+    "file": "H07/rgb.mp4",
+    "sha256": "dd57eaa4ee2549a0247b593e68b577af9278b3e510e2117608ea9d4645b52d38",
+    "bytes": 13495349,
+    "w": 1920,
+    "h": 1280,
+    "n": 399,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "H07_ab": {
+  "key": "H07_ab",
+  "width": 576,
+  "height": 384,
+  "frames": 240,
+  "cuts": [
+   120
+  ],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "H07_ab/fixed.bin",
+    "sha256": "706b2c67d1359a5e51139c2658ad24f3b26c49d100727699dfc18428a7be3c26",
+    "bytes": 6635520
+   },
+   "dynamic": {
+    "file": "H07_ab/dynamic.bin",
+    "sha256": "0fe8bad2e3e103cc0859a55c04e42f29089e4d15542a74470b787863b91009d7",
+    "bytes": 6635520
+   },
+   "rgb": {
+    "file": "H07_ab/rgb.mp4",
+    "sha256": "8e600eea0a777623453df3756b4c23484745b29a51773bb8c032f60dde2715cd",
+    "bytes": 7614223,
+    "w": 1920,
+    "h": 1280,
+    "n": 240,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "H07_track": {
+  "key": "H07_track",
+  "width": 576,
+  "height": 384,
+  "frames": 275,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "H07_track/fixed.bin",
+    "sha256": "a4c0ef7e0f58d1f8eab29f7976235a27ff2394e202fb05df04ee53e08d768cc8",
+    "bytes": 7603200
+   },
+   "dynamic": {
+    "file": "H07_track/dynamic.bin",
+    "sha256": "1fb0ea469f51ac920b572e3caba365354d51dade079a3e78032a4ab62473eb57",
+    "bytes": 7603200
+   },
+   "rgb": {
+    "file": "H07_track/rgb.mp4",
+    "sha256": "a72cb5595853dcbaa8ce9af28750d91676238cba2bfe3d87d6bccd71f4f218a7",
+    "bytes": 9787883,
+    "w": 1920,
+    "h": 1280,
+    "n": 275,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "H07_views": {
+  "key": "H07_views",
+  "width": 576,
+  "height": 384,
+  "frames": 798,
+  "cuts": [
+   399
+  ],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "H07_views/fixed.bin",
+    "sha256": "8649c08dfeefaa47ce0d2c5dfbcd2047924f3a30ea7dfe3c4ccc39e1798d7588",
+    "bytes": 22063104
+   },
+   "dynamic": {
+    "file": "H07_views/dynamic.bin",
+    "sha256": "b28d87674aa604e791f5965fa3721634cde46d255015930a2ad833727991577f",
+    "bytes": 22063104
+   },
+   "rgb": {
+    "file": "H07_views/rgb.mp4",
+    "sha256": "63747d644aeaa24ffc1ff0c116c21ab88a07f71e82e7257a56b38e2e3a03d490",
+    "bytes": 27115934,
+    "w": 1920,
+    "h": 1280,
+    "n": 798,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "N06": {
+  "key": "N06",
+  "width": 576,
+  "height": 384,
+  "frames": 444,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "N06/fixed.bin",
+    "sha256": "a95628b8734ca4046248d9ba4b25178bf4e9fa5e04e2b8305a4b099c14c3126d",
+    "bytes": 12275712
+   },
+   "dynamic": {
+    "file": "N06/dynamic.bin",
+    "sha256": "e2c154be564bea0ed20f8142d6c9836f933416843118160ed685fda48931dde7",
+    "bytes": 12275712
+   },
+   "rgb": {
+    "file": "N06/rgb.mp4",
+    "sha256": "7d462ebb30aa2954cc3fcdda02aabf503556ef951ff8db07e31a6dbcf691a6c3",
+    "bytes": 37489275,
+    "w": 1920,
+    "h": 1280,
+    "n": 444,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "N06_2": {
+  "key": "N06_2",
+  "width": 576,
+  "height": 384,
+  "frames": 444,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "N06_2/fixed.bin",
+    "sha256": "76c38b2f157bcc2518e639c8af7aef7df98bd281f45fede91a000409a0af50b3",
+    "bytes": 12275712
+   },
+   "dynamic": {
+    "file": "N06_2/dynamic.bin",
+    "sha256": "47166ba43c45a7e70d4d0d97b95f75768b959abf93e1587e24f6817a523a293c",
+    "bytes": 12275712
+   },
+   "rgb": {
+    "file": "N06_2/rgb.mp4",
+    "sha256": "078f017d149bded2af5a52ffd4aab67d1b62d1b049647ca582c1233ff9266870",
+    "bytes": 39511843,
+    "w": 1920,
+    "h": 1280,
+    "n": 444,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "N06_3": {
+  "key": "N06_3",
+  "width": 576,
+  "height": 384,
+  "frames": 444,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "N06_3/fixed.bin",
+    "sha256": "d19adad9ec4534f171584fd8104ef61e864fbfcf51fd26c978c52144b38e9e21",
+    "bytes": 12275712
+   },
+   "dynamic": {
+    "file": "N06_3/dynamic.bin",
+    "sha256": "d5a09cce84c39a67aa7aa7ccfb746d976d8a1174c1d6e5d4cb0c9270f11d3527",
+    "bytes": 12275712
+   },
+   "rgb": {
+    "file": "N06_3/rgb.mp4",
+    "sha256": "20cf91050239e7b76ede096dd643836ef2a6ce6b5f1a1030840f1caab8903ae3",
+    "bytes": 39401657,
+    "w": 1920,
+    "h": 1280,
+    "n": 444,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "N06_4": {
+  "key": "N06_4",
+  "width": 576,
+  "height": 384,
+  "frames": 444,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "N06_4/fixed.bin",
+    "sha256": "9248afa74fcff8473d27fb312fc51683aaafc18cf4d58c923a0831c9b805a751",
+    "bytes": 12275712
+   },
+   "dynamic": {
+    "file": "N06_4/dynamic.bin",
+    "sha256": "3957c7baf51211c29cdad5f5f6d6f3dec73fbb211d632a5c4cbfb518c690f4ee",
+    "bytes": 12275712
+   },
+   "rgb": {
+    "file": "N06_4/rgb.mp4",
+    "sha256": "6db7ed0380972ee6cfa96ee829f2190f5051da03f18b89d04233374b2c0c2582",
+    "bytes": 37315263,
+    "w": 1920,
+    "h": 1280,
+    "n": 444,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "N06_ab": {
+  "key": "N06_ab",
+  "width": 576,
+  "height": 384,
+  "frames": 240,
+  "cuts": [
+   120
+  ],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "N06_ab/fixed.bin",
+    "sha256": "eb9535bec0a43b043cd98107ba0a4d82aaefdf090205c0ad83212ad237613f12",
+    "bytes": 6635520
+   },
+   "dynamic": {
+    "file": "N06_ab/dynamic.bin",
+    "sha256": "f3797b0ec2fb4323c0f61bfd2532399d1fd9908bbd05315d270b119c78ac9f31",
+    "bytes": 6635520
+   },
+   "rgb": {
+    "file": "N06_ab/rgb.mp4",
+    "sha256": "748850a2ffbbbf616a9162db47844d332cab9d26fc3ca940e23eda35c5bb9e04",
+    "bytes": 22951335,
+    "w": 1920,
+    "h": 1280,
+    "n": 240,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "N06_track": {
+  "key": "N06_track",
+  "width": 576,
+  "height": 384,
+  "frames": 423,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "N06_track/fixed.bin",
+    "sha256": "52ad093106066385e35df5c773ec5d883520ea58f61325e57e6922f363e8faac",
+    "bytes": 11695104
+   },
+   "dynamic": {
+    "file": "N06_track/dynamic.bin",
+    "sha256": "b3479f0d8956edaf10b280264048e09a7c2b161a8ef8ec3551bc9d2b7be1f163",
+    "bytes": 11695104
+   },
+   "rgb": {
+    "file": "N06_track/rgb.mp4",
+    "sha256": "446e4d5b2eec751f37ceeb7286a70123d7218a5724b3d9db7ee5f1412582ef5c",
+    "bytes": 33215677,
+    "w": 1920,
+    "h": 1280,
+    "n": 423,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "R08": {
+  "key": "R08",
+  "width": 640,
+  "height": 360,
+  "frames": 492,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "R08/fixed.bin",
+    "sha256": "02cffc75194b44dd52767409d2a939a332f271cdf932d062c0084d0db216cc2e",
+    "bytes": 14169600
+   },
+   "dynamic": {
+    "file": "R08/dynamic.bin",
+    "sha256": "2f1f3d604ac56b21cfe0d4d243e4bd1660c515c70d0dc1cc2ba8436db01e1975",
+    "bytes": 14169600
+   },
+   "rgb": {
+    "file": "R08/rgb.mp4",
+    "sha256": "3d1d30e1db29aaedd8b0594f3607b49ba805dc4aecdaa034b9318fff3ba4f506",
+    "bytes": 18969993,
+    "w": 1920,
+    "h": 1080,
+    "n": 492,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "R08_ab": {
+  "key": "R08_ab",
+  "width": 640,
+  "height": 360,
+  "frames": 240,
+  "cuts": [
+   120
+  ],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "R08_ab/fixed.bin",
+    "sha256": "5fdd3b33a06cf63ff06d8799f339051e319a71d710692b51848c52c01435a810",
+    "bytes": 6912000
+   },
+   "dynamic": {
+    "file": "R08_ab/dynamic.bin",
+    "sha256": "4a81b05f949b4fd59c888a68e2303e436e559e6d108145505c548c36b5fba9ca",
+    "bytes": 6912000
+   },
+   "rgb": {
+    "file": "R08_ab/rgb.mp4",
+    "sha256": "bbf1245d886cb777f031cecf5c9e314949be09cd64d096e1ba2e6320d330dd3c",
+    "bytes": 9976791,
+    "w": 1920,
+    "h": 1080,
+    "n": 240,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "R08_track": {
+  "key": "R08_track",
+  "width": 640,
+  "height": 360,
+  "frames": 466,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "R08_track/fixed.bin",
+    "sha256": "3c3a0b0758fa22e0f26805d43e60dbafc0293cbb04af1a87af61e32454d7da78",
+    "bytes": 13420800
+   },
+   "dynamic": {
+    "file": "R08_track/dynamic.bin",
+    "sha256": "3e6474994fb06d8c8b728824ef18a92f35f2c20e51e5be72a056230d590249e5",
+    "bytes": 13420800
+   },
+   "rgb": {
+    "file": "R08_track/rgb.mp4",
+    "sha256": "84a50f265f5e090a20f7598b3e4d98bae65d161967067b4adec1697b58c59fda",
+    "bytes": 18709639,
+    "w": 1920,
+    "h": 1080,
+    "n": 466,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "R08_views": {
+  "key": "R08_views",
+  "width": 640,
+  "height": 360,
+  "frames": 984,
+  "cuts": [
+   492
+  ],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "R08_views/fixed.bin",
+    "sha256": "8266300e6334ad6f59991f7d596e4121b18ccf0cf74a3b4cd5364c6307342791",
+    "bytes": 28339200
+   },
+   "dynamic": {
+    "file": "R08_views/dynamic.bin",
+    "sha256": "073a650394537080fe25e0e8ae25217003643dbb161b79d5fec766fdc74ac5f3",
+    "bytes": 28339200
+   },
+   "rgb": {
+    "file": "R08_views/rgb.mp4",
+    "sha256": "2223627012d2c9d08b2894185f77330b591ace7c651ac61003462ebb9d8960d1",
+    "bytes": 36785514,
+    "w": 1920,
+    "h": 1080,
+    "n": 984,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "R08_cam": {
+  "key": "R08_cam",
+  "width": 640,
+  "height": 360,
+  "frames": 247,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "R08_cam/fixed.bin",
+    "sha256": "0999d3b0fa77012570ea04e67a840e49d82aec7b288dfc270e751fac33145dd9",
+    "bytes": 7113600
+   },
+   "dynamic": {
+    "file": "R08_cam/dynamic.bin",
+    "sha256": "77389203f7f228c5a177aff87e7aac1be88bc1651229ab2bae995900569bb54a",
+    "bytes": 7113600
+   },
+   "rgb": {
+    "file": "R08_cam/rgb.mp4",
+    "sha256": "13a6e7873e03f9621943c93a473d0cde9727f0b86d25c48aa865c20be258af8c",
+    "bytes": 9819552,
+    "w": 1920,
+    "h": 1080,
+    "n": 247,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "I02": {
+  "key": "I02",
+  "width": 576,
+  "height": 384,
+  "frames": 432,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "I02/fixed.bin",
+    "sha256": "22aa67a0bb6f1aab570d58721d2b9b846af6b966d0df20eacb1285bd9ee6739a",
+    "bytes": 11943936
+   },
+   "dynamic": {
+    "file": "I02/dynamic.bin",
+    "sha256": "d0990259973496d8a92008c88ddf03bcd3cf8bf0df7ebc1d5031d7ee18347572",
+    "bytes": 11943936
+   },
+   "rgb": {
+    "file": "I02/rgb.mp4",
+    "sha256": "8907ba9d8696629e1de6ef0258b515e1fb51477f1712bba35c14b98b00297465",
+    "bytes": 27208711,
+    "w": 1920,
+    "h": 1280,
+    "n": 432,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "I02_ab": {
+  "key": "I02_ab",
+  "width": 576,
+  "height": 384,
+  "frames": 240,
+  "cuts": [
+   120
+  ],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "I02_ab/fixed.bin",
+    "sha256": "d5e4fbcb500d2fcbf770d7433f51a3a64acb1d646af812b7aa8e3bfe45642c40",
+    "bytes": 6635520
+   },
+   "dynamic": {
+    "file": "I02_ab/dynamic.bin",
+    "sha256": "d0ded11f11274b7429fc50333e8657d04dee885cb1609ff3bf7681a6e89efa1e",
+    "bytes": 6635520
+   },
+   "rgb": {
+    "file": "I02_ab/rgb.mp4",
+    "sha256": "3cae12c31fcd60574fd4dc2cfccd3a88df77590aeda2a5c7119bdbaf626f3740",
+    "bytes": 17126859,
+    "w": 1920,
+    "h": 1280,
+    "n": 240,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "I02_track": {
+  "key": "I02_track",
+  "width": 576,
+  "height": 384,
+  "frames": 338,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "I02_track/fixed.bin",
+    "sha256": "a9e336c4d69acfd5fc111726abb395fee8873afdcb2046b506acd5c5467788a7",
+    "bytes": 9345024
+   },
+   "dynamic": {
+    "file": "I02_track/dynamic.bin",
+    "sha256": "bae1049623a227b7556638a98bf088ab73b4165f2c1387d0156e582d8b5f9adf",
+    "bytes": 9345024
+   },
+   "rgb": {
+    "file": "I02_track/rgb.mp4",
+    "sha256": "60dce7375198ab18c8a8e822075b2c45229162efee1a7ab362edd67b4685f8d0",
+    "bytes": 17790140,
+    "w": 1920,
+    "h": 1280,
+    "n": 338,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ },
+ "I02_cam": {
+  "key": "I02_cam",
+  "width": 576,
+  "height": 384,
+  "frames": 214,
+  "cuts": [],
+  "fps": 60,
+  "codec": "bits",
+  "tones": [
+   0,
+   255
+  ],
+  "scale": 1,
+  "assets": {
+   "fixed": {
+    "file": "I02_cam/fixed.bin",
+    "sha256": "0311eabd039ac27cc4bc7c9a7204df5ee875c2a4ed8abe18f7d773a7af44d052",
+    "bytes": 5916672
+   },
+   "dynamic": {
+    "file": "I02_cam/dynamic.bin",
+    "sha256": "521ecf1e14074a9c0cc785e0dfb9e34e8c389a358ea02b63a6f5124b50785855",
+    "bytes": 5916672
+   },
+   "rgb": {
+    "file": "I02_cam/rgb.mp4",
+    "sha256": "1fa841425853b06f4ab2efb6878aeb6538dabd7bef6dbfbd52d13e41e2617507",
+    "bytes": 15576938,
+    "w": 1920,
+    "h": 1280,
+    "n": 214,
+    "fps": 60.0,
+    "format": "h264"
+   }
+  }
+ }
+}

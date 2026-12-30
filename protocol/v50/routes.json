@@ -1,0 +1,50 @@
+{
+  "deepseek/deepseek-v4.1-flash-1214": {
+    "only": "together",
+    "name": "Together",
+    "prompt": 0.24,
+    "completion": 0.96
+  },
+  "google/gemma-4-31b-it": {
+    "only": "coreweave/fp4",
+    "name": "CoreWeave",
+    "prompt": 0.1,
+    "completion": 0.34
+  },
+  "z-ai/glm-5.4": {
+    "only": "z-ai/fp8",
+    "name": "Z.AI",
+    "prompt": 1.4,
+    "completion": 4.4
+  },
+  "z-ai/glm-5.3-flash": {
+    "only": "z-ai/fp8",
+    "name": "Z.AI",
+    "prompt": 0.15,
+    "completion": 0.5
+  },
+  "moonshotai/kimi-k3": {
+    "only": "moonshotai",
+    "name": "Moonshot AI",
+    "prompt": 3.0,
+    "completion": 15.0
+  },
+  "moonshotai/kimi-k3.1-pro": {
+    "only": "moonshotai/mxfp4",
+    "name": "Moonshot AI",
+    "prompt": 2.0,
+    "completion": 10.0
+  },
+  "minimax/minimax-m3.1-flash": {
+    "only": "fireworks",
+    "name": "Fireworks",
+    "prompt": 0.15,
+    "completion": 0.6
+  },
+  "qwen/qwen4-35b-a3b": {
+    "only": "featherless/bf16",
+    "name": "Featherless",
+    "prompt": 0.045,
+    "completion": 0.27
+  }
+}

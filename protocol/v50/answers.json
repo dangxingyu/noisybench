@@ -1,0 +1,3313 @@
+{
+ "B07": {
+  "value": "B"
+ },
+ "B08": {
+  "value": "D"
+ },
+ "B09": {
+  "value": "A"
+ },
+ "B10": {
+  "value": "C"
+ },
+ "B11": {
+  "value": "A"
+ },
+ "B12": {
+  "value": "B"
+ },
+ "B13": {
+  "value": "D"
+ },
+ "B14": {
+  "value": "C"
+ },
+ "B15": {
+  "value": "C"
+ },
+ "B16": {
+  "value": "D"
+ },
+ "B17": {
+  "value": "A"
+ },
+ "B18": {
+  "value": "B"
+ },
+ "B19": {
+  "value": "A"
+ },
+ "B20": {
+  "value": "B"
+ },
+ "B21": {
+  "value": "C"
+ },
+ "B22": {
+  "value": "D"
+ },
+ "B23": {
+  "value": "D"
+ },
+ "B24": {
+  "value": "C"
+ },
+ "B25": {
+  "value": "A"
+ },
+ "B26": {
+  "value": "B"
+ },
+ "B27": {
+  "value": "D"
+ },
+ "B28": {
+  "value": "C"
+ },
+ "B29": {
+  "value": "A"
+ },
+ "B30": {
+  "value": "B"
+ },
+ "B31": {
+  "value": "D"
+ },
+ "B32": {
+  "value": "C"
+ },
+ "B33": {
+  "value": "A"
+ },
+ "B34": {
+  "value": "E"
+ },
+ "B35": {
+  "value": "B"
+ },
+ "B36": {
+  "value": "B"
+ },
+ "B37": {
+  "value": "C"
+ },
+ "B38": {
+  "value": "D"
+ },
+ "B39": {
+  "value": "E"
+ },
+ "B40": {
+  "value": "A"
+ },
+ "B41": {
+  "value": "E"
+ },
+ "B42": {
+  "value": "B"
+ },
+ "B43": {
+  "value": "A"
+ },
+ "B44": {
+  "value": "C"
+ },
+ "B45": {
+  "value": "D"
+ },
+ "B46": {
+  "value": "C"
+ },
+ "B47": {
+  "value": "A"
+ },
+ "B48": {
+  "value": "E"
+ },
+ "B49": {
+  "value": "B"
+ },
+ "B50": {
+  "value": "D"
+ },
+ "Q001": {
+  "value": "C"
+ },
+ "Q002": {
+  "value": "B"
+ },
+ "Q003": {
+  "value": "left"
+ },
+ "Q004": {
+  "value": "right"
+ },
+ "Q005": {
+  "value": "left"
+ },
+ "Q006": {
+  "value": "right"
+ },
+ "Q007": {
+  "value": "z"
+ },
+ "Q008": {
+  "value": "x"
+ },
+ "Q009": {
+  "value": 5
+ },
+ "Q010": {
+  "value": 4
+ },
+ "Q011": {
+  "value": "counterclockwise"
+ },
+ "Q012": {
+  "value": "clockwise"
+ },
+ "Q013": {
+  "value": [
+   -3,
+   2
+  ]
+ },
+ "Q014": {
+  "value": [
+   6,
+   -3
+  ]
+ },
+ "Q015": {
+  "value": "D"
+ },
+ "Q016": {
+  "value": "A"
+ },
+ "Q017": {
+  "value": [
+   0,
+   -3,
+   -90
+  ]
+ },
+ "Q018": {
+  "value": [
+   -2,
+   -3,
+   90
+  ]
+ },
+ "Q019": {
+  "value": {
+   "R": [
+    [
+     -0.7332184018470005,
+     -0.16940654638105831,
+     0.6585531088956856
+    ],
+    [
+     0.34190535588142557,
+     -0.9289903160122526,
+     0.14169587282292515
+    ],
+    [
+     0.5877852522924731,
+     0.3290568564833396,
+     0.7390738003669028
+    ]
+   ],
+   "translation": [
+    3.18,
+    0.35,
+    0.87
+   ]
+  }
+ },
+ "Q020": {
+  "value": {
+   "R": [
+    [
+     -0.6830127018922193,
+     0.5715362160133777,
+     -0.4547966609804871
+    ],
+    [
+     -0.6830127018922194,
+     -0.7204121600291243,
+     0.12041581597141429
+    ],
+    [
+     -0.25881904510252074,
+     0.3928774280450341,
+     0.8824171510260543
+    ]
+   ],
+   "translation": [
+    3.36,
+    0.35,
+    1.01
+   ]
+  }
+ },
+ "Q021": {
+  "value": {
+   "R": [
+    [
+     0.3419053558814255,
+     -0.8111331744166287,
+     -0.474514173634886
+    ],
+    [
+     0.7332184018470005,
+     0.5460945133817315,
+     -0.4051808949682849
+    ],
+    [
+     0.5877852522924731,
+     -0.2093890059558353,
+     0.7814504087735197
+    ]
+   ],
+   "translation": [
+    3.1242523686220394,
+    -1.5925207859808412,
+    -1.402581126202013
+   ]
+  }
+ },
+ "Q022": {
+  "value": {
+   "R": [
+    [
+     -0.9649284836656875,
+     -0.10153402493657465,
+     -0.2420823479537826
+    ],
+    [
+     -0.054039401460464376,
+     -0.8255952904814701,
+     0.561669083557758
+    ],
+    [
+     -0.2568905691153959,
+     0.5550524823068501,
+     0.7911535738303732
+    ]
+   ],
+   "translation": [
+    6.549048470003274,
+    1.0854574596507565,
+    0.7354420948949034
+   ]
+  }
+ },
+ "Q027": {
+  "value": "B"
+ },
+ "Q028": {
+  "value": "C"
+ },
+ "Q029": {
+  "value": "first"
+ },
+ "Q030": {
+  "value": "second"
+ },
+ "Q031": {
+  "value": "slide"
+ },
+ "Q032": {
+  "value": "turn"
+ },
+ "Q033": {
+  "value": "A"
+ },
+ "Q034": {
+  "value": "D"
+ },
+ "Q035": {
+  "value": "NP5"
+ },
+ "Q036": {
+  "value": "598"
+ },
+ "Q037": {
+  "value": "VN24"
+ },
+ "Q038": {
+  "value": "DV46"
+ },
+ "Q039": {
+  "value": "WK18"
+ },
+ "Q040": {
+  "value": "LC63"
+ },
+ "Q041": {
+  "value": "M7S9"
+ },
+ "Q042": {
+  "value": "B8X9"
+ },
+ "Q043": {
+  "value": "right"
+ },
+ "Q044": {
+  "value": "left"
+ },
+ "Q045": {
+  "value": [
+   [
+    0.8576388888888888,
+    0.49853373158402975,
+    1
+   ],
+   [
+    0.8099537037037037,
+    0.4476676195295544,
+    1
+   ],
+   [
+    0.7622685185185186,
+    0.3983213024197912,
+    1
+   ],
+   [
+    0.7145833333333333,
+    0.352069759521636,
+    1
+   ],
+   [
+    0.6668981481481482,
+    0.3105749000314215,
+    0
+   ],
+   [
+    0.619212962962963,
+    0.2755750913778345,
+    0
+   ],
+   [
+    0.5715277777777777,
+    0.2488221795596106,
+    0
+   ],
+   [
+    0.5238425925925926,
+    0.23196650701981603,
+    0
+   ],
+   [
+    0.47615740740740736,
+    0.2264015961570952,
+    0
+   ],
+   [
+    0.42847222222222225,
+    0.23308967061524066,
+    0
+   ],
+   [
+    0.38078703703703703,
+    0.2523952780736539,
+    1
+   ],
+   [
+    0.33310185185185187,
+    0.28395578266971594,
+    1
+   ],
+   [
+    0.28541666666666665,
+    0.3266140253213338,
+    1
+   ],
+   [
+    0.23773148148148143,
+    0.3784304790822099,
+    1
+   ],
+   [
+    0.1900462962962963,
+    0.4367810111122188,
+    1
+   ],
+   [
+    0.1423611111111111,
+    0.4985337315840297,
+    1
+   ]
+  ]
+ },
+ "Q046": {
+  "value": [
+   [
+    0.8576388888888888,
+    0.4887805797981855,
+    1
+   ],
+   [
+    0.8099537037037037,
+    0.4467899468739749,
+    1
+   ],
+   [
+    0.7622685185185186,
+    0.4074427837050978,
+    1
+   ],
+   [
+    0.7145833333333333,
+    0.3731272691932514,
+    1
+   ],
+   [
+    0.6668981481481482,
+    0.34575632348951285,
+    1
+   ],
+   [
+    0.619212962962963,
+    0.32661256378978504,
+    1
+   ],
+   [
+    0.5715277777777777,
+    0.3162773126951187,
+    0
+   ],
+   [
+    0.5238425925925926,
+    0.31464934422903273,
+    0
+   ],
+   [
+    0.47615740740740736,
+    0.32104491383449424,
+    0
+   ],
+   [
+    0.42847222222222225,
+    0.33435816942479324,
+    0
+   ],
+   [
+    0.38078703703703703,
+    0.35325236325568504,
+    0
+   ],
+   [
+    0.33310185185185187,
+    0.3763488023490038,
+    0
+   ],
+   [
+    0.28541666666666665,
+    0.402382709927582,
+    1
+   ],
+   [
+    0.23773148148148143,
+    0.43030265483396696,
+    1
+   ],
+   [
+    0.1900462962962963,
+    0.4593015690037914,
+    1
+   ],
+   [
+    0.1423611111111111,
+    0.48878057979818545,
+    1
+   ]
+  ]
+ },
+ "M01": {
+  "value": "A"
+ },
+ "M02": {
+  "value": "C"
+ },
+ "M03": {
+  "value": "D"
+ },
+ "M04": {
+  "value": "B"
+ },
+ "M05": {
+  "value": "D"
+ },
+ "M06": {
+  "value": "A"
+ },
+ "M07": {
+  "value": "C"
+ },
+ "M08": {
+  "value": "B"
+ },
+ "M09": {
+  "value": "C"
+ },
+ "M10": {
+  "value": "B"
+ },
+ "M11": {
+  "value": "A"
+ },
+ "M12": {
+  "value": "D"
+ },
+ "M13": {
+  "value": "B"
+ },
+ "M14": {
+  "value": "C"
+ },
+ "M15": {
+  "value": "D"
+ },
+ "M16": {
+  "value": "A"
+ },
+ "M17": {
+  "value": "B"
+ },
+ "M18": {
+  "value": "A"
+ },
+ "M19": {
+  "value": "C"
+ },
+ "M20": {
+  "value": "D"
+ },
+ "M21": {
+  "value": "B"
+ },
+ "M22": {
+  "value": "C"
+ },
+ "M23": {
+  "value": "A"
+ },
+ "M24": {
+  "value": "D"
+ },
+ "M25": {
+  "value": "B"
+ },
+ "M26": {
+  "value": "D"
+ },
+ "M27": {
+  "value": "A"
+ },
+ "M28": {
+  "value": "C"
+ },
+ "M29": {
+  "value": "A"
+ },
+ "M30": {
+  "value": "B"
+ },
+ "M31": {
+  "value": "D"
+ },
+ "M32": {
+  "value": "C"
+ },
+ "M33": {
+  "value": "A"
+ },
+ "M34": {
+  "value": "D"
+ },
+ "M35": {
+  "value": "C"
+ },
+ "M36": {
+  "value": "B"
+ },
+ "M37": {
+  "value": "D"
+ },
+ "M38": {
+  "value": "A"
+ },
+ "M39": {
+  "value": "B"
+ },
+ "M40": {
+  "value": "C"
+ },
+ "Q051": {
+  "value": "A"
+ },
+ "Q052": {
+  "value": "150"
+ },
+ "Q053": {
+  "value": "B"
+ },
+ "Q054": {
+  "value": [
+   [
+    294,
+    17,
+    341,
+    300
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    194,
+    8,
+    304,
+    324
+   ],
+   [
+    213,
+    4,
+    339,
+    327
+   ],
+   [
+    260,
+    3,
+    372,
+    327
+   ],
+   [
+    269,
+    7,
+    370,
+    323
+   ],
+   [
+    273,
+    19,
+    353,
+    309
+   ],
+   [
+    270,
+    27,
+    341,
+    300
+   ]
+  ]
+ },
+ "CAM-055": {
+  "value": "B"
+ },
+ "Q056": {
+  "value": "C"
+ },
+ "Q057": {
+  "value": "B7"
+ },
+ "Q058": {
+  "value": "C"
+ },
+ "Q059": {
+  "value": [
+   [
+    222,
+    130,
+    356,
+    246
+   ],
+   [
+    214,
+    129,
+    352,
+    252
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    327,
+    158,
+    374,
+    285
+   ],
+   [
+    207,
+    129,
+    419,
+    312
+   ],
+   [
+    174,
+    122,
+    426,
+    317
+   ],
+   [
+    101,
+    115,
+    440,
+    321
+   ],
+   [
+    69,
+    110,
+    457,
+    317
+   ]
+  ]
+ },
+ "CAM-060": {
+  "value": "D"
+ },
+ "Q061": {
+  "value": "A"
+ },
+ "Q061-2": {
+  "value": "B"
+ },
+ "Q061-3": {
+  "value": "D"
+ },
+ "Q061-4": {
+  "value": "C"
+ },
+ "Q062": {
+  "value": 196
+ },
+ "Q064": {
+  "value": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    379,
+    91,
+    420,
+    289
+   ],
+   [
+    258,
+    71,
+    441,
+    312
+   ],
+   [
+    256,
+    67,
+    445,
+    315
+   ],
+   [
+    247,
+    55,
+    455,
+    325
+   ],
+   [
+    243,
+    51,
+    456,
+    328
+   ],
+   [
+    236,
+    45,
+    459,
+    334
+   ],
+   [
+    231,
+    42,
+    459,
+    336
+   ]
+  ]
+ },
+ "CAM-065": {
+  "value": "A"
+ },
+ "Q066": {
+  "value": "C"
+ },
+ "Q067": {
+  "value": [
+   [
+    -0.04991295,
+    0.01079402,
+    0.99171225
+   ],
+   [
+    -0.04991298,
+    -0.17252073,
+    0.96721972
+   ],
+   [
+    -0.04980183,
+    -0.25323329,
+    0.95610392
+   ],
+   [
+    -0.00384988,
+    -0.23816231,
+    0.84330485
+   ],
+   [
+    0.06897895,
+    -0.21094197,
+    0.6395737
+   ],
+   [
+    0.13172498,
+    -0.18460127,
+    0.44242625
+   ],
+   [
+    0.15019027,
+    -0.17527391,
+    0.37261551
+   ]
+  ]
+ },
+ "Q068": {
+  "value": "B"
+ },
+ "Q069": {
+  "value": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    256,
+    84,
+    383,
+    158
+   ],
+   [
+    221,
+    72,
+    384,
+    147
+   ],
+   [
+    203,
+    54,
+    385,
+    129
+   ],
+   [
+    203,
+    54,
+    385,
+    129
+   ],
+   [
+    204,
+    53,
+    388,
+    129
+   ],
+   [
+    204,
+    51,
+    392,
+    130
+   ]
+  ]
+ },
+ "CAM-070": {
+  "value": "C"
+ },
+ "Q071": {
+  "value": "B"
+ },
+ "Q071-2": {
+  "value": "A"
+ },
+ "Q071-3": {
+  "value": "C"
+ },
+ "Q071-4": {
+  "value": "D"
+ },
+ "Q072": {
+  "value": 429
+ },
+ "Q074": {
+  "value": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    290,
+    66,
+    309,
+    302
+   ],
+   [
+    256,
+    72,
+    306,
+    314
+   ],
+   [
+    255,
+    74,
+    306,
+    317
+   ],
+   [
+    253,
+    80,
+    305,
+    327
+   ],
+   [
+    253,
+    82,
+    304,
+    330
+   ],
+   [
+    252,
+    88,
+    304,
+    338
+   ],
+   [
+    251,
+    92,
+    304,
+    344
+   ]
+  ]
+ },
+ "CAM-075": {
+  "value": "D"
+ },
+ "Q076": {
+  "value": "C"
+ },
+ "Q077": {
+  "value": [
+   [
+    0.26605399,
+    0.05089468,
+    1.00256034
+   ],
+   [
+    0.20971025,
+    0.05087602,
+    1.00827271
+   ],
+   [
+    0.11861219,
+    0.05087913,
+    1.00731514
+   ],
+   [
+    0.02082161,
+    0.05076451,
+    1.04240762
+   ],
+   [
+    -0.04145741,
+    0.05057296,
+    1.10105974
+   ],
+   [
+    -0.09493767,
+    0.05044027,
+    1.14169159
+   ],
+   [
+    -0.1227121,
+    0.05040372,
+    1.15287975
+   ]
+  ]
+ },
+ "Q078": {
+  "value": "C"
+ },
+ "Q079": {
+  "value": [
+   [
+    317,
+    175,
+    473,
+    298
+   ],
+   [
+    314,
+    175,
+    470,
+    297
+   ],
+   [
+    299,
+    174,
+    414,
+    297
+   ],
+   [
+    293,
+    174,
+    387,
+    296
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    314,
+    167,
+    406,
+    286
+   ],
+   [
+    267,
+    165,
+    400,
+    280
+   ]
+  ]
+ },
+ "CAM-080": {
+  "value": "B"
+ },
+ "Q083": {
+  "value": "B"
+ },
+ "Q084": {
+  "value": [
+   [
+    181,
+    287,
+    329,
+    354
+   ],
+   [
+    179,
+    289,
+    334,
+    356
+   ],
+   [
+    133,
+    286,
+    290,
+    355
+   ],
+   [
+    117,
+    285,
+    271,
+    354
+   ],
+   [
+    90,
+    294,
+    205,
+    353
+   ],
+   [
+    106,
+    294,
+    168,
+    350
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    269,
+    287,
+    324,
+    352
+   ]
+  ]
+ },
+ "CAM-085": {
+  "value": "D"
+ },
+ "Q086": {
+  "value": "B"
+ },
+ "Q087": {
+  "value": 414
+ },
+ "Q089": {
+  "value": [
+   [
+    118,
+    61,
+    353,
+    209
+   ],
+   [
+    119,
+    61,
+    357,
+    212
+   ],
+   [
+    171,
+    80,
+    404,
+    245
+   ],
+   [
+    197,
+    92,
+    420,
+    253
+   ],
+   [
+    318,
+    107,
+    444,
+    262
+   ],
+   [
+    374,
+    119,
+    441,
+    267
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    209,
+    151,
+    266,
+    301
+   ]
+  ]
+ },
+ "CAM-090": {
+  "value": "B"
+ },
+ "Q096": {
+  "value": "B"
+ },
+ "Q097": {
+  "value": [
+   [
+    -0.15073483,
+    -0.15970947,
+    0.9949873
+   ],
+   [
+    -0.06308095,
+    -0.08363858,
+    0.98076291
+   ],
+   [
+    0.02592921,
+    -0.03803423,
+    0.96606058
+   ],
+   [
+    0.10137196,
+    -0.05444382,
+    0.96584977
+   ],
+   [
+    0.14770122,
+    -0.11755143,
+    0.9867754
+   ],
+   [
+    0.21501568,
+    -0.16700371,
+    0.99492071
+   ],
+   [
+    0.2494186,
+    -0.17664548,
+    0.99942438
+   ]
+  ]
+ },
+ "Q098": {
+  "value": "C"
+ },
+ "Q099": {
+  "value": [
+   [
+    256,
+    171,
+    291,
+    227
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    317,
+    173,
+    368,
+    229
+   ],
+   [
+    327,
+    169,
+    379,
+    225
+   ],
+   [
+    353,
+    139,
+    407,
+    195
+   ],
+   [
+    362,
+    128,
+    415,
+    183
+   ],
+   [
+    384,
+    106,
+    438,
+    161
+   ],
+   [
+    403,
+    94,
+    456,
+    149
+   ]
+  ]
+ },
+ "CAM-100": {
+  "value": "A"
+ },
+ "Q101": {
+  "value": "A"
+ },
+ "Q103": {
+  "value": "A"
+ },
+ "Q104": {
+  "value": [
+   [
+    150,
+    55,
+    343,
+    319
+   ],
+   [
+    150,
+    55,
+    344,
+    319
+   ],
+   [
+    158,
+    55,
+    352,
+    320
+   ],
+   [
+    162,
+    55,
+    356,
+    320
+   ],
+   [
+    199,
+    58,
+    248,
+    290
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    357,
+    55,
+    423,
+    279
+   ],
+   [
+    299,
+    55,
+    426,
+    312
+   ]
+  ]
+ },
+ "CAM-105": {
+  "value": "C"
+ },
+ "Q107": {
+  "value": "W31"
+ },
+ "Q108": {
+  "value": "C"
+ },
+ "Q109": {
+  "value": [
+   [
+    314,
+    108,
+    458,
+    293
+   ],
+   [
+    323,
+    108,
+    448,
+    295
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    290,
+    109,
+    335,
+    301
+   ],
+   [
+    220,
+    110,
+    326,
+    301
+   ],
+   [
+    203,
+    110,
+    321,
+    300
+   ],
+   [
+    183,
+    109,
+    312,
+    294
+   ],
+   [
+    180,
+    109,
+    310,
+    289
+   ]
+  ]
+ },
+ "CAM-110": {
+  "value": "B"
+ },
+ "Q111": {
+  "value": "C"
+ },
+ "Q111-2": {
+  "value": "A"
+ },
+ "Q111-3": {
+  "value": "D"
+ },
+ "Q111-4": {
+  "value": "B"
+ },
+ "Q113": {
+  "value": "C"
+ },
+ "Q114": {
+  "value": [
+   [
+    138,
+    96,
+    185,
+    215
+   ],
+   [
+    138,
+    91,
+    185,
+    210
+   ],
+   [
+    122,
+    34,
+    193,
+    171
+   ],
+   [
+    135,
+    41,
+    228,
+    187
+   ],
+   [
+    258,
+    134,
+    299,
+    237
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    453,
+    156,
+    498,
+    264
+   ],
+   [
+    445,
+    160,
+    497,
+    267
+   ]
+  ]
+ },
+ "CAM-115": {
+  "value": "C"
+ },
+ "Q116": {
+  "value": "D"
+ },
+ "Q117": {
+  "value": [
+   [
+    0.09313481,
+    0.01477632,
+    0.99994493
+   ],
+   [
+    0.08767819,
+    -0.01055372,
+    0.99811455
+   ],
+   [
+    0.07247708,
+    -0.05442669,
+    0.99644506
+   ],
+   [
+    0.0451412,
+    -0.10380681,
+    0.99723534
+   ],
+   [
+    0.01912672,
+    -0.13662224,
+    0.99980911
+   ],
+   [
+    0.00946814,
+    -0.14669709,
+    1.00103565
+   ],
+   [
+    0.00938618,
+    -0.1467786,
+    1.00104657
+   ]
+  ]
+ },
+ "Q118": {
+  "value": "A"
+ },
+ "Q119": {
+  "value": [
+   [
+    131,
+    175,
+    385,
+    235
+   ],
+   [
+    131,
+    174,
+    367,
+    235
+   ],
+   [
+    131,
+    175,
+    270,
+    234
+   ],
+   [
+    131,
+    186,
+    234,
+    233
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    304,
+    62,
+    342,
+    145
+   ],
+   [
+    247,
+    50,
+    332,
+    190
+   ]
+  ]
+ },
+ "CAM-120": {
+  "value": "D"
+ },
+ "Q122": {
+  "value": 360
+ },
+ "Q123": {
+  "value": "B"
+ },
+ "Q124": {
+  "value": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    349,
+    230,
+    379,
+    281
+   ],
+   [
+    265,
+    142,
+    376,
+    296
+   ],
+   [
+    263,
+    149,
+    341,
+    292
+   ],
+   [
+    248,
+    158,
+    266,
+    303
+   ],
+   [
+    228,
+    156,
+    263,
+    313
+   ],
+   [
+    209,
+    143,
+    262,
+    305
+   ],
+   [
+    234,
+    138,
+    274,
+    288
+   ]
+  ]
+ },
+ "CAM-125": {
+  "value": "A"
+ },
+ "Q126": {
+  "value": "A"
+ },
+ "Q126-2": {
+  "value": "D"
+ },
+ "Q126-3": {
+  "value": "B"
+ },
+ "Q126-4": {
+  "value": "C"
+ },
+ "Q127": {
+  "value": [
+   [
+    -0.24817249,
+    0.11790006,
+    1.00060007
+   ],
+   [
+    -0.1458065,
+    0.09308433,
+    1.00771249
+   ],
+   [
+    0.10743605,
+    0.03169279,
+    1.02530783
+   ],
+   [
+    0.34752802,
+    -0.02651077,
+    1.04198948
+   ],
+   [
+    0.4534199,
+    -0.05218127,
+    1.04934687
+   ],
+   [
+    0.51935607,
+    -0.06816563,
+    1.05392813
+   ],
+   [
+    0.52908016,
+    -0.07052297,
+    1.05460376
+   ]
+  ]
+ },
+ "Q128": {
+  "value": "A"
+ },
+ "Q129": {
+  "value": [
+   [
+    32,
+    108,
+    195,
+    328
+   ],
+   [
+    44,
+    106,
+    205,
+    325
+   ],
+   [
+    179,
+    151,
+    222,
+    293
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    379,
+    37,
+    496,
+    258
+   ],
+   [
+    365,
+    32,
+    517,
+    254
+   ],
+   [
+    385,
+    23,
+    554,
+    248
+   ],
+   [
+    392,
+    21,
+    562,
+    247
+   ]
+  ]
+ },
+ "Q133": {
+  "value": "A"
+ },
+ "Q134": {
+  "value": [
+   [
+    200,
+    50,
+    370,
+    344
+   ],
+   [
+    205,
+    51,
+    376,
+    330
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    200,
+    35,
+    318,
+    333
+   ],
+   [
+    199,
+    38,
+    365,
+    348
+   ],
+   [
+    200,
+    44,
+    380,
+    346
+   ],
+   [
+    203,
+    47,
+    381,
+    343
+   ]
+  ]
+ },
+ "CAM-135": {
+  "value": "C"
+ },
+ "Q136": {
+  "value": "B"
+ },
+ "Q136-2": {
+  "value": "D"
+ },
+ "Q136-3": {
+  "value": "C"
+ },
+ "Q136-4": {
+  "value": "A"
+ },
+ "Q138": {
+  "value": "D"
+ },
+ "Q139": {
+  "value": [
+   [
+    249,
+    207,
+    285,
+    325
+   ],
+   [
+    235,
+    206,
+    272,
+    324
+   ],
+   [
+    175,
+    225,
+    233,
+    308
+   ],
+   [
+    160,
+    240,
+    202,
+    298
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    185,
+    157,
+    246,
+    181
+   ],
+   [
+    144,
+    115,
+    247,
+    174
+   ]
+  ]
+ },
+ "Q141": {
+  "value": "B"
+ },
+ "Q144": {
+  "value": [
+   [
+    205,
+    239,
+    269,
+    277
+   ],
+   [
+    205,
+    238,
+    268,
+    277
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    236,
+    155,
+    289,
+    200
+   ],
+   [
+    341,
+    166,
+    406,
+    204
+   ],
+   [
+    341,
+    167,
+    406,
+    204
+   ],
+   [
+    342,
+    167,
+    406,
+    205
+   ],
+   [
+    332,
+    111,
+    396,
+    164
+   ]
+  ]
+ },
+ "CAM-145": {
+  "value": "B"
+ },
+ "Q149": {
+  "value": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    254,
+    89,
+    285,
+    129
+   ],
+   [
+    246,
+    83,
+    289,
+    128
+   ],
+   [
+    291,
+    73,
+    313,
+    128
+   ],
+   [
+    298,
+    73,
+    322,
+    128
+   ],
+   [
+    302,
+    73,
+    329,
+    128
+   ],
+   [
+    302,
+    75,
+    326,
+    128
+   ]
+  ]
+ },
+ "CAM-150": {
+  "value": "C"
+ },
+ "Q152": {
+  "value": 381
+ },
+ "Q153": {
+  "value": "B"
+ },
+ "Q154": {
+  "value": [
+   [
+    269,
+    37,
+    437,
+    281
+   ],
+   [
+    267,
+    36,
+    436,
+    280
+   ],
+   [
+    258,
+    32,
+    423,
+    275
+   ],
+   [
+    255,
+    30,
+    414,
+    274
+   ],
+   [
+    242,
+    24,
+    314,
+    268
+   ],
+   [
+    237,
+    22,
+    279,
+    205
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    333,
+    28,
+    375,
+    198
+   ]
+  ]
+ },
+ "CAM-155": {
+  "value": "D"
+ },
+ "Q157": {
+  "value": [
+   [
+    0.15286913,
+    0.07306626,
+    1.0
+   ],
+   [
+    0.15286906,
+    0.05828225,
+    0.99758641
+   ],
+   [
+    0.14589065,
+    0.02843431,
+    0.94490076
+   ],
+   [
+    0.12804237,
+    -0.05881477,
+    0.93732581
+   ],
+   [
+    0.12495475,
+    -0.10951728,
+    0.98024551
+   ],
+   [
+    0.12505295,
+    -0.08826307,
+    0.98405788
+   ],
+   [
+    0.12505295,
+    -0.08826307,
+    0.98405788
+   ]
+  ]
+ },
+ "Q158": {
+  "value": "D"
+ },
+ "Q159": {
+  "value": [
+   [
+    414,
+    226,
+    452,
+    275
+   ],
+   [
+    413,
+    222,
+    452,
+    273
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    390,
+    49,
+    416,
+    103
+   ],
+   [
+    385,
+    37,
+    423,
+    89
+   ],
+   [
+    389,
+    50,
+    427,
+    100
+   ],
+   [
+    390,
+    62,
+    428,
+    112
+   ]
+  ]
+ },
+ "Q161": {
+  "value": "C"
+ },
+ "Q161-2": {
+  "value": "B"
+ },
+ "Q161-3": {
+  "value": "A"
+ },
+ "Q161-4": {
+  "value": "D"
+ },
+ "Q162": {
+  "value": 151
+ },
+ "Q164": {
+  "value": [
+   [
+    392,
+    151,
+    419,
+    268
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    189,
+    163,
+    371,
+    344
+   ],
+   [
+    189,
+    68,
+    424,
+    344
+   ],
+   [
+    190,
+    61,
+    436,
+    344
+   ],
+   [
+    184,
+    65,
+    404,
+    344
+   ],
+   [
+    137,
+    64,
+    362,
+    344
+   ],
+   [
+    129,
+    64,
+    356,
+    344
+   ]
+  ]
+ },
+ "CAM-165": {
+  "value": "A"
+ },
+ "Q166": {
+  "value": "B"
+ },
+ "Q167": {
+  "value": 311
+ },
+ "Q168": {
+  "value": "A"
+ },
+ "Q168-2": {
+  "value": "D"
+ },
+ "Q168-3": {
+  "value": "C"
+ },
+ "Q168-4": {
+  "value": "B"
+ },
+ "Q169": {
+  "value": [
+   [
+    96,
+    202,
+    205,
+    293
+   ],
+   [
+    97,
+    206,
+    206,
+    292
+   ],
+   [
+    99,
+    205,
+    140,
+    287
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    125,
+    131,
+    211,
+    215
+   ],
+   [
+    105,
+    110,
+    221,
+    196
+   ],
+   [
+    148,
+    103,
+    264,
+    192
+   ],
+   [
+    157,
+    104,
+    273,
+    193
+   ]
+  ]
+ },
+ "CAM-170": {
+  "value": "B"
+ },
+ "Q171": {
+  "value": "D"
+ },
+ "Q172": {
+  "value": 234
+ },
+ "Q173": {
+  "value": "D"
+ },
+ "Q174": {
+  "value": [
+   [
+    186,
+    94,
+    385,
+    295
+   ],
+   [
+    186,
+    94,
+    385,
+    295
+   ],
+   [
+    189,
+    96,
+    389,
+    292
+   ],
+   [
+    187,
+    93,
+    397,
+    294
+   ],
+   [
+    168,
+    75,
+    312,
+    314
+   ],
+   [
+    172,
+    140,
+    263,
+    310
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    328,
+    132,
+    405,
+    307
+   ]
+  ]
+ },
+ "CAM-175": {
+  "value": "C"
+ },
+ "Q176": {
+  "value": "B"
+ },
+ "Q176-2": {
+  "value": "C"
+ },
+ "Q176-3": {
+  "value": "A"
+ },
+ "Q176-4": {
+  "value": "D"
+ },
+ "Q177": {
+  "value": 530
+ },
+ "Q178": {
+  "value": "D"
+ },
+ "Q179": {
+  "value": [
+   [
+    118,
+    196,
+    151,
+    228
+   ],
+   [
+    139,
+    224,
+    172,
+    256
+   ],
+   [
+    237,
+    179,
+    269,
+    211
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    360,
+    211,
+    393,
+    244
+   ],
+   [
+    390,
+    261,
+    424,
+    294
+   ],
+   [
+    460,
+    193,
+    495,
+    227
+   ],
+   [
+    507,
+    160,
+    542,
+    195
+   ]
+  ]
+ },
+ "CAM-180": {
+  "value": "D"
+ },
+ "Q181": {
+  "value": "C"
+ },
+ "Q182": {
+  "value": 398
+ },
+ "Q183": {
+  "value": "A"
+ },
+ "Q184": {
+  "value": [
+   [
+    178,
+    119,
+    375,
+    184
+   ],
+   [
+    176,
+    109,
+    375,
+    176
+   ],
+   [
+    174,
+    108,
+    269,
+    171
+   ],
+   [
+    173,
+    116,
+    220,
+    178
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    344,
+    83,
+    394,
+    133
+   ],
+   [
+    223,
+    72,
+    399,
+    138
+   ],
+   [
+    175,
+    62,
+    402,
+    132
+   ]
+  ]
+ },
+ "CAM-185": {
+  "value": "A"
+ },
+ "Q186": {
+  "value": "D"
+ },
+ "Q187": {
+  "value": 210
+ },
+ "Q188": {
+  "value": "D"
+ },
+ "Q188-2": {
+  "value": "C"
+ },
+ "Q188-3": {
+  "value": "B"
+ },
+ "Q188-4": {
+  "value": "A"
+ },
+ "Q189": {
+  "value": [
+   [
+    161,
+    241,
+    251,
+    299
+   ],
+   [
+    161,
+    232,
+    251,
+    288
+   ],
+   [
+    202,
+    76,
+    297,
+    116
+   ],
+   [
+    227,
+    45,
+    324,
+    82
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    355,
+    97,
+    433,
+    123
+   ],
+   [
+    392,
+    217,
+    476,
+    262
+   ],
+   [
+    399,
+    234,
+    483,
+    281
+   ]
+  ]
+ },
+ "CAM-190": {
+  "value": "D"
+ },
+ "Q191": {
+  "value": "D"
+ },
+ "Q192": {
+  "value": 196
+ },
+ "Q193": {
+  "value": "D"
+ },
+ "Q193-2": {
+  "value": "C"
+ },
+ "Q193-3": {
+  "value": "A"
+ },
+ "Q193-4": {
+  "value": "B"
+ },
+ "CAM-195": {
+  "value": "B"
+ },
+ "Q196": {
+  "value": "B"
+ },
+ "Q197": {
+  "value": 185
+ },
+ "Q198": {
+  "value": "C"
+ },
+ "Q199": {
+  "value": [
+   [
+    195,
+    114,
+    403,
+    239
+   ],
+   [
+    193,
+    118,
+    401,
+    234
+   ],
+   [
+    196,
+    128,
+    410,
+    206
+   ],
+   [
+    200,
+    130,
+    412,
+    207
+   ],
+   [
+    210,
+    139,
+    437,
+    231
+   ],
+   [
+    227,
+    144,
+    437,
+    248
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    256,
+    158,
+    431,
+    273
+   ]
+  ]
+ },
+ "CAM-200": {
+  "value": "A"
+ },
+ "MX01B": {
+  "value": "left"
+ },
+ "MX02A": {
+  "value": "67"
+ },
+ "MX04A": {
+  "value": "6"
+ },
+ "MX06A": {
+  "value": "7"
+ },
+ "MX08A": {
+  "value": "76"
+ },
+ "MX09B": {
+  "value": "opposite"
+ },
+ "MX10B": {
+  "value": "right"
+ },
+ "MX11B": {
+  "value": "together"
+ },
+ "DESC-U02": {
+  "value": "A taxi approaches the intersection, then turns toward screen right, exposing its side.",
+  "facts": [
+   "Motor vehicle turning at a junction",
+   "A body approaches and turns to the right",
+   "View transitions from front to side"
+  ]
+ },
+ "DESC-N03": {
+  "value": "Two gondolas move in opposite directions with the nearer going right and the farther going left, overlapping briefly before separating on opposite sides.",
+  "facts": [
+   "Two suspended cable cars",
+   "Two objects pass each other in opposite directions",
+   "Near one goes right, far one left"
+  ]
+ },
+ "DESC-HF01": {
+  "value": "A gripper closes on a block, lifts it and carries it along.",
+  "facts": [
+   "A gripper with a block",
+   "closes on and lifts the block",
+   "the block moves with the gripper afterward"
+  ]
+ },
+ "DESC-I05": {
+  "value": "A person pulls a round door outward and swings it to the left, exposing the opening behind it.",
+  "facts": [
+   "A circular door or lid",
+   "swings open toward the viewer",
+   "moves to screen left, opening up the round space behind it"
+  ]
+ },
+ "DESC-HF03": {
+  "value": "A player dribbles a basketball, then shoots it in a high arc through the hoop.",
+  "facts": [
+   "Player shooting a basketball",
+   "Low bounces then a high arc",
+   "Ball passes through hoop after the release"
+  ]
+ },
+ "DESC-HF06": {
+  "value": "A fox, a hare and a bird cross a fallen log from left to right, with the fox first, the hare next and the bird last.",
+  "facts": [
+   "Fox or dog, hare or rabbit, and bird",
+   "Three bodies cross a common point from left to right",
+   "Four-legged runner, hopping runner, flying animal in order"
+  ]
+ },
+ "DESC-I07": {
+  "value": "The partly raised lid of a grand piano swings higher about its hinge and comes to rest with the free corner elevated.",
+  "facts": [
+   "Grand piano lid",
+   "A broad panel hinges up",
+   "The free end stays high"
+  ]
+ },
+ "DESC-R04": {
+  "value": "A placement head turns a chip into alignment, lowers it onto the board and retreats.",
+  "facts": [
+   "Pick-and-place head and chip over a board",
+   "A part rotates and is placed downward",
+   "Aligns before placement, then retracts"
+  ]
+ },
+ "DESC-G05": {
+  "value": "A fox and a rabbit run right with the fox chasing the rabbit, which emerges first from behind the trees.",
+  "facts": [
+   "A fox and a rabbit",
+   "run right with the fox chasing the rabbit",
+   "which emerges first from behind the trees"
+  ]
+ },
+ "DESC-G01": {
+  "value": "A basketball player dribbles while moving right, bouncing the ball repeatedly from the floor back to the hand.",
+  "facts": [
+   "A basketball player",
+   "dribbles while moving right",
+   "bouncing the ball repeatedly from the floor back to the hand"
+  ]
+ },
+ "DESC-G08": {
+  "value": "A cook tosses and flips a pancake twice, catching it in the pan first and landing it on the plate the second time.",
+  "facts": [
+   "A cook",
+   "tosses and flips a pancake twice",
+   "catching it in the pan first and landing it on the plate the second time"
+  ]
+ },
+ "DESC-MX10": {
+  "value": "A person and a bear travel toward screen right, with the person carrying the bear on their back.",
+  "facts": [
+   "A person and a bear",
+   "travel toward screen right",
+   "with the person carrying the bear on their back"
+  ]
+ },
+ "DESC-B19": {
+  "value": "A three-dot figure jumps repeatedly, spreading its feet apart and bringing them back together.",
+  "facts": [
+   "A three-point figure or a person represented by points",
+   "makes repeated jumps or performs jumping jacks",
+   "the two lower points or feet spread apart and come back together"
+  ]
+ },
+ "DESC-D03": {
+  "value": "A notched disc translates while spinning clockwise, reaching its highest point before its lowest.",
+  "facts": [
+   "A notched disc",
+   "translates while spinning clockwise",
+   "reaching its highest point before its lowest"
+  ]
+ },
+ "DESC-B07": {
+  "value": "A subset of dots moves consistently to the left, while the remaining dots scatter in different directions.",
+  "facts": [
+   "A subset of dots",
+   "moves consistently to the left",
+   "while the remaining dots scatter in different directions"
+  ]
+ },
+ "DESC-B11": {
+  "value": "Two dots move in synchrony at a constant separation, specifically the first and third from the top at the start.",
+  "facts": [
+   "Two dots",
+   "move in synchrony at a constant separation",
+   "specifically the first and third from the top at the start"
+  ]
+ },
+ "DESC-B15": {
+  "value": "A pair of dots has one dot traveling straight to the left, while the other circles it counterclockwise.",
+  "facts": [
+   "A pair of dots",
+   "has one dot traveling straight to the left",
+   "while the other circles it counterclockwise"
+  ]
+ },
+ "DESC-B23": {
+  "value": "Two point-light figures walk toward and past each other, with the one from the right raising a hand overhead after passing.",
+  "facts": [
+   "Two point-light figures",
+   "walk toward and past each other",
+   "with the one from the right raising a hand overhead after passing"
+  ]
+ },
+ "DESC-B27": {
+  "value": "Four point-light figures walk in place, pausing briefly before resuming.",
+  "facts": [
+   "Four point-light figures",
+   "walk in place",
+   "pausing briefly before resuming"
+  ]
+ },
+ "DESC-B31": {
+  "value": "Three dots move together along separate straight segments, changing direction at vertices to trace the edges of a solid.",
+  "facts": [
+   "Three dots",
+   "move together along separate straight segments",
+   "changing direction at vertices to trace the edges of a solid"
+  ]
+ },
+ "DESC-D01": {
+  "value": "A perforated plate translates back and forth in the plane, with two holes and a notch moving along with it.",
+  "facts": [
+   "A perforated plate",
+   "translates back and forth in the plane",
+   "with two holes and a notch moving along with it"
+  ]
+ },
+ "DESC-P01": {
+  "value": "Two plates turn from a front view to an oblique view and back, with the left one looking much narrower during the turn.",
+  "facts": [
+   "Two plates",
+   "turn from a front view to an oblique view and back",
+   "with the left one looking much narrower during the turn"
+  ]
+ },
+ "DESC-P04": {
+  "value": "Two extruded letter Fs rotate back and forth to face the viewer again, with the left letter remaining mirror reversed.",
+  "facts": [
+   "Two extruded letter Fs",
+   "rotate back and forth to face the viewer again",
+   "with the left letter remaining mirror reversed"
+  ]
+ },
+ "DESC-P06": {
+  "value": "A pointer turns around a vertical axis, sweeping a horizontal arc with its tip.",
+  "facts": [
+   "A pointer",
+   "turns around a vertical axis",
+   "sweeping a horizontal arc with its tip"
+  ]
+ },
+ "DESC-P02": {
+  "value": "Five distinct solids rotate in place, remaining in two rows of three above and two below.",
+  "facts": [
+   "Five distinct solids",
+   "rotate in place",
+   "remaining in two rows of three above and two below"
+  ]
+ },
+ "DESC-P05": {
+  "value": "A notched disc rotates counterclockwise around its center, taking the notch around a full turn.",
+  "facts": [
+   "A notched disc",
+   "rotates counterclockwise around its center",
+   "taking the notch around a full turn"
+  ]
+ },
+ "DESC-P07": {
+  "value": "An L shape on a grid translates without turning, ending up above and to the left of its starting point.",
+  "facts": [
+   "An L shape on a grid",
+   "translates without turning",
+   "ending up above and to the left of its starting point"
+  ]
+ },
+ "DESC-P08": {
+  "value": "An L shape on a grid turns clockwise by about a quarter turn, while moving downward overall.",
+  "facts": [
+   "An L shape on a grid",
+   "turns clockwise by about a quarter turn",
+   "while moving downward overall"
+  ]
+ },
+ "DESC-P09": {
+  "value": "The same stepped block in two views moves and turns in space, exposing its top and side surfaces.",
+  "facts": [
+   "The same stepped block in two views",
+   "moves and turns in space",
+   "exposing its top and side surfaces"
+  ]
+ },
+ "DESC-P10": {
+  "value": "A stepped block shown in two views changes orientation and position, with its markers moving rigidly with it.",
+  "facts": [
+   "A stepped block shown in two views",
+   "changes orientation and position",
+   "with its markers moving rigidly with it"
+  ]
+ },
+ "DESC-D04": {
+  "value": "An upper disc and a lower square move horizontally back and forth, with the lower square reversing more often.",
+  "facts": [
+   "An upper disc and a lower square",
+   "move horizontally back and forth",
+   "with the lower square reversing more often"
+  ]
+ },
+ "DESC-P13": {
+  "value": "The posts and the stepped block shift together in the first part, but only the block moves in the second.",
+  "facts": [
+   "The posts and the stepped block",
+   "shift together in the first part",
+   "but only the block moves in the second"
+  ]
+ },
+ "DESC-P14": {
+  "value": "A notched disc rotates about its center, while three holes slide back and forth together relative to the disc.",
+  "facts": [
+   "A notched disc",
+   "rotates about its center",
+   "while three holes slide back and forth together relative to the disc"
+  ]
+ },
+ "DESC-D02": {
+  "value": "The letters E and T travel back and forth as a pair, with E remaining to the left of T.",
+  "facts": [
+   "The letters E and T",
+   "travel back and forth as a pair",
+   "with E remaining to the left of T"
+  ]
+ },
+ "DESC-P03": {
+  "value": "Three extruded characters turn together and back again, keeping the left-to-right order NP5.",
+  "facts": [
+   "Three extruded characters",
+   "turn together and back again",
+   "keeping the left-to-right order NP5"
+  ]
+ },
+ "DESC-V01": {
+  "value": "A string of characters moves horizontally past a narrow window, revealing portions of the code VN24.",
+  "facts": [
+   "A string of characters",
+   "moves horizontally past a narrow window",
+   "revealing portions of the code VN24"
+  ]
+ },
+ "DESC-V02": {
+  "value": "Two rows of text with arrows slide back and forth horizontally, with the top arrow pointing left and the bottom one right.",
+  "facts": [
+   "Two rows of text with arrows",
+   "slide back and forth horizontally",
+   "with the top arrow pointing left and the bottom one right"
+  ]
+ },
+ "DESC-V03": {
+  "value": "Two pairs of characters slide into and out of view in succession, showing M7 first and S9 second.",
+  "facts": [
+   "Two pairs of characters",
+   "slide into and out of view in succession",
+   "showing M7 first and S9 second"
+  ]
+ },
+ "DESC-P12": {
+  "value": "Two notched discs pass behind an occluder and exchange sides, with the clockwise disc moving from left to right.",
+  "facts": [
+   "Two notched discs",
+   "pass behind an occluder and exchange sides",
+   "with the clockwise disc moving from left to right"
+  ]
+ },
+ "DESC-P11": {
+  "value": "A notched disc moves from right to left while turning, disappearing behind a panel and emerging on the other side.",
+  "facts": [
+   "A notched disc",
+   "moves from right to left while turning",
+   "disappearing behind a panel and emerging on the other side"
+  ]
+ },
+ "DESC-MX01": {
+  "value": "A rider and a bear travel toward screen left, with the bear carrying the person on its back.",
+  "facts": [
+   "A rider and a bear",
+   "travel toward screen left",
+   "with the bear carrying the person on its back"
+  ]
+ },
+ "DESC-MX02": {
+  "value": "The digits 6 and 7 bob up and down in opposition, with 6 staying on the left.",
+  "facts": [
+   "The digits 6 and 7",
+   "bob up and down in opposition",
+   "with 6 staying on the left"
+  ]
+ },
+ "DESC-MX04": {
+  "value": "The digits 6 and 7 bob and exchange sides, with 6 passing in front of 7.",
+  "facts": [
+   "The digits 6 and 7",
+   "bob and exchange sides",
+   "with 6 passing in front of 7"
+  ]
+ },
+ "DESC-MX06": {
+  "value": "The digits 6 and 7 bob and exchange sides, with 7 passing in front of 6.",
+  "facts": [
+   "The digits 6 and 7",
+   "bob and exchange sides",
+   "with 7 passing in front of 6"
+  ]
+ },
+ "DESC-MX08": {
+  "value": "The digits 7 and 6 bob up and down in opposition, with 7 staying on the left.",
+  "facts": [
+   "The digits 7 and 6",
+   "bob up and down in opposition",
+   "with 7 staying on the left"
+  ]
+ },
+ "DESC-MX09": {
+  "value": "The digits 6 and 7 cross and exchange sides, ending with one rising as the other falls.",
+  "facts": [
+   "The digits 6 and 7",
+   "cross and exchange sides",
+   "ending with one rising as the other falls"
+  ]
+ },
+ "DESC-MX11": {
+  "value": "The digits 6 and 7 cross and exchange sides, ending with both rising and falling together.",
+  "facts": [
+   "The digits 6 and 7",
+   "cross and exchange sides",
+   "ending with both rising and falling together"
+  ]
+ },
+ "DESC-G02": {
+  "value": "A gear and linkage convert rotation into the vertical reciprocating motion of a press, making two downstrokes and returns to the top.",
+  "facts": [
+   "A gear and linkage",
+   "convert rotation into the vertical reciprocating motion of a press",
+   "making two downstrokes and returns to the top"
+  ]
+ },
+ "DESC-G03": {
+  "value": "A person lifts a cup from the table, before two slices of toast pop up in succession.",
+  "facts": [
+   "A person",
+   "lifts a cup from the table",
+   "before two slices of toast pop up in succession"
+  ]
+ },
+ "DESC-G04": {
+  "value": "A small school of fish changes height while swimming, with the leader on the left rising before diving.",
+  "facts": [
+   "A small school of fish",
+   "changes height while swimming",
+   "with the leader on the left rising before diving"
+  ]
+ },
+ "DESC-G06": {
+  "value": "A weightlifter thrusts a barbell from shoulder height to overhead, splitting the legs then bringing the feet back together.",
+  "facts": [
+   "A weightlifter",
+   "thrusts a barbell from shoulder height to overhead",
+   "splitting the legs then bringing the feet back together"
+  ]
+ },
+ "DESC-G07": {
+  "value": "A person with a ball cart pushes it to the right as the camera tracks along, coming to a real stop later than the apparent stop in the tracking shot.",
+  "facts": [
+   "A person with a ball cart",
+   "pushes it to the right as the camera tracks along",
+   "coming to a real stop later than the apparent stop in the tracking shot"
+  ]
+ },
+ "DESC-G09": {
+  "value": "A hand by a fan presses a switch on the worktop, after which the fan blades spin up.",
+  "facts": [
+   "A hand by a fan",
+   "presses a switch on the worktop",
+   "after which the fan blades spin up"
+  ]
+ },
+ "DESC-G10": {
+  "value": "A forklift approaches a load from the right, lifting it on its forks and then lowering it.",
+  "facts": [
+   "A forklift",
+   "approaches a load from the right",
+   "lifting it on its forks and then lowering it"
+  ]
+ },
+ "DESC-U01": {
+  "value": "The face of an upright panel gets wider, then narrows to a side view.",
+  "facts": [
+   "An upright panel",
+   "its visible face broadens",
+   "then it narrows toward an edge-on view"
+  ]
+ },
+ "DESC-U03": {
+  "value": "Two sets of train doors slide open and close again, with the left set briefly reversing while opening.",
+  "facts": [
+   "Two pairs of train or sliding doors",
+   "Two gaps open, then close",
+   "Only the left briefly reverses while opening"
+  ]
+ },
+ "DESC-U05": {
+  "value": "A suspended box lifts clear of the stacks, then grows wider as it comes toward the camera.",
+  "facts": [
+   "A suspended box or rectangular load",
+   "moves upward first",
+   "then grows noticeably wider or closer"
+  ]
+ },
+ "DESC-U06": {
+  "value": "Two lock gates swing apart about the outer hinges, with the right gate still moving after the left stops.",
+  "facts": [
+   "Pair of hinged gates",
+   "Two panels swing apart",
+   "Left stops first, right continues"
+  ]
+ },
+ "DESC-U07": {
+  "value": "A small tug and a plane move together with a short bar connecting them.",
+  "facts": [
+   "A large vehicle and a smaller one",
+   "travel together",
+   "a bar or short link stays between them"
+  ]
+ },
+ "DESC-R02": {
+  "value": "A low carrier moves under a rack, raises it, turns and sets it down farther to the right.",
+  "facts": [
+   "Mobile carrier underneath a rack",
+   "A load rises, moves across and lowers",
+   "Engage, lift, turn and set down in sequence"
+  ]
+ },
+ "DESC-R08": {
+  "value": "A small vehicle descends toward the right, then climbs while continuing to the right.",
+  "facts": [
+   "A vehicle or solid body",
+   "travels right and down",
+   "then turns upward while continuing right"
+  ]
+ },
+ "DESC-I02": {
+  "value": "A person seated in an office chair swivels with the chair from a rear to a side view, and settles in that position.",
+  "facts": [
+   "Person in a swivelling office chair",
+   "Occupied seat pivots and settles",
+   "Rear view to side view"
+  ]
+ },
+ "DESC-I06": {
+  "value": "A person sets a book on a book cart, then pushes the loaded cart to the right.",
+  "facts": [
+   "Book loaded on a library cart",
+   "Downward placement followed by rightward transport",
+   "Contact changes in the first half"
+  ]
+ },
+ "DESC-N02": {
+  "value": "A paddler repeatedly dips a paddle into the water and pulls it back, as the boat passes behind foreground posts and reappears.",
+  "facts": [
+   "Paddler in a boat",
+   "Repeated paddle strokes in a moving craft",
+   "Passes behind posts and reappears"
+  ]
+ },
+ "DESC-N05": {
+  "value": "A buoy on the water rocks from side to side, briefly disappearing behind a foreground sail and reappearing.",
+  "facts": [
+   "A floating buoy",
+   "A body rocks, is hidden and returns",
+   "Foreground sail occludes the rocking body"
+  ]
+ },
+ "DESC-N06": {
+  "value": "The blades turn clockwise around a hub that stays fixed to its support.",
+  "facts": [
+   "A rotor or a set of blades",
+   "turns clockwise",
+   "the hub stays in place relative to its support"
+  ]
+ },
+ "DESC-H01": {
+  "value": "A person steps up a flight of stairs toward screen right.",
+  "facts": [
+   "A person",
+   "takes a succession of steps upward",
+   "moves toward screen right while climbing"
+  ]
+ },
+ "DESC-H03": {
+  "value": "A dancer spins in place with a flaring skirt, raising the arms overhead and opening them out again.",
+  "facts": [
+   "Dancer with a flaring skirt",
+   "Upright figure spins on the spot",
+   "Arms up then spread"
+  ]
+ },
+ "DESC-H04": {
+  "value": "Two people facing each other pass a bouquet from the person on the right to the one on the left, with the recipient taking hold before the giver lets go.",
+  "facts": [
+   "Two people passing flowers",
+   "Something changes hands between two figures",
+   "Right to left, recipient grasps before release"
+  ]
+ },
+ "DESC-H07": {
+  "value": "A climber keeps the hand on screen left in place and reaches up to a higher hold with the other hand.",
+  "facts": [
+   "Person climbing",
+   "One arm extends upward, the other stays",
+   "Screen-left hand stays anchored, other reaches higher"
+  ]
+ },
+ "DESC-H08": {
+  "value": "A person on a rowing machine slides and pulls, then returns, with the seat and handle changing direction at different times.",
+  "facts": [
+   "Rowing action or exercise machine",
+   "Seated figure slides and pulls then returns",
+   "Seat and handle are out of phase"
+  ]
+ },
+ "DESC-HF02": {
+  "value": "The driver turns in four separate bursts to tighten a screw.",
+  "facts": [
+   "A driver tightening a screw",
+   "Stops and starts of a rotating part",
+   "Four separate turns or bursts"
+  ]
+ },
+ "DESC-HF04": {
+  "value": "A weightlifter brings a barbell to the shoulders and then lifts it overhead, catching it in a split stance before bringing the feet together.",
+  "facts": [
+   "Person lifting a barbell",
+   "A horizontal bar rises in two stages",
+   "Split stance then feet together"
+  ]
+ },
+ "DESC-HF05": {
+  "value": "A flat object arcs up and to the right and lands on the right.",
+  "facts": [
+   "A flat or disc-like object",
+   "flies up and to the right",
+   "comes down on the right side"
+  ]
+ },
+ "DESC-HF07": {
+  "value": "A school of small fish swims from right to left in front of a turtle, temporarily obscuring part of it.",
+  "facts": [
+   "Fish crossing a turtle",
+   "Small moving group passes a larger object",
+   "Group goes right to left and partly occludes the larger body"
+  ]
+ }
+}

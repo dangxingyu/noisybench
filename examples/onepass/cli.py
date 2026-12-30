@@ -75,8 +75,8 @@ def clean(root):
 
 
 def build_cx(root, s, env, model, instructions, prompt, pngs):
-    env["CODEX_HOME"] = str(root / "home/.codex")
-    f = Path(env["CODEX_HOME"]) / "instructions.md"
+    env.setdefault("CODEX_HOME", str(root / "home/.codex"))
+    f = root / "home/.codex/instructions.md"
     f.write_text(instructions, encoding="utf8")
     opts = [
         "exec",
@@ -145,6 +145,7 @@ def build_cc(root, s, env, model, instructions, prompt, pngs):
         OTEL_BLRP_EXPORT_TIMEOUT="1000",
         CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC="1",
         CLAUDE_CODE_SKIP_PROMPT_HISTORY="1",
+        DISABLE_AUTOUPDATER="1",
         API_TIMEOUT_MS="180000",
         CLAUDE_CODE_MAX_OUTPUT_TOKENS="8192",
     )
@@ -233,7 +234,7 @@ def parse_cx(events, last):
     return replies[0], usage, digest(thread)
 
 
-def parse_cc(events, model):
+def parse_cc(events, model, *, allow_warning=False):
     init = []
     messages = []
     final = []
@@ -282,13 +283,18 @@ def parse_cc(events, model):
     # A limit window can be named "overage" even when this event reports no extra usage.
     # Every event must explicitly confirm the current status. Never infer it from eligibility.
     check(
-        rates and all(v.get("status") == "allowed" and v.get("isUsingOverage") is False for v in rates),
+        rates
+        and all(
+            v.get("status") in (("allowed", "allowed_warning") if allow_warning else ("allowed",))
+            and v.get("isUsingOverage") is False
+            for v in rates
+        ),
         "overage_or_unconfirmed",
     )
     return text, result["usage"], digest(init[0])
 
 
-def collect(root, s, proc, model, iscx):
+def collect(root, s, proc, model, iscx, *, allow_warning=False):
     if proc.returncode:
         text = (proc.stdout[-3000:] + proc.stderr[-3000:]).decode("utf-8", "ignore").lower()
         for tag in (
@@ -330,7 +336,10 @@ def collect(root, s, proc, model, iscx):
         check(not (root / "home" / ".codex" / "auth.json").exists(), "changed_login")
     else:
         proof = check_claude(s, model)
-        answer, usage, session = parse_cc(events, model)
+        answer, usage, session = parse_cc(events, model, allow_warning=allow_warning)
+        if allow_warning:
+            rates = [e["rate_limit_info"] for e in events if e["type"] == "rate_limit_event"]
+            check(max(float(v.get("utilization") or 0) for v in rates) < 0.99, "allowance_low")
     check(
         answer
         and len(answer.encode()) <= 49152
@@ -366,7 +375,7 @@ def collect(root, s, proc, model, iscx):
     )
 
 
-def measure(client, model, instructions, prompt, pngs):
+def measure(client, model, instructions, prompt, pngs, *, local_login=False, allow_warning=False):
     check(os.environ.get("NOISYBENCH_RUN_CLI") == "yes", "explicit_opt_in_required")
     check(
         client in ("codex", "claude") and re.fullmatch("[A-Za-z0-9][.A-Za-z0-9_-]{1,88}", model), "model_name"
@@ -379,7 +388,8 @@ def measure(client, model, instructions, prompt, pngs):
     )
     iscx = client == "codex"
     key = "CODEX_ACCESS_TOKEN" if iscx else "CLAUDE_CODE_OAUTH_TOKEN"
-    check(bool(os.environ.get(key)), "missing_credential")
+    check(not local_login or iscx, "local_login_client")
+    check(local_login or bool(os.environ.get(key)), "missing_credential")
     exe = shutil.which(client)
     check(bool(exe), "missing_cli")
     with tempfile.TemporaryDirectory(prefix="trial-") as tmp:
@@ -395,10 +405,32 @@ def measure(client, model, instructions, prompt, pngs):
         )
         expected = b"codex-cli 0.179.0" if iscx else b"2.1.356"
         check(not version.returncode and version.stdout.strip().split(b" (")[0] == expected, "client_version")
+        if local_login:
+            # Explicit local ChatGPT mode. Leave subscription data in its existing home.
+            # Keep instructions, task files and CLI outputs inside the temporary root.
+            env["CODEX_HOME"] = str(Path.home() / ".codex")
+            status = subprocess.run(
+                [exe, "login", "status"],
+                cwd=root / "item",
+                env=env,
+                capture_output=True,
+                stdin=subprocess.DEVNULL,
+                timeout=20,
+            )
+            check(
+                not status.returncode
+                and b"logged in using chatgpt" in (status.stdout + status.stderr).lower(),
+                "chatgpt_login_required",
+            )
         with listen() as s:
             fn = build_cx if iscx else build_cc
             opts, body = fn(root, s, env, model, instructions, prompt, pngs)
-            env[key] = os.environ[key]
+            if local_login:
+                check(
+                    not any(k in env for k in ("OPENAI_API_KEY", "CODEX_API_KEY", key)), "credential_mixing"
+                )
+            else:
+                env[key] = os.environ[key]
             try:
                 proc = subprocess.run(
                     [exe, *opts], env=env, input=body, capture_output=True, cwd=root / "item", timeout=900
@@ -407,7 +439,7 @@ def measure(client, model, instructions, prompt, pngs):
                 raise RuntimeError("client_timeout") from None
             finally:
                 env.pop(key, None)
-        record = collect(root, s, proc, model, iscx)
+        record = collect(root, s, proc, model, iscx, allow_warning=allow_warning)
         record.update(client=expected.decode("ascii"), model=model, effort="high", images=len(pngs))
     check(not root.exists(), "temporary_cleanup")
     return record

@@ -1,0 +1,1333 @@
+model,dimension,subset,rounds,groups,inputs_per_round,score,invalid,empty,length_limit
+Claude Opus 5.5,cue,Body motion,1,13,13,76.923077,0,0,0
+Claude Opus 5.5,cue,Direction & displacement,1,22,25,37.500000,0,0,0
+Claude Opus 5.5,cue,Motion detection & grouping,1,14,14,71.428571,0,0,0
+Claude Opus 5.5,cue,Reading in motion,1,23,26,13.043478,1,0,0
+Claude Opus 5.5,cue,Relative motion,1,23,29,31.521739,0,0,0
+Claude Opus 5.5,cue,Rotation & pose,1,47,50,21.808511,1,0,0
+Claude Opus 5.5,cue,Shape from motion,1,33,33,72.727273,0,0,0
+Claude Opus 5.5,cue,Speed & repetition,1,7,7,14.285714,0,0,0
+Claude Opus 5.5,cue,Timing & synchrony,1,26,38,14.423077,0,0,0
+Claude Opus 5.5,cue,Tracking & occlusion,1,47,50,23.575785,1,0,0
+Claude Opus 5.5,response,axis,1,2,2,50.000000,0,0,0
+Claude Opus 5.5,response,boxes,1,28,28,14.701191,1,0,0
+Claude Opus 5.5,response,choice,1,163,193,44.631902,0,0,0
+Claude Opus 5.5,response,code,1,3,3,0.000000,1,0,0
+Claude Opus 5.5,response,count,1,2,2,0.000000,0,0,0
+Claude Opus 5.5,response,digits,1,2,2,0.000000,0,0,0
+Claude Opus 5.5,response,frame,1,13,13,7.692308,0,0,0
+Claude Opus 5.5,response,front,1,2,2,50.000000,0,0,0
+Claude Opus 5.5,response,half,1,2,2,50.000000,0,0,0
+Claude Opus 5.5,response,heading,1,2,2,0.000000,0,0,0
+Claude Opus 5.5,response,path3d,1,6,6,11.904762,0,0,0
+Claude Opus 5.5,response,phase,1,2,2,50.000000,0,0,0
+Claude Opus 5.5,response,point_track,1,2,2,0.000000,0,0,0
+Claude Opus 5.5,response,pose,1,4,4,0.000000,0,0,0
+Claude Opus 5.5,response,se2,1,2,2,0.000000,1,0,0
+Claude Opus 5.5,response,side,1,6,6,50.000000,0,0,0
+Claude Opus 5.5,response,slip,1,2,2,50.000000,0,0,0
+Claude Opus 5.5,response,spin,1,2,2,100.000000,0,0,0
+Claude Opus 5.5,response,text3,1,2,2,0.000000,0,0,0
+Claude Opus 5.5,response,text4,1,6,6,0.000000,0,0,0
+Claude Opus 5.5,response,translation2,1,2,2,0.000000,0,0,0
+Claude Opus 5.5,scene,B07,1,4,4,100.000000,0,0,0
+Claude Opus 5.5,scene,B11,1,4,4,100.000000,0,0,0
+Claude Opus 5.5,scene,B15,1,4,4,100.000000,0,0,0
+Claude Opus 5.5,scene,B19,1,4,4,100.000000,0,0,0
+Claude Opus 5.5,scene,B23,1,4,4,100.000000,0,0,0
+Claude Opus 5.5,scene,B27,1,4,4,75.000000,0,0,0
+Claude Opus 5.5,scene,B31,1,20,20,100.000000,0,0,0
+Claude Opus 5.5,scene,D01,1,2,2,50.000000,0,0,0
+Claude Opus 5.5,scene,D02,1,2,2,0.000000,0,0,0
+Claude Opus 5.5,scene,D03,1,2,2,0.000000,0,0,0
+Claude Opus 5.5,scene,D04,1,2,2,0.000000,0,0,0
+Claude Opus 5.5,scene,G01,1,4,4,75.000000,0,0,0
+Claude Opus 5.5,scene,G02,1,4,4,25.000000,0,0,0
+Claude Opus 5.5,scene,G03,1,4,4,25.000000,0,0,0
+Claude Opus 5.5,scene,G04,1,4,4,25.000000,0,0,0
+Claude Opus 5.5,scene,G05,1,4,4,25.000000,0,0,0
+Claude Opus 5.5,scene,G06,1,4,4,50.000000,0,0,0
+Claude Opus 5.5,scene,G07,1,4,4,0.000000,0,0,0
+Claude Opus 5.5,scene,G08,1,4,4,0.000000,0,0,0
+Claude Opus 5.5,scene,G09,1,4,4,0.000000,0,0,0
+Claude Opus 5.5,scene,G10,1,4,4,25.000000,0,0,0
+Claude Opus 5.5,scene,H01,1,3,3,33.966675,0,0,0
+Claude Opus 5.5,scene,H03,1,2,2,1.374773,0,0,0
+Claude Opus 5.5,scene,H04,1,4,4,30.963971,0,0,0
+Claude Opus 5.5,scene,H07,1,3,3,11.400210,0,0,0
+Claude Opus 5.5,scene,H08,1,4,7,36.054326,0,0,0
+Claude Opus 5.5,scene,HF01,1,5,8,2.655313,0,0,0
+Claude Opus 5.5,scene,HF02,1,5,5,6.041611,0,0,0
+Claude Opus 5.5,scene,HF03,1,5,8,20.000000,0,0,0
+Claude Opus 5.5,scene,HF04,1,5,5,61.903704,0,0,0
+Claude Opus 5.5,scene,HF05,1,5,8,5.000000,0,0,0
+Claude Opus 5.5,scene,HF06,1,4,7,50.000000,0,0,0
+Claude Opus 5.5,scene,HF07,1,5,5,25.846693,0,0,0
+Claude Opus 5.5,scene,I02,1,4,4,29.930676,0,0,0
+Claude Opus 5.5,scene,I05,1,4,4,2.767557,1,0,0
+Claude Opus 5.5,scene,I06,1,4,7,8.946562,0,0,0
+Claude Opus 5.5,scene,I07,1,5,5,25.804200,0,0,0
+Claude Opus 5.5,scene,MX01,1,1,1,0.000000,0,0,0
+Claude Opus 5.5,scene,MX02,1,1,1,0.000000,0,0,0
+Claude Opus 5.5,scene,MX04,1,1,1,0.000000,0,0,0
+Claude Opus 5.5,scene,MX06,1,1,1,100.000000,0,0,0
+Claude Opus 5.5,scene,MX08,1,1,1,0.000000,0,0,0
+Claude Opus 5.5,scene,MX09,1,1,1,100.000000,0,0,0
+Claude Opus 5.5,scene,MX10,1,1,1,0.000000,0,0,0
+Claude Opus 5.5,scene,MX11,1,1,1,0.000000,0,0,0
+Claude Opus 5.5,scene,N02,1,4,4,27.210486,0,0,0
+Claude Opus 5.5,scene,N03,1,4,7,9.821429,1,0,0
+Claude Opus 5.5,scene,N05,1,3,3,15.626893,0,0,0
+Claude Opus 5.5,scene,N06,1,3,6,8.470766,0,0,0
+Claude Opus 5.5,scene,P01,1,2,2,100.000000,0,0,0
+Claude Opus 5.5,scene,P02,1,2,2,0.000000,0,0,0
+Claude Opus 5.5,scene,P03,1,2,2,0.000000,0,0,0
+Claude Opus 5.5,scene,P04,1,2,2,0.000000,0,0,0
+Claude Opus 5.5,scene,P05,1,2,2,100.000000,0,0,0
+Claude Opus 5.5,scene,P06,1,2,2,50.000000,0,0,0
+Claude Opus 5.5,scene,P07,1,2,2,0.000000,0,0,0
+Claude Opus 5.5,scene,P08,1,2,2,0.000000,1,0,0
+Claude Opus 5.5,scene,P09,1,2,2,0.000000,0,0,0
+Claude Opus 5.5,scene,P10,1,2,2,0.000000,0,0,0
+Claude Opus 5.5,scene,P11,1,2,2,0.000000,0,0,0
+Claude Opus 5.5,scene,P12,1,2,2,50.000000,0,0,0
+Claude Opus 5.5,scene,P13,1,2,2,50.000000,0,0,0
+Claude Opus 5.5,scene,P14,1,2,2,50.000000,0,0,0
+Claude Opus 5.5,scene,R02,1,3,3,9.224123,0,0,0
+Claude Opus 5.5,scene,R04,1,4,4,4.728738,0,0,0
+Claude Opus 5.5,scene,R08,1,5,5,40.076453,0,0,0
+Claude Opus 5.5,scene,U01,1,5,5,46.166929,0,0,0
+Claude Opus 5.5,scene,U02,1,5,5,2.890181,0,0,0
+Claude Opus 5.5,scene,U03,1,4,7,33.298531,0,0,0
+Claude Opus 5.5,scene,U05,1,5,5,0.000000,0,0,0
+Claude Opus 5.5,scene,U06,1,4,7,13.969981,0,0,0
+Claude Opus 5.5,scene,U07,1,5,5,9.310382,0,0,0
+Claude Opus 5.5,scene,V01,1,2,2,0.000000,0,0,0
+Claude Opus 5.5,scene,V02,1,2,2,0.000000,0,0,0
+Claude Opus 5.5,scene,V03,1,2,2,0.000000,0,0,0
+Claude Opus 5.5,signal,dynamic,1,211,241,21.602189,3,0,0
+Claude Opus 5.5,signal,sparse,1,44,44,97.727273,0,0,0
+Claude Opus 5.5,tier,basic,1,92,92,58.695652,1,0,0
+Claude Opus 5.5,tier,cartoon,1,40,40,25.000000,0,0,0
+Claude Opus 5.5,tier,detailed,1,123,153,19.984243,2,0,0
+Claude Opus 5.6,cue,Body motion,1,13,13,76.923077,0,0,0
+Claude Opus 5.6,cue,Direction & displacement,1,22,25,34.090909,0,0,0
+Claude Opus 5.6,cue,Motion detection & grouping,1,14,14,71.428571,0,0,0
+Claude Opus 5.6,cue,Reading in motion,1,23,26,22.826087,0,0,0
+Claude Opus 5.6,cue,Relative motion,1,23,29,50.000000,0,0,0
+Claude Opus 5.6,cue,Rotation & pose,1,47,50,30.319149,2,0,0
+Claude Opus 5.6,cue,Shape from motion,1,33,33,81.818182,0,0,0
+Claude Opus 5.6,cue,Speed & repetition,1,7,7,28.571429,0,0,0
+Claude Opus 5.6,cue,Timing & synchrony,1,26,38,20.192308,2,0,0
+Claude Opus 5.6,cue,Tracking & occlusion,1,47,50,19.978326,12,0,0
+Claude Opus 5.6,response,axis,1,2,2,50.000000,0,0,0
+Claude Opus 5.6,response,boxes,1,28,28,11.213618,5,0,0
+Claude Opus 5.6,response,choice,1,163,193,50.920245,0,0,0
+Claude Opus 5.6,response,code,1,3,3,33.333333,0,0,0
+Claude Opus 5.6,response,count,1,2,2,50.000000,0,0,0
+Claude Opus 5.6,response,digits,1,2,2,0.000000,0,0,0
+Claude Opus 5.6,response,frame,1,13,13,15.384615,2,0,0
+Claude Opus 5.6,response,front,1,2,2,0.000000,0,0,0
+Claude Opus 5.6,response,half,1,2,2,100.000000,0,0,0
+Claude Opus 5.6,response,heading,1,2,2,50.000000,0,0,0
+Claude Opus 5.6,response,path3d,1,6,6,0.000000,6,0,0
+Claude Opus 5.6,response,phase,1,2,2,50.000000,0,0,0
+Claude Opus 5.6,response,point_track,1,2,2,0.000000,1,0,0
+Claude Opus 5.6,response,pose,1,4,4,0.000000,2,0,0
+Claude Opus 5.6,response,se2,1,2,2,0.000000,0,0,0
+Claude Opus 5.6,response,side,1,6,6,66.666667,0,0,0
+Claude Opus 5.6,response,slip,1,2,2,50.000000,0,0,0
+Claude Opus 5.6,response,spin,1,2,2,100.000000,0,0,0
+Claude Opus 5.6,response,text3,1,2,2,0.000000,0,0,0
+Claude Opus 5.6,response,text4,1,6,6,0.000000,0,0,0
+Claude Opus 5.6,response,translation2,1,2,2,0.000000,0,0,0
+Claude Opus 5.6,scene,B07,1,4,4,100.000000,0,0,0
+Claude Opus 5.6,scene,B11,1,4,4,100.000000,0,0,0
+Claude Opus 5.6,scene,B15,1,4,4,100.000000,0,0,0
+Claude Opus 5.6,scene,B19,1,4,4,100.000000,0,0,0
+Claude Opus 5.6,scene,B23,1,4,4,100.000000,0,0,0
+Claude Opus 5.6,scene,B27,1,4,4,100.000000,0,0,0
+Claude Opus 5.6,scene,B31,1,20,20,100.000000,0,0,0
+Claude Opus 5.6,scene,D01,1,2,2,50.000000,0,0,0
+Claude Opus 5.6,scene,D02,1,2,2,0.000000,0,0,0
+Claude Opus 5.6,scene,D03,1,2,2,0.000000,0,0,0
+Claude Opus 5.6,scene,D04,1,2,2,50.000000,0,0,0
+Claude Opus 5.6,scene,G01,1,4,4,25.000000,0,0,0
+Claude Opus 5.6,scene,G02,1,4,4,25.000000,0,0,0
+Claude Opus 5.6,scene,G03,1,4,4,25.000000,0,0,0
+Claude Opus 5.6,scene,G04,1,4,4,25.000000,0,0,0
+Claude Opus 5.6,scene,G05,1,4,4,25.000000,0,0,0
+Claude Opus 5.6,scene,G06,1,4,4,25.000000,0,0,0
+Claude Opus 5.6,scene,G07,1,4,4,0.000000,0,0,0
+Claude Opus 5.6,scene,G08,1,4,4,25.000000,0,0,0
+Claude Opus 5.6,scene,G09,1,4,4,25.000000,0,0,0
+Claude Opus 5.6,scene,G10,1,4,4,25.000000,0,0,0
+Claude Opus 5.6,scene,H01,1,3,3,34.254332,0,0,0
+Claude Opus 5.6,scene,H03,1,2,2,0.000000,1,0,0
+Claude Opus 5.6,scene,H04,1,4,4,50.000000,1,0,0
+Claude Opus 5.6,scene,H07,1,3,3,1.829852,1,0,0
+Claude Opus 5.6,scene,H08,1,4,7,36.006337,0,0,0
+Claude Opus 5.6,scene,HF01,1,5,8,45.766868,0,0,0
+Claude Opus 5.6,scene,HF02,1,5,5,26.041611,0,0,0
+Claude Opus 5.6,scene,HF03,1,5,8,25.084224,0,0,0
+Claude Opus 5.6,scene,HF04,1,5,5,40.793115,0,0,0
+Claude Opus 5.6,scene,HF05,1,5,8,25.000000,0,0,0
+Claude Opus 5.6,scene,HF06,1,4,7,62.500000,0,0,0
+Claude Opus 5.6,scene,HF07,1,5,5,7.230827,0,0,0
+Claude Opus 5.6,scene,I02,1,4,4,29.852447,0,0,0
+Claude Opus 5.6,scene,I05,1,4,4,27.119327,0,0,0
+Claude Opus 5.6,scene,I06,1,4,7,31.250000,1,0,0
+Claude Opus 5.6,scene,I07,1,5,5,22.936721,1,0,0
+Claude Opus 5.6,scene,MX01,1,1,1,0.000000,0,0,0
+Claude Opus 5.6,scene,MX02,1,1,1,0.000000,0,0,0
+Claude Opus 5.6,scene,MX04,1,1,1,0.000000,0,0,0
+Claude Opus 5.6,scene,MX06,1,1,1,0.000000,0,0,0
+Claude Opus 5.6,scene,MX08,1,1,1,0.000000,0,0,0
+Claude Opus 5.6,scene,MX09,1,1,1,100.000000,0,0,0
+Claude Opus 5.6,scene,MX10,1,1,1,100.000000,0,0,0
+Claude Opus 5.6,scene,MX11,1,1,1,0.000000,0,0,0
+Claude Opus 5.6,scene,N02,1,4,4,1.903793,1,0,0
+Claude Opus 5.6,scene,N03,1,4,7,35.549460,1,0,0
+Claude Opus 5.6,scene,N05,1,3,3,49.044220,0,0,0
+Claude Opus 5.6,scene,N06,1,3,6,8.438677,0,0,0
+Claude Opus 5.6,scene,P01,1,2,2,50.000000,0,0,0
+Claude Opus 5.6,scene,P02,1,2,2,50.000000,0,0,0
+Claude Opus 5.6,scene,P03,1,2,2,0.000000,0,0,0
+Claude Opus 5.6,scene,P04,1,2,2,100.000000,0,0,0
+Claude Opus 5.6,scene,P05,1,2,2,100.000000,0,0,0
+Claude Opus 5.6,scene,P06,1,2,2,50.000000,0,0,0
+Claude Opus 5.6,scene,P07,1,2,2,0.000000,0,0,0
+Claude Opus 5.6,scene,P08,1,2,2,0.000000,0,0,0
+Claude Opus 5.6,scene,P09,1,2,2,0.000000,2,0,0
+Claude Opus 5.6,scene,P10,1,2,2,0.000000,0,0,0
+Claude Opus 5.6,scene,P11,1,2,2,0.000000,1,0,0
+Claude Opus 5.6,scene,P12,1,2,2,50.000000,0,0,0
+Claude Opus 5.6,scene,P13,1,2,2,100.000000,0,0,0
+Claude Opus 5.6,scene,P14,1,2,2,50.000000,0,0,0
+Claude Opus 5.6,scene,R02,1,3,3,73.494923,0,0,0
+Claude Opus 5.6,scene,R04,1,4,4,30.524699,0,0,0
+Claude Opus 5.6,scene,R08,1,5,5,20.000000,2,0,0
+Claude Opus 5.6,scene,U01,1,5,5,40.000000,1,0,0
+Claude Opus 5.6,scene,U02,1,5,5,2.872655,0,0,0
+Claude Opus 5.6,scene,U03,1,4,7,7.119810,0,0,0
+Claude Opus 5.6,scene,U05,1,5,5,20.000000,1,0,0
+Claude Opus 5.6,scene,U06,1,4,7,45.365020,1,0,0
+Claude Opus 5.6,scene,U07,1,5,5,21.080321,1,0,0
+Claude Opus 5.6,scene,V01,1,2,2,0.000000,0,0,0
+Claude Opus 5.6,scene,V02,1,2,2,0.000000,0,0,0
+Claude Opus 5.6,scene,V03,1,2,2,0.000000,0,0,0
+Claude Opus 5.6,signal,dynamic,1,211,241,27.554414,16,0,0
+Claude Opus 5.6,signal,sparse,1,44,44,100.000000,0,0,0
+Claude Opus 5.6,tier,basic,1,92,92,63.043478,3,0,0
+Claude Opus 5.6,tier,cartoon,1,40,40,22.500000,0,0,0
+Claude Opus 5.6,tier,detailed,1,123,153,28.568954,13,0,0
+DeepSeek V4.1 Flash 1214,cue,Body motion,1,13,13,38.461538,2,2,2
+DeepSeek V4.1 Flash 1214,cue,Direction & displacement,1,22,25,20.454545,0,0,0
+DeepSeek V4.1 Flash 1214,cue,Motion detection & grouping,1,14,14,50.000000,0,0,0
+DeepSeek V4.1 Flash 1214,cue,Reading in motion,1,23,26,17.391304,0,0,0
+DeepSeek V4.1 Flash 1214,cue,Relative motion,1,23,29,50.000000,0,0,0
+DeepSeek V4.1 Flash 1214,cue,Rotation & pose,1,47,50,28.191489,1,1,1
+DeepSeek V4.1 Flash 1214,cue,Shape from motion,1,33,33,39.393939,7,7,7
+DeepSeek V4.1 Flash 1214,cue,Speed & repetition,1,7,7,28.571429,0,0,0
+DeepSeek V4.1 Flash 1214,cue,Timing & synchrony,1,26,38,22.115385,1,1,1
+DeepSeek V4.1 Flash 1214,cue,Tracking & occlusion,1,47,50,20.093927,20,20,20
+DeepSeek V4.1 Flash 1214,response,axis,1,2,2,50.000000,0,0,0
+DeepSeek V4.1 Flash 1214,response,boxes,1,28,28,7.836234,16,16,16
+DeepSeek V4.1 Flash 1214,response,choice,1,163,193,37.576687,10,10,10
+DeepSeek V4.1 Flash 1214,response,code,1,3,3,0.000000,0,0,0
+DeepSeek V4.1 Flash 1214,response,count,1,2,2,0.000000,0,0,0
+DeepSeek V4.1 Flash 1214,response,digits,1,2,2,0.000000,0,0,0
+DeepSeek V4.1 Flash 1214,response,frame,1,13,13,7.692308,1,1,1
+DeepSeek V4.1 Flash 1214,response,front,1,2,2,0.000000,0,0,0
+DeepSeek V4.1 Flash 1214,response,half,1,2,2,50.000000,0,0,0
+DeepSeek V4.1 Flash 1214,response,heading,1,2,2,100.000000,0,0,0
+DeepSeek V4.1 Flash 1214,response,path3d,1,6,6,0.000000,4,4,4
+DeepSeek V4.1 Flash 1214,response,phase,1,2,2,100.000000,0,0,0
+DeepSeek V4.1 Flash 1214,response,point_track,1,2,2,0.000000,0,0,0
+DeepSeek V4.1 Flash 1214,response,pose,1,4,4,0.000000,0,0,0
+DeepSeek V4.1 Flash 1214,response,se2,1,2,2,0.000000,0,0,0
+DeepSeek V4.1 Flash 1214,response,side,1,6,6,50.000000,0,0,0
+DeepSeek V4.1 Flash 1214,response,slip,1,2,2,50.000000,0,0,0
+DeepSeek V4.1 Flash 1214,response,spin,1,2,2,50.000000,0,0,0
+DeepSeek V4.1 Flash 1214,response,text3,1,2,2,0.000000,0,0,0
+DeepSeek V4.1 Flash 1214,response,text4,1,6,6,0.000000,0,0,0
+DeepSeek V4.1 Flash 1214,response,translation2,1,2,2,0.000000,0,0,0
+DeepSeek V4.1 Flash 1214,scene,B07,1,4,4,25.000000,0,0,0
+DeepSeek V4.1 Flash 1214,scene,B11,1,4,4,100.000000,0,0,0
+DeepSeek V4.1 Flash 1214,scene,B15,1,4,4,100.000000,0,0,0
+DeepSeek V4.1 Flash 1214,scene,B19,1,4,4,100.000000,0,0,0
+DeepSeek V4.1 Flash 1214,scene,B23,1,4,4,100.000000,0,0,0
+DeepSeek V4.1 Flash 1214,scene,B27,1,4,4,0.000000,2,2,2
+DeepSeek V4.1 Flash 1214,scene,B31,1,20,20,35.000000,7,7,7
+DeepSeek V4.1 Flash 1214,scene,D01,1,2,2,50.000000,0,0,0
+DeepSeek V4.1 Flash 1214,scene,D02,1,2,2,50.000000,0,0,0
+DeepSeek V4.1 Flash 1214,scene,D03,1,2,2,50.000000,0,0,0
+DeepSeek V4.1 Flash 1214,scene,D04,1,2,2,0.000000,0,0,0
+DeepSeek V4.1 Flash 1214,scene,G01,1,4,4,25.000000,0,0,0
+DeepSeek V4.1 Flash 1214,scene,G02,1,4,4,50.000000,0,0,0
+DeepSeek V4.1 Flash 1214,scene,G03,1,4,4,25.000000,0,0,0
+DeepSeek V4.1 Flash 1214,scene,G04,1,4,4,25.000000,0,0,0
+DeepSeek V4.1 Flash 1214,scene,G05,1,4,4,50.000000,0,0,0
+DeepSeek V4.1 Flash 1214,scene,G06,1,4,4,25.000000,0,0,0
+DeepSeek V4.1 Flash 1214,scene,G07,1,4,4,25.000000,0,0,0
+DeepSeek V4.1 Flash 1214,scene,G08,1,4,4,25.000000,0,0,0
+DeepSeek V4.1 Flash 1214,scene,G09,1,4,4,50.000000,0,0,0
+DeepSeek V4.1 Flash 1214,scene,G10,1,4,4,25.000000,0,0,0
+DeepSeek V4.1 Flash 1214,scene,H01,1,3,3,33.333333,1,1,1
+DeepSeek V4.1 Flash 1214,scene,H03,1,2,2,1.583399,0,0,0
+DeepSeek V4.1 Flash 1214,scene,H04,1,4,4,50.000000,0,0,0
+DeepSeek V4.1 Flash 1214,scene,H07,1,3,3,0.000000,2,2,2
+DeepSeek V4.1 Flash 1214,scene,H08,1,4,7,6.250000,1,1,1
+DeepSeek V4.1 Flash 1214,scene,HF01,1,5,8,25.000000,1,1,1
+DeepSeek V4.1 Flash 1214,scene,HF02,1,5,5,6.041611,0,0,0
+DeepSeek V4.1 Flash 1214,scene,HF03,1,5,8,0.000000,1,1,1
+DeepSeek V4.1 Flash 1214,scene,HF04,1,5,5,20.000000,1,1,1
+DeepSeek V4.1 Flash 1214,scene,HF05,1,5,8,25.000000,1,1,1
+DeepSeek V4.1 Flash 1214,scene,HF06,1,4,7,50.000000,0,0,0
+DeepSeek V4.1 Flash 1214,scene,HF07,1,5,5,6.860949,0,0,0
+DeepSeek V4.1 Flash 1214,scene,I02,1,4,4,25.000000,1,1,1
+DeepSeek V4.1 Flash 1214,scene,I05,1,4,4,25.000000,1,1,1
+DeepSeek V4.1 Flash 1214,scene,I06,1,4,7,11.611170,0,0,0
+DeepSeek V4.1 Flash 1214,scene,I07,1,5,5,20.000000,2,2,2
+DeepSeek V4.1 Flash 1214,scene,MX01,1,1,1,100.000000,0,0,0
+DeepSeek V4.1 Flash 1214,scene,MX02,1,1,1,0.000000,0,0,0
+DeepSeek V4.1 Flash 1214,scene,MX04,1,1,1,0.000000,0,0,0
+DeepSeek V4.1 Flash 1214,scene,MX06,1,1,1,0.000000,0,0,0
+DeepSeek V4.1 Flash 1214,scene,MX08,1,1,1,0.000000,0,0,0
+DeepSeek V4.1 Flash 1214,scene,MX09,1,1,1,100.000000,0,0,0
+DeepSeek V4.1 Flash 1214,scene,MX10,1,1,1,100.000000,0,0,0
+DeepSeek V4.1 Flash 1214,scene,MX11,1,1,1,100.000000,0,0,0
+DeepSeek V4.1 Flash 1214,scene,N02,1,4,4,0.000000,3,3,3
+DeepSeek V4.1 Flash 1214,scene,N03,1,4,7,12.500000,1,1,1
+DeepSeek V4.1 Flash 1214,scene,N05,1,3,3,15.626893,0,0,0
+DeepSeek V4.1 Flash 1214,scene,N06,1,3,6,8.333333,1,1,1
+DeepSeek V4.1 Flash 1214,scene,P01,1,2,2,50.000000,0,0,0
+DeepSeek V4.1 Flash 1214,scene,P02,1,2,2,0.000000,0,0,0
+DeepSeek V4.1 Flash 1214,scene,P03,1,2,2,0.000000,0,0,0
+DeepSeek V4.1 Flash 1214,scene,P04,1,2,2,50.000000,0,0,0
+DeepSeek V4.1 Flash 1214,scene,P05,1,2,2,50.000000,0,0,0
+DeepSeek V4.1 Flash 1214,scene,P06,1,2,2,50.000000,0,0,0
+DeepSeek V4.1 Flash 1214,scene,P07,1,2,2,0.000000,0,0,0
+DeepSeek V4.1 Flash 1214,scene,P08,1,2,2,0.000000,0,0,0
+DeepSeek V4.1 Flash 1214,scene,P09,1,2,2,0.000000,0,0,0
+DeepSeek V4.1 Flash 1214,scene,P10,1,2,2,0.000000,0,0,0
+DeepSeek V4.1 Flash 1214,scene,P11,1,2,2,0.000000,0,0,0
+DeepSeek V4.1 Flash 1214,scene,P12,1,2,2,50.000000,0,0,0
+DeepSeek V4.1 Flash 1214,scene,P13,1,2,2,50.000000,0,0,0
+DeepSeek V4.1 Flash 1214,scene,P14,1,2,2,50.000000,0,0,0
+DeepSeek V4.1 Flash 1214,scene,R02,1,3,3,42.557457,0,0,0
+DeepSeek V4.1 Flash 1214,scene,R04,1,4,4,28.867644,0,0,0
+DeepSeek V4.1 Flash 1214,scene,R08,1,5,5,20.076453,0,0,0
+DeepSeek V4.1 Flash 1214,scene,U01,1,5,5,20.000000,1,1,1
+DeepSeek V4.1 Flash 1214,scene,U02,1,5,5,20.000000,1,1,1
+DeepSeek V4.1 Flash 1214,scene,U03,1,4,7,0.947637,0,0,0
+DeepSeek V4.1 Flash 1214,scene,U05,1,5,5,40.000000,1,1,1
+DeepSeek V4.1 Flash 1214,scene,U06,1,4,7,37.500000,1,1,1
+DeepSeek V4.1 Flash 1214,scene,U07,1,5,5,27.218766,1,1,1
+DeepSeek V4.1 Flash 1214,scene,V01,1,2,2,0.000000,0,0,0
+DeepSeek V4.1 Flash 1214,scene,V02,1,2,2,0.000000,0,0,0
+DeepSeek V4.1 Flash 1214,scene,V03,1,2,2,0.000000,0,0,0
+DeepSeek V4.1 Flash 1214,signal,dynamic,1,211,241,24.381112,22,22,22
+DeepSeek V4.1 Flash 1214,signal,sparse,1,44,44,54.545455,9,9,9
+DeepSeek V4.1 Flash 1214,tier,basic,1,92,92,39.130435,9,9,9
+DeepSeek V4.1 Flash 1214,tier,cartoon,1,40,40,32.500000,0,0,0
+DeepSeek V4.1 Flash 1214,tier,detailed,1,123,153,21.499305,22,22,22
+GLM 5.3 Flash,cue,Body motion,1,13,13,38.461538,0,0,0
+GLM 5.3 Flash,cue,Direction & displacement,1,22,25,23.863636,0,0,0
+GLM 5.3 Flash,cue,Motion detection & grouping,1,14,14,28.571429,1,1,1
+GLM 5.3 Flash,cue,Reading in motion,1,23,26,15.217391,1,0,0
+GLM 5.3 Flash,cue,Relative motion,1,23,29,45.652174,0,0,0
+GLM 5.3 Flash,cue,Rotation & pose,1,47,50,23.404255,3,0,0
+GLM 5.3 Flash,cue,Shape from motion,1,33,33,21.212121,3,3,3
+GLM 5.3 Flash,cue,Speed & repetition,1,7,7,14.285714,0,0,0
+GLM 5.3 Flash,cue,Timing & synchrony,1,26,38,18.269231,2,0,0
+GLM 5.3 Flash,cue,Tracking & occlusion,1,47,50,18.240874,3,3,3
+GLM 5.3 Flash,response,axis,1,2,2,50.000000,0,0,0
+GLM 5.3 Flash,response,boxes,1,28,28,14.419631,0,0,0
+GLM 5.3 Flash,response,choice,1,163,193,27.147239,4,4,4
+GLM 5.3 Flash,response,code,1,3,3,0.000000,1,0,0
+GLM 5.3 Flash,response,count,1,2,2,0.000000,0,0,0
+GLM 5.3 Flash,response,digits,1,2,2,0.000000,0,0,0
+GLM 5.3 Flash,response,frame,1,13,13,7.692308,2,0,0
+GLM 5.3 Flash,response,front,1,2,2,50.000000,0,0,0
+GLM 5.3 Flash,response,half,1,2,2,50.000000,0,0,0
+GLM 5.3 Flash,response,heading,1,2,2,50.000000,0,0,0
+GLM 5.3 Flash,response,path3d,1,6,6,4.761905,3,3,3
+GLM 5.3 Flash,response,phase,1,2,2,100.000000,0,0,0
+GLM 5.3 Flash,response,point_track,1,2,2,0.000000,0,0,0
+GLM 5.3 Flash,response,pose,1,4,4,0.000000,3,0,0
+GLM 5.3 Flash,response,se2,1,2,2,0.000000,0,0,0
+GLM 5.3 Flash,response,side,1,6,6,50.000000,0,0,0
+GLM 5.3 Flash,response,slip,1,2,2,50.000000,0,0,0
+GLM 5.3 Flash,response,spin,1,2,2,50.000000,0,0,0
+GLM 5.3 Flash,response,text3,1,2,2,0.000000,0,0,0
+GLM 5.3 Flash,response,text4,1,6,6,0.000000,0,0,0
+GLM 5.3 Flash,response,translation2,1,2,2,0.000000,0,0,0
+GLM 5.3 Flash,scene,B07,1,4,4,50.000000,0,0,0
+GLM 5.3 Flash,scene,B11,1,4,4,0.000000,1,1,1
+GLM 5.3 Flash,scene,B15,1,4,4,100.000000,0,0,0
+GLM 5.3 Flash,scene,B19,1,4,4,75.000000,0,0,0
+GLM 5.3 Flash,scene,B23,1,4,4,50.000000,0,0,0
+GLM 5.3 Flash,scene,B27,1,4,4,0.000000,0,0,0
+GLM 5.3 Flash,scene,B31,1,20,20,20.000000,3,3,3
+GLM 5.3 Flash,scene,D01,1,2,2,0.000000,0,0,0
+GLM 5.3 Flash,scene,D02,1,2,2,0.000000,0,0,0
+GLM 5.3 Flash,scene,D03,1,2,2,50.000000,0,0,0
+GLM 5.3 Flash,scene,D04,1,2,2,0.000000,0,0,0
+GLM 5.3 Flash,scene,G01,1,4,4,25.000000,0,0,0
+GLM 5.3 Flash,scene,G02,1,4,4,25.000000,0,0,0
+GLM 5.3 Flash,scene,G03,1,4,4,25.000000,0,0,0
+GLM 5.3 Flash,scene,G04,1,4,4,25.000000,0,0,0
+GLM 5.3 Flash,scene,G05,1,4,4,0.000000,0,0,0
+GLM 5.3 Flash,scene,G06,1,4,4,50.000000,0,0,0
+GLM 5.3 Flash,scene,G07,1,4,4,25.000000,0,0,0
+GLM 5.3 Flash,scene,G08,1,4,4,25.000000,0,0,0
+GLM 5.3 Flash,scene,G09,1,4,4,25.000000,0,0,0
+GLM 5.3 Flash,scene,G10,1,4,4,50.000000,0,0,0
+GLM 5.3 Flash,scene,H01,1,3,3,35.010482,0,0,0
+GLM 5.3 Flash,scene,H03,1,2,2,1.446929,0,0,0
+GLM 5.3 Flash,scene,H04,1,4,4,55.599311,0,0,0
+GLM 5.3 Flash,scene,H07,1,3,3,0.222898,1,1,1
+GLM 5.3 Flash,scene,H08,1,4,7,36.351117,1,0,0
+GLM 5.3 Flash,scene,HF01,1,5,8,6.481481,1,0,0
+GLM 5.3 Flash,scene,HF02,1,5,5,5.264363,0,0,0
+GLM 5.3 Flash,scene,HF03,1,5,8,12.666667,0,0,0
+GLM 5.3 Flash,scene,HF04,1,5,5,23.073994,0,0,0
+GLM 5.3 Flash,scene,HF05,1,5,8,6.481481,0,0,0
+GLM 5.3 Flash,scene,HF06,1,4,7,31.250000,0,0,0
+GLM 5.3 Flash,scene,HF07,1,5,5,22.601367,0,0,0
+GLM 5.3 Flash,scene,I02,1,4,4,4.930676,0,0,0
+GLM 5.3 Flash,scene,I05,1,4,4,51.851852,1,0,0
+GLM 5.3 Flash,scene,I06,1,4,7,8.992110,0,0,0
+GLM 5.3 Flash,scene,I07,1,5,5,25.542376,0,0,0
+GLM 5.3 Flash,scene,MX01,1,1,1,100.000000,0,0,0
+GLM 5.3 Flash,scene,MX02,1,1,1,0.000000,0,0,0
+GLM 5.3 Flash,scene,MX04,1,1,1,0.000000,0,0,0
+GLM 5.3 Flash,scene,MX06,1,1,1,100.000000,0,0,0
+GLM 5.3 Flash,scene,MX08,1,1,1,0.000000,0,0,0
+GLM 5.3 Flash,scene,MX09,1,1,1,100.000000,0,0,0
+GLM 5.3 Flash,scene,MX10,1,1,1,0.000000,0,0,0
+GLM 5.3 Flash,scene,MX11,1,1,1,100.000000,0,0,0
+GLM 5.3 Flash,scene,N02,1,4,4,25.861998,0,0,0
+GLM 5.3 Flash,scene,N03,1,4,7,14.261674,0,0,0
+GLM 5.3 Flash,scene,N05,1,3,3,15.626893,0,0,0
+GLM 5.3 Flash,scene,N06,1,3,6,33.470766,0,0,0
+GLM 5.3 Flash,scene,P01,1,2,2,50.000000,0,0,0
+GLM 5.3 Flash,scene,P02,1,2,2,0.000000,0,0,0
+GLM 5.3 Flash,scene,P03,1,2,2,0.000000,0,0,0
+GLM 5.3 Flash,scene,P04,1,2,2,0.000000,0,0,0
+GLM 5.3 Flash,scene,P05,1,2,2,50.000000,0,0,0
+GLM 5.3 Flash,scene,P06,1,2,2,50.000000,0,0,0
+GLM 5.3 Flash,scene,P07,1,2,2,0.000000,0,0,0
+GLM 5.3 Flash,scene,P08,1,2,2,0.000000,0,0,0
+GLM 5.3 Flash,scene,P09,1,2,2,0.000000,1,0,0
+GLM 5.3 Flash,scene,P10,1,2,2,0.000000,2,0,0
+GLM 5.3 Flash,scene,P11,1,2,2,0.000000,0,0,0
+GLM 5.3 Flash,scene,P12,1,2,2,100.000000,0,0,0
+GLM 5.3 Flash,scene,P13,1,2,2,50.000000,0,0,0
+GLM 5.3 Flash,scene,P14,1,2,2,50.000000,0,0,0
+GLM 5.3 Flash,scene,R02,1,3,3,9.224123,0,0,0
+GLM 5.3 Flash,scene,R04,1,4,4,1.851852,0,0,0
+GLM 5.3 Flash,scene,R08,1,5,5,40.076453,1,1,1
+GLM 5.3 Flash,scene,U01,1,5,5,26.166929,0,0,0
+GLM 5.3 Flash,scene,U02,1,5,5,0.109506,0,0,0
+GLM 5.3 Flash,scene,U03,1,4,7,10.089226,0,0,0
+GLM 5.3 Flash,scene,U05,1,5,5,0.000000,0,0,0
+GLM 5.3 Flash,scene,U06,1,4,7,6.980726,0,0,0
+GLM 5.3 Flash,scene,U07,1,5,5,27.871299,1,1,1
+GLM 5.3 Flash,scene,V01,1,2,2,0.000000,0,0,0
+GLM 5.3 Flash,scene,V02,1,2,2,0.000000,0,0,0
+GLM 5.3 Flash,scene,V03,1,2,2,0.000000,0,0,0
+GLM 5.3 Flash,signal,dynamic,1,211,241,21.598678,9,3,3
+GLM 5.3 Flash,signal,sparse,1,44,44,34.090909,4,4,4
+GLM 5.3 Flash,tier,basic,1,92,92,28.260870,7,4,4
+GLM 5.3 Flash,tier,cartoon,1,40,40,27.500000,0,0,0
+GLM 5.3 Flash,tier,detailed,1,123,153,19.165212,6,3,3
+GLM 5.4,cue,Body motion,1,13,13,46.153846,0,0,0
+GLM 5.4,cue,Direction & displacement,1,22,25,19.318182,0,0,0
+GLM 5.4,cue,Motion detection & grouping,1,14,14,71.428571,0,0,0
+GLM 5.4,cue,Reading in motion,1,23,26,18.478261,1,0,0
+GLM 5.4,cue,Relative motion,1,23,29,47.826087,0,0,0
+GLM 5.4,cue,Rotation & pose,1,47,50,28.723404,2,1,1
+GLM 5.4,cue,Shape from motion,1,33,33,30.303030,0,0,0
+GLM 5.4,cue,Speed & repetition,1,7,7,14.285714,0,0,0
+GLM 5.4,cue,Timing & synchrony,1,26,38,11.538462,1,0,0
+GLM 5.4,cue,Tracking & occlusion,1,47,50,20.348866,1,0,0
+GLM 5.4,response,axis,1,2,2,0.000000,0,0,0
+GLM 5.4,response,boxes,1,28,28,13.366208,1,0,0
+GLM 5.4,response,choice,1,163,193,35.122699,0,0,0
+GLM 5.4,response,code,1,3,3,33.333333,1,0,0
+GLM 5.4,response,count,1,2,2,0.000000,0,0,0
+GLM 5.4,response,digits,1,2,2,0.000000,0,0,0
+GLM 5.4,response,frame,1,13,13,0.000000,1,0,0
+GLM 5.4,response,front,1,2,2,50.000000,0,0,0
+GLM 5.4,response,half,1,2,2,100.000000,0,0,0
+GLM 5.4,response,heading,1,2,2,100.000000,0,0,0
+GLM 5.4,response,path3d,1,6,6,9.523810,0,0,0
+GLM 5.4,response,phase,1,2,2,0.000000,0,0,0
+GLM 5.4,response,point_track,1,2,2,0.000000,0,0,0
+GLM 5.4,response,pose,1,4,4,0.000000,2,1,1
+GLM 5.4,response,se2,1,2,2,0.000000,0,0,0
+GLM 5.4,response,side,1,6,6,33.333333,0,0,0
+GLM 5.4,response,slip,1,2,2,50.000000,0,0,0
+GLM 5.4,response,spin,1,2,2,100.000000,0,0,0
+GLM 5.4,response,text3,1,2,2,0.000000,0,0,0
+GLM 5.4,response,text4,1,6,6,0.000000,0,0,0
+GLM 5.4,response,translation2,1,2,2,0.000000,0,0,0
+GLM 5.4,scene,B07,1,4,4,100.000000,0,0,0
+GLM 5.4,scene,B11,1,4,4,100.000000,0,0,0
+GLM 5.4,scene,B15,1,4,4,100.000000,0,0,0
+GLM 5.4,scene,B19,1,4,4,100.000000,0,0,0
+GLM 5.4,scene,B23,1,4,4,100.000000,0,0,0
+GLM 5.4,scene,B27,1,4,4,25.000000,0,0,0
+GLM 5.4,scene,B31,1,20,20,25.000000,0,0,0
+GLM 5.4,scene,D01,1,2,2,100.000000,0,0,0
+GLM 5.4,scene,D02,1,2,2,0.000000,0,0,0
+GLM 5.4,scene,D03,1,2,2,0.000000,0,0,0
+GLM 5.4,scene,D04,1,2,2,50.000000,0,0,0
+GLM 5.4,scene,G01,1,4,4,25.000000,0,0,0
+GLM 5.4,scene,G02,1,4,4,0.000000,0,0,0
+GLM 5.4,scene,G03,1,4,4,25.000000,0,0,0
+GLM 5.4,scene,G04,1,4,4,25.000000,0,0,0
+GLM 5.4,scene,G05,1,4,4,0.000000,0,0,0
+GLM 5.4,scene,G06,1,4,4,0.000000,0,0,0
+GLM 5.4,scene,G07,1,4,4,25.000000,0,0,0
+GLM 5.4,scene,G08,1,4,4,0.000000,0,0,0
+GLM 5.4,scene,G09,1,4,4,25.000000,0,0,0
+GLM 5.4,scene,G10,1,4,4,50.000000,0,0,0
+GLM 5.4,scene,H01,1,3,3,36.194314,0,0,0
+GLM 5.4,scene,H03,1,2,2,1.637885,0,0,0
+GLM 5.4,scene,H04,1,4,4,28.973621,0,0,0
+GLM 5.4,scene,H07,1,3,3,10.523112,0,0,0
+GLM 5.4,scene,H08,1,4,7,35.319416,0,0,0
+GLM 5.4,scene,HF01,1,5,8,32.627228,0,0,0
+GLM 5.4,scene,HF02,1,5,5,6.041611,0,0,0
+GLM 5.4,scene,HF03,1,5,8,6.481481,0,0,0
+GLM 5.4,scene,HF04,1,5,5,21.366309,0,0,0
+GLM 5.4,scene,HF05,1,5,8,5.000000,0,0,0
+GLM 5.4,scene,HF06,1,4,7,0.000000,0,0,0
+GLM 5.4,scene,HF07,1,5,5,1.481481,0,0,0
+GLM 5.4,scene,I02,1,4,4,4.652643,0,0,0
+GLM 5.4,scene,I05,1,4,4,1.851852,0,0,0
+GLM 5.4,scene,I06,1,4,7,37.500000,1,0,0
+GLM 5.4,scene,I07,1,5,5,22.919921,0,0,0
+GLM 5.4,scene,MX01,1,1,1,100.000000,0,0,0
+GLM 5.4,scene,MX02,1,1,1,0.000000,0,0,0
+GLM 5.4,scene,MX04,1,1,1,0.000000,0,0,0
+GLM 5.4,scene,MX06,1,1,1,100.000000,0,0,0
+GLM 5.4,scene,MX08,1,1,1,0.000000,0,0,0
+GLM 5.4,scene,MX09,1,1,1,0.000000,0,0,0
+GLM 5.4,scene,MX10,1,1,1,100.000000,0,0,0
+GLM 5.4,scene,MX11,1,1,1,0.000000,0,0,0
+GLM 5.4,scene,N02,1,4,4,26.694664,1,0,0
+GLM 5.4,scene,N03,1,4,7,11.687032,0,0,0
+GLM 5.4,scene,N05,1,3,3,71.111111,0,0,0
+GLM 5.4,scene,N06,1,3,6,21.111111,0,0,0
+GLM 5.4,scene,P01,1,2,2,0.000000,0,0,0
+GLM 5.4,scene,P02,1,2,2,0.000000,0,0,0
+GLM 5.4,scene,P03,1,2,2,0.000000,0,0,0
+GLM 5.4,scene,P04,1,2,2,50.000000,0,0,0
+GLM 5.4,scene,P05,1,2,2,100.000000,0,0,0
+GLM 5.4,scene,P06,1,2,2,0.000000,0,0,0
+GLM 5.4,scene,P07,1,2,2,0.000000,0,0,0
+GLM 5.4,scene,P08,1,2,2,0.000000,0,0,0
+GLM 5.4,scene,P09,1,2,2,0.000000,1,0,0
+GLM 5.4,scene,P10,1,2,2,0.000000,1,1,1
+GLM 5.4,scene,P11,1,2,2,0.000000,0,0,0
+GLM 5.4,scene,P12,1,2,2,50.000000,0,0,0
+GLM 5.4,scene,P13,1,2,2,100.000000,0,0,0
+GLM 5.4,scene,P14,1,2,2,50.000000,0,0,0
+GLM 5.4,scene,R02,1,3,3,42.557457,0,0,0
+GLM 5.4,scene,R04,1,4,4,55.392590,0,0,0
+GLM 5.4,scene,R08,1,5,5,4.338624,0,0,0
+GLM 5.4,scene,U01,1,5,5,46.166929,0,0,0
+GLM 5.4,scene,U02,1,5,5,3.362866,1,0,0
+GLM 5.4,scene,U03,1,4,7,14.779354,0,0,0
+GLM 5.4,scene,U05,1,5,5,22.666667,0,0,0
+GLM 5.4,scene,U06,1,4,7,33.101852,0,0,0
+GLM 5.4,scene,U07,1,5,5,49.310382,0,0,0
+GLM 5.4,scene,V01,1,2,2,0.000000,0,0,0
+GLM 5.4,scene,V02,1,2,2,0.000000,0,0,0
+GLM 5.4,scene,V03,1,2,2,0.000000,0,0,0
+GLM 5.4,signal,dynamic,1,211,241,22.068231,5,1,1
+GLM 5.4,signal,sparse,1,44,44,59.090909,0,0,0
+GLM 5.4,tier,basic,1,92,92,40.217391,2,1,1
+GLM 5.4,tier,cartoon,1,40,40,17.500000,0,0,0
+GLM 5.4,tier,detailed,1,123,153,23.222737,3,0,0
+GPT 6.2 Sol,cue,Body motion,1,13,13,61.538462,0,0,0
+GPT 6.2 Sol,cue,Direction & displacement,1,22,25,14.772727,0,0,0
+GPT 6.2 Sol,cue,Motion detection & grouping,1,14,14,71.428571,0,0,0
+GPT 6.2 Sol,cue,Reading in motion,1,23,26,9.782609,0,0,0
+GPT 6.2 Sol,cue,Relative motion,1,23,29,42.391304,0,0,0
+GPT 6.2 Sol,cue,Rotation & pose,1,47,50,28.191489,0,0,0
+GPT 6.2 Sol,cue,Shape from motion,1,33,33,72.727273,0,0,0
+GPT 6.2 Sol,cue,Speed & repetition,1,7,7,14.285714,0,0,0
+GPT 6.2 Sol,cue,Timing & synchrony,1,26,38,19.230769,0,0,0
+GPT 6.2 Sol,cue,Tracking & occlusion,1,47,50,23.554223,0,0,0
+GPT 6.2 Sol,response,axis,1,2,2,50.000000,0,0,0
+GPT 6.2 Sol,response,boxes,1,28,28,14.307855,0,0,0
+GPT 6.2 Sol,response,choice,1,163,193,44.631902,0,0,0
+GPT 6.2 Sol,response,code,1,3,3,0.000000,0,0,0
+GPT 6.2 Sol,response,count,1,2,2,0.000000,0,0,0
+GPT 6.2 Sol,response,digits,1,2,2,0.000000,0,0,0
+GPT 6.2 Sol,response,frame,1,13,13,15.384615,0,0,0
+GPT 6.2 Sol,response,front,1,2,2,0.000000,0,0,0
+GPT 6.2 Sol,response,half,1,2,2,100.000000,0,0,0
+GPT 6.2 Sol,response,heading,1,2,2,50.000000,0,0,0
+GPT 6.2 Sol,response,path3d,1,6,6,11.904762,0,0,0
+GPT 6.2 Sol,response,phase,1,2,2,50.000000,0,0,0
+GPT 6.2 Sol,response,point_track,1,2,2,5.000000,0,0,0
+GPT 6.2 Sol,response,pose,1,4,4,0.000000,0,0,0
+GPT 6.2 Sol,response,se2,1,2,2,0.000000,0,0,0
+GPT 6.2 Sol,response,side,1,6,6,33.333333,0,0,0
+GPT 6.2 Sol,response,slip,1,2,2,0.000000,0,0,0
+GPT 6.2 Sol,response,spin,1,2,2,50.000000,0,0,0
+GPT 6.2 Sol,response,text3,1,2,2,0.000000,0,0,0
+GPT 6.2 Sol,response,text4,1,6,6,0.000000,0,0,0
+GPT 6.2 Sol,response,translation2,1,2,2,0.000000,0,0,0
+GPT 6.2 Sol,scene,B07,1,4,4,100.000000,0,0,0
+GPT 6.2 Sol,scene,B11,1,4,4,100.000000,0,0,0
+GPT 6.2 Sol,scene,B15,1,4,4,100.000000,0,0,0
+GPT 6.2 Sol,scene,B19,1,4,4,100.000000,0,0,0
+GPT 6.2 Sol,scene,B23,1,4,4,100.000000,0,0,0
+GPT 6.2 Sol,scene,B27,1,4,4,100.000000,0,0,0
+GPT 6.2 Sol,scene,B31,1,20,20,100.000000,0,0,0
+GPT 6.2 Sol,scene,D01,1,2,2,50.000000,0,0,0
+GPT 6.2 Sol,scene,D02,1,2,2,0.000000,0,0,0
+GPT 6.2 Sol,scene,D03,1,2,2,0.000000,0,0,0
+GPT 6.2 Sol,scene,D04,1,2,2,0.000000,0,0,0
+GPT 6.2 Sol,scene,G01,1,4,4,25.000000,0,0,0
+GPT 6.2 Sol,scene,G02,1,4,4,25.000000,0,0,0
+GPT 6.2 Sol,scene,G03,1,4,4,25.000000,0,0,0
+GPT 6.2 Sol,scene,G04,1,4,4,50.000000,0,0,0
+GPT 6.2 Sol,scene,G05,1,4,4,25.000000,0,0,0
+GPT 6.2 Sol,scene,G06,1,4,4,0.000000,0,0,0
+GPT 6.2 Sol,scene,G07,1,4,4,25.000000,0,0,0
+GPT 6.2 Sol,scene,G08,1,4,4,25.000000,0,0,0
+GPT 6.2 Sol,scene,G09,1,4,4,25.000000,0,0,0
+GPT 6.2 Sol,scene,G10,1,4,4,25.000000,0,0,0
+GPT 6.2 Sol,scene,H01,1,3,3,35.802469,0,0,0
+GPT 6.2 Sol,scene,H03,1,2,2,1.374773,0,0,0
+GPT 6.2 Sol,scene,H04,1,4,4,26.851852,0,0,0
+GPT 6.2 Sol,scene,H07,1,3,3,13.968254,0,0,0
+GPT 6.2 Sol,scene,H08,1,4,7,36.797996,0,0,0
+GPT 6.2 Sol,scene,HF01,1,5,8,7.655313,0,0,0
+GPT 6.2 Sol,scene,HF02,1,5,5,6.041611,0,0,0
+GPT 6.2 Sol,scene,HF03,1,5,8,26.481481,0,0,0
+GPT 6.2 Sol,scene,HF04,1,5,5,1.481481,0,0,0
+GPT 6.2 Sol,scene,HF05,1,5,8,26.481481,0,0,0
+GPT 6.2 Sol,scene,HF06,1,4,7,56.250000,0,0,0
+GPT 6.2 Sol,scene,HF07,1,5,5,1.481481,0,0,0
+GPT 6.2 Sol,scene,I02,1,4,4,4.930676,0,0,0
+GPT 6.2 Sol,scene,I05,1,4,4,1.851852,0,0,0
+GPT 6.2 Sol,scene,I06,1,4,7,14.351852,0,0,0
+GPT 6.2 Sol,scene,I07,1,5,5,25.105304,0,0,0
+GPT 6.2 Sol,scene,MX01,1,1,1,0.000000,0,0,0
+GPT 6.2 Sol,scene,MX02,1,1,1,0.000000,0,0,0
+GPT 6.2 Sol,scene,MX04,1,1,1,0.000000,0,0,0
+GPT 6.2 Sol,scene,MX06,1,1,1,0.000000,0,0,0
+GPT 6.2 Sol,scene,MX08,1,1,1,0.000000,0,0,0
+GPT 6.2 Sol,scene,MX09,1,1,1,100.000000,0,0,0
+GPT 6.2 Sol,scene,MX10,1,1,1,100.000000,0,0,0
+GPT 6.2 Sol,scene,MX11,1,1,1,0.000000,0,0,0
+GPT 6.2 Sol,scene,N02,1,4,4,51.851852,0,0,0
+GPT 6.2 Sol,scene,N03,1,4,7,11.673280,0,0,0
+GPT 6.2 Sol,scene,N05,1,3,3,15.626893,0,0,0
+GPT 6.2 Sol,scene,N06,1,3,6,12.777778,0,0,0
+GPT 6.2 Sol,scene,P01,1,2,2,50.000000,0,0,0
+GPT 6.2 Sol,scene,P02,1,2,2,0.000000,0,0,0
+GPT 6.2 Sol,scene,P03,1,2,2,0.000000,0,0,0
+GPT 6.2 Sol,scene,P04,1,2,2,0.000000,0,0,0
+GPT 6.2 Sol,scene,P05,1,2,2,50.000000,0,0,0
+GPT 6.2 Sol,scene,P06,1,2,2,50.000000,0,0,0
+GPT 6.2 Sol,scene,P07,1,2,2,0.000000,0,0,0
+GPT 6.2 Sol,scene,P08,1,2,2,0.000000,0,0,0
+GPT 6.2 Sol,scene,P09,1,2,2,0.000000,0,0,0
+GPT 6.2 Sol,scene,P10,1,2,2,0.000000,0,0,0
+GPT 6.2 Sol,scene,P11,1,2,2,5.000000,0,0,0
+GPT 6.2 Sol,scene,P12,1,2,2,50.000000,0,0,0
+GPT 6.2 Sol,scene,P13,1,2,2,100.000000,0,0,0
+GPT 6.2 Sol,scene,P14,1,2,2,0.000000,0,0,0
+GPT 6.2 Sol,scene,R02,1,3,3,35.802469,0,0,0
+GPT 6.2 Sol,scene,R04,1,4,4,5.141721,0,0,0
+GPT 6.2 Sol,scene,R08,1,5,5,21.481481,0,0,0
+GPT 6.2 Sol,scene,U01,1,5,5,26.438331,0,0,0
+GPT 6.2 Sol,scene,U02,1,5,5,23.752286,0,0,0
+GPT 6.2 Sol,scene,U03,1,4,7,33.101852,0,0,0
+GPT 6.2 Sol,scene,U05,1,5,5,2.666667,0,0,0
+GPT 6.2 Sol,scene,U06,1,4,7,33.101852,0,0,0
+GPT 6.2 Sol,scene,U07,1,5,5,30.682324,0,0,0
+GPT 6.2 Sol,scene,V01,1,2,2,0.000000,0,0,0
+GPT 6.2 Sol,scene,V02,1,2,2,0.000000,0,0,0
+GPT 6.2 Sol,scene,V03,1,2,2,0.000000,0,0,0
+GPT 6.2 Sol,signal,dynamic,1,211,241,20.649519,0,0,0
+GPT 6.2 Sol,signal,sparse,1,44,44,100.000000,0,0,0
+GPT 6.2 Sol,tier,basic,1,92,92,56.630435,0,0,0
+GPT 6.2 Sol,tier,cartoon,1,40,40,25.000000,0,0,0
+GPT 6.2 Sol,tier,detailed,1,123,153,20.707711,0,0,0
+GPT 6.3 Astra,cue,Body motion,1,13,13,84.615385,0,0,0
+GPT 6.3 Astra,cue,Direction & displacement,1,22,25,42.045455,0,0,0
+GPT 6.3 Astra,cue,Motion detection & grouping,1,14,14,64.285714,0,0,0
+GPT 6.3 Astra,cue,Reading in motion,1,23,26,4.347826,0,0,0
+GPT 6.3 Astra,cue,Relative motion,1,23,29,50.000000,0,0,0
+GPT 6.3 Astra,cue,Rotation & pose,1,47,50,28.191489,0,0,0
+GPT 6.3 Astra,cue,Shape from motion,1,33,33,78.787879,0,0,0
+GPT 6.3 Astra,cue,Speed & repetition,1,7,7,14.285714,0,0,0
+GPT 6.3 Astra,cue,Timing & synchrony,1,26,38,21.153846,0,0,0
+GPT 6.3 Astra,cue,Tracking & occlusion,1,47,50,22.755249,0,0,0
+GPT 6.3 Astra,response,axis,1,2,2,0.000000,0,0,0
+GPT 6.3 Astra,response,boxes,1,28,28,12.813657,0,0,0
+GPT 6.3 Astra,response,choice,1,163,193,49.539877,0,0,0
+GPT 6.3 Astra,response,code,1,3,3,0.000000,0,0,0
+GPT 6.3 Astra,response,count,1,2,2,0.000000,0,0,0
+GPT 6.3 Astra,response,digits,1,2,2,0.000000,0,0,0
+GPT 6.3 Astra,response,frame,1,13,13,15.384615,0,0,0
+GPT 6.3 Astra,response,front,1,2,2,0.000000,0,0,0
+GPT 6.3 Astra,response,half,1,2,2,100.000000,0,0,0
+GPT 6.3 Astra,response,heading,1,2,2,100.000000,0,0,0
+GPT 6.3 Astra,response,path3d,1,6,6,14.285714,0,0,0
+GPT 6.3 Astra,response,phase,1,2,2,50.000000,0,0,0
+GPT 6.3 Astra,response,point_track,1,2,2,0.000000,0,0,0
+GPT 6.3 Astra,response,pose,1,4,4,0.000000,0,0,0
+GPT 6.3 Astra,response,se2,1,2,2,0.000000,0,0,0
+GPT 6.3 Astra,response,side,1,6,6,66.666667,0,0,0
+GPT 6.3 Astra,response,slip,1,2,2,0.000000,0,0,0
+GPT 6.3 Astra,response,spin,1,2,2,100.000000,0,0,0
+GPT 6.3 Astra,response,text3,1,2,2,0.000000,0,0,0
+GPT 6.3 Astra,response,text4,1,6,6,0.000000,0,0,0
+GPT 6.3 Astra,response,translation2,1,2,2,0.000000,0,0,0
+GPT 6.3 Astra,scene,B07,1,4,4,100.000000,0,0,0
+GPT 6.3 Astra,scene,B11,1,4,4,100.000000,0,0,0
+GPT 6.3 Astra,scene,B15,1,4,4,100.000000,0,0,0
+GPT 6.3 Astra,scene,B19,1,4,4,100.000000,0,0,0
+GPT 6.3 Astra,scene,B23,1,4,4,100.000000,0,0,0
+GPT 6.3 Astra,scene,B27,1,4,4,100.000000,0,0,0
+GPT 6.3 Astra,scene,B31,1,20,20,100.000000,0,0,0
+GPT 6.3 Astra,scene,D01,1,2,2,50.000000,0,0,0
+GPT 6.3 Astra,scene,D02,1,2,2,0.000000,0,0,0
+GPT 6.3 Astra,scene,D03,1,2,2,50.000000,0,0,0
+GPT 6.3 Astra,scene,D04,1,2,2,0.000000,0,0,0
+GPT 6.3 Astra,scene,G01,1,4,4,50.000000,0,0,0
+GPT 6.3 Astra,scene,G02,1,4,4,25.000000,0,0,0
+GPT 6.3 Astra,scene,G03,1,4,4,25.000000,0,0,0
+GPT 6.3 Astra,scene,G04,1,4,4,25.000000,0,0,0
+GPT 6.3 Astra,scene,G05,1,4,4,25.000000,0,0,0
+GPT 6.3 Astra,scene,G06,1,4,4,50.000000,0,0,0
+GPT 6.3 Astra,scene,G07,1,4,4,25.000000,0,0,0
+GPT 6.3 Astra,scene,G08,1,4,4,25.000000,0,0,0
+GPT 6.3 Astra,scene,G09,1,4,4,25.000000,0,0,0
+GPT 6.3 Astra,scene,G10,1,4,4,25.000000,0,0,0
+GPT 6.3 Astra,scene,H01,1,3,3,66.786619,0,0,0
+GPT 6.3 Astra,scene,H03,1,2,2,1.304144,0,0,0
+GPT 6.3 Astra,scene,H04,1,4,4,27.740538,0,0,0
+GPT 6.3 Astra,scene,H07,1,3,3,6.075267,0,0,0
+GPT 6.3 Astra,scene,H08,1,4,7,36.983662,0,0,0
+GPT 6.3 Astra,scene,HF01,1,5,8,6.481481,0,0,0
+GPT 6.3 Astra,scene,HF02,1,5,5,6.270341,0,0,0
+GPT 6.3 Astra,scene,HF03,1,5,8,0.104597,0,0,0
+GPT 6.3 Astra,scene,HF04,1,5,5,20.829669,0,0,0
+GPT 6.3 Astra,scene,HF05,1,5,8,5.287304,0,0,0
+GPT 6.3 Astra,scene,HF06,1,4,7,6.250000,0,0,0
+GPT 6.3 Astra,scene,HF07,1,5,5,47.201835,0,0,0
+GPT 6.3 Astra,scene,I02,1,4,4,29.820904,0,0,0
+GPT 6.3 Astra,scene,I05,1,4,4,29.186766,0,0,0
+GPT 6.3 Astra,scene,I06,1,4,7,59.049951,0,0,0
+GPT 6.3 Astra,scene,I07,1,5,5,44.257558,0,0,0
+GPT 6.3 Astra,scene,MX01,1,1,1,100.000000,0,0,0
+GPT 6.3 Astra,scene,MX02,1,1,1,0.000000,0,0,0
+GPT 6.3 Astra,scene,MX04,1,1,1,0.000000,0,0,0
+GPT 6.3 Astra,scene,MX06,1,1,1,0.000000,0,0,0
+GPT 6.3 Astra,scene,MX08,1,1,1,0.000000,0,0,0
+GPT 6.3 Astra,scene,MX09,1,1,1,100.000000,0,0,0
+GPT 6.3 Astra,scene,MX10,1,1,1,100.000000,0,0,0
+GPT 6.3 Astra,scene,MX11,1,1,1,0.000000,0,0,0
+GPT 6.3 Astra,scene,N02,1,4,4,27.430684,0,0,0
+GPT 6.3 Astra,scene,N03,1,4,7,2.402690,0,0,0
+GPT 6.3 Astra,scene,N05,1,3,3,48.793672,0,0,0
+GPT 6.3 Astra,scene,N06,1,3,6,9.128292,0,0,0
+GPT 6.3 Astra,scene,P01,1,2,2,50.000000,0,0,0
+GPT 6.3 Astra,scene,P02,1,2,2,0.000000,0,0,0
+GPT 6.3 Astra,scene,P03,1,2,2,0.000000,0,0,0
+GPT 6.3 Astra,scene,P04,1,2,2,100.000000,0,0,0
+GPT 6.3 Astra,scene,P05,1,2,2,100.000000,0,0,0
+GPT 6.3 Astra,scene,P06,1,2,2,0.000000,0,0,0
+GPT 6.3 Astra,scene,P07,1,2,2,0.000000,0,0,0
+GPT 6.3 Astra,scene,P08,1,2,2,0.000000,0,0,0
+GPT 6.3 Astra,scene,P09,1,2,2,0.000000,0,0,0
+GPT 6.3 Astra,scene,P10,1,2,2,0.000000,0,0,0
+GPT 6.3 Astra,scene,P11,1,2,2,0.000000,0,0,0
+GPT 6.3 Astra,scene,P12,1,2,2,50.000000,0,0,0
+GPT 6.3 Astra,scene,P13,1,2,2,100.000000,0,0,0
+GPT 6.3 Astra,scene,P14,1,2,2,0.000000,0,0,0
+GPT 6.3 Astra,scene,R02,1,3,3,68.349546,0,0,0
+GPT 6.3 Astra,scene,R04,1,4,4,30.516711,0,0,0
+GPT 6.3 Astra,scene,R08,1,5,5,22.871511,0,0,0
+GPT 6.3 Astra,scene,U01,1,5,5,25.453007,0,0,0
+GPT 6.3 Astra,scene,U02,1,5,5,2.152712,0,0,0
+GPT 6.3 Astra,scene,U03,1,4,7,2.348242,0,0,0
+GPT 6.3 Astra,scene,U05,1,5,5,40.000000,0,0,0
+GPT 6.3 Astra,scene,U06,1,4,7,14.040282,0,0,0
+GPT 6.3 Astra,scene,U07,1,5,5,30.371286,0,0,0
+GPT 6.3 Astra,scene,V01,1,2,2,0.000000,0,0,0
+GPT 6.3 Astra,scene,V02,1,2,2,0.000000,0,0,0
+GPT 6.3 Astra,scene,V03,1,2,2,0.000000,0,0,0
+GPT 6.3 Astra,signal,dynamic,1,211,241,25.684818,0,0,0
+GPT 6.3 Astra,signal,sparse,1,44,44,100.000000,0,0,0
+GPT 6.3 Astra,tier,basic,1,92,92,59.782609,0,0,0
+GPT 6.3 Astra,tier,cartoon,1,40,40,30.000000,0,0,0
+GPT 6.3 Astra,tier,detailed,1,123,153,25.361762,0,0,0
+Gemma 4 31B IT,cue,Body motion,1,13,13,46.153846,0,0,0
+Gemma 4 31B IT,cue,Direction & displacement,1,22,25,13.636364,0,0,0
+Gemma 4 31B IT,cue,Motion detection & grouping,1,14,14,35.714286,0,0,0
+Gemma 4 31B IT,cue,Reading in motion,1,23,26,14.130435,2,0,0
+Gemma 4 31B IT,cue,Relative motion,1,23,29,36.956522,0,0,0
+Gemma 4 31B IT,cue,Rotation & pose,1,47,50,28.191489,2,0,0
+Gemma 4 31B IT,cue,Shape from motion,1,33,33,33.333333,0,0,0
+Gemma 4 31B IT,cue,Speed & repetition,1,7,7,42.857143,0,0,0
+Gemma 4 31B IT,cue,Timing & synchrony,1,26,38,9.615385,0,0,0
+Gemma 4 31B IT,cue,Tracking & occlusion,1,47,50,15.021952,1,0,0
+Gemma 4 31B IT,response,axis,1,2,2,50.000000,0,0,0
+Gemma 4 31B IT,response,boxes,1,28,28,8.888889,0,0,0
+Gemma 4 31B IT,response,choice,1,163,193,30.368098,0,0,0
+Gemma 4 31B IT,response,code,1,3,3,0.000000,2,0,0
+Gemma 4 31B IT,response,count,1,2,2,0.000000,0,0,0
+Gemma 4 31B IT,response,digits,1,2,2,0.000000,0,0,0
+Gemma 4 31B IT,response,frame,1,13,13,0.000000,0,0,0
+Gemma 4 31B IT,response,front,1,2,2,0.000000,0,0,0
+Gemma 4 31B IT,response,half,1,2,2,50.000000,0,0,0
+Gemma 4 31B IT,response,heading,1,2,2,50.000000,0,0,0
+Gemma 4 31B IT,response,path3d,1,6,6,9.523810,1,0,0
+Gemma 4 31B IT,response,phase,1,2,2,50.000000,0,0,0
+Gemma 4 31B IT,response,point_track,1,2,2,0.000000,0,0,0
+Gemma 4 31B IT,response,pose,1,4,4,0.000000,2,0,0
+Gemma 4 31B IT,response,se2,1,2,2,0.000000,0,0,0
+Gemma 4 31B IT,response,side,1,6,6,66.666667,0,0,0
+Gemma 4 31B IT,response,slip,1,2,2,50.000000,0,0,0
+Gemma 4 31B IT,response,spin,1,2,2,50.000000,0,0,0
+Gemma 4 31B IT,response,text3,1,2,2,0.000000,0,0,0
+Gemma 4 31B IT,response,text4,1,6,6,0.000000,0,0,0
+Gemma 4 31B IT,response,translation2,1,2,2,0.000000,0,0,0
+Gemma 4 31B IT,scene,B07,1,4,4,25.000000,0,0,0
+Gemma 4 31B IT,scene,B11,1,4,4,25.000000,0,0,0
+Gemma 4 31B IT,scene,B15,1,4,4,100.000000,0,0,0
+Gemma 4 31B IT,scene,B19,1,4,4,75.000000,0,0,0
+Gemma 4 31B IT,scene,B23,1,4,4,75.000000,0,0,0
+Gemma 4 31B IT,scene,B27,1,4,4,50.000000,0,0,0
+Gemma 4 31B IT,scene,B31,1,20,20,30.000000,0,0,0
+Gemma 4 31B IT,scene,D01,1,2,2,0.000000,0,0,0
+Gemma 4 31B IT,scene,D02,1,2,2,50.000000,0,0,0
+Gemma 4 31B IT,scene,D03,1,2,2,50.000000,0,0,0
+Gemma 4 31B IT,scene,D04,1,2,2,50.000000,0,0,0
+Gemma 4 31B IT,scene,G01,1,4,4,0.000000,0,0,0
+Gemma 4 31B IT,scene,G02,1,4,4,50.000000,0,0,0
+Gemma 4 31B IT,scene,G03,1,4,4,0.000000,0,0,0
+Gemma 4 31B IT,scene,G04,1,4,4,50.000000,0,0,0
+Gemma 4 31B IT,scene,G05,1,4,4,0.000000,0,0,0
+Gemma 4 31B IT,scene,G06,1,4,4,25.000000,0,0,0
+Gemma 4 31B IT,scene,G07,1,4,4,25.000000,0,0,0
+Gemma 4 31B IT,scene,G08,1,4,4,25.000000,0,0,0
+Gemma 4 31B IT,scene,G09,1,4,4,25.000000,0,0,0
+Gemma 4 31B IT,scene,G10,1,4,4,0.000000,0,0,0
+Gemma 4 31B IT,scene,H01,1,3,3,35.802469,0,0,0
+Gemma 4 31B IT,scene,H03,1,2,2,6.666667,0,0,0
+Gemma 4 31B IT,scene,H04,1,4,4,1.851852,0,0,0
+Gemma 4 31B IT,scene,H07,1,3,3,47.301587,0,0,0
+Gemma 4 31B IT,scene,H08,1,4,7,26.851852,0,0,0
+Gemma 4 31B IT,scene,HF01,1,5,8,26.481481,0,0,0
+Gemma 4 31B IT,scene,HF02,1,5,5,21.481481,0,0,0
+Gemma 4 31B IT,scene,HF03,1,5,8,46.481481,0,0,0
+Gemma 4 31B IT,scene,HF04,1,5,5,21.481481,0,0,0
+Gemma 4 31B IT,scene,HF05,1,5,8,1.481481,0,0,0
+Gemma 4 31B IT,scene,HF06,1,4,7,6.250000,0,0,0
+Gemma 4 31B IT,scene,HF07,1,5,5,1.481481,0,0,0
+Gemma 4 31B IT,scene,I02,1,4,4,26.851852,0,0,0
+Gemma 4 31B IT,scene,I05,1,4,4,1.851852,1,0,0
+Gemma 4 31B IT,scene,I06,1,4,7,8.101852,0,0,0
+Gemma 4 31B IT,scene,I07,1,5,5,25.523810,0,0,0
+Gemma 4 31B IT,scene,MX01,1,1,1,0.000000,0,0,0
+Gemma 4 31B IT,scene,MX02,1,1,1,0.000000,0,0,0
+Gemma 4 31B IT,scene,MX04,1,1,1,0.000000,0,0,0
+Gemma 4 31B IT,scene,MX06,1,1,1,0.000000,0,0,0
+Gemma 4 31B IT,scene,MX08,1,1,1,0.000000,0,0,0
+Gemma 4 31B IT,scene,MX09,1,1,1,0.000000,0,0,0
+Gemma 4 31B IT,scene,MX10,1,1,1,100.000000,0,0,0
+Gemma 4 31B IT,scene,MX11,1,1,1,100.000000,0,0,0
+Gemma 4 31B IT,scene,N02,1,4,4,1.851852,0,0,0
+Gemma 4 31B IT,scene,N03,1,4,7,5.423280,0,0,0
+Gemma 4 31B IT,scene,N05,1,3,3,4.444444,0,0,0
+Gemma 4 31B IT,scene,N06,1,3,6,46.111111,0,0,0
+Gemma 4 31B IT,scene,P01,1,2,2,50.000000,0,0,0
+Gemma 4 31B IT,scene,P02,1,2,2,0.000000,0,0,0
+Gemma 4 31B IT,scene,P03,1,2,2,0.000000,0,0,0
+Gemma 4 31B IT,scene,P04,1,2,2,100.000000,0,0,0
+Gemma 4 31B IT,scene,P05,1,2,2,50.000000,0,0,0
+Gemma 4 31B IT,scene,P06,1,2,2,50.000000,0,0,0
+Gemma 4 31B IT,scene,P07,1,2,2,0.000000,0,0,0
+Gemma 4 31B IT,scene,P08,1,2,2,0.000000,0,0,0
+Gemma 4 31B IT,scene,P09,1,2,2,0.000000,2,0,0
+Gemma 4 31B IT,scene,P10,1,2,2,0.000000,0,0,0
+Gemma 4 31B IT,scene,P11,1,2,2,0.000000,0,0,0
+Gemma 4 31B IT,scene,P12,1,2,2,50.000000,0,0,0
+Gemma 4 31B IT,scene,P13,1,2,2,50.000000,0,0,0
+Gemma 4 31B IT,scene,P14,1,2,2,50.000000,0,0,0
+Gemma 4 31B IT,scene,R02,1,3,3,35.802469,0,0,0
+Gemma 4 31B IT,scene,R04,1,4,4,26.851852,0,0,0
+Gemma 4 31B IT,scene,R08,1,5,5,21.481481,0,0,0
+Gemma 4 31B IT,scene,U01,1,5,5,21.481481,0,0,0
+Gemma 4 31B IT,scene,U02,1,5,5,21.481481,1,0,0
+Gemma 4 31B IT,scene,U03,1,4,7,33.101852,0,0,0
+Gemma 4 31B IT,scene,U05,1,5,5,2.666667,0,0,0
+Gemma 4 31B IT,scene,U06,1,4,7,1.851852,0,0,0
+Gemma 4 31B IT,scene,U07,1,5,5,2.666667,1,0,0
+Gemma 4 31B IT,scene,V01,1,2,2,0.000000,0,0,0
+Gemma 4 31B IT,scene,V02,1,2,2,0.000000,0,0,0
+Gemma 4 31B IT,scene,V03,1,2,2,0.000000,0,0,0
+Gemma 4 31B IT,signal,dynamic,1,211,241,20.170767,5,0,0
+Gemma 4 31B IT,signal,sparse,1,44,44,45.454545,0,0,0
+Gemma 4 31B IT,tier,basic,1,92,92,34.782609,2,0,0
+Gemma 4 31B IT,tier,cartoon,1,40,40,20.000000,0,0,0
+Gemma 4 31B IT,tier,detailed,1,123,153,18.341722,3,0,0
+Kimi K3,cue,Body motion,1,13,13,53.846154,0,0,0
+Kimi K3,cue,Direction & displacement,1,22,25,14.772727,0,0,0
+Kimi K3,cue,Motion detection & grouping,1,14,14,57.142857,0,0,0
+Kimi K3,cue,Reading in motion,1,23,26,8.695652,0,0,0
+Kimi K3,cue,Relative motion,1,23,29,46.739130,0,0,0
+Kimi K3,cue,Rotation & pose,1,47,50,32.446809,4,1,1
+Kimi K3,cue,Shape from motion,1,33,33,57.575758,0,0,0
+Kimi K3,cue,Speed & repetition,1,7,7,42.857143,0,0,0
+Kimi K3,cue,Timing & synchrony,1,26,38,18.269231,0,0,0
+Kimi K3,cue,Tracking & occlusion,1,47,50,16.645212,0,0,0
+Kimi K3,response,axis,1,2,2,50.000000,0,0,0
+Kimi K3,response,boxes,1,28,28,9.190177,0,0,0
+Kimi K3,response,choice,1,163,193,41.871166,0,0,0
+Kimi K3,response,code,1,3,3,0.000000,0,0,0
+Kimi K3,response,count,1,2,2,0.000000,0,0,0
+Kimi K3,response,digits,1,2,2,0.000000,0,0,0
+Kimi K3,response,frame,1,13,13,0.000000,0,0,0
+Kimi K3,response,front,1,2,2,0.000000,0,0,0
+Kimi K3,response,half,1,2,2,0.000000,0,0,0
+Kimi K3,response,heading,1,2,2,50.000000,0,0,0
+Kimi K3,response,path3d,1,6,6,0.000000,0,0,0
+Kimi K3,response,phase,1,2,2,50.000000,0,0,0
+Kimi K3,response,point_track,1,2,2,0.000000,0,0,0
+Kimi K3,response,pose,1,4,4,0.000000,4,1,1
+Kimi K3,response,se2,1,2,2,0.000000,0,0,0
+Kimi K3,response,side,1,6,6,66.666667,0,0,0
+Kimi K3,response,slip,1,2,2,50.000000,0,0,0
+Kimi K3,response,spin,1,2,2,100.000000,0,0,0
+Kimi K3,response,text3,1,2,2,0.000000,0,0,0
+Kimi K3,response,text4,1,6,6,0.000000,0,0,0
+Kimi K3,response,translation2,1,2,2,0.000000,0,0,0
+Kimi K3,scene,B07,1,4,4,75.000000,0,0,0
+Kimi K3,scene,B11,1,4,4,50.000000,0,0,0
+Kimi K3,scene,B15,1,4,4,100.000000,0,0,0
+Kimi K3,scene,B19,1,4,4,100.000000,0,0,0
+Kimi K3,scene,B23,1,4,4,75.000000,0,0,0
+Kimi K3,scene,B27,1,4,4,25.000000,0,0,0
+Kimi K3,scene,B31,1,20,20,65.000000,0,0,0
+Kimi K3,scene,D01,1,2,2,100.000000,0,0,0
+Kimi K3,scene,D02,1,2,2,0.000000,0,0,0
+Kimi K3,scene,D03,1,2,2,0.000000,0,0,0
+Kimi K3,scene,D04,1,2,2,50.000000,0,0,0
+Kimi K3,scene,G01,1,4,4,25.000000,0,0,0
+Kimi K3,scene,G02,1,4,4,25.000000,0,0,0
+Kimi K3,scene,G03,1,4,4,50.000000,0,0,0
+Kimi K3,scene,G04,1,4,4,50.000000,0,0,0
+Kimi K3,scene,G05,1,4,4,25.000000,0,0,0
+Kimi K3,scene,G06,1,4,4,50.000000,0,0,0
+Kimi K3,scene,G07,1,4,4,0.000000,0,0,0
+Kimi K3,scene,G08,1,4,4,25.000000,0,0,0
+Kimi K3,scene,G09,1,4,4,0.000000,0,0,0
+Kimi K3,scene,G10,1,4,4,25.000000,0,0,0
+Kimi K3,scene,H01,1,3,3,33.477133,0,0,0
+Kimi K3,scene,H03,1,2,2,5.398704,0,0,0
+Kimi K3,scene,H04,1,4,4,52.924765,0,0,0
+Kimi K3,scene,H07,1,3,3,1.154643,0,0,0
+Kimi K3,scene,H08,1,4,7,11.489072,0,0,0
+Kimi K3,scene,HF01,1,5,8,25.520553,0,0,0
+Kimi K3,scene,HF02,1,5,5,26.375659,0,0,0
+Kimi K3,scene,HF03,1,5,8,22.132041,0,0,0
+Kimi K3,scene,HF04,1,5,5,0.919953,0,0,0
+Kimi K3,scene,HF05,1,5,8,25.000000,0,0,0
+Kimi K3,scene,HF06,1,4,7,25.000000,0,0,0
+Kimi K3,scene,HF07,1,5,5,1.200004,0,0,0
+Kimi K3,scene,I02,1,4,4,4.490054,0,0,0
+Kimi K3,scene,I05,1,4,4,3.599566,0,0,0
+Kimi K3,scene,I06,1,4,7,37.806368,0,0,0
+Kimi K3,scene,I07,1,5,5,42.962463,0,0,0
+Kimi K3,scene,MX01,1,1,1,0.000000,0,0,0
+Kimi K3,scene,MX02,1,1,1,0.000000,0,0,0
+Kimi K3,scene,MX04,1,1,1,0.000000,0,0,0
+Kimi K3,scene,MX06,1,1,1,0.000000,0,0,0
+Kimi K3,scene,MX08,1,1,1,0.000000,0,0,0
+Kimi K3,scene,MX09,1,1,1,100.000000,0,0,0
+Kimi K3,scene,MX10,1,1,1,100.000000,0,0,0
+Kimi K3,scene,MX11,1,1,1,0.000000,0,0,0
+Kimi K3,scene,N02,1,4,4,52.787937,0,0,0
+Kimi K3,scene,N03,1,4,7,10.602891,0,0,0
+Kimi K3,scene,N05,1,3,3,0.732494,0,0,0
+Kimi K3,scene,N06,1,3,6,8.604590,0,0,0
+Kimi K3,scene,P01,1,2,2,100.000000,0,0,0
+Kimi K3,scene,P02,1,2,2,0.000000,0,0,0
+Kimi K3,scene,P03,1,2,2,0.000000,0,0,0
+Kimi K3,scene,P04,1,2,2,50.000000,0,0,0
+Kimi K3,scene,P05,1,2,2,100.000000,0,0,0
+Kimi K3,scene,P06,1,2,2,50.000000,0,0,0
+Kimi K3,scene,P07,1,2,2,0.000000,0,0,0
+Kimi K3,scene,P08,1,2,2,0.000000,0,0,0
+Kimi K3,scene,P09,1,2,2,0.000000,2,1,1
+Kimi K3,scene,P10,1,2,2,0.000000,2,0,0
+Kimi K3,scene,P11,1,2,2,0.000000,0,0,0
+Kimi K3,scene,P12,1,2,2,50.000000,0,0,0
+Kimi K3,scene,P13,1,2,2,0.000000,0,0,0
+Kimi K3,scene,P14,1,2,2,50.000000,0,0,0
+Kimi K3,scene,R02,1,3,3,67.120856,0,0,0
+Kimi K3,scene,R04,1,4,4,53.867644,0,0,0
+Kimi K3,scene,R08,1,5,5,0.307328,0,0,0
+Kimi K3,scene,U01,1,5,5,20.612801,0,0,0
+Kimi K3,scene,U02,1,5,5,21.351967,0,0,0
+Kimi K3,scene,U03,1,4,7,8.860166,0,0,0
+Kimi K3,scene,U05,1,5,5,40.363956,0,0,0
+Kimi K3,scene,U06,1,4,7,11.429569,0,0,0
+Kimi K3,scene,U07,1,5,5,22.618526,0,0,0
+Kimi K3,scene,V01,1,2,2,0.000000,0,0,0
+Kimi K3,scene,V02,1,2,2,0.000000,0,0,0
+Kimi K3,scene,V03,1,2,2,0.000000,0,0,0
+Kimi K3,signal,dynamic,1,211,241,24.086848,4,1,1
+Kimi K3,signal,sparse,1,44,44,68.181818,0,0,0
+Kimi K3,tier,basic,1,92,92,45.652174,4,1,1
+Kimi K3,tier,cartoon,1,40,40,27.500000,0,0,0
+Kimi K3,tier,detailed,1,123,153,22.620528,0,0,0
+Kimi K3.1 Pro,cue,Body motion,1,13,13,53.846154,0,0,0
+Kimi K3.1 Pro,cue,Direction & displacement,1,22,25,14.772727,0,0,0
+Kimi K3.1 Pro,cue,Motion detection & grouping,1,14,14,71.428571,0,0,0
+Kimi K3.1 Pro,cue,Reading in motion,1,23,26,9.782609,0,0,0
+Kimi K3.1 Pro,cue,Relative motion,1,23,29,42.391304,0,0,0
+Kimi K3.1 Pro,cue,Rotation & pose,1,47,50,21.276596,2,2,2
+Kimi K3.1 Pro,cue,Shape from motion,1,33,33,81.818182,0,0,0
+Kimi K3.1 Pro,cue,Speed & repetition,1,7,7,28.571429,0,0,0
+Kimi K3.1 Pro,cue,Timing & synchrony,1,26,38,14.423077,0,0,0
+Kimi K3.1 Pro,cue,Tracking & occlusion,1,47,50,16.799118,0,0,0
+Kimi K3.1 Pro,response,axis,1,2,2,0.000000,0,0,0
+Kimi K3.1 Pro,response,boxes,1,28,28,8.428112,0,0,0
+Kimi K3.1 Pro,response,choice,1,163,193,43.711656,0,0,0
+Kimi K3.1 Pro,response,code,1,3,3,0.000000,0,0,0
+Kimi K3.1 Pro,response,count,1,2,2,0.000000,0,0,0
+Kimi K3.1 Pro,response,digits,1,2,2,0.000000,0,0,0
+Kimi K3.1 Pro,response,frame,1,13,13,0.000000,0,0,0
+Kimi K3.1 Pro,response,front,1,2,2,0.000000,0,0,0
+Kimi K3.1 Pro,response,half,1,2,2,50.000000,0,0,0
+Kimi K3.1 Pro,response,heading,1,2,2,50.000000,0,0,0
+Kimi K3.1 Pro,response,path3d,1,6,6,4.761905,0,0,0
+Kimi K3.1 Pro,response,phase,1,2,2,50.000000,0,0,0
+Kimi K3.1 Pro,response,point_track,1,2,2,0.000000,0,0,0
+Kimi K3.1 Pro,response,pose,1,4,4,0.000000,2,2,2
+Kimi K3.1 Pro,response,se2,1,2,2,0.000000,0,0,0
+Kimi K3.1 Pro,response,side,1,6,6,83.333333,0,0,0
+Kimi K3.1 Pro,response,slip,1,2,2,50.000000,0,0,0
+Kimi K3.1 Pro,response,spin,1,2,2,0.000000,0,0,0
+Kimi K3.1 Pro,response,text3,1,2,2,0.000000,0,0,0
+Kimi K3.1 Pro,response,text4,1,6,6,0.000000,0,0,0
+Kimi K3.1 Pro,response,translation2,1,2,2,0.000000,0,0,0
+Kimi K3.1 Pro,scene,B07,1,4,4,100.000000,0,0,0
+Kimi K3.1 Pro,scene,B11,1,4,4,100.000000,0,0,0
+Kimi K3.1 Pro,scene,B15,1,4,4,100.000000,0,0,0
+Kimi K3.1 Pro,scene,B19,1,4,4,100.000000,0,0,0
+Kimi K3.1 Pro,scene,B23,1,4,4,100.000000,0,0,0
+Kimi K3.1 Pro,scene,B27,1,4,4,50.000000,0,0,0
+Kimi K3.1 Pro,scene,B31,1,20,20,100.000000,0,0,0
+Kimi K3.1 Pro,scene,D01,1,2,2,50.000000,0,0,0
+Kimi K3.1 Pro,scene,D02,1,2,2,0.000000,0,0,0
+Kimi K3.1 Pro,scene,D03,1,2,2,0.000000,0,0,0
+Kimi K3.1 Pro,scene,D04,1,2,2,0.000000,0,0,0
+Kimi K3.1 Pro,scene,G01,1,4,4,50.000000,0,0,0
+Kimi K3.1 Pro,scene,G02,1,4,4,50.000000,0,0,0
+Kimi K3.1 Pro,scene,G03,1,4,4,25.000000,0,0,0
+Kimi K3.1 Pro,scene,G04,1,4,4,25.000000,0,0,0
+Kimi K3.1 Pro,scene,G05,1,4,4,0.000000,0,0,0
+Kimi K3.1 Pro,scene,G06,1,4,4,25.000000,0,0,0
+Kimi K3.1 Pro,scene,G07,1,4,4,25.000000,0,0,0
+Kimi K3.1 Pro,scene,G08,1,4,4,25.000000,0,0,0
+Kimi K3.1 Pro,scene,G09,1,4,4,25.000000,0,0,0
+Kimi K3.1 Pro,scene,G10,1,4,4,25.000000,0,0,0
+Kimi K3.1 Pro,scene,H01,1,3,3,1.206543,0,0,0
+Kimi K3.1 Pro,scene,H03,1,2,2,0.554077,0,0,0
+Kimi K3.1 Pro,scene,H04,1,4,4,0.943593,0,0,0
+Kimi K3.1 Pro,scene,H07,1,3,3,5.906853,0,0,0
+Kimi K3.1 Pro,scene,H08,1,4,7,36.866105,0,0,0
+Kimi K3.1 Pro,scene,HF01,1,5,8,6.586532,0,0,0
+Kimi K3.1 Pro,scene,HF02,1,5,5,5.131476,0,0,0
+Kimi K3.1 Pro,scene,HF03,1,5,8,26.904762,0,0,0
+Kimi K3.1 Pro,scene,HF04,1,5,5,1.040008,0,0,0
+Kimi K3.1 Pro,scene,HF05,1,5,8,25.000000,0,0,0
+Kimi K3.1 Pro,scene,HF06,1,4,7,37.500000,0,0,0
+Kimi K3.1 Pro,scene,HF07,1,5,5,20.352212,0,0,0
+Kimi K3.1 Pro,scene,I02,1,4,4,29.361664,0,0,0
+Kimi K3.1 Pro,scene,I05,1,4,4,25.499093,0,0,0
+Kimi K3.1 Pro,scene,I06,1,4,7,12.515457,0,0,0
+Kimi K3.1 Pro,scene,I07,1,5,5,24.584090,0,0,0
+Kimi K3.1 Pro,scene,MX01,1,1,1,100.000000,0,0,0
+Kimi K3.1 Pro,scene,MX02,1,1,1,0.000000,0,0,0
+Kimi K3.1 Pro,scene,MX04,1,1,1,0.000000,0,0,0
+Kimi K3.1 Pro,scene,MX06,1,1,1,0.000000,0,0,0
+Kimi K3.1 Pro,scene,MX08,1,1,1,0.000000,0,0,0
+Kimi K3.1 Pro,scene,MX09,1,1,1,100.000000,0,0,0
+Kimi K3.1 Pro,scene,MX10,1,1,1,0.000000,0,0,0
+Kimi K3.1 Pro,scene,MX11,1,1,1,0.000000,0,0,0
+Kimi K3.1 Pro,scene,N02,1,4,4,25.000000,0,0,0
+Kimi K3.1 Pro,scene,N03,1,4,7,1.271488,0,0,0
+Kimi K3.1 Pro,scene,N05,1,3,3,3.940293,0,0,0
+Kimi K3.1 Pro,scene,N06,1,3,6,0.155026,0,0,0
+Kimi K3.1 Pro,scene,P01,1,2,2,100.000000,0,0,0
+Kimi K3.1 Pro,scene,P02,1,2,2,0.000000,0,0,0
+Kimi K3.1 Pro,scene,P03,1,2,2,0.000000,0,0,0
+Kimi K3.1 Pro,scene,P04,1,2,2,100.000000,0,0,0
+Kimi K3.1 Pro,scene,P05,1,2,2,0.000000,0,0,0
+Kimi K3.1 Pro,scene,P06,1,2,2,0.000000,0,0,0
+Kimi K3.1 Pro,scene,P07,1,2,2,0.000000,0,0,0
+Kimi K3.1 Pro,scene,P08,1,2,2,0.000000,0,0,0
+Kimi K3.1 Pro,scene,P09,1,2,2,0.000000,1,1,1
+Kimi K3.1 Pro,scene,P10,1,2,2,0.000000,1,1,1
+Kimi K3.1 Pro,scene,P11,1,2,2,0.000000,0,0,0
+Kimi K3.1 Pro,scene,P12,1,2,2,50.000000,0,0,0
+Kimi K3.1 Pro,scene,P13,1,2,2,50.000000,0,0,0
+Kimi K3.1 Pro,scene,P14,1,2,2,50.000000,0,0,0
+Kimi K3.1 Pro,scene,R02,1,3,3,38.930984,0,0,0
+Kimi K3.1 Pro,scene,R04,1,4,4,28.005138,0,0,0
+Kimi K3.1 Pro,scene,R08,1,5,5,0.000000,0,0,0
+Kimi K3.1 Pro,scene,U01,1,5,5,24.888605,0,0,0
+Kimi K3.1 Pro,scene,U02,1,5,5,23.733614,0,0,0
+Kimi K3.1 Pro,scene,U03,1,4,7,1.624741,0,0,0
+Kimi K3.1 Pro,scene,U05,1,5,5,0.000000,0,0,0
+Kimi K3.1 Pro,scene,U06,1,4,7,11.954288,0,0,0
+Kimi K3.1 Pro,scene,U07,1,5,5,40.951707,0,0,0
+Kimi K3.1 Pro,scene,V01,1,2,2,0.000000,0,0,0
+Kimi K3.1 Pro,scene,V02,1,2,2,0.000000,0,0,0
+Kimi K3.1 Pro,scene,V03,1,2,2,0.000000,0,0,0
+Kimi K3.1 Pro,signal,dynamic,1,211,241,19.381794,2,2,2
+Kimi K3.1 Pro,signal,sparse,1,44,44,95.454545,0,0,0
+Kimi K3.1 Pro,tier,basic,1,92,92,55.434783,2,2,2
+Kimi K3.1 Pro,tier,cartoon,1,40,40,27.500000,0,0,0
+Kimi K3.1 Pro,tier,detailed,1,123,153,16.988281,0,0,0
+MiniMax M3.1 Flash,cue,Body motion,1,13,13,53.846154,0,0,0
+MiniMax M3.1 Flash,cue,Direction & displacement,1,22,25,12.500000,0,0,0
+MiniMax M3.1 Flash,cue,Motion detection & grouping,1,14,14,57.142857,0,0,0
+MiniMax M3.1 Flash,cue,Reading in motion,1,23,26,1.086957,0,0,0
+MiniMax M3.1 Flash,cue,Relative motion,1,23,29,40.217391,1,1,1
+MiniMax M3.1 Flash,cue,Rotation & pose,1,47,50,30.319149,6,0,0
+MiniMax M3.1 Flash,cue,Shape from motion,1,33,33,18.181818,12,11,11
+MiniMax M3.1 Flash,cue,Speed & repetition,1,7,7,14.285714,0,0,0
+MiniMax M3.1 Flash,cue,Timing & synchrony,1,26,38,7.692308,6,0,0
+MiniMax M3.1 Flash,cue,Tracking & occlusion,1,47,50,12.328303,16,3,3
+MiniMax M3.1 Flash,response,axis,1,2,2,50.000000,0,0,0
+MiniMax M3.1 Flash,response,boxes,1,28,28,6.408224,11,0,0
+MiniMax M3.1 Flash,response,choice,1,163,193,26.073620,15,12,12
+MiniMax M3.1 Flash,response,code,1,3,3,0.000000,0,0,0
+MiniMax M3.1 Flash,response,count,1,2,2,0.000000,0,0,0
+MiniMax M3.1 Flash,response,digits,1,2,2,0.000000,0,0,0
+MiniMax M3.1 Flash,response,frame,1,13,13,0.000000,6,0,0
+MiniMax M3.1 Flash,response,front,1,2,2,50.000000,0,0,0
+MiniMax M3.1 Flash,response,half,1,2,2,50.000000,0,0,0
+MiniMax M3.1 Flash,response,heading,1,2,2,50.000000,0,0,0
+MiniMax M3.1 Flash,response,path3d,1,6,6,0.000000,5,3,3
+MiniMax M3.1 Flash,response,phase,1,2,2,50.000000,0,0,0
+MiniMax M3.1 Flash,response,point_track,1,2,2,0.000000,0,0,0
+MiniMax M3.1 Flash,response,pose,1,4,4,0.000000,4,0,0
+MiniMax M3.1 Flash,response,se2,1,2,2,0.000000,0,0,0
+MiniMax M3.1 Flash,response,side,1,6,6,66.666667,0,0,0
+MiniMax M3.1 Flash,response,slip,1,2,2,50.000000,0,0,0
+MiniMax M3.1 Flash,response,spin,1,2,2,50.000000,0,0,0
+MiniMax M3.1 Flash,response,text3,1,2,2,0.000000,0,0,0
+MiniMax M3.1 Flash,response,text4,1,6,6,0.000000,0,0,0
+MiniMax M3.1 Flash,response,translation2,1,2,2,50.000000,0,0,0
+MiniMax M3.1 Flash,scene,B07,1,4,4,75.000000,0,0,0
+MiniMax M3.1 Flash,scene,B11,1,4,4,100.000000,0,0,0
+MiniMax M3.1 Flash,scene,B15,1,4,4,75.000000,1,1,1
+MiniMax M3.1 Flash,scene,B19,1,4,4,100.000000,0,0,0
+MiniMax M3.1 Flash,scene,B23,1,4,4,50.000000,0,0,0
+MiniMax M3.1 Flash,scene,B27,1,4,4,50.000000,0,0,0
+MiniMax M3.1 Flash,scene,B31,1,20,20,10.000000,12,11,11
+MiniMax M3.1 Flash,scene,D01,1,2,2,0.000000,0,0,0
+MiniMax M3.1 Flash,scene,D02,1,2,2,0.000000,0,0,0
+MiniMax M3.1 Flash,scene,D03,1,2,2,0.000000,0,0,0
+MiniMax M3.1 Flash,scene,D04,1,2,2,0.000000,0,0,0
+MiniMax M3.1 Flash,scene,G01,1,4,4,0.000000,0,0,0
+MiniMax M3.1 Flash,scene,G02,1,4,4,25.000000,0,0,0
+MiniMax M3.1 Flash,scene,G03,1,4,4,0.000000,0,0,0
+MiniMax M3.1 Flash,scene,G04,1,4,4,0.000000,0,0,0
+MiniMax M3.1 Flash,scene,G05,1,4,4,25.000000,0,0,0
+MiniMax M3.1 Flash,scene,G06,1,4,4,25.000000,0,0,0
+MiniMax M3.1 Flash,scene,G07,1,4,4,25.000000,0,0,0
+MiniMax M3.1 Flash,scene,G08,1,4,4,25.000000,0,0,0
+MiniMax M3.1 Flash,scene,G09,1,4,4,25.000000,0,0,0
+MiniMax M3.1 Flash,scene,G10,1,4,4,0.000000,0,0,0
+MiniMax M3.1 Flash,scene,H01,1,3,3,0.000000,1,0,0
+MiniMax M3.1 Flash,scene,H03,1,2,2,2.431503,0,0,0
+MiniMax M3.1 Flash,scene,H04,1,4,4,28.766508,1,0,0
+MiniMax M3.1 Flash,scene,H07,1,3,3,5.555556,1,0,0
+MiniMax M3.1 Flash,scene,H08,1,4,7,35.218773,1,0,0
+MiniMax M3.1 Flash,scene,HF01,1,5,8,21.481481,1,0,0
+MiniMax M3.1 Flash,scene,HF02,1,5,5,0.000000,2,0,0
+MiniMax M3.1 Flash,scene,HF03,1,5,8,26.481481,1,0,0
+MiniMax M3.1 Flash,scene,HF04,1,5,5,21.361392,0,0,0
+MiniMax M3.1 Flash,scene,HF05,1,5,8,0.000000,3,0,0
+MiniMax M3.1 Flash,scene,HF06,1,4,7,6.250000,0,0,0
+MiniMax M3.1 Flash,scene,HF07,1,5,5,0.000000,1,0,0
+MiniMax M3.1 Flash,scene,I02,1,4,4,29.827664,0,0,0
+MiniMax M3.1 Flash,scene,I05,1,4,4,29.335589,0,0,0
+MiniMax M3.1 Flash,scene,I06,1,4,7,58.101852,0,0,0
+MiniMax M3.1 Flash,scene,I07,1,5,5,0.000000,2,0,0
+MiniMax M3.1 Flash,scene,MX01,1,1,1,0.000000,0,0,0
+MiniMax M3.1 Flash,scene,MX02,1,1,1,0.000000,0,0,0
+MiniMax M3.1 Flash,scene,MX04,1,1,1,0.000000,0,0,0
+MiniMax M3.1 Flash,scene,MX06,1,1,1,100.000000,0,0,0
+MiniMax M3.1 Flash,scene,MX08,1,1,1,0.000000,0,0,0
+MiniMax M3.1 Flash,scene,MX09,1,1,1,100.000000,0,0,0
+MiniMax M3.1 Flash,scene,MX10,1,1,1,100.000000,0,0,0
+MiniMax M3.1 Flash,scene,MX11,1,1,1,0.000000,0,0,0
+MiniMax M3.1 Flash,scene,N02,1,4,4,25.000000,1,0,0
+MiniMax M3.1 Flash,scene,N03,1,4,7,8.101852,1,1,1
+MiniMax M3.1 Flash,scene,N05,1,3,3,4.444444,0,0,0
+MiniMax M3.1 Flash,scene,N06,1,3,6,8.519685,0,0,0
+MiniMax M3.1 Flash,scene,P01,1,2,2,50.000000,0,0,0
+MiniMax M3.1 Flash,scene,P02,1,2,2,0.000000,0,0,0
+MiniMax M3.1 Flash,scene,P03,1,2,2,0.000000,0,0,0
+MiniMax M3.1 Flash,scene,P04,1,2,2,100.000000,0,0,0
+MiniMax M3.1 Flash,scene,P05,1,2,2,50.000000,0,0,0
+MiniMax M3.1 Flash,scene,P06,1,2,2,50.000000,0,0,0
+MiniMax M3.1 Flash,scene,P07,1,2,2,50.000000,0,0,0
+MiniMax M3.1 Flash,scene,P08,1,2,2,0.000000,0,0,0
+MiniMax M3.1 Flash,scene,P09,1,2,2,0.000000,2,0,0
+MiniMax M3.1 Flash,scene,P10,1,2,2,0.000000,2,0,0
+MiniMax M3.1 Flash,scene,P11,1,2,2,0.000000,0,0,0
+MiniMax M3.1 Flash,scene,P12,1,2,2,50.000000,0,0,0
+MiniMax M3.1 Flash,scene,P13,1,2,2,50.000000,0,0,0
+MiniMax M3.1 Flash,scene,P14,1,2,2,50.000000,0,0,0
+MiniMax M3.1 Flash,scene,R02,1,3,3,0.000000,1,0,0
+MiniMax M3.1 Flash,scene,R04,1,4,4,0.000000,1,0,0
+MiniMax M3.1 Flash,scene,R08,1,5,5,0.000000,1,0,0
+MiniMax M3.1 Flash,scene,U01,1,5,5,21.481481,0,0,0
+MiniMax M3.1 Flash,scene,U02,1,5,5,21.180679,0,0,0
+MiniMax M3.1 Flash,scene,U03,1,4,7,6.250000,1,0,0
+MiniMax M3.1 Flash,scene,U05,1,5,5,22.666667,1,1,1
+MiniMax M3.1 Flash,scene,U06,1,4,7,43.750000,2,0,0
+MiniMax M3.1 Flash,scene,U07,1,5,5,2.666667,1,1,1
+MiniMax M3.1 Flash,scene,V01,1,2,2,0.000000,0,0,0
+MiniMax M3.1 Flash,scene,V02,1,2,2,0.000000,0,0,0
+MiniMax M3.1 Flash,scene,V03,1,2,2,0.000000,0,0,0
+MiniMax M3.1 Flash,signal,dynamic,1,211,241,17.201091,28,3,3
+MiniMax M3.1 Flash,signal,sparse,1,44,44,45.454545,13,12,12
+MiniMax M3.1 Flash,tier,basic,1,92,92,33.695652,17,12,12
+MiniMax M3.1 Flash,tier,cartoon,1,40,40,15.000000,0,0,0
+MiniMax M3.1 Flash,tier,detailed,1,123,153,15.686425,24,3,3
+Qwen4 35B A3B,cue,Body motion,1,13,13,61.538462,0,0,0
+Qwen4 35B A3B,cue,Direction & displacement,1,22,25,32.954545,0,0,0
+Qwen4 35B A3B,cue,Motion detection & grouping,1,14,14,50.000000,0,0,0
+Qwen4 35B A3B,cue,Reading in motion,1,23,26,1.086957,1,0,0
+Qwen4 35B A3B,cue,Relative motion,1,23,29,46.739130,0,0,0
+Qwen4 35B A3B,cue,Rotation & pose,1,47,50,28.191489,2,0,0
+Qwen4 35B A3B,cue,Shape from motion,1,33,33,21.212121,0,0,0
+Qwen4 35B A3B,cue,Speed & repetition,1,7,7,14.285714,0,0,0
+Qwen4 35B A3B,cue,Timing & synchrony,1,26,38,20.192308,0,0,0
+Qwen4 35B A3B,cue,Tracking & occlusion,1,47,50,15.505284,0,0,0
+Qwen4 35B A3B,response,axis,1,2,2,50.000000,0,0,0
+Qwen4 35B A3B,response,boxes,1,28,28,10.337950,0,0,0
+Qwen4 35B A3B,response,choice,1,163,193,33.128834,0,0,0
+Qwen4 35B A3B,response,code,1,3,3,0.000000,0,0,0
+Qwen4 35B A3B,response,count,1,2,2,0.000000,0,0,0
+Qwen4 35B A3B,response,digits,1,2,2,0.000000,0,0,0
+Qwen4 35B A3B,response,frame,1,13,13,15.384615,0,0,0
+Qwen4 35B A3B,response,front,1,2,2,0.000000,0,0,0
+Qwen4 35B A3B,response,half,1,2,2,50.000000,0,0,0
+Qwen4 35B A3B,response,heading,1,2,2,50.000000,0,0,0
+Qwen4 35B A3B,response,path3d,1,6,6,2.380952,0,0,0
+Qwen4 35B A3B,response,phase,1,2,2,50.000000,0,0,0
+Qwen4 35B A3B,response,point_track,1,2,2,0.000000,0,0,0
+Qwen4 35B A3B,response,pose,1,4,4,0.000000,2,0,0
+Qwen4 35B A3B,response,se2,1,2,2,0.000000,0,0,0
+Qwen4 35B A3B,response,side,1,6,6,33.333333,0,0,0
+Qwen4 35B A3B,response,slip,1,2,2,50.000000,0,0,0
+Qwen4 35B A3B,response,spin,1,2,2,50.000000,0,0,0
+Qwen4 35B A3B,response,text3,1,2,2,0.000000,0,0,0
+Qwen4 35B A3B,response,text4,1,6,6,0.000000,1,0,0
+Qwen4 35B A3B,response,translation2,1,2,2,0.000000,0,0,0
+Qwen4 35B A3B,scene,B07,1,4,4,50.000000,0,0,0
+Qwen4 35B A3B,scene,B11,1,4,4,75.000000,0,0,0
+Qwen4 35B A3B,scene,B15,1,4,4,100.000000,0,0,0
+Qwen4 35B A3B,scene,B19,1,4,4,75.000000,0,0,0
+Qwen4 35B A3B,scene,B23,1,4,4,50.000000,0,0,0
+Qwen4 35B A3B,scene,B27,1,4,4,75.000000,0,0,0
+Qwen4 35B A3B,scene,B31,1,20,20,15.000000,0,0,0
+Qwen4 35B A3B,scene,D01,1,2,2,0.000000,0,0,0
+Qwen4 35B A3B,scene,D02,1,2,2,0.000000,0,0,0
+Qwen4 35B A3B,scene,D03,1,2,2,0.000000,0,0,0
+Qwen4 35B A3B,scene,D04,1,2,2,0.000000,0,0,0
+Qwen4 35B A3B,scene,G01,1,4,4,25.000000,0,0,0
+Qwen4 35B A3B,scene,G02,1,4,4,25.000000,0,0,0
+Qwen4 35B A3B,scene,G03,1,4,4,25.000000,0,0,0
+Qwen4 35B A3B,scene,G04,1,4,4,25.000000,0,0,0
+Qwen4 35B A3B,scene,G05,1,4,4,50.000000,0,0,0
+Qwen4 35B A3B,scene,G06,1,4,4,50.000000,0,0,0
+Qwen4 35B A3B,scene,G07,1,4,4,50.000000,0,0,0
+Qwen4 35B A3B,scene,G08,1,4,4,25.000000,0,0,0
+Qwen4 35B A3B,scene,G09,1,4,4,25.000000,0,0,0
+Qwen4 35B A3B,scene,G10,1,4,4,0.000000,0,0,0
+Qwen4 35B A3B,scene,H01,1,3,3,35.802469,0,0,0
+Qwen4 35B A3B,scene,H03,1,2,2,0.990334,0,0,0
+Qwen4 35B A3B,scene,H04,1,4,4,28.920684,0,0,0
+Qwen4 35B A3B,scene,H07,1,3,3,0.379004,0,0,0
+Qwen4 35B A3B,scene,H08,1,4,7,42.206954,0,0,0
+Qwen4 35B A3B,scene,HF01,1,5,8,26.481481,0,0,0
+Qwen4 35B A3B,scene,HF02,1,5,5,5.181449,0,0,0
+Qwen4 35B A3B,scene,HF03,1,5,8,46.481481,0,0,0
+Qwen4 35B A3B,scene,HF04,1,5,5,1.243136,0,0,0
+Qwen4 35B A3B,scene,HF05,1,5,8,5.000000,0,0,0
+Qwen4 35B A3B,scene,HF06,1,4,7,31.250000,0,0,0
+Qwen4 35B A3B,scene,HF07,1,5,5,21.481481,0,0,0
+Qwen4 35B A3B,scene,I02,1,4,4,4.403642,0,0,0
+Qwen4 35B A3B,scene,I05,1,4,4,26.823306,0,0,0
+Qwen4 35B A3B,scene,I06,1,4,7,18.601277,0,0,0
+Qwen4 35B A3B,scene,I07,1,5,5,22.357540,0,0,0
+Qwen4 35B A3B,scene,MX01,1,1,1,0.000000,0,0,0
+Qwen4 35B A3B,scene,MX02,1,1,1,0.000000,0,0,0
+Qwen4 35B A3B,scene,MX04,1,1,1,0.000000,0,0,0
+Qwen4 35B A3B,scene,MX06,1,1,1,0.000000,0,0,0
+Qwen4 35B A3B,scene,MX08,1,1,1,0.000000,0,0,0
+Qwen4 35B A3B,scene,MX09,1,1,1,0.000000,0,0,0
+Qwen4 35B A3B,scene,MX10,1,1,1,100.000000,0,0,0
+Qwen4 35B A3B,scene,MX11,1,1,1,100.000000,0,0,0
+Qwen4 35B A3B,scene,N02,1,4,4,52.210486,0,0,0
+Qwen4 35B A3B,scene,N03,1,4,7,9.960849,0,0,0
+Qwen4 35B A3B,scene,N05,1,3,3,34.637574,0,0,0
+Qwen4 35B A3B,scene,N06,1,3,6,41.804100,0,0,0
+Qwen4 35B A3B,scene,P01,1,2,2,50.000000,0,0,0
+Qwen4 35B A3B,scene,P02,1,2,2,0.000000,0,0,0
+Qwen4 35B A3B,scene,P03,1,2,2,0.000000,0,0,0
+Qwen4 35B A3B,scene,P04,1,2,2,50.000000,0,0,0
+Qwen4 35B A3B,scene,P05,1,2,2,50.000000,0,0,0
+Qwen4 35B A3B,scene,P06,1,2,2,50.000000,0,0,0
+Qwen4 35B A3B,scene,P07,1,2,2,0.000000,0,0,0
+Qwen4 35B A3B,scene,P08,1,2,2,0.000000,0,0,0
+Qwen4 35B A3B,scene,P09,1,2,2,0.000000,1,0,0
+Qwen4 35B A3B,scene,P10,1,2,2,0.000000,1,0,0
+Qwen4 35B A3B,scene,P11,1,2,2,0.000000,0,0,0
+Qwen4 35B A3B,scene,P12,1,2,2,0.000000,0,0,0
+Qwen4 35B A3B,scene,P13,1,2,2,50.000000,0,0,0
+Qwen4 35B A3B,scene,P14,1,2,2,50.000000,0,0,0
+Qwen4 35B A3B,scene,R02,1,3,3,2.469136,0,0,0
+Qwen4 35B A3B,scene,R04,1,4,4,3.867644,0,0,0
+Qwen4 35B A3B,scene,R08,1,5,5,21.481481,0,0,0
+Qwen4 35B A3B,scene,U01,1,5,5,44.772022,0,0,0
+Qwen4 35B A3B,scene,U02,1,5,5,21.485913,0,0,0
+Qwen4 35B A3B,scene,U03,1,4,7,7.638910,0,0,0
+Qwen4 35B A3B,scene,U05,1,5,5,0.000000,0,0,0
+Qwen4 35B A3B,scene,U06,1,4,7,36.683462,0,0,0
+Qwen4 35B A3B,scene,U07,1,5,5,45.278405,0,0,0
+Qwen4 35B A3B,scene,V01,1,2,2,0.000000,0,0,0
+Qwen4 35B A3B,scene,V02,1,2,2,0.000000,1,0,0
+Qwen4 35B A3B,scene,V03,1,2,2,0.000000,0,0,0
+Qwen4 35B A3B,signal,dynamic,1,211,241,22.292646,3,0,0
+Qwen4 35B A3B,signal,sparse,1,44,44,45.454545,0,0,0
+Qwen4 35B A3B,tier,basic,1,92,92,29.347826,3,0,0
+Qwen4 35B A3B,tier,cartoon,1,40,40,30.000000,0,0,0
+Qwen4 35B A3B,tier,detailed,1,123,153,22.794702,0,0,0

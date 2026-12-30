@@ -1,8 +1,10 @@
 # Evaluation protocol · v49
 
+> Archived protocol. For the current inputs, results and examples, use the [v50 guide](../docs/motion.md).
+
 ## Assignment
 
-[INDEX.csv](../INDEX.csv) lists one row per trial. The QA bank has 285 rows. Nine further rows describe the independent detailed reconstruction track. The [M18 reconstruction](reconstruction.md) uses the chase scene from the cartoon tier and is a separate demonstration.
+[INDEX.csv](../protocol/v49/INDEX.csv) lists one row per trial. The QA bank has 285 rows. Nine further rows describe the independent detailed reconstruction track. The [M18 reconstruction](reconstruction.md) uses the chase scene from the cartoon tier and is a separate demonstration.
 
 Use `study.py` for comparisons on fixed English inputs. The full schedule extends the existing Skeleton schedule. All 720 Skeleton presentations retain their original input fingerprints.
 

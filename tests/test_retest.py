@@ -27,7 +27,7 @@ class Kit(unittest.TestCase):
         self.assertEqual(len(assignment(self.bank, "exact")), 202)
         self.assertEqual(len(assignment(self.bank, "structured")), 83)
         self.assertEqual(set(additional()), set(self.bank.tasks) - set(self.sk))
-        with (ROOT / "INDEX.csv").open(encoding="utf-8-sig", newline="") as f:
+        with (ROOT / "protocol/v49/INDEX.csv").open(encoding="utf-8-sig", newline="") as f:
             index = list(csv.DictReader(f))
         self.assertEqual(len(index), 294)
         self.assertEqual({row["trial"] for row in index}, set(self.bank.index))

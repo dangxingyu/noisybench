@@ -1,6 +1,8 @@
 # NoisyBench v49 full results
 
-[Interactive results](https://dangxingyu.github.io/noisybench/leaderboard/?lang=en#full) · [Protocol](../../docs/protocol.md) · [Question index](../../INDEX.csv) · [Scoring code](../../report.py)
+> Archived protocol. For the current inputs, results and examples, use the [v50 guide](../../docs/motion.md).
+
+[Protocol](../../docs/protocol.md) · [Question index](../../protocol/v49/INDEX.csv) · [Scoring code](../../report.py)
 
 [Ordered results for all 255 questions](ordered/) · [Model comparison](ordered/summary.csv) · [Question-by-question scores](ordered/questions.csv)
 
@@ -76,7 +78,7 @@ This external submission used an API at **xhigh** with tools disabled. It covers
 
 Eight interrupted streams were retried. Those eight trials receive zero credit in all tables, including the tracking diagnostic. This adjustment left every official bounded metric unchanged. Usage records for 1,501 trials contain an initial prompt count and more than 65,536 completion tokens, consistent with provider-side continuation. Five of those also had a transport retry. We count requests at the client boundary. The input protocol uses fixed images. The inference budgets differ across models.
 
-The [One-shot Skeleton row](https://dangxingyu.github.io/noisybench/leaderboard/?lang=en&board=one-shot&model=Neon#qa) uses the 720 existing records for the 30 groups marked in INDEX.csv. It includes one of the eight exclusions. No separate original-harness run was submitted. Run `python scores/v49/verify.py --skeleton` to extract these groups from each full evaluation. Earlier Skeleton results for other clients are separate runs.
+The one-shot Skeleton row uses the 720 existing records for the 30 groups marked in INDEX.csv. It includes one of the eight exclusions. No separate original-harness run was submitted. Run `python scores/v49/verify.py --skeleton` to extract these groups from each full evaluation. Earlier Skeleton results for other clients are separate runs.
 
 ## Order gap by visual tier
 

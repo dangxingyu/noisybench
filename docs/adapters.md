@@ -1,5 +1,7 @@
 # Running your own model
 
+> Archived protocol. For the current inputs, results and examples, use the [v50 guide](../docs/motion.md).
+
 `study.py run` loads a **trusted host function**. The arguments contain the common instruction, the question text and an immutable tuple of PNG byte strings in presentation order. The function returns a string or a JSON-compatible answer. This interface does not sandbox arbitrary Python. A blind agent must run separately without filesystem, web, shell, helper models, tools, memory or access to the scorer.
 
 ```python

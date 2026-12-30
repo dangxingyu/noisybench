@@ -2,19 +2,17 @@
 
 **Motion Perception from Noise**
 
-[Benchmark](https://dangxingyu.github.io/noisybench/?lang=en) · [Question browser](https://dangxingyu.github.io/noisybench/inventory/?lang=en) · [Full results](https://dangxingyu.github.io/noisybench/leaderboard/?lang=en#full) · [Trial scores and checks](scores/v49/) · [Leaderboard](https://dangxingyu.github.io/noisybench/leaderboard/?lang=en) · [Downloads](https://github.com/dangxingyu/noisybench/releases/tag/v49.0.0) · [中文复测指南](README.zh-CN.md)
+[Leaderboard](https://dangxingyu.github.io/noisybench/#results) · [Task map](https://dangxingyu.github.io/noisybench/#map) · [Questions](https://dangxingyu.github.io/noisybench/#tasks) · [Scene index](protocol/v50/scenes.csv) · [Reproduce](docs/motion.md) · [中文](README.zh-CN.md)
 
-Four walkers face right. Each walks, pauses, then walks again. **Which one walks forward both times?**
+Four walkers face right, pause, and resume. Some of the steps run backwards. **Which walker steps normally both times?**
 
-<p align="center"><img src="docs/b28.gif" width="480" alt="Four point-light walkers arranged in a two-by-two grid, some with reversed steps."></p>
+<p align="center"><a href="https://dangxingyu.github.io/noisybench/?q=B28#tasks"><img src="docs/b28.gif" width="440" alt="Four moving point-light walkers. Click to open the 60 fps clip."></a></p>
 
-B28 is included in this repository. The animation above is a 25 fps preview. The evaluation uses the original 300 frames at 60 fps.
+In one family of tasks, movement reveals a shape or a word hidden in noise. In another, movement itself tells you what happened. B28 above belongs to the second family. The preview runs at 25 fps. The included source has 300 frames at 60 fps.
 
-Motion can reveal a hidden object or word. It can also carry the answer itself, as it does in B28. NoisyBench tests both skills with point lights, simple shapes, animated scenes and detailed 3D environments.
+## Reproduce a trial in a minute
 
-## Reproduce one trial
-
-Use Python 3.11 on macOS or Linux. No API key, GPU or video download is needed for this check.
+Python 3.11 on Linux or macOS is sufficient. B28 ships with the code. The example returns the constant answer A to exercise the scorer offline.
 
 ```bash
 git clone --depth 1 https://github.com/dangxingyu/noisybench.git
@@ -22,69 +20,40 @@ cd noisybench
 python3.11 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
-python bench.py check --decode
-python study.py export B28 runs/walkers
-python study.py verify
+python motion.py verify --split demo --packets
+python motion.py export B28 runs/walkers
+python motion.py run runs/demo.jsonl --split demo --adapter examples.constant:predict --max-calls 1
+python motion.py score runs/demo.jsonl --split demo
 ```
 
-The export contains `prompt.txt` and 64 ordered PNGs. The last command verifies 12 packets for B28. The ordered packet SHA-256 begins with `6b86dd437835`. Change the output directory for a fresh export.
+Open `runs/walkers/prompt.txt` beside the 64 numbered PNGs. For your own model, implement `predict(instructions, prompt, pngs)` and return a string. Send the complete ordered packet in one request with tools disabled. Use fresh output paths for each run.
 
-## Run a model
+## What counts toward the score?
 
-A trusted adapter implements `predict(instructions, prompt, pngs)`. Send only those arguments in a fresh request for each input. The [adapter guide](docs/adapters.md) covers local models, a working OpenRouter client, one-pass controls and failure accounting.
+| v50 | Scenes | Scored groups | Inputs |
+|---|---:|---:|---:|
+| Basic · point lights, shapes and glyphs | 34 | 92 | 92 |
+| Cartoon · simplified 3D | 10 | 40 | 40 |
+| Detailed · full scenes | 31 | 123 | 153 |
+| **Overall** | **75** | **255** | **285** |
+
+Ten groups have four takes. Each group has one vote. The [Skeleton subset](https://dangxingyu.github.io/noisybench/?set=skeleton#tasks) draws 30 groups and 60 inputs from this same bank. The 26 camera-path items already count toward Overall. The 75 open descriptions have their own score.
+
+- [Every input](INDEX.csv) lists its group, scene, cue, time range, primary packet hash and link to the player.
+- [Model results](scores/v50/) include per-input predictions and a local score calculator.
+- [Run the benchmark](docs/motion.md) covers packet verification, the matched background and camera comparisons, free response grading and model adapters.
+- [3D reconstruction](docs/reconstruction.md) has a separate submission format, camera calibration and local metrics. Previous releases include the [v49 results](scores/v49/) and [scene tasks v1](docs/scene-tasks.md).
+
+## Download only the split you need
 
 ```bash
-python fetch.py skeleton
-python study.py run --subset skeleton --arm ordered --rep 1 \
-  --series constant-A --adapter examples.constant:predict --max-calls 60 --out runs/sanity
-python study.py score --subset skeleton runs/sanity/predictions.jsonl > runs/sanity/report.json
-python report.py runs/sanity
+python motion.py fetch --split skeleton --dry-run
+python motion.py fetch --split skeleton
+python motion.py verify --split skeleton --packets
 ```
 
-This example runs a **constant A** baseline offline. Replace `examples.constant:predict` with your adapter. Omitting `--adapter` writes abstentions and packet fingerprints without calling any model. Already have predictions? Scoring needs only this checkout and a [JSONL file](docs/protocol.md).
+The first Skeleton download is about 988 MB. The full primary split needs about 4.29 GB from an empty cache. The runner verifies release files by SHA-256. Set `NOISYBENCH_MEDIA` to reuse a cache across checkouts. The [v50 data release](https://github.com/dangxingyu/noisybench/releases/tag/v50.0.0) contains the canonical evaluation inputs.
 
-The [Overall score](scores/v49/ordered/) averages the 172 QA and 83 structured questions. Each question counts once. Only ordered input determines rank. Reconstruction is a separate track.
+## Rights and credits
 
-The comparison report shows **strict format** and **answer match** side by side. Use the same `--series` label for a model and inference configuration. To check all four conditions and three repetitions, run `python report.py --complete --credits runs/model-a.csv runs/model-a/*` on the twelve [run directories](docs/adapters.md#comparing-conditions).
-
-For [Codex and Claude Code](docs/adapters.md#optional-cli-clients), the batch runner starts with two unscored image controls. Use `python -m examples.onepass.score runs/cli --credits runs/cli.csv` to check a completed batch offline. The [per-trial CSV](docs/adapters.md#compare-individual-trials) lets you pair ordered and shuffled inputs by label and repetition without sharing model replies.
-
-## Choose an evaluation
-
-| Assignment | Questions | Inputs | Media command |
-|---|---:|---:|---|
-| B28 | 1 | 1 | Included |
-| Skeleton | 30 | 60 | `python fetch.py skeleton` · 161 MB |
-| Full, exact answers | 172 | 202 | `python fetch.py full` |
-| Full, numeric and structured | 83 | 83 | `python fetch.py full` |
-| **Full set** | **255** | **285** | `python fetch.py full` · 1.51 GB total |
-| Detailed 3D reconstruction | 9 scenes | 9 | `python fetch.py reconstruction` · 84 MB |
-| Woodland Chase 3D demo | 1 scene | 1 | `python fetch.py chase` · 17 MB |
-
-Skeleton is a subset of Full QA. Ten scene questions each have four controlled takes. A question with four takes has the same weight as a question with one. The 285 inputs use 265 unique QA videos. The two 3D rows have their own scores.
-
-| QA tier | Questions | Inputs |
-|---|---:|---:|
-| Basic · point lights and geometry | 92 | 92 |
-| Intermediate · cartoons | 40 | 40 |
-| Detailed · scene tasks | 123 | 153 |
-
-- [Index](INDEX.csv) lists labels, question families, motion cues, prompts, rasters and source hashes. [Protocol](docs/protocol.md) explains timing, answers and denominators.
-- [Reconstruction](docs/reconstruction.md) covers camera calibration, mesh submissions, scoring references and local checks.
-- [Data terms](DATA_TERMS.md) and [credits](https://github.com/dangxingyu/noisybench/blob/master/CREDITS.md) cover questions and media. The [MIT license](LICENSE) covers the evaluation software.
-
-## Download and verify
-
-`fetch.py` uses public [GitHub Release assets](https://github.com/dangxingyu/noisybench/releases/tag/v49.0.0) and checks both archives and individual files. `full` adds only the missing data if Skeleton is installed. `all` installs QA and both reconstruction sets.
-
-```bash
-python fetch.py all
-python fetch.py all --check
-python bench.py check --scope all --decode --jobs 4
-python study.py verify --subset full --jobs 4
-python -m unittest discover -s tests
-```
-
-For an offline host, manually download the ZIPs and run `python fetch.py all --from-dir /path/to/zips`. The [manifest](protocol/downloads.json) and release `SHA256SUMS` pin version 49. The public QA key and camera targets are for the evaluator. Keep the repository, scorer, filenames, previous predictions and clean references outside the model environment.
-
-Version `v49.0.0` packages the v49 inputs and a fixed observation schedule for the full bank. [`main`](https://github.com/dangxingyu/noisybench/tree/main) holds this kit. [`master`](https://github.com/dangxingyu/noisybench/tree/master) serves the website. The browser may use smaller presentation encodings. Always use the released inputs for comparison.
+The [MIT license](LICENSE) covers the evaluation software. [Data terms](DATA_TERMS.md) cover questions, annotations, clips and reference material for evaluation and replication. See [credits](https://github.com/dangxingyu/noisybench/blob/master/CREDITS.md) for contributors and external assets.

@@ -133,7 +133,7 @@ def check_evidence(slug, doc):
 def skeleton(path, rule, rounds=None):
     """Select the public 30-question subset from full runs using the same question weights."""
     check(rule in RULES, "Unknown scoring rule")
-    index = {r["trial"]: r for r in read_csv(HERE.parents[1] / "INDEX.csv") if r["skeleton"] == "1"}
+    index = {r["trial"]: r for r in read_csv(HERE.parents[1] / "protocol/v49/INDEX.csv") if r["skeleton"] == "1"}
     check(len(index) == 60, "Wrong Skeleton input count")
     available = json.loads(path.with_suffix(".json").read_text(encoding="utf8"))["runs"] // 4
     n = available if rounds is None else rounds
@@ -157,7 +157,7 @@ def skeleton(path, rule, rounds=None):
 
 def verify(path, rounds=None):
     doc = json.loads(path.with_suffix(".json").read_text(encoding="utf8"))
-    index = {x["trial"]: x for x in read_csv(HERE.parents[1] / "INDEX.csv") if x["format"] != "mesh"}
+    index = {x["trial"]: x for x in read_csv(HERE.parents[1] / "protocol/v49/INDEX.csv") if x["format"] != "mesh"}
     check(len(index) == 285, "Assignment index mismatch")
     all_rows = list(read_csv(path))
     check(type(doc["runs"]) is int and doc["runs"] in (4, 8, 12), "Expected complete rounds")

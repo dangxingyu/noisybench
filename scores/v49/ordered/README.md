@@ -1,5 +1,7 @@
 # Ordered frames · NoisyBench v49
 
+> Archived protocol. For the current inputs, results and examples, use the [v50 guide](../../../docs/motion.md).
+
 [Interactive leaderboard](https://dangxingyu.github.io/noisybench/leaderboard/?lang=en#full) · [Excel workbook](https://github.com/dangxingyu/noisybench/raw/refs/heads/main/scores/v49/ordered/NoisyBench-v49-ordered.xlsx) · [Models](summary.csv) · [Questions](questions.csv)
 
 The thirteen rows in the [model table](summary.csv) use each model's complete runs. Each request contains ordered images with tools disabled. The OpenRouter rows include the [empty-answer retries](#empty-answers) described below. Astra and Sol ran through Codex CLI and both Opus models through Claude Code. A collaborator submitted the Gemini API run. See [request checks and exclusions](../#request-audit) before comparing clients.
@@ -64,4 +66,4 @@ The first workbook table matches the default view. The second restricts every mo
 
 ## Reproduce the CSVs
 
-From the repository root, run `python -B scores/v49/ordered/build.py --out /tmp/noisybench-ordered` with Python 3.11 or newer. This reads the published score tables and [question index](../../../INDEX.csv), verifies their denominators and recreates both CSVs. No paid requests, video downloads or model credentials are needed.
+From the repository root, run `python -B scores/v49/ordered/build.py --out /tmp/noisybench-ordered` with Python 3.11 or newer. This reads the published score tables and [question index](../../../protocol/v49/INDEX.csv), verifies their denominators and recreates both CSVs. No paid requests, video downloads or model credentials are needed.

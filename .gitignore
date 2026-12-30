@@ -18,3 +18,4 @@ benchmark/data/bank/host/chase/
 benchmark/data/bank/chase/
 
 .ruff_cache/
+/media/
