@@ -1,6 +1,6 @@
 # NoisyBench v50 · results
 
-[Live results](https://dangxingyu.github.io/noisybench/#results) · [Table](results.csv) · [Breakdown](breakdown.csv) · [Final answers](answers.jsonl) · [Protocol](../../docs/motion.md) · [Astra video](native/README.md)
+[Live results](https://dangxingyu.github.io/noisybench/#results) · [Table](results.csv) · [Breakdown](breakdown.csv) · [Frame answers](answers.jsonl) · [Protocol](../../docs/motion.md) · [Astra video](native/README.md)
 
 ## Recompute the table
 
@@ -14,6 +14,8 @@ diff -u scores/v50/results.csv /tmp/noisybench-results.csv
 diff -u scores/v50/breakdown.csv /tmp/noisybench-breakdown.csv
 diff -u scores/v50/syntax.csv /tmp/noisybench-syntax.csv
 ```
+
+The default scorer also validates the [native video records](native/README.md) and adds one Astra row to Overall and Skeleton. Run `python motion_board.py --frames-only` to reproduce the original fixed-frame table.
 
 The [per-input index](../../INDEX.csv) joins to `answers.jsonl` by `id`. Each line identifies a model, input condition, repetition, question and input fingerprint. Each condition contains a complete set of unique questions. The calculator rejects wrong fingerprints, skipped or repeated questions and unmatched controls. The [test suite](../../tests/test_release_motion.py) checks the design with local fixtures.
 
@@ -49,11 +51,12 @@ Each primary pass is one independent, ordered evaluation. If a model has multipl
 
 ## Inputs and scoring
 
-Each model receives the question plus 64 ordered PNGs in one fresh request. Tools are disabled. No optical flow, difference images, clean answer views or previous turns accompany a primary input. RGB appears only in the camera control. The separate [Astra native-video comparison](native/README.md) uses the same Skeleton questions and leaves the main table unchanged. Shuffled input is outside this release.
+In each fixed-frame trial, the model receives the question plus 64 ordered PNGs in one fresh request with tools disabled. No optical flow, difference images, clean answer views or previous turns accompany a primary input. RGB appears only in the camera control. Shuffled input is outside this release.
 
-- Astra and Sol use Codex CLI. Both Opus models use Claude Code. The CLI checks one request, one prompt and zero tools. Model effort is high. [CLI example](../../examples/motion_cli.py)
+- [Astra native video](native/README.md) uses the Responses API with one hosted video read, compression off. It covers the same source intervals and questions. The server samples by time, so its timestamps can differ from the PNG grid.
+- The 64-frame runs of Astra and Sol use Codex CLI. Both Opus models use Claude Code. The CLI checks one request, one prompt and zero tools. Model effort is high. [CLI example](../../examples/motion_cli.py)
 - Open-weight models use direct image requests with high reasoning effort, a 32,768-token output ceiling and one [pinned route](../../protocol/v50/routes.json) per model. No fallback provider is allowed. [Request example](../../examples/motion_router.py)
-- A failed transport or a run without the required request evidence is excluded and retried. Once an answer arrives through the protocol, it is final. Empty or malformed answers earn zero. For objective trials the saved value is the extracted answer, with invalid payloads reduced to an empty string. The `empty` flag distinguishes a delivered blank from a parse failure. The export excludes internal reasoning, client logs and account identifiers.
+- A failed transport or a run without the required request evidence is excluded and retried. Once an answer arrives through the protocol, it is final. Empty or malformed answers earn zero. For fixed-frame objective trials the saved value is the extracted answer, with invalid payloads reduced to an empty string. The `empty` flag distinguishes a delivered blank from a parse failure. The export excludes internal reasoning, client logs and account identifiers.
 - For descriptions, a separate model sees three reference facts and the candidate text. GPT 6.2 Sol judges the other models. GPT 6.3 Astra judges Sol. `evidence` contains an exact extract from the candidate for each awarded fact and `null` otherwise. The local calculator verifies the quotations and replays the recorded decisions. It does not repeat the semantic judgment.
 
-All displayed models completed the indicated panel. Cross-model differences also reflect the serving route, image processing and decoding. The controlled comparisons within a model hold the question and sample times fixed.
+All displayed models completed the indicated panel. Cross-model differences also reflect the serving route, image processing and decoding. The fixed versus dynamic background and RGB versus noise comparisons hold the question and sample times fixed. The native versus PNG comparison changes the serving path and sampling policy.

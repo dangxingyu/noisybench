@@ -33,7 +33,7 @@ python motion.py verify --split demo --packets
 python motion.py export Q069 runs/hoist
 ```
 
-The input consists of the common [instruction](../observer.py), `prompt.txt` and `000.png` through `063.png` in ascending order. The common instruction is the `INSTRUCTIONS` constant. An adapter receives it separately. Keep all labels, source paths, credits, keys, host files, other responses and reference videos outside the model context. Give each item a fresh context with the same sampling policy. The example protocols disable tool use and grant no second look at the clip.
+For the fixed-frame evaluation, the input consists of the common [instruction](../observer.py), `prompt.txt` and `000.png` through `063.png` in ascending order. The common instruction is the `INSTRUCTIONS` constant. An adapter receives it separately. Keep all labels, source paths, credits, keys, host files, other responses and reference videos outside the model context. Give each item a fresh context with the same sampling policy. The fixed-frame adapters disable tool use and grant no second look at the clip.
 
 The source frame rate is 60 fps. The model gets 64 sampled frames, which may be nonuniform. See `indices` in [tasks.json](../protocol/v50/tasks.json) for zero-based source frame numbers. The player can show intermediate frames, which are excluded from the 64-image condition. Every camera question augments each frame with the four candidate paths at that time. A ring marks the starting position. The camera decision is a multiple choice, independent of the four quantitative rigid pose tasks.
 
@@ -132,7 +132,7 @@ Return `[0,0,0,0]` for a fully hidden target. Predicting invisibility cannot rem
 
 #### Where the tracking clock starts
 
-Each of the 28 tracking clips covers 236 consecutive frames at 60 fps. The seed is at local frame 0. The eight queries are at 37, 48, 97, 112, 160, 175, 209 and 231. They are always among the 64 delivered samples. In the manifest, `interval` is inclusive and `indices` address the full recording. Subtract `time_origin` to obtain the times printed in the prompt and player. For [Q069](https://dangxingyu.github.io/noisybench/?q=Q069#tasks), local frame 37 is source frame 124.
+Each of the 28 tracking clips covers 236 consecutive frames at 60 fps. The seed is at local frame 0. The eight queries are at 37, 48, 97, 112, 160, 175, 209 and 231. The fixed 64-frame input includes every query. Native video covers the same window at regular time intervals. Its sampled timestamps can fall between the exact query frames. In the manifest, `interval` is inclusive and `indices` address the full recording. Subtract `time_origin` to obtain the times printed in the prompt and player. For [Q069](https://dangxingyu.github.io/noisybench/?q=Q069#tasks), local frame 37 is source frame 124.
 
 Variable query spacing in an earlier design let a tracker guess when the target disappeared. v50 fixes the query grid across scenes and shifts the clip window without changing playback speed. Among the eight measurements there is one fully hidden sample in 21 clips and two in seven clips. Each of the first seven slots contains five fully hidden targets across the 28 clips. The eighth is always visible so a reappearance can be measured. This balances the slot frequencies apart from the last slot. It does not guarantee that object size, position or scene type conveys no information.
 
@@ -160,6 +160,6 @@ Use separate, trusted implementations for `my_model` and `other_model`. The seco
 
 ## Other protocols
 
-[Native video on Skeleton](../scores/v50/native/README.md) pairs 60 single-read video requests with the corresponding fixed-frame trials. It includes an offline clip exporter and a separate scorer.
+[Native video on the full set and Skeleton](../scores/v50/native/README.md) pairs 285 single-read requests with the corresponding fixed-frame trials. The main table includes both input paths. The native protocol uses one hosted `video_read` with compression disabled. See the [offline exporter](../examples/motion_video.py) and [paired scorer](../native_skeleton.py).
 
 [Dynamic 3D reconstruction](reconstruction.md) scores geometry and motion at calibrated views. The [v49 protocol](protocol.md) records earlier inputs and temporal ablations. Do not pool their outcomes with this release.

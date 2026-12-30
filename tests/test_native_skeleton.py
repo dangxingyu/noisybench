@@ -119,7 +119,7 @@ class NativeVideo(unittest.TestCase):
                 },
             )
         with self.assertRaises(ValueError):
-            motion_video.payload("CAM-055", "file-test")
+            motion_video.payload("NO-SUCH-ID", "file-test")
 
     def test_pilot_export(self):
         with TemporaryDirectory() as directory:

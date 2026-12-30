@@ -73,6 +73,16 @@ def load(path):
     return active, sorted(labels)
 
 
+def load_published(base=DATA):
+    """Attach the independently verified native run to the two primary panels."""
+    from native_records import ROUTE, evaluate, records
+
+    active, models = load(base / "answers.jsonl")
+    m.require(ROUTE not in models, "Native run duplicated in frame results")
+    active[ROUTE, "primary", 1] = evaluate(records(base / "native"))
+    return active, sorted([*models, ROUTE])
+
+
 def mean_rows(passes, labels):
     return {
         k: {
@@ -226,8 +236,12 @@ if __name__ == "__main__":
     output = parser.add_mutually_exclusive_group()
     output.add_argument("--syntax-audit", action="store_true", help="Score effect of numeric presentation")
     output.add_argument("--breakdown", action="store_true", help="Primary scores by cue, scene and format")
+    parser.add_argument("--frames-only", action="store_true", help="Exclude the published native video row")
     args = parser.parse_args()
-    active, models = load(args.answers)
+    if args.answers.resolve() == (DATA / "answers.jsonl").resolve() and not args.frames_only:
+        active, models = load_published()
+    else:
+        active, models = load(args.answers)
     if args.syntax_audit:
         syntax_audit(active, sys.stdout)
     elif args.breakdown:

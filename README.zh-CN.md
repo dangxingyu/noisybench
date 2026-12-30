@@ -42,7 +42,7 @@ python motion.py score runs/demo.jsonl --split demo
 - [复测协议](docs/motion.md) 说明如何配置模型、比较固定和动态背景、对照彩色与噪声输入、独立评判一句话描述。
 - [动态三维重建](docs/reconstruction.md) 单独提供相机标定、提交格式和本地判分。历史版本见 [v49 记录](scores/v49/) 和[场景任务 v1](docs/scene-tasks.md)。
 
-[Astra 小卷对照](scores/v50/native/README.md)在相同题目上比较一次原生视频读取和 64 张有序图片。此项独立计分。
+[Astra 输入方式对照](scores/v50/native/README.md)覆盖全卷 285 份输入，其中 60 份构成小卷。两张榜都单列原生视频和 64 帧图片的得分，可[逐题比较回答](https://dangxingyu.github.io/noisybench/?lang=zh&compare=video#results)。
 
 ## 按需下载
 
