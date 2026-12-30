@@ -32,6 +32,25 @@ The net gain came from Q003 (plate thickness), Q061 (train doors), Q111 (library
 
 In five detailed groups (Q136, Q161, Q168, Q176 and Q193), the native path chose the same option across all four variants. Options keep their order within a group and each option is correct once. A fixed response therefore earns 25% on these groups. Check these patterns alongside aggregate accuracy when assessing motion sensitivity.
 
+## Recreate a model input
+
+The [offline exporter](../../../examples/motion_video.py) reads the task and its primary video source. It can run without the answer key, read records or API credentials. Try the bundled point-light clip from the root of a fresh checkout.
+
+```sh
+python -m examples.motion_video B28 runs/video-b28
+```
+
+The new directory contains a neutral `clip.mp4` and `request.json`. The JSON is a Responses request template with `FILE_ID` standing in for a fresh upload ID. The exporter makes no inference requests. Use a new directory for each export.
+
+For dynamic noise, first fetch the Skeleton sources. Install FFmpeg with libx264 and the `extractplanes` filter, or set `FFMPEG` to the path of an existing executable. The exporter verifies the decoded brightness bytes for every frame before exposing the new directory. Different encoders can produce different container hashes for the same pixels.
+
+```sh
+python motion.py fetch --split skeleton
+python -m examples.motion_video Q061 runs/video-q061
+```
+
+For a hosted replication, upload only the clip, then build the request with `examples.motion_video.payload(label, file_id)`. The prompt asks for uncompressed frames. Validate the returned compression and read count before scoring. Model access and hosted video support depend on the account. The original pilot and the other 59 inputs use the exact instructions in [the read records](reads.jsonl).
+
 ## Recompute offline
 
 Run from the repository root with the repository dependencies. The scorer rechecks timing, read counts, compression, question hashes, answer validity, and group weights from the saved data. It makes no API calls. The records retain timings and final text and omit account identifiers, remote file handles and hidden reasoning.

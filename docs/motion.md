@@ -160,4 +160,6 @@ Use separate, trusted implementations for `my_model` and `other_model`. The seco
 
 ## Other protocols
 
+[Native video on Skeleton](../scores/v50/native/README.md) pairs 60 single-read video requests with the corresponding fixed-frame trials. It includes an offline clip exporter and a separate scorer.
+
 [Dynamic 3D reconstruction](reconstruction.md) scores geometry and motion at calibrated views. The [v49 protocol](protocol.md) records earlier inputs and temporal ablations. Do not pool their outcomes with this release.

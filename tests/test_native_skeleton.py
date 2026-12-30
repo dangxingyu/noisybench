@@ -4,9 +4,13 @@ import io
 import json
 import unittest
 from collections import Counter
+from hashlib import sha256
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import motion
 import native_skeleton as video
+from examples import motion_video
 
 
 class NativeVideo(unittest.TestCase):
@@ -83,3 +87,55 @@ class NativeVideo(unittest.TestCase):
                 if len({x["video_answer"] for x in members}) == 1:
                     repeated.append(group)
         self.assertEqual(repeated, ["Q136", "Q161", "Q168", "Q176", "Q193"])
+
+    def test_offline_template(self):
+        for item in self.rows:
+            q = item["task"]
+            packet = motion_video.payload(q, "file-test")
+            self.assertEqual(packet["instructions"], item["instructions"])
+            self.assertEqual(packet["model"], item["model_reported"])
+            self.assertFalse(packet["store"])
+            self.assertFalse(packet["parallel_tool_calls"])
+            self.assertEqual(packet["max_tool_calls"], 1)
+            self.assertEqual(packet["image"], {"context_compression": "disabled"})
+            self.assertEqual(
+                packet["tools"], [{"type": "video_read", "execution": "server"}]
+            )
+            self.assertEqual(len(packet["input"]), 1)
+            clip, question = packet["input"][0]["content"]
+            self.assertEqual(
+                clip,
+                {
+                    "type": "input_video_reference",
+                    "file_id": "file-test",
+                    "execution": "server",
+                },
+            )
+            self.assertEqual(
+                question,
+                {
+                    "type": "input_text",
+                    "text": motion.TASKS[q]["prompt"].removesuffix(" No tools."),
+                },
+            )
+        with self.assertRaises(ValueError):
+            motion_video.payload("CAM-055", "file-test")
+
+    def test_pilot_export(self):
+        with TemporaryDirectory() as directory:
+            dest = Path(directory) / "test"
+            motion_video.prepare("B28", dest)
+            self.assertEqual(
+                {p.name for p in dest.iterdir()}, {"clip.mp4", "request.json"}
+            )
+            pilot = next(z for z in self.rows if z["task"] == "B28")
+            self.assertEqual(
+                sha256((dest / "clip.mp4").read_bytes()).hexdigest(),
+                pilot["input_sha256"],
+            )
+            self.assertEqual(
+                json.loads((dest / "request.json").read_text()),
+                motion_video.payload("B28", "FILE_ID"),
+            )
+            with self.assertRaises(FileExistsError):
+                motion_video.prepare("B28", dest)
