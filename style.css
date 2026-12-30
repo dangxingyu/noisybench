@@ -507,11 +507,58 @@ body:has(dialog[open],.expanded){overflow:hidden}
  .sk-name{grid-column:1/-1;display:flex;align-items:baseline;gap:8px}
  .sk-name b{font-size:15px}
  .sk-diff{align-self:end;text-align:right;padding-bottom:4px}
- .sk-answer{display:block;min-width:0;padding-right:0;white-space:nowrap}
+ .sk-answer{display:block;min-width:0;padding-right:0;overflow-wrap:anywhere}
  .sk-note{font-size:13px}
 }
-.sk-break{display:grid;grid-template-columns:1.3fr repeat(3,1fr);background:#f0f3f8;border-radius:5px;padding:9px 13px;text-align:right;gap:3px 9px;font-size:14px;font-variant-numeric:tabular-nums}
+.sk-break{display:grid;grid-template-columns:1.35fr repeat(4,1fr);background:#f0f3f8;border-radius:5px;padding:9px 13px;text-align:right;gap:3px 9px;font-size:14px;font-variant-numeric:tabular-nums}
 .sk-break span{text-align:left}
 .sk-break b{font-weight:500;font-size:.93em;color:var(--quiet)}
 .sk-break strong{font-weight:580}
 @media(max-width:550px){.sk-break{font-size:12px;gap:3px;padding:8px}}
+
+/* Keep the two input routes distinct, including when sorting by a single tier. */
+.route{display:inline-block;margin-left:9px;color:#41588c;background:#e9eefb;padding:3px 7px;border-radius:5px;font-size:12px;font-weight:570;line-height:1.25;vertical-align:1px;letter-spacing:0;white-space:nowrap}
+.as-video .route{color:#076354;background:#dbf2eb}
+.ranks .as-video .graph i{background:#098571}
+.ranks .as-video .primary,#video-pair .sk-stat:nth-child(3) b{color:#00735f}
+#pair-select{display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:13px;font-weight:530}
+#pair-select button{background:#f0f2f5;border-radius:5px;display:flex;align-items:baseline;padding:6px 11px;gap:8px;color:#334157;line-height:1.3}
+#pair-select button[aria-pressed=true]{background:#1d397a;color:white}
+#pair-select button:hover:not([aria-pressed=true]){background:#e3e9f8}
+#pair-select button span{font-size:.92em;font-variant-numeric:tabular-nums;opacity:.88}
+#detail-body.video-detail .breakdown{margin-bottom:7px;font-size:13px}
+#detail-body.video-detail table{table-layout:fixed;font-variant-numeric:tabular-nums}
+#detail-body.video-detail th:first-child{width:50%}
+#detail-body.video-detail .sk-answer{white-space:normal;overflow-wrap:anywhere;font-size:13px}
+#detail-body.video-detail .sk-break strong:nth-child(7){color:var(--blue)}
+#detail-body.video-detail .sk-break strong:nth-child(12){color:#00735f}
+#detail-body.video-detail .ahead>span:last-child{font-weight:680;color:var(--blue)}
+#detail-body.video-detail .ahead:last-child>span:last-child{color:#00735f}
+#detail-body.video-detail .pair-more{margin-left:10px;font-weight:560;color:var(--blue)}
+#detail-body.video-detail .pair-more:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:2px}
+#detail-body.video-detail tr.expanded-answers td{padding:10px 12px 13px;background:#f0f3f8;font-size:12px}
+.expanded-answers td>div{display:grid;grid-template-columns:1fr 1fr;gap:16px;text-align:left}
+.expanded-answers td>div>div{min-width:0}
+.expanded-answers pre{margin:6px 0 0;font:12px/1.54 var(--mono);color:#30415a;white-space:pre-wrap;overflow-wrap:anywhere;max-height:35ch;overflow:auto}
+@media(max-width:1120px){
+ .route{font-size:11px;margin-left:6px;padding:2px 5px}
+}
+@media(max-width:810px){
+ .route{display:table;margin:2px 0 0;font-size:10px}
+ #detail-body.video-detail td .sk-answer{display:block;min-width:0;padding:0}
+}
+@media(max-width:620px){
+ #detail-body.video-detail .sk-break{font-size:11px;gap:5px 3px;align-items:end;padding:8px 6px;grid-template-columns:1.2fr repeat(4,1fr)}
+ #detail-body.video-detail .sk-break b{font-size:10px;overflow-wrap:anywhere}
+ #detail-body.video-detail .sk-answer{font-size:12px}
+ #detail-body.video-detail th:first-child{width:48%}
+ #detail-body.video-detail tr td small{font-size:11px}
+ #detail-body.video-detail .pair-more{display:block;margin-left:0;padding:3px 0}
+ #pair-select{display:grid;grid-template-columns:1fr 1fr;gap:4px;font-size:12px}
+ #pair-select button{padding:6px 8px;justify-content:space-between}
+ .expanded-answers td>div{grid-template-columns:1fr}
+}
+@media(max-width:365px){
+ #detail-body.video-detail th:first-child{width:45%}
+ #detail-body.video-detail .sk-break{font-size:10px}
+}

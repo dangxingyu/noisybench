@@ -18,17 +18,17 @@
   <link rel="canonical" href="https://dangxingyu.github.io/noisybench/">
   <link rel="icon" href="assets/mark.svg">
   <link rel="preload" href="assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=17e85b73f7573c">
+  <link rel="stylesheet" href="style.css?v=d38a9babe5d9bd">
   <script defer src="assets/gait.js?v=e0e1a17381470e"></script>
-  <script defer src="assets/scores.js?v=afb3454a2a93c7"></script>
-  <script defer src="assets/native.js?v=432c85dbfe2b6a"></script>
+  <script defer src="assets/scores.js?v=5b547eae89ddda"></script>
+  <script defer src="assets/native.js?v=006bf4f1b7f1a1"></script>
   <script defer src="assets/offline.js?v=bd4c8678d9c542"></script>
   <script defer src="assets/films.js?v=03831a540aa0fb"></script>
   <script defer src="assets/tasks.js?v=622d610f2592ba"></script>
   <script defer src="drawing.js?v=bad13a405c6bfa"></script>
   <script defer src="screen.js?v=cdf922ef6a8223"></script>
   <script defer src="task-map.js?v=a5bd0b2f4db23c"></script>
-  <script defer src="app.js?v=4a7121d2f0193c"></script>
+  <script defer src="app.js?v=e0dc5d7a255c60"></script>
 </head>
 <body>
 <a class="skip" href="#results">Skip to results</a>
@@ -73,7 +73,7 @@
   <div id="video-sk" hidden></div>
   <div id="board" aria-live="polite"><noscript>Turn on JavaScript for the interactive results or download the CSV.</noscript></div>
   <div class="board-foot row"><span id="rule"></span>
-   <div class="row"><a href="#methods" data-zh="计分规则">Scoring</a><a id="csv" href="results.csv?v=049d4ec2bea3b3" download data-zh="下载结果">Results CSV</a></div>
+   <div class="row"><a href="#methods" data-zh="计分规则">Scoring</a><a id="csv" href="results.csv?v=507852e2b0ab7e" download data-zh="下载结果">Results CSV</a></div>
   </div>
  </section>
  <section id="map" aria-labelledby="map-title">
@@ -169,8 +169,8 @@
   <div class="notes">
    <div>
     <h3 data-zh="输入">What models see</h3>
-    <p data-zh="每次请求一次性给出题面和 64 张按时间排列的无损 PNG，禁用工具。相机题把四条同步的候选轨迹画在每帧右侧。">Each request carries the prompt and 64 chronological PNG frames. Tools are disabled. For camera trials, the four synchronized candidate paths appear next to every frame.</p>
-    <p data-zh="播放器可以回看完整的 60 fps 片段。展开题下的提示词，可逐帧查看模型收到的 64 个采样时刻。">The player shows the full clip at 60 fps. Expand a question’s prompt to inspect the 64 selected frames.</p>
+    <p data-zh="图片模式一次传入 64 张按时间排序的无损 PNG，禁用工具。Astra 的原生视频模式每题只允许一次 video_read，关闭压缩，按时间采样。">Frame runs receive 64 ordered PNGs in one request with no tools. Astra’s native run reads each video once with compression off. The API samples by time.</p>
+    <p data-zh="两种输入使用同一段画面，采样点可能不同。相机题右侧同步显示四条候选轨迹。题面下方的 64 个采样点对应图片模式。">Both inputs use the same scene and time window. The timestamps can differ. Camera clips include four synchronized paths. The 64 samples shown below each prompt belong to the frame runs.</p>
    </div>
    <div>
     <h3 data-zh="总分">How we score</h3>

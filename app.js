@@ -113,17 +113,19 @@
     t(data.groups+' groups · '+data.inputs+' inputs',data.groups+' 组 · '+data.inputs+' 份输入')
   $('#reading').innerHTML='<b>'+counts+'</b><span>'+sub+'</span>'+(paired?'<span class="swatch">'+a+'</span><span class="swatch compare">'+b+'</span>':'')
   $('#rule').textContent=rule
-  const match=$('#video-sk'),video=window.VIDEO_READ
-  match.hidden=part!=='skeleton'||!video
-  if(!match.hidden&&!match.childElementCount){
-   const signed=(video.delta>0?'+':'')+nums(video.delta)
+  const match=$('#video-sk'),video=window.VIDEO_READ?.[part]
+  match.hidden=!video
+  if(!video)match.replaceChildren()
+  if(video&&(match.dataset.split!==part||!match.childElementCount)){
+   match.dataset.split=part
+   const signed=(video.delta>0?'+':'')+video.delta.toFixed(2)
    match.innerHTML=`<button type="button" id="video-pair" aria-haspopup="dialog">
     <span class="sk-name"><b>${h(video.model)}</b>${t('Input comparison','输入方式对照')}</span>
-    <span class="sk-stat">${t('64 frames','64 帧')}<b>${nums(video.first)}</b></span>
-    <span class="sk-stat">${t('Native video','原生视频')}<b>${nums(video.second)}</b></span>
+    <span class="sk-stat">${t('64 frames','64 帧')}<b>${video.first.toFixed(2)}</b></span>
+    <span class="sk-stat">${t('Native video','原生视频')}<b>${video.second.toFixed(2)}</b></span>
     <span class="sk-diff">${signed} ${t('pp','个百分点')}</span>
     <span class="sk-drill">${t('Compare answers','逐题对照')}</span></button>`
-   $('#video-pair').onclick=()=>showDrill(video.model,true)
+   $('#video-pair').onclick=()=>videoDialog(part)
   }
   $('#csv').hidden=BOARD.preview
   const sorting=sort||axes[0][0]
@@ -135,31 +137,141 @@
   const bands=axes.map(([k,n],i)=>cell(k,n,'val '+(!paired&&i?'tier':k))).join('')
   const ruleLine='<th class="chart"><div class="axis"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div></th>'
   const rows=sorted.map(row=>{
+   const native=video?.route===row.model
+   const astra=native||video?.model===row.model
+   const label=astra?h(video.model)+'<span class="route">'+(native?t('Native video','原生视频'):t('64 frames','64 帧'))+'</span>':h(row.model)
    const rank=data.rows.findIndex(x=>x[axes[0][0]]===row[axes[0][0]])+1
    const vals=axes.map(([key],i)=>'<td class="val '+(i===0?'primary':!paired?'tier':i===1?'secondary':'delta')+'">'+(key==='delta'&&row[key]>.00001?'+':'')+nums(row[key])+'</td>').join('')
    const graph='<td class="chart"><div class="graph '+(paired?'pair':'')+'" aria-hidden="true">'+axes.slice(0,paired?2:1).map(([k])=>'<i style="width:'+row[k]+'%"></i>').join('')+'</div></td>'
-   return '<tr data-drill="'+h(row.model)+'"><td>'+rank+'</td><td class="model"><button type="button" aria-haspopup="dialog">'+h(row.model)+'</button></td>'+graph+vals+'</tr>'
+   return '<tr'+(native?' class="as-video"':'')+' data-drill="'+h(row.model)+'"><td>'+rank+'</td><td class="model"><button type="button" aria-haspopup="dialog">'+label+'</button></td>'+graph+vals+'</tr>'
   }).join('')
   const note=BOARD.preview?'<div class="preview">Local layout preview · incomplete data · excluded from publication</div>':''
   $('#board').innerHTML=note+(rows?'<table class="ranks" aria-label="'+panelTitle()+'"><thead><tr><th scope="col">#</th>'+cell('model',t('Model','模型'),'model')+ruleLine+bands+'</tr></thead><tbody>'+rows+'</tbody></table>':
     '<p class="empty">'+t('The paired runs are still being checked.','正在核对本组实验的完整结果。')+'</p>')
  }
- function showDrill(name,compareVideo=false){
-  const {data,part,axes:baseAxes,paired:basePaired}=info()
-  const paired=compareVideo||basePaired
-  const axes=compareVideo?[['first',t('64 frames','64 帧')],['second',t('Native video','原生视频')],['delta',t('Δ pp','差值')]]:baseAxes
-  const row=compareVideo?window.VIDEO_READ:data.rows.find(e=>e.model===name)
+ function videoDialog(part){
+  const pairScore=x=>Number.isFinite(x)?x.toFixed(2):'·'
+  const data=window.VIDEO_READ?.[part]
+  if(!data)return
+  const ids=Object.keys(data.items),dlg=$('#drill'),body=$('#detail-body')
+  const clipName=t('Native video','原生视频'),fixedName=t('64 frames','64 帧')
+  const splitName=part==='overall'?t('Full set','全卷'):t('Skeleton','小卷')
+  const csv=part==='overall'?'native-full.csv':'native.csv'
+  const delta=v=>(v>0?'+':'')+pairScore(v)
+  const outcome=id=>{
+   const [frames,video]=data.items[id]
+   return Math.abs(frames-video)<1e-8?'even':video>frames?'up':'down'
+  }
+  const filters=[['',t('All','全部')],['up',t('Video higher','视频更高')],['down',t('Frames higher','图片更高')],['even',t('Tie','持平')]]
+  const cueOptions=cueList.filter(([key])=>ids.some(id=>getId.get(id).cue===key))
+  const text=x=>typeof x==='string'?x:JSON.stringify(x)
+  const format=x=>{
+   if(!text(x).trim())return t('No answer','未作答')
+   if(typeof x==='string'&&!x.trim().match(/^[\[{]/))return x
+   try{
+    const value=typeof x==='string'?JSON.parse(x):x
+    if(Array.isArray(value)&&value.every(Array.isArray))return value.map(a=>JSON.stringify(a)).join('\n')
+    return JSON.stringify(value,null,2)
+   }catch{return x}
+  }
+  function line(id){
+   const q=getId.get(id),answers=data.readout[id],pair=data.items[id]
+   const long=answers.slice(0,2).some(v=>text(v).length>10||/[\n\r]/.test(text(v)))
+   const status=answers[4]?t('Output limit','达到输出上限'):answers[3]===false?t('Invalid answer','回答无效'):''
+   const where=answers[2]+t(' frames',' 帧')
+   const more=long?'<button class="pair-more" type="button" data-expand="'+h(id)+'" aria-expanded="false">'+t('View answers','查看回答')+'</button>':''
+   const scores=pair.map((value,i)=>{
+    const cls=value>pair[1-i]+1e-8?' class="ahead"':''
+    const answer=long?'':'<span class="sk-answer">'+(h(text(answers[i]))||'—')+'</span>'
+    return '<td'+cls+'>'+answer+'<span>'+nums(value)+'</span></td>'
+   }).join('')
+   const url='?'+(zh?'lang=zh&amp;':'')+'q='+encodeURIComponent(id)+'#tasks'
+   return '<tr data-k="'+h(id)+'"><td><a data-question="'+h(id)+'" href="'+url+'">'+h(id)+'<span>'+h(q.title)+'</span></a>'+
+    '<small>'+t('Native read','原生读取')+' · '+where+(status?' · '+status:'')+more+'</small></td>'+scores+'</tr>'
+  }
+  $('#drill-title').textContent=data.model+' · '+splitName
+  body.classList.add('video-detail')
+  body.innerHTML=`
+    <div class="sk-note">${t('One video read per clip, compression off. The API samples by time. Codex uses 64 fixed frames.','原生视频每段仅读一次，关闭压缩，按时间采样。Codex 使用 64 个固定位置。')}
+     <a href="${csv}" download>${t('Answers CSV','下载逐题结果')}</a> · <a href="https://github.com/dangxingyu/noisybench/tree/main/scores/v50/native">${t('Read records','读取记录')}</a></div>
+    <div class="sk-break">
+     <b></b><b>${t('Overall','总分')}</b>${Object.values(levels).map(n=>'<b>'+n+'</b>').join('')}
+     ${[fixedName,clipName].map((label,i)=>'<span>'+label+'</span><strong>'+pairScore(i?data.second:data.first)+'</strong>'+Object.keys(levels).map(key=>'<strong>'+pairScore(data.tiers[key][i])+'</strong>').join('')).join('')}
+    </div>
+    <div class="row drill-controls">
+     <label class="search row"><input id="detail-filter" type="search" aria-label="${t('Filter questions','搜索题目')}" placeholder="${t('Find a question or scene','搜索题号或场景')}"></label>
+     <select id="detail-cue" aria-label="${t('Motion cue','运动线索')}">${opt('',t('All cues','全部能力'))+cueOptions.map(([key,en,cn])=>opt(key,t(en,cn))).join('')}</select>
+     <label><input type="checkbox" id="missed"> ${t('Below full credit','仅看未得满分的题目')}</label>
+    </div>
+    <div id="pair-select" role="group" aria-label="${t('Compare scores','比较得分')}">
+     ${filters.map(([key,value])=>'<button type="button" data-outcome="'+key+'">'+value+' <span></span></button>').join('')}
+    </div>
+    <p class="breakdown" aria-live="polite"></p>
+    <table><thead><tr><th>${t('Question','题目')}</th><th>${fixedName}</th><th>${clipName}</th></tr></thead>
+     <tbody>${ids.map(line).join('')}</tbody></table>
+    <p id="detail-empty" class="empty" role="status" hidden>${t('No matching questions.','没有符合条件的题目。')}</p>`
+  const rows=all('#detail-body tr[data-k]'),buttons=all('#pair-select button')
+  const tokens=ids.map(id=>{const q=getId.get(id);return [id,q.title,q.scene,q.take,q.question,q.target,shortType(q),titleCue(q.cue)].join(' ').toLowerCase()})
+  let filter=''
+  function find(){
+   const term=$('#detail-filter').value.trim().toLowerCase(),cue=$('#detail-cue').value
+   const misses=$('#missed').checked,counts={'':0,up:0,down:0,even:0}
+   const visible=[],byGroup=new Map()
+   rows.forEach((tr,i)=>{
+    const k=tr.dataset.k,q=getId.get(k),side=outcome(k),points=data.items[k]
+    const use=(!cue||q.cue===cue)&&tokens[i].includes(term)&&(!misses||points.some(x=>x<100))
+    if(use){counts['']++;counts[side]++}
+    tr.hidden=!use||!!filter&&side!==filter
+    if(tr.nextElementSibling?.classList.contains('expanded-answers'))tr.nextElementSibling.hidden=tr.hidden
+    if(tr.hidden)return
+    visible.push(k)
+    if(!byGroup.has(q.group))byGroup.set(q.group,[])
+    byGroup.get(q.group).push(points)
+   })
+   picked(buttons,b=>b.dataset.outcome===filter)
+   for(const b of buttons)b.querySelector('span').textContent=counts[b.dataset.outcome]
+   $('#detail-empty').hidden=!!visible.length
+   $('#detail-body .sk-break').hidden=visible.length!==ids.length
+   const total=i=>[...byGroup.values()].reduce((sum,g)=>sum+g.reduce((a,p)=>a+p[i],0)/g.length,0)/byGroup.size
+   const left=total(0),right=total(1)
+   const suffix=zh?byGroup.size+' 组':byGroup.size+(byGroup.size===1?' group':' groups')
+   const count=zh?visible.length+' 份输入':visible.length+(visible.length===1?' input':' inputs')
+   const info=[cue?titleCue(cue):'',visible.length===byGroup.size?suffix:count+' / '+suffix,fixedName+' '+pairScore(left),clipName+' '+pairScore(right),delta(right-left)+t(' pp',' 个百分点')]
+   $('#detail-body .breakdown').textContent=visible.length?info.filter(Boolean).join(' · '):''
+  }
+  for(const b of buttons)b.onclick=()=>{filter=b.dataset.outcome;find()}
+  for(const b of all('#detail-body [data-expand]'))b.onclick=()=>{
+   const tr=b.closest('tr'),id=b.dataset.expand,on=b.getAttribute('aria-expanded')==='true'
+   if(on)tr.nextElementSibling.remove()
+   else{
+    const panels=[fixedName,clipName].map((name,i)=>'<div><b>'+name+'</b><pre>'+h(format(data.readout[id][i]))+'</pre></div>').join('')
+    tr.insertAdjacentHTML('afterend','<tr class="expanded-answers"><td colspan="3"><div>'+panels+'</div></td></tr>')
+   }
+   b.setAttribute('aria-expanded',String(!on))
+   b.textContent=on?t('View answers','查看回答'):t('Hide answers','收起回答')
+  }
+  $('#detail-filter').oninput=$('#missed').onchange=$('#detail-cue').onchange=find
+  find()
+  dlg.showModal()
+  dlg.scrollTop=0
+ }
+
+
+ function showDrill(name){
+  const {data,axes,paired,part}=info()
+  if(window.VIDEO_READ?.[part]?.route===name)return videoDialog(part)
+  $('#detail-body').classList.remove('video-detail')
+  const row=data.rows.find(e=>e.model===name)
   if(!row)return
   const ids=Object.keys(row.items), isQA=part==='qa'
   const scoreCols=axes.slice(0,paired?2:1)
   const links=ids.map(id=>{
    const q=getId.get(id),text=row.examples?.[id], evidence=row.evidence?.[id]
-   const actual=row.readout?.[id]
-   const description=compareVideo?'<small>'+t('Native read · '+actual[2]+' frames','原生读取 · '+actual[2]+' 帧')+'</small>':isQA?'<small role="note">'+(text?.trim()?h(text):t('No answer','未回答'))+'</small>':''
+   const description=isQA?'<small role="note">'+(text?.trim()?h(text):t('No answer','未回答'))+'</small>':''
    const details=evidence?'<details class="evidence"><summary>'+t('Scoring evidence','评分依据')+'</summary><dl>'+
     evidence.map((quote,i)=>'<dt>'+axes[i+1][1]+'</dt><dd>'+(quote?'“'+h(quote)+'”':t('No credit','未得分'))+'</dd>').join('')+'</dl></details>':''
    return '<tr data-k="'+h(id)+'"><td><a href="?q='+encodeURIComponent(id)+'#tasks" data-question="'+h(id)+'">'+h(id)+'<span>'+h(q.title)+'</span></a>'+
-    description+details+'</td>'+row.items[id].map((v,i)=>'<td>'+(compareVideo?'<span class="sk-answer">'+(h(actual[i])||'—')+'</span>':'')+nums(v)+'</td>').join('')+'</tr>'
+    description+details+'</td>'+row.items[id].map(v=>'<td>'+nums(v)+'</td>').join('')+'</tr>'
   })
   const scoreSummary=axes.map(([k,n])=>n+' '+nums(row[k])).join(' · ')
   const facet=q=>isQA?(FILMS[q.take].src.sparse?'sparse':'dynamic'):q.cue
@@ -169,13 +281,8 @@
   const anyTitle=isQA?t('All inputs','全部输入'):t('All cues','全部能力')
   const pickCue=cues.length>1?'<select id="detail-cue" aria-label="'+selectTitle+'">'+
     opt('',anyTitle)+cues.map(k=>opt(k,facetTitle(k))).join('')+'</select>':''
-  $('#drill-title').textContent=name+' · '+(compareVideo?t('Native video','原生视频'):panelTitle())+(isQA&&qaView!=='all'?' · '+facetTitle(qaView):'')
-  const comparisonNote=compareVideo?'<div class="sk-note">'+t('One native read per clip, compression off. The API chose timestamps across each clip. The 64-frame run used fixed positions in Codex. Scores give each group equal weight.', '每段视频只读一次，关闭压缩。原生接口按整段时间采样，Codex 使用固定的 64 个位置。每组等权。')+' <a href="native.csv" download>'+t('Answers CSV','下载逐题结果')+'</a></div>':''
-  const splitScores=compareVideo?'<div class="sk-break">'+
-   '<b></b>'+Object.values(levels).map(n=>'<b>'+n+'</b>').join('')+
-   scoreCols.map((entry,i)=>'<span>'+entry[1]+'</span>'+Object.keys(levels).map(key=>'<strong>'+nums(row.tiers[key][i])+'</strong>').join('')).join('')+
-   '</div>':''
-  $('#detail-body').innerHTML=comparisonNote+splitScores+'<p class="breakdown" aria-live="polite"></p>'+
+  $('#drill-title').textContent=name+' · '+panelTitle()+(isQA&&qaView!=='all'?' · '+facetTitle(qaView):'')
+  $('#detail-body').innerHTML='<p class="breakdown" aria-live="polite"></p>'+
    '<div class="row drill-controls"><label class="search row"><input id="detail-filter" type="search" aria-label="'+t('Filter by question','按题目筛选')+'" placeholder="'+t('Find a question','搜索题号或场景')+'"></label>'+pickCue+
    '<label><input type="checkbox" id="missed"> '+t('Below full credit','仅看未得满分的题目')+'</label></div>'+
    '<table><thead><tr><th>'+t('Question','题目')+'</th>'+scoreCols.map(x=>'<th>'+x[1]+'</th>').join('')+'</tr></thead><tbody>'+links.join('')+'</tbody></table>'+
@@ -205,7 +312,6 @@
    return [facetTitle(key),count,...scores.map((x,i)=>axes[i][1]+' '+nums(x))].join(' · ')
   }
   const find=()=>{
-   if(compareVideo)$('#detail-body .sk-break').hidden=!!$('#detail-cue')?.value
    const term=$('#detail-filter').value.trim().toLowerCase(),key=$('#detail-cue')?.value
    const missed=$('#missed').checked
    let count=0
@@ -467,6 +573,7 @@
   pref=oneOf(p.get('view')||p.get('bg'),{dynamic:0,rgb:0,fixed:0},'dynamic')
   const time=p.get('f')
   showList(q?.id||(!p.has('cue')?defaults[set]:''),time!==null&&/^\d+$/.test(time)?Number(time):undefined)
+  if(p.get('compare')==='video'&&board==='overall'&&hash==='results')videoDialog(splitKey())
   if(['results','tasks','map','studies','methods'].includes(hash))requestAnimationFrame(()=>go(hash))
   else if(q||p.has('set')||p.has('cue')||['scenes','animated','basic'].includes(hash))requestAnimationFrame(()=>go('tasks'))
   else if(['mesh','recon','reconstruction'].includes(hash)||hash.startsWith('rebuild-'))requestAnimationFrame(()=>go('studies'))
@@ -541,6 +648,9 @@
    const where=a.hash.slice(1)
    url(where,true);go(where)
   }
+ })
+ $('#drill').addEventListener('close',()=>{
+  if(args().get('compare')==='video'&&location.hash==='#results'&&!$('#drill').open)url('results')
  })
  window.addEventListener('popstate',()=>{for(const d of all('dialog[open]'))d.close();readUrl()})
  buildMap();readUrl()
