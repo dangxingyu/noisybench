@@ -619,7 +619,7 @@ const mini={
  track:['Tracking','追踪与遮挡'],grouping:['Motion grouping','运动分组'],action:['Body motion','人体动作'],relative:['Relative motion','相对运动'],
  pose:['Pose','旋转与位姿'],structure:['Shape','恢复形状'],reading:['Reading','读标记'],rebuild:['Reconstruction','动态重建']
 }
-const tiny={pace:['Pace','快慢'],direction:['Direction','方向'],pace:['Speed','快慢'],grouping:['Grouping','分组'],action:['Action','动作'],reading:['Read','读字'],relative:['Relative','相对运动'],structure:['Shape','形状'],rebuild:['Rebuild','重建']}
+const tiny={direction:['Direction','方向'],pace:['Speed','快慢'],grouping:['Grouping','分组'],action:['Action','动作'],reading:['Read','读字'],relative:['Relative','相对运动'],structure:['Shape','形状'],rebuild:['Rebuild','重建']}
 const group=Object.fromEntries(skills.map(([id,en,zh,why,whyz])=>{
  const n=id==='rebuild'?selected3d.length:tags.filter(x=>x[1]===id).length
  return [id,{id,n,title:L(en,zh),why:L(why,whyz)}]
@@ -648,7 +648,7 @@ const medium={
  rebuild:['train:N03 assembly:R04']
 }
 const phone={
- direction:['bounces:M01'],pace:['gearPress:M05'],grouping:['school:M13'],
+ direction:['bounces:M01 lock:Q071'],pace:['gearPress:M05'],grouping:['school:M13'],
  timing:['popCup:M09 apex:Q177'],action:['split:M21'],
  track:['walkers:B23 occlude:Q043','ribbonTrack:Q045','cable:Q129 chase:M17'],
  relative:['cart:M25','rim:B15','parallax:Q029'],
@@ -667,7 +667,7 @@ const examples=(rows,id)=>rows.map(row=>row.split(' ').map(token=>{
 }))
 for(const style of [studies,medium,phone])for(const [id,rows]of Object.entries(style))style[id]=examples(rows,id)
 const wideGrid=['timing.direction.pace','track','grouping.action.relative','pose','structure+reading.rebuild']
-const tallGrid=['direction.pace.grouping','timing.action','track.relative','pose.structure','reading.rebuild']
+const tallGrid=['direction.pace','timing.grouping.action','track.relative','pose.structure','reading.rebuild']
 const weight=str=>str.split(/[.+]/).reduce((n,id)=>n+group[id].n,0)
 const parts=(arr,extent,get,doIt)=>{
  let prev=0,amount=arr.reduce((n,x)=>n+get(x),0)
