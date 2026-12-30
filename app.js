@@ -65,11 +65,7 @@
  }
  function buildMap(){
   $('#map-counts').textContent=t(groups(main)+' groups across 75 scenes · 10 motion cues','75 个场景 · '+groups(main)+' 组题 · 10 类运动线索')
-  $('#tiles').innerHTML=cueList.map(([key,en,cn,bg,tag])=>{
-   const n=groups(main.filter(q=>q.cue===key))
-   return '<a class="tile" href="?cue='+key+'#tasks" data-cue="'+key+'" style="--tile:'+bg+';--tag:'+tag+'">'+picture(key)+
-      '<strong>'+h(t(en,cn))+'<small>'+n+'</small></strong></a>'
-  }).join('')
+  mountTaskMap($('#tiles'),main,zh,h)
   $('#level').innerHTML=opt('',t('All tiers','所有层级'))+Object.keys(levels).map(n=>opt(n,levels[n])).join('')
   $('#cue').innerHTML=opt('',t('All cues','全部能力'))+cueList.map(([k,en,cn])=>opt(k,t(en,cn))).join('')
   const rules=[
@@ -453,7 +449,7 @@
   if(['results','tasks','map','studies','methods'].includes(hash))requestAnimationFrame(()=>go(hash))
   else if(q||p.has('set')||p.has('cue')||['scenes','animated','basic'].includes(hash))requestAnimationFrame(()=>go('tasks'))
   else if(['mesh','recon','reconstruction'].includes(hash)||hash.startsWith('rebuild-'))requestAnimationFrame(()=>go('studies'))
-  else if(['overview','inventory','index'].includes(hash))requestAnimationFrame(()=>go('map'))
+  else if(['overview','inventory','index','taxonomy'].includes(hash))requestAnimationFrame(()=>go('map'))
   else if(['protocol','evaluation','metrics'].includes(hash))requestAnimationFrame(()=>go('methods'))
  }
  function switchBoard(key,newSplit){
