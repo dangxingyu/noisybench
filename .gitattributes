@@ -1,1 +1,4 @@
-skeleton/chase/signal.bin binary
+*.bin binary -delta
+*.webpseq binary -delta
+*.mp4 binary -delta
+*.webp binary -delta

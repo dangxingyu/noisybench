@@ -1,1 +1,39 @@
-<!doctype html><html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>NoisyBench</title><a href="inventory/?build=9f8e69e9ac65">NoisyBench</a><script>location.replace("inventory/"+(()=>{const p=new URLSearchParams(location.search);p.set('build','9f8e69e9ac65');return '?'+p})()+"#main")</script></html>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>NoisyBench</title></head>
+<body><a href="./index.html">NoisyBench</a><script>
+const section='lab.html', old=new URL(location.href)
+const url=new URL('./'+(location.protocol==='file:'?'index.html':''),location.href)
+const o=old.searchParams, p=url.searchParams
+let id=old.hash.slice(1).toUpperCase().replace(/^Q-(?=[0-9])/, 'Q').replace(/^Q-/,'').replace(/^BASIC-/, 'B').replace(/^MID-/,'M')
+if(o.has('lang'))p.set('lang',o.get('lang')==='zh'?'zh':'en')
+if(o.has('take'))p.set('take',o.get('take'))
+if(o.get('n'))id='Q'+o.get('n').padStart(3,'0')
+if(o.get('id')||o.get('q'))id=o.get('id')||o.get('q')
+if(o.get('task')&&o.get('task')!=='3d')id=o.get('task')
+const which=o.get('view')||o.get('bg')||o.get('mode')
+if(which)p.set('view',({rgb:'rgb',clean:'rgb',color:'rgb',fixed:'fixed'})[which]||'dynamic')
+if(o.has('at'))p.set('f',o.get('at'))
+url.hash='tasks'
+if(id==='3D-N03'||id==='3D-M18'||o.get('task')==='3d'||['MESH','RECON','CHASE','TOOLS','3D'].includes(id)){
+ url.hash='studies'
+}else if(section==='leaderboard'){
+ url.hash='results'
+ if(/OPEN-QA|QA82|^QA$/.test(id))p.set('board','qa')
+ if(/CAM|TRAJECT/.test(id))p.set('board','camera')
+ if(/BACK|BG82|PAIR/.test(id))p.set('board','background')
+ if(/MINI|SKEL/.test(id)||o.get('part')==='skeleton')p.set('part','skeleton')
+}else if(section==='metrics'){url.hash='methods'}
+else if(section==='archive'){
+ url.hash='map'
+}else{
+ if(section==='skeleton')p.set('set','skeleton')
+ if(section==='camera'){p.set('set','camera');id=id.replace(/^Q(?=[0-9]{3}$)/,'CAM-')}
+ if(section==='scene')p.set('set','qa')
+ if(section==='memes'&&!id)id='MX02A'
+ if(section==='paths'&&!id)id='Q067'
+ if(section==='inventory'&&['','MAIN','H','L','M'].includes(id))url.hash='map'
+ if(section==='inventory'&&id==='R')url.hash='studies'
+ if(id&&/^[A-Z0-9_-]{2,32}$/i.test(id))p.set('q',id)
+}
+location.replace(url.href)
+</script></body></html>

@@ -1,24 +1,39 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NoisyBench · Motion perception</title>
-<link rel="stylesheet" href="../scene/study.css?v=6a632e05ac1f"></head>
-<body data-root=".." data-mode="camera">
-<header><nav><strong>NoisyBench</strong><div id="tabs"></div><a id="bank"></a></nav></header>
-<main>
-<div id="intro"><div><h1></h1><p id="lead"></p></div><button id="download" disabled></button></div>
-<div id="bar"><select id="tier" aria-label="Scene group"></select><select id="items" aria-label="Question"></select><div class="row"><button id="before"></button><span id="count"></span><button id="next"></button></div></div>
-<section id="work">
-<div><div id="screen"><canvas id="raw" hidden></canvas><video id="film" muted playsinline hidden preload="auto"></video><video id="ref" muted playsinline hidden preload="none"></video><canvas id="pictures" hidden></canvas><div id="wait"></div></div>
-<div id="controls"><button id="play"></button><span id="clock"></span><input type="range" min="0" id="seek" value="0" aria-label="Frame"><select id="speed" aria-label="Playback rate"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select></div>
-<div id="switch"><button id="noise"></button><button id="colour"></button><span id="fps"></span></div>
-</div>
-<aside><small id="tag"></small><h2></h2><p id="cue"></p>
-<textarea id="answer" rows="3" maxlength="1200" spellcheck="false" aria-label="Description"></textarea>
-<div id="tracks"></div>
-<div id="actions"><button id="save"></button><button id="review"></button></div>
-<div id="feedback" hidden></div>
-</aside>
-</section>
-<footer><p id="explain"></p><a id="related"></a></footer></main>
-<script src="../play/js/raster48.js"></script><script src="../feature/soft-display.js?v=5a3e69b64011"></script>
-<script src="../scene/data.js?v=6a632e05ac1f"></script><script src="../scene/study.js?v=6a632e05ac1f"></script></body></html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>NoisyBench</title></head>
+<body><a href="../index.html">NoisyBench</a><script>
+const section='camera', old=new URL(location.href)
+const url=new URL('../'+(location.protocol==='file:'?'index.html':''),location.href)
+const o=old.searchParams, p=url.searchParams
+let id=old.hash.slice(1).toUpperCase().replace(/^Q-(?=[0-9])/, 'Q').replace(/^Q-/,'').replace(/^BASIC-/, 'B').replace(/^MID-/,'M')
+if(o.has('lang'))p.set('lang',o.get('lang')==='zh'?'zh':'en')
+if(o.has('take'))p.set('take',o.get('take'))
+if(o.get('n'))id='Q'+o.get('n').padStart(3,'0')
+if(o.get('id')||o.get('q'))id=o.get('id')||o.get('q')
+if(o.get('task')&&o.get('task')!=='3d')id=o.get('task')
+const which=o.get('view')||o.get('bg')||o.get('mode')
+if(which)p.set('view',({rgb:'rgb',clean:'rgb',color:'rgb',fixed:'fixed'})[which]||'dynamic')
+if(o.has('at'))p.set('f',o.get('at'))
+url.hash='tasks'
+if(id==='3D-N03'||id==='3D-M18'||o.get('task')==='3d'||['MESH','RECON','CHASE','TOOLS','3D'].includes(id)){
+ url.hash='studies'
+}else if(section==='leaderboard'){
+ url.hash='results'
+ if(/OPEN-QA|QA82|^QA$/.test(id))p.set('board','qa')
+ if(/CAM|TRAJECT/.test(id))p.set('board','camera')
+ if(/BACK|BG82|PAIR/.test(id))p.set('board','background')
+ if(/MINI|SKEL/.test(id)||o.get('part')==='skeleton')p.set('part','skeleton')
+}else if(section==='metrics'){url.hash='methods'}
+else if(section==='archive'){
+ url.hash='map'
+}else{
+ if(section==='skeleton')p.set('set','skeleton')
+ if(section==='camera'){p.set('set','camera');id=id.replace(/^Q(?=[0-9]{3}$)/,'CAM-')}
+ if(section==='scene')p.set('set','qa')
+ if(section==='memes'&&!id)id='MX02A'
+ if(section==='paths'&&!id)id='Q067'
+ if(section==='inventory'&&['','MAIN','H','L','M'].includes(id))url.hash='map'
+ if(section==='inventory'&&id==='R')url.hash='studies'
+ if(id&&/^[A-Z0-9_-]{2,32}$/i.test(id))p.set('q',id)
+}
+location.replace(url.href)
+</script></body></html>

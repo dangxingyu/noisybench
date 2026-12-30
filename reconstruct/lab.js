@@ -68,7 +68,7 @@
       else node.setAttribute('aria-label', msg);
     }
     $('.photo img').alt = t(alt, $('.photo img').dataset.alt);
-    for (const node of $$('[data-return]')) node.href = '../?lang=' + lang+'&build=9f8e69e9ac65' + '#' + node.dataset.return;
+    for (const node of $$('[data-return]')) node.href = '../index.html?lang=' + lang + '#' + node.dataset.return;
     for (const button of markerGroup.children) setHint(button, t('Scored frame ', '评分帧 ') + button.dataset.frame);
     const open = $$('#plot details').map(node => node.open);
     $('#plot').replaceChildren();

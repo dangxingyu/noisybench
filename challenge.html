@@ -1,34 +1,39 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0d0e10">
-<title>NoisyBench · Do you recognize this move?</title>
-<meta property="og:title" content="NoisyBench · Do you recognize this move?">
-<meta property="og:description" content="Two and a half seconds. What do you see in the static?">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://dangxingyu.github.io/noisybench/challenge.html">
-<meta property="og:image" content="https://dangxingyu.github.io/noisybench/feature/move.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:,">
-<style>@font-face{font-family:DM;src:url(assets/dm-sans.woff2)}@font-face{font-family:Instrument;src:url(assets/instrument-regular.woff2)}@font-face{font-family:Instrument;src:url(assets/instrument-italic.woff2);font-style:italic}</style><link rel="stylesheet" href="feature/challenge.css?v=d3152fc74553">
-</head>
-<body class="nb-challenge">
-<header><a id="backHome" href="./?build=9f8e69e9ac65">NoisyBench</a><button id="switchChallenge">中文</button></header>
-<main id="challenge" class="gc" aria-label="Motion challenge"></main>
-<script src="feature/challenge.js?v=9abccd627cc8"></script>
-<script>
-const lang=new URLSearchParams(location.search).get("lang")||navigator.language.toLowerCase().slice(0,2)
-const zh=lang==="zh"
-document.documentElement.lang=zh?"zh":"en"
-if(zh)document.title="NoisyBench · 你认得这个动作吗？"
-const home=document.getElementById("backHome")
-home.search="?lang="+(zh?"zh":"en")+'&build=9f8e69e9ac65'
-home.textContent=zh?"回到 NoisyBench":"Back to NoisyBench"
-const btn=document.getElementById("switchChallenge")
-btn.textContent=zh?"English":"中文"
-btn.onclick=()=>{const x=new URL(location.href);x.searchParams.set('build','9f8e69e9ac65');x.searchParams.set("lang",zh?"en":"zh");location.href=x}
-window.NBChallenge(document.getElementById("challenge"),zh,true)
-</script>
-</body></html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>NoisyBench</title></head>
+<body><a href="./index.html">NoisyBench</a><script>
+const section='challenge.html', old=new URL(location.href)
+const url=new URL('./'+(location.protocol==='file:'?'index.html':''),location.href)
+const o=old.searchParams, p=url.searchParams
+let id=old.hash.slice(1).toUpperCase().replace(/^Q-(?=[0-9])/, 'Q').replace(/^Q-/,'').replace(/^BASIC-/, 'B').replace(/^MID-/,'M')
+if(o.has('lang'))p.set('lang',o.get('lang')==='zh'?'zh':'en')
+if(o.has('take'))p.set('take',o.get('take'))
+if(o.get('n'))id='Q'+o.get('n').padStart(3,'0')
+if(o.get('id')||o.get('q'))id=o.get('id')||o.get('q')
+if(o.get('task')&&o.get('task')!=='3d')id=o.get('task')
+const which=o.get('view')||o.get('bg')||o.get('mode')
+if(which)p.set('view',({rgb:'rgb',clean:'rgb',color:'rgb',fixed:'fixed'})[which]||'dynamic')
+if(o.has('at'))p.set('f',o.get('at'))
+url.hash='tasks'
+if(id==='3D-N03'||id==='3D-M18'||o.get('task')==='3d'||['MESH','RECON','CHASE','TOOLS','3D'].includes(id)){
+ url.hash='studies'
+}else if(section==='leaderboard'){
+ url.hash='results'
+ if(/OPEN-QA|QA82|^QA$/.test(id))p.set('board','qa')
+ if(/CAM|TRAJECT/.test(id))p.set('board','camera')
+ if(/BACK|BG82|PAIR/.test(id))p.set('board','background')
+ if(/MINI|SKEL/.test(id)||o.get('part')==='skeleton')p.set('part','skeleton')
+}else if(section==='metrics'){url.hash='methods'}
+else if(section==='archive'){
+ url.hash='map'
+}else{
+ if(section==='skeleton')p.set('set','skeleton')
+ if(section==='camera'){p.set('set','camera');id=id.replace(/^Q(?=[0-9]{3}$)/,'CAM-')}
+ if(section==='scene')p.set('set','qa')
+ if(section==='memes'&&!id)id='MX02A'
+ if(section==='paths'&&!id)id='Q067'
+ if(section==='inventory'&&['','MAIN','H','L','M'].includes(id))url.hash='map'
+ if(section==='inventory'&&id==='R')url.hash='studies'
+ if(id&&/^[A-Z0-9_-]{2,32}$/i.test(id))p.set('q',id)
+}
+location.replace(url.href)
+</script></body></html>
