@@ -11,10 +11,11 @@
  const opt=(a,b)=>'<option value="'+h(a)+'">'+h(b)+'</option>'
  const titleCue=k=>cueList.find(c=>c[0]===k)?.[zh?2:1]||t('Scene description','场景描述')
  const levels={basic:t('Basic','基础'),cartoon:t('Cartoon','卡通'),detailed:t('Detailed','完整场景')}
- const getId=new Map(TASKS.map(q=>[q.id,q]))
+ const motionTasks=organizeMotionTasks(TASKS)
+ const getId=new Map(motionTasks.map(q=>[q.id,q]))
  const groups=qs=>new Set(qs.map(q=>q.group)).size
- const main=TASKS.filter(q=>q.kind!=='qa')
- const qas=TASKS.filter(q=>q.kind==='qa')
+ const main=motionTasks.filter(q=>q.kind!=='qa')
+ const qas=motionTasks.filter(q=>q.kind==='qa')
  const small=main.filter(q=>q.skeleton)
  const camera=main.filter(q=>q.kind==='camera')
  const pool={all:main,skeleton:small,qa:qas,camera}
@@ -33,22 +34,9 @@
  }else $('.code').setAttribute('aria-label','Code and data')
  const player=makePlayer(t,s=>{if(s!=='sparse')pref=s;url('tasks',false)},highlightFrame)
  const panelTitle=()=>({overall:t('Full set','全卷'),skeleton:t('Skeleton','小卷'),background:t('Background','背景对照'),camera:t('Camera','相机轨迹'),qa:t('Open QA','开放问答')})[splitKey()]
- const promptType=q=>({camera:t('Camera path','相机轨迹'),qa:t('Scene description','场景描述')}[q.kind]||
-   {boxes:t('Bounding boxes','框追踪'),path3d:t('3D path','三维轨迹'),frame:t('Event time','事件时刻'),point_track:t('Point track','点追踪'),count:t('Count','计数'),pose:t('3D object pose','物体位姿')}[q.format]||
-   (q.track==='scene'&&!zh?q.target:titleCue(q.cue)))
- const targets={
-  'Event time and duration':t('Duration','时长'),
-  'State changes':t('State change','状态变化'),
-  'Direction and displacement':t('Direction','运动方向'),
-  'Letters and symbols':t('Reading','字符识别'),
-  'Orientation and rotation':t('Rotation','转向'),
-  'Cycle and event counts':t('Repetition','计数'),
-  'Spatial relations and gaps':t('Position','位置关系'),
-  'Order, synchrony and phase':t('Order','动作顺序'),
-  'Contact, support and roles':t('Contact','接触关系')
- }
- const shortType=q=>q.kind==='qa'?t('Open QA','开放问答'):q.kind==='camera'?t('Camera path','相机轨迹'):
-    q.format==='frame'?t('Event time','事件时刻'):targets[q.target]||promptType(q)
+ const shortType=q=>q.kind==='qa'?t('Open QA','开放问答'):
+   ({boxes:t('Bounding boxes','框追踪'),path3d:t('3D path','三维轨迹'),frame:t('Event time','事件时刻'),point_track:t('Point track','点追踪')}[q.format]||titleCue(q.cue))
+ const promptType=q=>q.kind==='qa'?t('Scene description','场景描述'):q.facet?.[zh?1:0]||shortType(q)
  const byScene=qs=>{
   const scenes=new Map()
   for(const item of qs){
@@ -64,8 +52,10 @@
   u.searchParams.set('lang',t('zh','en'));location.href=u.href
  }
  function buildMap(){
-  $('#map-counts').textContent=t(groups(main)+' groups across 75 scenes · 10 motion cues','75 个场景 · '+groups(main)+' 组题 · 10 类运动线索')
-  mountTaskMap($('#tiles'),main,zh,h)
+  const count=new Set(main.map(q=>q.scene)).size
+  const detailCount=new Set(main.map(q=>q.facet)).size
+  $('#map-counts').textContent=t(groups(main)+' groups across '+count+' scenes · '+cueList.length+' skills · '+detailCount+' subskills',count+' 个场景 · '+groups(main)+' 组题 · '+cueList.length+' 类运动能力 · '+detailCount+' 个细项')
+  mountTaskMap($('#tiles'),main,zh,h,qas.length)
   $('#level').innerHTML=opt('',t('All tiers','所有层级'))+Object.keys(levels).map(n=>opt(n,levels[n])).join('')
   $('#cue').innerHTML=opt('',t('All cues','全部能力'))+cueList.map(([k,en,cn])=>opt(k,t(en,cn))).join('')
   const rules=[
@@ -211,7 +201,7 @@
      <tbody>${ids.map(line).join('')}</tbody></table>
     <p id="detail-empty" class="empty" role="status" hidden>${t('No matching questions.','没有符合条件的题目。')}</p>`
   const rows=all('#detail-body tr[data-k]'),buttons=all('#pair-select button')
-  const tokens=ids.map(id=>{const q=getId.get(id);return [id,q.title,q.scene,q.take,q.question,q.target,shortType(q),titleCue(q.cue)].join(' ').toLowerCase()})
+  const tokens=ids.map(id=>{const q=getId.get(id);return [id,q.title,q.scene,q.take,q.question,shortType(q),promptType(q),titleCue(q.cue)].join(' ').toLowerCase()})
   let filter=''
   function find(){
    const term=$('#detail-filter').value.trim().toLowerCase(),cue=$('#detail-cue').value
@@ -290,7 +280,7 @@
   const rows=all('#detail-body tbody tr')
   const labels=rows.map(tr=>{
    const id=tr.dataset.k,q=getId.get(id)
-   return [id,q.title,q.scene,q.take,q.question,q.target,shortType(q),titleCue(q.cue),row.examples?.[id]].join(' ').toLowerCase()
+   return [id,q.title,q.scene,q.take,q.question,shortType(q),promptType(q),titleCue(q.cue),row.examples?.[id]].join(' ').toLowerCase()
   })
   function byCue(key){
    if(!key)return scoreSummary
@@ -361,12 +351,12 @@
   if(!q){player.pause();return}
   chosen=q
   $('#id').textContent=q.id;$('#scene-name').textContent=q.title
-  $('#clip-type').textContent=levels[q.tier]+' · '+promptType(q)
+  $('#clip-type').textContent=[levels[q.tier],q.facet&&titleCue(q.cue),promptType(q)].filter(Boolean).join(' · ')
   const variants=main.filter(x=>x.group===q.group)
   const choices=$('#variants')
   choices.hidden=variants.length<2
   choices.innerHTML='<span>'+t('Variant','变体')+'</span>'+variants.map((v,i)=>'<button data-variant="'+v.id+'" aria-pressed="'+(q.id===v.id)+'">'+(i+1)+'</button>').join('')
-  const family=byGroup(TASKS.filter(x=>x.scene===q.scene&&x.group!==q.group))
+  const family=byGroup(motionTasks.filter(x=>x.scene===q.scene&&x.group!==q.group))
   const same=family.filter(x=>x.question===q.question)
   const other=family.filter(x=>x.question!==q.question)
   const related=$('#related')
@@ -473,7 +463,7 @@
   }
  }
  const variantsPerGroup=new Map()
- for(const q of TASKS)variantsPerGroup.set(q.group,1+(variantsPerGroup.get(q.group)||0))
+ for(const q of motionTasks)variantsPerGroup.set(q.group,1+(variantsPerGroup.get(q.group)||0))
  const narrowMenu=matchMedia('(max-width:780px)')
  function groupsHtml(scenes){
   return scenes.flatMap(seq=>narrowMenu.matches&&seq.length>5?
@@ -491,14 +481,14 @@
   const cap=single?promptType(q):t(list.length+' questions',list.length+' 组题')
   const row=x=>'<button class="item linkitem" data-id="'+h(x.id)+'" aria-label="'+h(q.title+' · '+x.id+' · '+shortType(x))+'" title="'+h(x.question)+'"><code>'+h(x.id)+'</code>'+
     (single?'':'<span>'+h(shortType(x))+'</span>')+(variant(x)?'<small>'+variant(x)+'</small>':'')+'</button>'
-  return '<section class="family '+(single?'same':'multi')+'" aria-label="'+h(q.title)+'"><a href="?q='+encodeURIComponent(q.id)+'#tasks" tabindex="-1" class="openfamily" data-id="'+h(q.id)+'">'+
+  return '<section class="family '+(single?'same':'multi')+'" style="--family-height:'+ (53+33*(single?Math.ceil(list.length/4):list.length))+'px" aria-label="'+h(q.title)+'"><a href="?q='+encodeURIComponent(q.id)+'#tasks" tabindex="-1" class="openfamily" data-id="'+h(q.id)+'">'+
       image+'<span><b>'+h(q.title)+'</b><small>'+h(cap)+'</small></span></a><div class="groupitems">'+list.map(row).join('')+'</div></section>'
  }
  const filter=()=>{
   const query=$('#search').value.trim().toLowerCase(),cue=$('#cue').value,level=$('#level').value
   return pool[set].filter(q=>{
    if(cue&&cue!==q.cue||level&&level!==q.tier)return false
-   const text=[q.id,q.scene,q.take,q.title,q.category,q.question,q.target,shortType(q),titleCue(q.cue),levels[q.tier],q.track].join(' ').toLowerCase()
+   const text=[q.id,q.scene,q.take,q.title,q.category,q.facet?.[0],q.facet?.[1],q.question,shortType(q),promptType(q),titleCue(q.cue),levels[q.tier],q.track].join(' ').toLowerCase()
    return !query||text.includes(query)
   })
  }
@@ -562,12 +552,12 @@
    if(getId.has(more))id=more
   }
   if(!getId.has(id)&&getId.has('DESC-'+id))id='DESC-'+id
-  if(!getId.has(id)&&p.get('take')&&!/^\d+$/.test(p.get('take')))id=TASKS.find(q=>q.take===p.get('take'))?.id
+  if(!getId.has(id)&&p.get('take')&&!/^\d+$/.test(p.get('take')))id=motionTasks.find(q=>q.take===p.get('take'))?.id
   set=oneOf(p.get('set'),pool,'all')
   const q=getId.get(id)
   if(q&&!pool[set].includes(q))set=q.kind==='qa'?'qa':q.kind==='camera'?'camera':'all'
   reset()
-  if(!['camera','qa'].includes(set)&&cueList.some(x=>x[0]===p.get('cue')))$('#cue').value=p.get('cue')
+  if(!['camera','qa'].includes(set)&&cueList.some(x=>x[0]===p.get('cue')))$('#cue').value=q?.cue||p.get('cue')
   if(set!=='camera'&&Object.hasOwn(levels,p.get('tier')))$('#level').value=p.get('tier')
   $('#search').value=p.get('s')||''
   pref=oneOf(p.get('view')||p.get('bg'),{dynamic:0,rgb:0,fixed:0},'dynamic')
@@ -629,8 +619,8 @@
    const prior=$('#drill').open
    if(prior)$('#drill').close()
    const q=getId.get(d.question)
-   const group=d.go||d.set||(q?.kind==='qa'?'qa':q?.kind==='camera'?'camera':prior&&splitKey()==='skeleton'?'skeleton':'all')
-   pref='dynamic';chooseSet(group,d.question,d.cue||'')
+   const group=d.go||d.set||(d.cue==='camera'?'camera':null)||(q?.kind==='qa'?'qa':q?.kind==='camera'?'camera':prior&&splitKey()==='skeleton'?'skeleton':'all')
+   pref='dynamic';chooseSet(group,d.question,group==='camera'?'':d.cue||'')
    url('tasks',true)
    if(!d.set)go('tasks')
    return

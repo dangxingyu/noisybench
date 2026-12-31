@@ -398,16 +398,7 @@ body:has(dialog[open],.expanded){overflow:hidden}
 
 #sample-hint{font-size:13px;line-height:1.5;color:var(--quiet);margin:4px 0 10px}
 
-@keyframes revolve{to{transform:rotate(360deg)}}
-@keyframes rock{0%,100%{transform:rotate(-34deg)}45%,58%{transform:rotate(110deg)}}
-@keyframes blink{0%,100%{opacity:.35}50%{opacity:1}}
-@keyframes drift{0%,100%{transform:translate(-8px,2px)}50%{transform:translate(12px,-2px)}}
-.nf-example .spin,.nf-example .backspin,.nf-example .pulse,.nf-example .clockhand,.nf-example .rock,.nf-example .drift{animation:revolve 14s linear infinite;animation-delay:var(--delay);transform-origin:0 0}
-.nf-example .backspin{animation-direction:reverse;animation-duration:7s}
-.nf-example .clockhand{animation-duration:18s;animation-timing-function:steps(24)}
-.nf-example .rock{animation-name:rock;animation-timing-function:ease-in-out;animation-duration:6s}
-.nf-example .pulse{animation-name:blink;animation-duration:2s}
-.nf-example .drift{animation-name:drift;animation-duration:5s;animation-timing-function:ease-in-out}
+
 .nf-figure{margin:0 0 clamp(18px,2.2vw,34px)}
 .nf-stage{width:100%;position:relative;isolation:isolate;overflow:visible}
 .nf-family,.nf-example,.nf-label{display:block;position:absolute}
@@ -415,7 +406,6 @@ body:has(dialog[open],.expanded){overflow:hidden}
 .nf-example{background-color:var(--color);background-image:radial-gradient(#ffffff42 .68px,transparent .93px);background-size:6.7px 6.7px;overflow:hidden;text-decoration:none}
 .nf-example:before{content:'';position:absolute;inset:0;background:white;opacity:var(--wash);pointer-events:none}
 .nf-example svg{display:block;position:relative;width:100%;height:100%;color:white;pointer-events:none;transition:transform .23s ease-out}
-.nf-example svg *{animation-play-state:paused}
 .nf-label{display:inline-flex;justify-content:center;align-items:center;gap:.4em;white-space:nowrap;left:var(--edge);top:var(--edge);z-index:2;font:630 var(--size)/1 DM,'PingFang SC',system-ui,sans-serif;color:var(--pen);background:#fff;border-radius:100px;height:1.79em;padding:0 .575em;letter-spacing:-.013em}
 .nf-label b{font:500 1em/1 DM,Arial,sans-serif;font-variant-numeric:tabular-nums}
 .nf-label:hover,.nf-label:focus-visible{text-decoration:underline;text-decoration-thickness:1.25px;text-underline-offset:.19em}
@@ -434,10 +424,9 @@ body:has(dialog[open],.expanded){overflow:hidden}
 .nf-hint{position:fixed;pointer-events:none;z-index:12;background:#181b24;color:white;font-size:14px;line-height:1.45;max-width:min(320px,90vw);padding:8px 12px;border-radius:8px;overflow-wrap:anywhere}
 #nf-status{font-size:14px;color:#5b6170}
 @media (prefers-reduced-motion:no-preference){
- .nf-example:is(:hover,:focus-visible) svg{transform:scale(1.065)}
- .nf-example:is(:hover,:focus-visible) svg *{animation-play-state:running}
+ .nf-example:is(:hover,:focus-visible) svg{transform:scale(1.025)}
 }
-@media (prefers-reduced-motion:reduce){.nf-example svg{transition:none}.nf-example svg *{animation:none}}
+@media (prefers-reduced-motion:reduce){.nf-example svg{transition:none}}
 @media(max-width:945px){
  .nf-key{font-size:13px;margin:6px 2px 0}
  .nf-tools,.nf-download{gap:13px}
@@ -562,3 +551,67 @@ body:has(dialog[open],.expanded){overflow:hidden}
  #detail-body.video-detail th:first-child{width:45%}
  #detail-body.video-detail .sk-break{font-size:10px}
 }
+
+/* Keep all controls outside the artwork and leave labels stationary. */
+.nf-stage{contain:layout paint}
+.nf-legend a,.nf-key .nf-legend button{color:inherit;font:inherit;min-height:0;text-underline-offset:3px}
+.nf-legend a:hover,.nf-legend a:focus-visible{text-decoration:underline}
+.nf-legend>span:first-child{margin-right:.34em}
+.nf-other{display:inline-flex;align-items:center;gap:.3em;white-space:nowrap;flex-wrap:wrap}
+.nf-other button:before{content:"";display:inline-block;height:.66em;width:.66em;border-radius:.16em;background:#525c6b;margin-right:.39em}
+.nf-key .nf-legend span+button{margin-left:0}
+#nf-play{gap:.48em;font-variant-numeric:tabular-nums}
+#nf-play i{width:.68em;height:.8em;display:block;background:currentColor;clip-path:polygon(5% 0,100% 50%,5% 100%)}
+#nf-play.nf-running i{clip-path:polygon(0 0,35% 0,35% 100%,65% 100%,65% 0,100% 0,100% 100%,0 100%)}
+.nf-fold h4 span{font-weight:450;margin-left:.3em;color:var(--quiet);font-variant-numeric:tabular-nums}
+.nf-fold h4{break-after:avoid}
+.nf-fold>div:only-child h4{column-span:all}
+.nf-fold code{min-width:5em}
+.nf-fold>div:has(a:nth-of-type(13)){grid-column:1/-1;column-width:270px;column-gap:24px}
+.nf-fold>div:has(a:nth-of-type(13)) h4{column-span:all}
+.nf-fold a:is(:hover,:focus-visible){color:var(--pigment)}
+@media(max-width:850px){
+ .nf-key .nf-tools{width:100%;justify-content:space-between}
+ .nf-key .nf-legend{display:flex;gap:3px .33em}
+ .nf-legend>span:first-child{margin-right:0}
+}
+@media(max-width:660px){
+ .nf-legend>span:first-child{width:100%}
+ .nf-key .nf-tools,.nf-key .nf-download{gap:12px}
+ .nf-key .nf-legend button,.nf-key .nf-legend a{display:inline-flex;align-items:center;min-height:32px}
+}
+@media(max-width:390px){
+ .nf-key .nf-tools,.nf-key .nf-download{gap:8px}
+ .nf-key button{font-size:12.5px}
+}
+
+@media(max-width:1240px){
+ .nf-key{align-items:flex-start}
+ .nf-key .nf-tools{margin-left:auto}
+}
+@media(max-width:1070px){
+ .nf-key .nf-legend{width:100%;justify-content:space-between}
+ .nf-key .nf-tools{width:100%;justify-content:space-between}
+}
+@media(max-width:660px){
+ .nf-key .nf-legend{display:flex;justify-content:flex-start}
+ .nf-key .nf-other{gap:.34em}
+}
+
+.nf-siblings{font-size:14px;line-height:1.45;margin:4px 0 10px;break-inside:avoid}
+.nf-siblings>div{display:flex;flex-wrap:wrap;gap:3px 12px;margin-top:5px}
+.nf-fold .nf-siblings a{display:inline-flex;min-height:24px;align-items:center;padding:0}
+.nf-fold .nf-siblings code{min-width:0;color:var(--pigment);padding:0;font-size:13px}
+.nf-fold>div:has(>a:nth-of-type(13)) {column-width:310px}
+#nf-directory p a{color:var(--blue);font-weight:550;margin-left:.8em;white-space:nowrap}
+@media(max-width:767px){.nf-fold .nf-siblings a{min-height:32px;padding-right:4px}}
+@media(min-width:781px){
+ #catalogue>.family{content-visibility:auto;contain-intrinsic-height:auto var(--family-height,150px)}
+ #catalogue>.family:has([aria-current]){content-visibility:visible}
+}
+
+
+.nf-row .nf-grid strong:before{background:var(--swatch)}
+@media(max-width:767px){.nf-row .nf-grid strong{border-color:var(--swatch)}}
+
+#map-counts{text-wrap:balance}

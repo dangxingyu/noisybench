@@ -44,16 +44,3 @@
   new IntersectionObserver(([e])=>{active=e.isIntersecting;sync()}).observe(canvas)
   document.addEventListener('visibilitychange',sync);still.addEventListener('change',sync)
 })()
-
-const cueList=[
-  ['track','Tracking & occlusion','追踪与遮挡','#245be0','#1145bf'],
-  ['pose','Rotation & pose','旋转与姿态','#087d76','#00615c'],
-  ['structure','Shape from motion','运动恢复形状','#7151ce','#5a3bc2'],
-  ['timing','Timing & synchrony','时序与同步','#d95929','#b13d15'],
-  ['reading','Reading in motion','运动中识字','#236eaf','#055394'],
-  ['relative','Relative motion','相对运动','#00845b','#006647'],
-  ['direction','Direction & displacement','方向与位移','#7841ba','#5a2883'],
-  ['grouping','Motion grouping','运动分组','#26779a','#105e7e'],
-  ['action','Body motion','身体动作','#cf4561','#a62242'],
-  ['pace','Speed & repetition','速度与重复','#ad731a','#85520a']
-]
