@@ -39,7 +39,8 @@ Open `runs/walkers/prompt.txt` beside the 64 numbered PNGs. For your own model, 
 
 Ten groups have four takes. Each group has one vote. The [Skeleton subset](https://dangxingyu.github.io/noisybench/?set=skeleton#tasks) draws 30 groups and 60 inputs from this same bank. The 26 camera-path items already count toward Overall. The 75 open descriptions have their own score.
 
-- [Every input](INDEX.csv) lists its group, scene, cue, time range, primary packet hash and link to the player.
+- [Task map by group](protocol/v50/task-map.csv) lists 12 skills and 42 subskills in English and Chinese. Join it to the input table on `group`.
+- [Every input](INDEX.csv) lists its group, scene, original cue, time range, primary packet hash and link to the player.
 - [Model results](scores/v50/) include per-input predictions and a local score calculator.
 - [Run the benchmark](docs/motion.md) covers packet verification, the matched background and camera comparisons, free response grading and model adapters.
 - [3D reconstruction](docs/reconstruction.md) has a separate submission format, camera calibration and local metrics. Previous releases include the [v49 results](scores/v49/) and [scene tasks v1](docs/scene-tasks.md).

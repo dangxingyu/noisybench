@@ -4,7 +4,11 @@
 
 ## What motion contributes
 
-In a reading task, motion can reveal a word that would be legible in a clean still. In a gait task, seeing a human figure is insufficient. The order of support and swing determines the answer. The ten cue categories in the [task map](https://dangxingyu.github.io/noisybench/#map) include both uses of motion. Visual detail and task type are separate labels.
+In a reading task, motion can reveal a word that would be legible in a clean still. In a gait task, seeing a human figure is insufficient. The order of support and swing determines the answer. The [task map](https://dangxingyu.github.io/noisybench/#map) covers both uses of motion across 12 skills and 42 subskills.
+
+The [group lookup](../protocol/v50/task-map.csv) assigns one primary skill per scored group. A camera-path choice and a measurement of object rotation use different skills, even when both come from the same scene. For a compound question like Q188, the primary skill covers the flip and the title also names the landing. Area in the figure indicates how many groups test a skill. For example, 20 of the 32 shape groups share the same polyhedron identification prompt.
+
+Join the lookup to [INDEX.csv](../INDEX.csv) on `group`. Each of the 285 objective inputs maps to exactly one of 255 groups. The 75 scene descriptions and 9 reconstruction tasks are separate. For reproducibility, the original `cue` and `category` fields remain in the v50 release files and score records. Use `skill` and `subskill` in the lookup for the current map.
 
 A **scene** is the setting. A **take** is a specific recording. An **input** is a prompt paired with sampled images. A **group** is the unit of scoring. The container hoist in U05, for example, supports a duration estimate, a stereo trajectory, a comparison between shots, box tracking under occlusion, camera identification and a separate free description. The same setting can require different views or movements.
 

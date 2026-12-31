@@ -46,6 +46,32 @@ class Catalogue(unittest.TestCase):
             self.assertEqual(int(r["groups"]), len({m.TASKS[i]["group"] for i in r["objectives"].split()}))
         self.assertEqual(set(m.selection("skeleton")), set((m.BASE / "skeleton.txt").read_text().split()))
 
+    def test_task_map(self):
+        rows = read(m.SPEC / "task-map.csv")
+        groups = {r["group"]: r for r in rows}
+        self.assertEqual(len(rows), len(groups))
+        self.assertEqual(set(groups), {m.TASKS[k]["group"] for k in m.selection()})
+        self.assertEqual(len({r["skill_id"] for r in rows}), 12)
+        self.assertEqual(len({(r["skill_id"], r["subskill"]) for r in rows}), 42)
+        self.assertEqual(
+            Counter(k for r in rows for k in r["input_ids"].split()), Counter(m.selection())
+        )
+        for group, row in groups.items():
+            ids = row["input_ids"].split()
+            self.assertEqual(len(ids), int(row["inputs"]))
+            self.assertIn(group, ids)
+            self.assertTrue(all(row[k] for k in ("skill", "skill_zh", "subskill", "subskill_zh")))
+            for k in ids:
+                task = m.TASKS[k]
+                self.assertEqual(task["group"], group)
+                self.assertEqual(task["scene"], row["scene"])
+                self.assertEqual(task["kind"] == "camera", row["skill_id"] == "camera")
+                self.assertEqual(task["format"], row["format"])
+            self.assertTrue(row["url"].endswith("?q=" + group + "#tasks"))
+        self.assertEqual(groups["Q116"]["skill_id"], "direction")
+        self.assertEqual(groups["Q178"]["skill_id"], "spatial")
+        self.assertEqual(groups["Q188"]["skill_id"], "pose")
+
     def test_shared_box_clock(self):
         tasks = {k: q for k, q in m.TASKS.items() if q["format"] == "boxes"}
         self.assertEqual(len(tasks), 28)

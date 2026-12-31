@@ -37,7 +37,7 @@ python motion.py score runs/demo.jsonl --split demo
 
 其中 10 组各有 4 段变体，先在组内取平均，再让 255 组等权。[小卷](https://dangxingyu.github.io/noisybench/?lang=zh&set=skeleton#tasks) 抽取其中的 30 组、60 份输入。26 道相机轨迹题已经包含在总榜里。每个场景另有一道英文描述题，这 75 道单独评分。
 
-- [题目表](INDEX.csv) 可以按场景、能力、题号查题，每行有原片帧号、输入校验值和播放器链接。
+- [题组分类表](protocol/v50/task-map.csv) 列出 12 类运动能力、42 个细项和每组对应的题号，中英文对照。用 `group` 列关联[题目表](INDEX.csv)，可查看原始分类、帧号、输入校验值和播放器链接。
 - [复核榜单](scores/v50/) 直接从逐题结果计算分数，无需访问模型。
 - [复测协议](docs/motion.md) 说明如何配置模型、比较固定和动态背景、对照彩色与噪声输入、独立评判一句话描述。
 - [动态三维重建](docs/reconstruction.md) 单独提供相机标定、提交格式和本地判分。历史版本见 [v49 记录](scores/v49/) 和[场景任务 v1](docs/scene-tasks.md)。
