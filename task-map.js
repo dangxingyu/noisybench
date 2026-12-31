@@ -1245,7 +1245,7 @@ async function download(kind){
  let old=0
  function scale(){
    const w=stage.clientWidth
-   if(w<1)return
+   if(w<64)return
    const h=w>=885?Math.round(Math.max(502,.436*w)):w>=530?Math.round(Math.max(840,w*1.20)):Math.round(Math.max(810,2.10*w))
    const key=w+'x'+h
    if(key===old)return

@@ -21,6 +21,11 @@ if(id==='3D-N03'||id==='3D-M18'||o.get('task')==='3d'||['MESH','RECON','CHASE','
  if(/OPEN-QA|QA82|^QA$/.test(id))p.set('board','qa')
  if(/CAM|TRAJECT/.test(id))p.set('board','camera')
  if(/BACK|BG82|PAIR/.test(id))p.set('board','background')
+ if(/^(EFFORT|REASONING)$/.test(id)||o.get('board')==='effort'){
+  p.set('board','effort')
+  if(o.get('ci')==='1')p.set('ci','1')
+  if(o.get('tokens')==='mean')p.set('tokens','mean')
+ }
  if(/MINI|SKEL/.test(id)||o.get('part')==='skeleton')p.set('part','skeleton')
 }else if(section==='metrics'){url.hash='methods'}
 else if(section==='archive'){

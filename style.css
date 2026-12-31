@@ -615,3 +615,86 @@ body:has(dialog[open],.expanded){overflow:hidden}
 @media(max-width:767px){.nf-row .nf-grid strong{border-color:var(--swatch)}}
 
 #map-counts{text-wrap:balance}
+
+/* Astra effort study. Both plots share a cursor and a four-column scale. */
+#effort{font-variant-numeric:var(--tab)}
+.re-head,.re-head>div,.re-headline,.re-foot,.re-foot>div,.re-key span,.re-stat,#re-observation{display:flex;align-items:center}
+.re-head,.re-headline,.re-foot{justify-content:space-between;gap:10px}
+.re-head{margin:11px 0;min-height:33px;font-size:14px}
+.re-head>div{gap:18px}
+.re-head a,.re-headline label,.re-headline small,.re-foot,#re-notes{font-size:13px;color:var(--quiet)}
+.re-head strong{font-size:16px;font-weight:620}
+.re-head .re-key{gap:24px;font-weight:560}
+.re-key span{gap:7px;white-space:nowrap}
+.re-panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5%;border-top:1px solid #a7afb9;padding:18px 0}
+.re-headline{min-height:32px;margin-bottom:10px}
+.re-headline h3{display:flex;gap:9px;align-items:baseline;font-weight:620}
+.re-headline small{font-weight:450;letter-spacing:0}
+.re-headline label{display:inline-flex;cursor:pointer;gap:7px;align-items:center;min-height:32px}
+.re-headline input{accent-color:var(--blue);cursor:pointer;width:15px;height:15px;margin:0}
+.re-stat{border-radius:7px;background:var(--faint);padding:3px;gap:2px}
+.re-stat button{border-radius:5px;font-size:13px;font-weight:540;color:var(--quiet);padding:4px 11px}
+.re-stat [aria-pressed=true]{color:var(--ink);box-shadow:0 1px 3px #19263a20;background:white}
+.re-plot{position:relative;min-width:0}
+.re-columns{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:absolute;inset:0}
+.re-columns button{margin:0 2px;border-radius:5px;touch-action:manipulation}
+.re-columns .is-active{background:#244bb20d;box-shadow:inset 0 0 0 1px #204fdc1f}
+.re-columns button[aria-pressed=true]{box-shadow:inset 0 0 0 1px #204fdc50}
+#re-observation{font-size:14px;line-height:1.55;gap:14px;border-block:1px solid var(--line);padding:13px 0}
+#re-observation strong{font-weight:600;color:#234ca9;min-width:73px;text-align:center;font-size:14px;background:var(--bluebg);padding:4px 7px;border-radius:5px}
+.re-foot{gap:6px 20px;flex-wrap:wrap;min-height:34px;padding-top:10px;font-weight:550}
+.re-foot>div{gap:20px}
+.re-foot button,.re-foot a{padding:4px 0}
+#re-method::before{content:'+';display:inline-block;width:16px;font-size:16px;line-height:1}
+#re-method[aria-expanded=true]::before{content:'−'}
+#re-notes{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;padding:13px 0 0;line-height:1.65}
+@media(max-width:960px){
+ #boards button{padding:7px 10px}
+ .re-headline h3{font-size:18px}
+ .re-panels{gap:4%}
+ .re-stat button{padding:4px 8px}
+ .re-headline small{font-size:12px}
+}
+@media(max-width:825px){
+ #boards{gap:2px;font-size:13px}
+ #boards button{padding:7px 8px}
+ .re-headline h3{gap:5px}
+ .re-stat button{padding:4px 6px}
+ .re-headline{gap:4px}
+ #re-notes{display:block}
+ #re-notes p+p{margin-top:8px}
+}
+@media(max-width:740px){
+ #boards{width:100%;display:grid;grid-template-columns:repeat(5,auto)}
+ #boards button{padding:8px 2px}
+ .re-panels{grid-template-columns:1fr;gap:11px;padding:11px 0 10px}
+ .re-panel+.re-panel{border-top:1px solid var(--line);padding-top:10px}
+ .re-head{flex-wrap:wrap;gap:7px}
+ .re-headline{margin-bottom:3px}
+ .re-headline h3{font-size:17px}
+ .re-head .re-key,.re-head>div{gap:13px}
+ .re-head strong{font-size:14px}
+ .re-head,.re-head a,.re-headline label,.re-foot{font-size:12px}
+ .re-foot>div{gap:14px}
+ .re-stat button{padding:5px 9px;font-size:12px}
+ #re-observation{font-size:13px;align-items:baseline;gap:10px;padding:10px 0}
+ #re-observation strong{font-size:13px;min-width:60px;padding:3px 4px}
+}
+@media(max-width:494px){
+ #boards .re-long{display:none}
+ #boards button{font-size:12px}
+ .re-foot>div{justify-content:space-between;width:100%}
+ .re-head{display:grid}
+}
+@media(max-width:372px){
+ #boards button{font-size:11px;padding:9px 0}
+ #boards{padding:3px;gap:1px}
+ .re-stat button{padding:5px 6px}
+ .re-headline h3{font-size:15px}
+ .re-headline small{font-size:11px}
+ .re-head>div{gap:8px}
+ #re-observation{display:block}
+ #re-observation strong{margin-right:6px}
+}
+#re-observation small{display:block;color:var(--quiet);font-size:13px;margin-top:4px}
+@media(max-width:620px){#re-observation small{font-size:12px}}
