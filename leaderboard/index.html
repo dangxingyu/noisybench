@@ -26,6 +26,10 @@ if(id==='3D-N03'||id==='3D-M18'||o.get('task')==='3d'||['MESH','RECON','CHASE','
   if(o.get('ci')==='1')p.set('ci','1')
   if(o.get('tokens')==='mean')p.set('tokens','mean')
  }
+ if(id==='ABLATION'||o.get('board')==='ablation'){
+  p.set('board','ablation')
+  if(o.get('plot')==='means')p.set('plot','means')
+ }
  if(/MINI|SKEL/.test(id)||o.get('part')==='skeleton')p.set('part','skeleton')
 }else if(section==='metrics'){url.hash='methods'}
 else if(section==='archive'){

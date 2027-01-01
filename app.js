@@ -92,14 +92,20 @@
   }[part]
   return {part,data,paired,a,b,axes,rule,sub,mainView}
  }
- let reasoning
+ let reasoning,ablation
  function showBoard(){
-  const study=board==='effort'
+  const study=board==='effort'||board==='ablation'
   for(const block of ['#results .meta','#board','#results .board-foot']) $(block).hidden=study
-  $('#effort').hidden=!study
+  $('#effort').hidden=board!=='effort'
+  $('#ablation').hidden=board!=='ablation'
   picked(all('[data-board]'),e=>e.dataset.board===board)
   if(study){
    $('#video-sk').hidden=true
+   if(board==='ablation'){
+    ablation??=mountAblation($('#ablation'),zh,()=>url('results'))
+    ablation.restore(args())
+    return
+   }
    reasoning??=mountReasoning($('#effort'),zh,()=>url('results'))
    reasoning.restore(args())
    return
@@ -533,6 +539,7 @@
   if(section==='results'){
    if(board!=='overall')params.set('board',board)
    if(board==='effort')reasoning.store(params)
+   if(board==='ablation')ablation.store(params)
    if(board==='qa'&&qaView!=='all')params.set('input',qaView)
    if(board==='overall'&&split==='skeleton')params.set('part','skeleton')
   }
@@ -549,7 +556,7 @@
  function go(section){const el=document.getElementById(section);if(el)el.scrollIntoView({block:'start'})}
  function readUrl(){
   const p=args(),hash=location.hash.slice(1)
-  board=hash==='effort'?'effort':oneOf(p.get('board'),{overall:0,effort:0,background:0,camera:0,qa:0},'overall')
+  board=['effort','ablation'].includes(hash)?hash:oneOf(p.get('board'),{overall:0,effort:0,ablation:0,background:0,camera:0,qa:0},'overall')
   qaView=board==='qa'?oneOf(p.get('input'),{dynamic:1,sparse:1},'all'):'all'
   split=p.get('part')==='skeleton'?'skeleton':'all'
   sort=null;reverse=false;showBoard()
@@ -575,7 +582,7 @@
   const time=p.get('f')
   showList(q?.id||(!p.has('cue')?defaults[set]:''),time!==null&&/^\d+$/.test(time)?Number(time):undefined)
   if(p.get('compare')==='video'&&board==='overall'&&hash==='results')videoDialog(splitKey())
-  if(hash==='effort')requestAnimationFrame(()=>go('results'))
+  if(['effort','ablation'].includes(hash))requestAnimationFrame(()=>go('results'))
   else if(['results','tasks','map','studies','methods'].includes(hash))requestAnimationFrame(()=>go(hash))
   else if(q||p.has('set')||p.has('cue')||['scenes','animated','basic'].includes(hash))requestAnimationFrame(()=>go('tasks'))
   else if(['mesh','recon','reconstruction'].includes(hash)||hash.startsWith('rebuild-'))requestAnimationFrame(()=>go('studies'))

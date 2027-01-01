@@ -18,7 +18,7 @@
   <link rel="canonical" href="https://dangxingyu.github.io/noisybench/">
   <link rel="icon" href="assets/mark.svg">
   <link rel="preload" href="assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=30f64064db7fdc">
+  <link rel="stylesheet" href="style.css?v=881d0966c7cdd4">
   <script defer src="assets/gait.js?v=e0e1a17381470e"></script>
   <script defer src="assets/scores.js?v=5b547eae89ddda"></script>
   <script defer src="assets/native.js?v=006bf4f1b7f1a1"></script>
@@ -29,7 +29,8 @@
   <script defer src="screen.js?v=cdf922ef6a8223"></script>
   <script defer src="task-map.js?v=f2c347b8641c00"></script>
   <script defer src="effort.js?v=4ffd895003a0d1"></script>
-  <script defer src="app.js?v=0e228718bf1718"></script>
+  <script defer src="ablation.js?v=0c539c286cdbf6"></script>
+  <script defer src="app.js?v=23b69adc24dd18"></script>
 </head>
 <body>
 <a class="skip" href="#results">Skip to results</a>
@@ -59,6 +60,7 @@
    <div id="boards" class="tabs row" aria-label="Study">
     <button data-board="overall" data-zh="总榜">Overall</button>
     <button data-board="effort" data-zh="推理强度"><span class="re-long">Reasoning </span>Effort</button>
+    <button data-board="ablation" data-zh="同帧消融">Same frames</button>
     <button data-board="background" data-zh="背景对照">Background</button>
     <button data-board="camera" data-zh="相机轨迹">Camera</button>
     <button data-board="qa" data-zh="开放问答">Open QA</button>
@@ -73,6 +75,7 @@
     <button data-qa="sparse" data-zh="稀疏光点">Point lights</button>
   </div></div>
   <div id="effort" hidden></div>
+  <div id="ablation" hidden></div>
   <div id="video-sk" hidden></div>
   <div id="board" aria-live="polite"><noscript>Turn on JavaScript for the interactive results or download the CSV.</noscript></div>
   <div class="board-foot row"><span id="rule"></span>

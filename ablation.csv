@@ -1,0 +1,4 @@
+contrast,reference_arms,comparison_arms,paired_inputs,groups,pairs,reference_reasoning_mean,comparison_reasoning_mean,delta_reasoning_mean,token_ci_low,token_ci_high,token_p_holm,reference_score,comparison_score,score_delta_points,score_ci_low,score_ci_high,score_p_holm
+number,masked_first|masked_last,numbered_first|numbered_last,60,30,120,4393.9,4444.76666666667,50.86666666667,-337.57791666667,447.46270833333,1.0,57.91666666667,50.41666666667,-7.5,-17.5,1.25,0.6640625
+position,bare_first|masked_first|numbered_first,bare_last|masked_last|numbered_last,60,30,180,2545.62777777778,5812.31111111111,3266.68333333333,2589.49402777778,4082.43916666666,2.9057e-07,51.94444444444,53.88888888889,1.94444444444,-3.88888888889,8.05555555556,1.0
+route,bare_first,video,60,30,60,2141.71666666667,1496.25,-645.46666666667,-1097.03958333333,-177.71541666667,0.05910361186,48.33333333333,49.16666666667,0.83333333333,-11.66666666667,13.33333333333,1.0
